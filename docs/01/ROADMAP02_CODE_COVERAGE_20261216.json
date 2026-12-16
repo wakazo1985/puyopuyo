@@ -58,9 +58,11 @@
       "paths": [
         "docs/01/third_party/sergiss-grid/reference/resources/js/game.js",
         "docs/01/third_party/png-tools/src/decode.js",
-        "docs/01/third_party/puyow-tech-research/upstream/tests/test01_render_cache.spec.js"
+        "docs/01/third_party/puyow-tech-research/upstream/tests/test01_render_cache.spec.js",
+        "docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js",
+        "docs/01/third_party/filepond-image-preview-research/src/js/utils/createPreviewImage.js"
       ],
-      "remaining": "PNG原本試験済み。画像ID解決・消去アニメーション・異常画像の組合せ未確定",
+      "remaining": "PNG原本試験済み。画像ID解決・消去アニメーション・異常画像の組合せ未確定 FilePond画像拡縮/プレビュー原本、file-preview画像・音声ローカル表示原本を追加。後者は独立ライセンス通知確認まで採用保留。実装・修正・試験は02。",
       "status": "reference-candidate"
     },
     {
@@ -93,9 +95,11 @@
         "docs/01/third_party/png-tools/src/decode.js",
         "docs/01/third_party/audiojs-decode-wav-2.0.1/decode-wav.js",
         "docs/01/third_party/audiobox/src/mp3/frame.ts",
-        "docs/01/third_party/ts-audio/packages/ogg/src/ogg-page.ts"
+        "docs/01/third_party/ts-audio/packages/ogg/src/ogg-page.ts",
+        "docs/01/third_party/filepond-image-preview-research/src/js/view/createImageWrapperView.js",
+        "docs/01/third_party/file-preview-research/src/file-preview.js"
       ],
-      "remaining": "WAV候補・厳格構造検査候補あり。MP3/Ogg復号と構造検査の統合、URL解放、ロールバック未確定",
+      "remaining": "WAV候補・厳格構造検査候補あり。MP3/Ogg復号と構造検査の統合、URL解放、ロールバック未確定 FilePond画像拡縮/プレビュー原本、file-preview画像・音声ローカル表示原本を追加。後者は独立ライセンス通知確認まで採用保留。実装・修正・試験は02。",
       "status": "reference-candidate"
     },
     {

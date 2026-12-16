@@ -1,0 +1,136 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "previous": 244,
+  "new": 12,
+  "total": 256,
+  "originals": [
+    {
+      "repository": "pqina/filepond-plugin-image-preview",
+      "ref": "0c0d97f43385d701253c58864317457abb9a93f4",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/filepond-image-preview-research/LICENSE",
+      "sha": "ac1473d8c383f654bc2740212709625c5643156e"
+    },
+    {
+      "repository": "pqina/filepond-plugin-image-preview",
+      "ref": "0c0d97f43385d701253c58864317457abb9a93f4",
+      "source": "package.json",
+      "path": "docs/01/third_party/filepond-image-preview-research/package.json",
+      "sha": "5ef78201570b3face1e0f00fe0193121f96c834d"
+    },
+    {
+      "repository": "pqina/filepond-plugin-image-preview",
+      "ref": "0c0d97f43385d701253c58864317457abb9a93f4",
+      "source": "src/js/utils/getImageSize.js",
+      "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/getImageSize.js",
+      "sha": "7f085466b361bccafb1aa5f98618ad6282a5c99c"
+    },
+    {
+      "repository": "pqina/filepond-plugin-image-preview",
+      "ref": "0c0d97f43385d701253c58864317457abb9a93f4",
+      "source": "src/js/utils/isPreviewableImage.js",
+      "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/isPreviewableImage.js",
+      "sha": "37dd1292a979b7f1742a103cf38b2b34c9617af9"
+    },
+    {
+      "repository": "pqina/filepond-plugin-image-preview",
+      "ref": "0c0d97f43385d701253c58864317457abb9a93f4",
+      "source": "src/js/utils/fitToBounds.js",
+      "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js",
+      "sha": "e6eca4d3f97e50f997c11597cf9746d1f331e075"
+    },
+    {
+      "repository": "pqina/filepond-plugin-image-preview",
+      "ref": "0c0d97f43385d701253c58864317457abb9a93f4",
+      "source": "src/js/utils/createPreviewImage.js",
+      "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/createPreviewImage.js",
+      "sha": "6f5733b4640f1686bff0183560a0d65268f548e3"
+    },
+    {
+      "repository": "pqina/filepond-plugin-image-preview",
+      "ref": "0c0d97f43385d701253c58864317457abb9a93f4",
+      "source": "src/js/utils/fixImageOrientation.js",
+      "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/fixImageOrientation.js",
+      "sha": "92330e948c14a7e89e28a2ff45c70a893969e67e"
+    },
+    {
+      "repository": "pqina/filepond-plugin-image-preview",
+      "ref": "0c0d97f43385d701253c58864317457abb9a93f4",
+      "source": "src/js/view/createImageWrapperView.js",
+      "path": "docs/01/third_party/filepond-image-preview-research/src/js/view/createImageWrapperView.js",
+      "sha": "61beeca2c49262b84328fb64f938b6618d8e916d"
+    },
+    {
+      "repository": "cfjedimaster/file-preview",
+      "ref": "30ef431eeb7f486944f731664c537bf925c2c1e7",
+      "source": "package.json",
+      "path": "docs/01/third_party/file-preview-research/package.json",
+      "sha": "89b2fec3209e78f4fc1a62667cad1aeffb917d3f"
+    },
+    {
+      "repository": "cfjedimaster/file-preview",
+      "ref": "30ef431eeb7f486944f731664c537bf925c2c1e7",
+      "source": "README.md",
+      "path": "docs/01/third_party/file-preview-research/README.md",
+      "sha": "c64a87e306b8a33dfa0e8140767cb8111c4992f6"
+    },
+    {
+      "repository": "cfjedimaster/file-preview",
+      "ref": "30ef431eeb7f486944f731664c537bf925c2c1e7",
+      "source": "src/file-preview.js",
+      "path": "docs/01/third_party/file-preview-research/src/file-preview.js",
+      "sha": "c4d6fd22f2cc824f35d51e9bd1d8a3e69f4c168c"
+    },
+    {
+      "repository": "cfjedimaster/file-preview",
+      "ref": "30ef431eeb7f486944f731664c537bf925c2c1e7",
+      "source": "demo.html",
+      "path": "docs/01/third_party/file-preview-research/demo.html",
+      "sha": "63d8be2bca0a95498b0fffcefa6923bda4c0f65b"
+    }
+  ],
+  "packages": [
+    {
+      "repository": "pqina/filepond-plugin-image-preview",
+      "version": "4.6.12",
+      "license": "MIT",
+      "dependencies": {},
+      "peerDependencies": {
+        "filepond": ">=4.x <5.x"
+      }
+    },
+    {
+      "repository": "cfjedimaster/file-preview",
+      "version": "1.0.0",
+      "license": "MIT",
+      "dependencies": {
+        "dompurify": "^3.4.13",
+        "marked": "^16.2.0",
+        "officeparser": "^7.5.1"
+      },
+      "peerDependencies": {}
+    }
+  ],
+  "sourceReferences": [
+    "https://github.com/pqina/filepond-plugin-image-preview/tree/0c0d97f43385d701253c58864317457abb9a93f4",
+    "https://github.com/cfjedimaster/file-preview/tree/30ef431eeb7f486944f731664c537bf925c2c1e7",
+    "https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications",
+    "https://w3c.github.io/FileAPI/"
+  ],
+  "review": [
+    {
+      "repo": "pqina/filepond-plugin-image-preview",
+      "license": "MIT; complete LICENSE archived",
+      "use": "02-E/H: fitToBounds aspect ratio; canvas preview and orientation; image load/error handling in createImageWrapperView. Extract only needed independent utility code; full plugin requires FilePond and additional uncollected modules, not adopted.",
+      "limitations": "getImageSize has no onerror; isPreviewableImage trusts MIME only; no content validation, rollback or sound preview. Use existing PNG validation and product specifications in 02."
+    },
+    {
+      "repo": "cfjedimaster/file-preview",
+      "license": "package.json declares MIT; no standalone LICENSE in inspected tree; reuse on hold pending license notice confirmation",
+      "use": "02-H: local image/audio preview, object URL cleanup, component lifecycle, file input integration. Reference only.",
+      "limitations": "General preview supports unrelated formats, dependencies and possible HTML rendering; do not import whole component or allow HTML/SVG; no proof of actual format validation. Product uses fixed approved formats. No product testing or source modification."
+    }
+  ],
+  "decision": "Archive selected reference sources, no additional runtime dependencies adopted. Source/license static research only. Production implementation, defect corrections, integration and tests remain 02."
+}

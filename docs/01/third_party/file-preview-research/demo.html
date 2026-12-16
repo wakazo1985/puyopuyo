@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>file-preview form demo</title>
+    <script type="module" src="./src/file-preview.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1c1917;
+        --muted: #57534e;
+        --line: #d6d3d1;
+        --surface: #fafaf9;
+        --accent: #0f766e;
+        font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, #ccfbf1 0%, transparent 40%),
+          linear-gradient(160deg, #fafaf9, #e7e5e4 70%);
+      }
+
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 3rem;
+      }
+
+      h1 {
+        margin: 0 0 0.35rem;
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
+        letter-spacing: -0.03em;
+      }
+
+      p.lead {
+        margin: 0 0 1.75rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      form {
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .field {
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      label {
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="file"],
+      textarea {
+        width: 100%;
+        padding: 0.75rem 0.9rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: white;
+        font: inherit;
+        color: inherit;
+      }
+
+      textarea {
+        min-height: 6rem;
+        resize: vertical;
+      }
+
+      file-preview {
+        display: block;
+        width: 100%;
+        height: 280px;
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      button {
+        font: inherit;
+        font-weight: 600;
+        padding: 0.7rem 1.15rem;
+        border-radius: 0.65rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+      }
+
+      button[type="submit"] {
+        background: var(--accent);
+        color: white;
+      }
+
+      button[type="reset"] {
+        background: white;
+        border-color: var(--line);
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Submit a document</h1>
+      <p class="lead">
+        Example form with a few fields and an in-form
+        <code>&lt;file-preview&gt;</code>. Submits nowhere.
+      </p>
+
+      <form action="#" method="post">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="attachment">Attachment</label>
+          <input id="attachment" name="attachment" type="file" />
+          <file-preview file-id="attachment"></file-preview>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Submit</button>
+          <button type="reset">Reset</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
