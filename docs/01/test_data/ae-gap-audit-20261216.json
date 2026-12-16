@@ -1,0 +1,279 @@
+{
+  "scope": "cross-stage audit, no production code",
+  "sourceBlobs": [
+    {
+      "path": "RULE_SPEC.md",
+      "blob": "109216aacf2fed89fbccebe2dae033c97c41a5e2"
+    },
+    {
+      "path": "MODE_SCOPE.md",
+      "blob": "668ba98954dfbebdf582f607957b3b934608dc3d"
+    },
+    {
+      "path": "IMAGE_AND_SKIN_SPEC.md",
+      "blob": "a9e318c734cd37c93d07938470b7fb4951936d5d"
+    },
+    {
+      "path": "SCREEN_FLOW.md",
+      "blob": "3d88cc1b1bca249f0c2743b91fc46d43ca404c88"
+    },
+    {
+      "path": "test_data/ui-control-storage-design-20261216.json",
+      "blob": "c2fb5fae3b0e95e0ef513caf43a5a7d6557b275f"
+    },
+    {
+      "path": "test_data/EXECUTION_CASE_CATALOG.json",
+      "blob": "69c112e8ad7508ae26fb91298bebe396fe63b465"
+    },
+    {
+      "path": "AUDIO_AND_CHAIN_SPEC.md",
+      "blob": "19a34950bb2492d472d3617f8d3b2db955ef9a05"
+    },
+    {
+      "path": "third_party/howler-2.2.4/src/howler.core.js",
+      "blob": "5198bdfcd09ee0cf8ae7135c9e455cc493873fc3"
+    },
+    {
+      "path": "third_party/puyow-tech-research/selected-functions.js.txt",
+      "blob": "fe78d803e8e14c22ce63f55a2834768fcb22a1a3"
+    },
+    {
+      "path": "QUALITY_CRITERIA.md",
+      "blob": "f43f33b4ab746ec11cc6d626081f802dcd177099"
+    },
+    {
+      "path": "COMPATIBILITY_MATRIX.md",
+      "blob": "5fae6d43c93c637b603d6784088ab61749fe4f7f"
+    }
+  ],
+  "checks": [
+    {
+      "id": "A01",
+      "stage": "01-A",
+      "finding": "着地点の定義がない：段差で組が接地した位置と初期重力後の位置が異なる",
+      "evidence": [
+        "- LOCKで2セルの保存を一度だけ行い、y=-2を破棄。初期重力を適用し、列の空隙を下詰めする（ちぎり含む）。上下左右に連結する表示領域の同色4個以上の全グループを同時に確定。斜めのみは連結しない。",
+        "| とことんの操作・助け | セガのテトリス2Sマニュアルではとことんでクイックドロップ使用可。携帯版ではNEXT2組の例、DS版には着地点・発火候補のアシストがある。 https://manual.sega.jp/puyopuyotetris2/S/jp/index.html 、https://www.ne.jp/asahi/root/inoue/p13_105.htm 、https://www.ne.jp/asahi/root/inoue/p16_103.htm | 作品差を明記。既存NEXT1・ハードドロップなしを比較基準として維持。ゴースト・連鎖予告・先行操作の採否とルールへの影響は01-Aで比較し、採用時の画面・操作条件は01-Dへ渡す。 |",
+        "- NEXT1、自然落下・ソフト落下、保持入力の解放待ちを維持。NEXT2、先行入力、瞬間落下、HOLD、発火・最適手予告、巻戻し・手順共有、同配色再挑戦、追加の記録項目は初期ルールに加えない。影の表示は既存IMG-031の調査対象として着地点の資料を01-C/Dに引き渡す。着地点予告は盤面や得点を変更しない。準備/接地演出、NEXT2表示遅延、軸点滅、連鎖得点内訳、手数・消去数・最大連鎖記録の作品差を収集し、既存要件を変えない。"
+      ],
+      "impact": "ゴースト位置に2つの結果が成立し、既存TC-I04の期待座標が未定義"
+    },
+    {
+      "id": "A02",
+      "stage": "01-A",
+      "finding": "READY中のNEXT表示が初手生成時刻と矛盾",
+      "evidence": [
+        "- READY完了時に初手2組生成。3色集合を ABC,ABD,ABE,ACD,ACE,ADE,BCD,BCE,BDE,CDE の順に定義。1出力を得て4294967290超なら再抽選、最大64回。選択index=(u-1)%10。64回全部拒否の場合だけ最後のuの同式を使う（有限化のため極小の偏りを許す設計）。次の4出力を各(u-1)%3で集合内へ割当て、順に現在軸・現在子・NEXT軸・NEXT子。初期消費5～68出力、通常5。",
+        "| READY | 盤面、NEXT1組、得点、最高点、連鎖表示、ポーズ。60tick準備表示。 | 物理入力禁止、ポーズ可、bgm.play開始。 |"
+      ],
+      "impact": "READY開始時に乱数を先読みする誤実装や前回NEXT残留を招く"
+    },
+    {
+      "id": "B01",
+      "stage": "01-B",
+      "finding": "HowlerのdecodeAudioData失敗でHTML5自動フォールバックしない",
+      "evidence": "var decodeAudioData = function(arraybuffer, self) {\n    // Fire a load error if something broke.\n    var error = function() {\n      self._emit('loaderror', null, 'Decoding audio data failed.');\n    };\n\n    // Load the sound on success.\n    var success = function(buffer) {\n      if (buffer && self._sounds.length > 0) {\n        cache[self._src] = buffer;\n        loadSound(self, buffer);\n      } else {\n        error();\n      }\n    };\n\n    // Decode the buffer into an audio source.\n    if (typeof Promise !== 'undefined' && Howler.ctx.decodeAudioData.length === 1) {\n      Howler.ctx.decodeAudioData(arraybuffer).then(success).catch(error);\n    } else {\n      Howler.ctx.decodeAudioData(arraybuffer, success, error);\n    }\n  }\n\n  /**\n   * Sound is now loaded, so finish setting everything up and fire the loaded event.\n   * @param  {Howl} self\n   * @param  {Object} buffer The decoded buffer sound source.\n   */\n  var loadSound = function(self, buff",
+      "impact": "標準WAV代替や既定音再試行が別制御なしで成立しない"
+    },
+    {
+      "id": "B02",
+      "stage": "01-B",
+      "finding": "HTML5経路の音量制御が端末ごとに成立するか不明",
+      "evidence": [
+        "                sound._node.volume = sound._volume * vol;",
+        "          node.volume = sound._volume * Howler.volume();",
+        "              sound._node.volume = vol * Howler.volume();",
+        "        self._node.volume = volume * Howler.volume();"
+      ],
+      "impact": "iOS等で独立音量・クリッピング対策を保証できない。Web Audio経路と失敗時の仕様選定が必要"
+    },
+    {
+      "id": "C01",
+      "stage": "01-C",
+      "finding": "入力上限が復号後にしか判定されない音源の圧縮率・サンプルレート・復号メモリ対策不足",
+      "evidence": [
+        "- WAV PCM16、MP3 MPEG Layer III、Ogg Vorbis。拡張子だけではなくヘッダーと全体の復号で判定。対応しないブラウザ・非対応コーデック・壊れた音は拒否。音声1～2ch、SEは0秒超～5秒・2MiB以下、BGMは0秒超～180秒・16MiB以下。無音（復号後全チャンネル最大絶対値<=0.0001）は拒否、意図的無音は設定から選択。デコード1件ずつ、BGMを常時全曲PCM展開しない。音声上限は製品設計値でブラウザquota保証ではない。"
+      ],
+      "impact": "長時間の小さい圧縮ファイルによりメモリ上限を超過しうる"
+    },
+    {
+      "id": "D01",
+      "stage": "01-D",
+      "finding": "状態表に音量・表示・キー保存の失敗/取消や未確定候補破棄確認の経路がない",
+      "evidence": {
+        "VOLUME": {
+          "apply": "VOLUME",
+          "back": "AUDIO"
+        },
+        "DISPLAY": {
+          "apply": "DISPLAY",
+          "back": "SETTINGS"
+        },
+        "CAPTURE": {
+          "valid": "CONTROLS",
+          "invalid": "CAPTURE",
+          "cancel": "CONTROLS"
+        },
+        "EDIT_IMAGE": {
+          "choose": "EDIT_IMAGE",
+          "preview": "EDIT_IMAGE",
+          "apply": "SAVING_EDIT_IMAGE",
+          "reset": "RESET_EDIT_IMAGE",
+          "cancel": "IMAGES",
+          "error": "ERROR_EDIT_IMAGE"
+        },
+        "discardStates": []
+      },
+      "impact": "61状態到達は仕様の全経路保証ではない"
+    },
+    {
+      "id": "E01",
+      "stage": "01-E",
+      "finding": "全38枠の差し替え照合に固有の画像・音の期待データが足りない",
+      "evidence": {
+        "id": "TC-I02",
+        "name": "画像設定永続化",
+        "input": "カスタム画像適用→ページ再読み込み",
+        "expected": "同じ画像が復元される。初期化で標準へ戻る",
+        "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+        "fixtures": [
+          "assets/ASSET_MANIFEST.json",
+          "test_data/fixture_probe.py",
+          "SETTINGS_AND_STORAGE_SPEC.md",
+          "ASSET_REPLACEMENT_SPEC.md",
+          "test_data/boundary_fixture_probe.py",
+          "test_data/boundary-fixture-results-20261216.json"
+        ],
+        "environment": "browser+physical",
+        "operation": "画像5色と音声33枠を個別/一括設定、再読込・再起動・個別初期化",
+        "acceptance": "38枠のID/Blobハッシュ/設定一致、対象だけ標準復元",
+        "productStatus": "未実施",
+        "evidenceFields": [
+          "commit",
+          "OS/browser/version",
+          "input/fixture hashes",
+          "operation",
+          "expected",
+          "actual",
+          "pass/fail",
+          "log/screenshot",
+          "fix/retest/regression"
+        ]
+      },
+      "impact": "同一Blobを全枠に設定すると交換・誤紐付けが検出不能"
+    },
+    {
+      "id": "E02",
+      "stage": "01-E",
+      "finding": "検査端末・ブラウザ確保の根拠不足",
+      "evidence": [
+        "2026-12-16 container: Debian13 Linux、AMD EPYC 9V74、5 visible CPUs、RAM5947MiB、Node22.16.0、Python3.13.5、Pillow12.3.0、TypeScript5.8.3、ffmpeg7.1.5、Playwright1.57.0、/usr/bin/chromium 144.0.7559.96。Playwright bundled Chromium/Firefox/WebKit実行ファイルは存在しない。Chromiumだけ実際に起動し、画像/音声fixture11/11、合成描画、静的layout27/27を測定。過去のfile/HTTP遷移はERR_BLOCKED_BY_ADMINISTRATOR、about:blank IndexedDB SecurityError。現時点で実IDB成功0。対象6環境は実機未検査、物理端末/実Firefox/WebKitの利用権限・現物は未確認。エミュレーションを実機と称さない。02の各対象検査は許可された開発PC/実端末で実施する。対象環境を確保できなければ該当の02合格は保留、購入/クラウド有料契約/管理者制限回避はしない。"
+      ],
+      "impact": "02の実環境試験を実行できる経路が確定していない"
+    }
+  ],
+  "experiments": {
+    "A01": {
+      "input": {
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "..C...",
+          "..C...",
+          "..C...",
+          "..C..."
+        ],
+        "pose": {
+          "x": 2,
+          "y": 0,
+          "r": 1
+        }
+      },
+      "actual": {
+        "landing": [
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "settled": [
+          {
+            "id": "axis",
+            "x": 2,
+            "y": 7
+          },
+          {
+            "id": "child",
+            "x": 3,
+            "y": 11
+          }
+        ]
+      },
+      "expected": {
+        "landing": [
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "settled": [
+          {
+            "id": "axis",
+            "x": 2,
+            "y": 7
+          },
+          {
+            "id": "child",
+            "x": 3,
+            "y": 11
+          }
+        ]
+      },
+      "nonMutation": true,
+      "pass": true,
+      "source": "function preview(b,p){const cells=q=>[[q.x,q.y],[q.x+dirs[q.r][0],q.y+dirs[q.r][1]]];const valid=q=>cells(q).every(([x,y],i)=>x>=0&&x<6&&y>=(i===0?-1:-2)&&y<=11&&(y===-2||b[y+1][x]===\".\"));let q={...p};if(!valid(q))return null;while(valid({...q,y:q.y+1}))q.y++;const landing=cells(q);const copy=b.map(r=>r.slice());const ids=[\"axis\",\"child\"];landing.forEach(([x,y],i)=>{if(y>=-1)copy[y+1][x]=ids[i]});for(let x=0;x<6;x++){let vals=copy.map(r=>r[x]).filter(v=>v!==\".\");for(let y=0;y<13;y++)copy[y][x]=y<13-vals.length?\".\":vals[y-(13-vals.length)]}const settled=[];for(let y=0;y<13;y++)for(let x=0;x<6;x++)if(ids.includes(copy[y][x]))settled.push({id:copy[y][x],x,y:y-1});return {landing,settled:ids.map(id=>settled.find(s=>s.id===id)||null)}}"
+    },
+    "B01": {
+      "decodeErrorEmitsOnly": true,
+      "xhrErrorSwitches": true,
+      "scope": "source check only"
+    },
+    "C01": {
+      "bounds": {
+        "compressed16MiBAt8kbpsSeconds": 16777.216,
+        "decodedStereo48kFloatBytes": 6442450944,
+        "decoded180sStereo48kMiB": 65.91796875,
+        "decoded180sStereo192kMiB": 263.671875
+      },
+      "scope": "hypothetical duration and float-buffer size arithmetic, not actual malicious file or memory measurement"
+    },
+    "D01": {
+      "missing": [
+        "VOLUME abort",
+        "DISPLAY abort",
+        "CAPTURE save failure",
+        "EDIT dirty confirmation"
+      ],
+      "verified": true
+    },
+    "E01": {
+      "sameFixtureSwapUndetectable": true,
+      "distinctFixtureSwapDetectable": true
+    }
+  }
+}
