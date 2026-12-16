@@ -75,3 +75,5 @@ jobs:
           python tests/browser/storage_ui.py
 
           python tests/browser/storage_acceptance.py
+
+          python tests/browser/storage_capacity.py

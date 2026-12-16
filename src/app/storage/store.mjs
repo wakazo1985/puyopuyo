@@ -34,7 +34,7 @@ export class Storage{
    const abort=e=>{cause=e;try{tx.abort();}catch{}};
    tx.oncomplete=()=>{clearTimeout(timer);resolve(value);};
    tx.onabort=()=>{clearTimeout(timer);reject(cause??tx.error??error(expired?'保存時間超過・中断確認':'保存中断','abort'));};
-   tx.onerror=()=>{cause??=tx.error;};
+   tx.onerror=e=>{cause??=e.target?.error??tx.error;};
    const request=store.openCursor();request.onerror=()=>abort(request.error);
    request.onsuccess=()=>{const cursor=request.result;if(cursor){rows.set(cursor.key,cursor.value);cursor.continue();return;}
     try{value=mutator(rows,store);}catch(e){abort(e);}};

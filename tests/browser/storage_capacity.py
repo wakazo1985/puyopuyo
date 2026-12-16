@@ -1,0 +1,100 @@
+"""Real IndexedDB capacity, measured operations, native quota and blocked open.
+All data belongs to temporary Chromium contexts, not a user's browser.
+"""
+import json, tempfile, subprocess, sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[2]
+BASE="http://127.0.0.1:8000/puyopuyo/"
+ORIGIN="http://127.0.0.1:8000"
+def run():
+    with tempfile.TemporaryDirectory() as td, sync_playwright() as p:
+        fixtures=Path(td)
+        subprocess.run([sys.executable,str(ROOT/"docs/01/test_data/boundary_fixture_probe.py"),td],check=True,capture_output=True)
+        browser=p.chromium.launch()
+        context=browser.new_context()
+        page=context.new_page()
+        page.route("**/__capacity/*",lambda r:r.fulfill(path=str(fixtures/r.request.url.rsplit("/",1)[-1])))
+        page.goto(BASE)
+        page.locator('#storage-notice[data-ready=true]').wait_for(state="attached")
+        result=page.evaluate("""async()=>{
+          const {Storage}=await import('./app/storage/store.mjs');
+          const {validateFile,MiB}=await import('./app/assets/validate.mjs');
+          const {AssetDraft,standard}=await import('./app/assets/draft.mjs');
+          const s=new Storage({name:'capacity-performance'});await s.load();
+          const checks=[],samples={},check=(ok,n)=>{if(!ok)throw Error(n);checks.push(n);};
+          const load=async name=>new File([await(await fetch('__capacity/'+name)).blob()],name);
+          const png=await load('png-2m.png'),se=await load('se-2m.wav'),bgm=await load('bgm-180s.wav'),maxBgm=await load('bgm-16m.wav');
+          const p95=a=>[...a].sort((x,y)=>x-y)[Math.ceil(.95*a.length)-1];
+          const measure=async(name,f,limit)=>{const a=[];for(let i=0;i<10;i++){const t=performance.now();await f(i);a.push(performance.now()-t);}
+            samples[name]={n:a.length,p95:p95(a),max:Math.max(...a),limit,values:a};
+            check(p95(a)<=limit,name+' p95 '+limit+'ms');};
+          let imageRecord,seRecord,bgmRecord;
+          await measure('PNG 2MiB validate',async()=>{imageRecord=await validateFile(png,'puyo.color.1');},2000);
+          await measure('SE 2MiB validate',async()=>{seRecord=await validateFile(se,'chain.1');},2000);
+          await measure('BGM 180s validate',async()=>{await validateFile(bgm,'bgm.title');},5000);
+          await measure('BGM 16MiB validate',async()=>{bgmRecord=await validateFile(maxBgm,'bgm.title');},5000);
+          for(const [id,r] of [['puyo.color.1',imageRecord],['chain.1',seRecord],['bgm.title',bgmRecord]]){
+            await measure('single save '+id,async i=>{const out=await s.commit({assets:[[id,{...r,displayName:r.displayName+'-'+i}]]});if(!out.committed)throw Error('not committed');},2000);
+          }
+          await s.resetAssets();
+          const rows=[...['bgm.title','bgm.play','bgm.result'].map(id=>[id,bgmRecord]),...Array.from({length:8},(_,i)=>['chain.'+(i+1),seRecord])];
+          await measure('64MiB atomic save',async i=>{const r=await s.commit({assets:rows.map(([id,v])=>[id,{...v,displayName:id+'-'+i}])});if(!r.committed||r.meta.totalBytes!==64*MiB)throw Error('64MiB commit');},10000);
+          const before=await s.rows(),revision=before.get('meta').revision;
+          let over=false;try{await s.commit({assets:[['chain.9',seRecord]]});}catch(e){over=e.code==='capacity';}
+          const after=await s.rows();check(over&&after.get('meta').revision===revision&&!after.get('asset:chain.9')?.blob,'64MiB overflow native DB preserves old');
+          check(rows.every(([id,v])=>after.get('asset:'+id)?.blob.size===v.bytes),'actual 11 Blobs at exact 64MiB');
+          const small=await validateFile(new File([await(await fetch('assets/audio/se/chain-01.wav')).blob()],'small.wav'),'chain.1');
+          const replaced=await s.commit({assets:[['chain.1',small]]});check(replaced.meta.totalBytes===64*MiB-seRecord.bytes+small.bytes,'replacement subtracts old actual size');
+          const reopened=new Storage({name:'capacity-performance'});const restored=await reopened.load();check(restored.meta.totalBytes===replaced.meta.totalBytes&&restored.assets.get('chain.1').bytes===small.bytes,'actual large DB reopen');
+          await s.resetAssets();check((await s.rows()).get('meta').totalBytes===0,'all asset reset releases ledger');s.close();reopened.close();
+          return {samples,checks};
+        }""")
+        context.close()
+        # Chromium quota override is browser-enforced, not a mocked IDB failure.
+        context=browser.new_context()
+        page=context.new_page()
+        page.route("**/__capacity/*",lambda r:r.fulfill(path=str(fixtures/r.request.url.rsplit("/",1)[-1])))
+        page.goto(BASE)
+        page.locator('#storage-notice[data-ready=true]').wait_for(state="attached")
+        cdp=context.new_cdp_session(page)
+        page.evaluate("""async()=>{
+          const {Storage}=await import('./app/storage/store.mjs');
+          const {validateFile}=await import('./app/assets/validate.mjs');
+          window.quotaStore=new Storage({name:'quota-native'});await quotaStore.load();
+          const b=await(await fetch('assets/puyo/A.png')).blob();
+          const r=await validateFile(new File([b],'original.png'),'puyo.color.1');await quotaStore.commit({assets:[['puyo.color.1',r]]});
+          window.quotaBefore=await quotaStore.rows();
+          window.quotaCandidate=await validateFile(new File([await(await fetch('__capacity/bgm-16m.wav')).blob()],'large.wav'),'bgm.title');
+        }""")
+        cdp.send("Storage.overrideQuotaForOrigin",{"origin":ORIGIN,"quotaSize":1048576})
+        quota=page.evaluate("""async()=>{
+          const {defaultSettings}=await import('./app/storage/schema.mjs');
+          let rejected=null;try{await quotaStore.commit({assets:[['bgm.title',quotaCandidate]],settings:{...defaultSettings(),master:12}});}catch(e){rejected={name:e.name,message:e.message};}
+          const rows=await quotaStore.rows();
+          if(rejected?.name!=='QuotaExceededError')throw Error('expected native QuotaExceededError: '+JSON.stringify(rejected));
+          if(rows.get('meta').revision!==quotaBefore.get('meta').revision||rows.has('asset:bgm.title')||rows.has('settings')||rows.get('asset:puyo.color.1').blob.size!==quotaBefore.get('asset:puyo.color.1').blob.size)throw Error('quota rollback');
+          return {rejected,oldDataPreserved:true};
+        }""")
+        cdp.send("Storage.overrideQuotaForOrigin",{"origin":ORIGIN})
+        blocked=page.evaluate("""async()=>{
+          const {Storage}=await import('./app/storage/store.mjs');
+          const name='blocked-native',warnings=[];
+          const held=await new Promise((resolve,reject)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>r.result.createObjectStore('records');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+          const deletion=indexedDB.deleteDatabase(name);
+          const blockedEvent=new Promise((resolve,reject)=>{deletion.onblocked=resolve;deletion.onerror=()=>reject(deletion.error);});
+          await blockedEvent;
+          const s=new Storage({name,timeout:150,onWarning:m=>warnings.push(m)});
+          let failure;try{await s.load();}catch(e){failure=e.code;}
+          if(failure!=='timeout'||s.available)throw Error('blocked open timeout');
+          const complete=new Promise((resolve,reject)=>{deletion.onsuccess=resolve;deletion.onerror=()=>reject(deletion.error);});
+          held.close();await complete;
+          // The old open request may subsequently complete; it must not become active.
+          await new Promise(r=>setTimeout(r,300));
+          if(s.available||s.db)throw Error('stale open revived');
+          const snapshot=await s.load();if(!s.available||snapshot.meta.totalBytes!==0)throw Error('explicit retry failed');
+          s.close();return {failure,warnings,retry:true};
+        }""")
+        context.close();browser.close()
+        print(json.dumps({"stage":"02-I","capacity":result,"nativeQuota":quota,"blocked":blocked},ensure_ascii=False))
+if __name__=="__main__":run()
