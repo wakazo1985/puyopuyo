@@ -39,3 +39,35 @@
 | Phaser AE + Faller v3.0.0-4 | [公式パック案内](https://phaser.io/packs/faller)と[API](https://phaser.io/packs/faller/api) | **Pro契約必須**。Phaser 4とは別エンジン/別API。2026-10-14公開、10-20更新 | **不採用（追加課金禁止のため）** |
 | HJOW/puyow | [Apache-2.0公開コード](https://github.com/HJOW/puyow) | README・package・LICENSE取得。タッチ、パッド、テスト導線がある。依存が大きいため必要部分の実検査前 | 再利用の採否未確定 |
 - **重要な切り分け**：有料Pro拡張の存在をもって「無料のPhaser本体にぷよぷよ通のルール実装がある」と報告しない。コード取得・実機評価なしに最適技術を確定しない。
+
+## 01-A確定仕様に対する採否比較（2026-12-16、01-B）
+前節の候補表は当時の記録。以下の採否を優先する。既存コードを最大限活用する一方、無許諾コード・素材と仕様不適合部分は移植しない。
+
+| URL・版 | 検査実ファイル | 権利（コード／素材） | 適合・既知問題・再現 | ブラウザ・変更容易性 | 採否 |
+|---|---|---|---|---|---|
+| https://github.com/sergiss/puyo-puyo / 443137de379cb29f46b3c10c69c7d9f4b0a989e8 | LICENSE、index.html、grid.js、pair.js、cell.js、game.js | MIT、付属素材・名称は採用外 | GridのBFSとclearListを既存14盤面で実行し14/14一致。隠し段参加4対期待3、盤外別セル参照、障害物回転の3不一致を実測。game.jsは消去個数のみ加点、CPU、可変速度、片方向回転 | ネイティブES module、Gridは外部import・DOM・ネットワークなし。独立部品の変更容易 | **Gridのみ採用**。Pair/game/UI/AI/素材は不採用。隠し段分離・範囲検査の研究プローブ7/7 |
+| https://github.com/shjang1007/puyo-puyo / 6814ab86f156e4a7bba46442b924e02c56288f9e | README、lib/board.js、lib/game.js | LICENSE未確認、素材許諾も未確認 | BFS、Canvas、音声を確認。配列削除ループの問題候補は未実測 | Web実装だが権利確認不可 | 不採用 |
+| https://github.com/kamoi-kenichi/lumapuyo / 7dff27531424d9a6cdf8f474783f7183b9134044 | README、src/stage.js、game.js、image.js、effects.js、config.js | LICENSE未確認、素材許諾も未確認 | 画像・連鎖音・状態遷移を確認。音は5段目へ丸めるコード。未実測 | Web、今回の19段個別音には変更が必要 | 不採用 |
+| https://github.com/citrus610/lys / c44b1eb62db117aaf115a74c0daaec1f098dc12a | LICENSE、README、test一覧 | MIT、素材は採用外 | C++/AI・検査資料候補、直接実行なし | ブラウザ移植・ビルドが必要 | 不採用（コード移植しない） |
+| https://github.com/HJOW/puyow / c9779394bdf607d4c8c32136b8dda4111fd9e4f6 (0.4.137) | LICENSE、package.json、src/js/puyow.js（blob f5bc31531bf6b895b9a89de2a3e460600e6d378f）、tests/test01_core.spec.js（919b3e8783b870a4c38da38589b766438f8f1fe2） | Apache-2.0、画像・音・外部データは未許諾確認のため採用しない | rotateActive、startGravity、getChainBonus、StorageManager、音声、Canvas、テスト本文を確認。1.22MBソースに対戦/AI/fever/ランキングなどが混在。実行未実施 | ブラウザ機能あり、全体の依存にbcrypt/onnxruntime-node、webpack/Babel等。切り離しの負担大 | 不採用（目的外機能と依存） |
+
+### 技術別の比較と決定
+| 方式・対象版 | 確認した実物・権利 | 利点・制約 | 採否 |
+|---|---|---|---|
+| Native ES modules + Canvas 2D/DOM | 上記MIT Grid、MDN drawImage、Chromium 144実測 | 72表示セルの規模、画像File→Blob URL→decode→drawImageの実測合格。ゲームの実際のFPS未測定 | 採用 |
+| Phaser v3.90.0 / Phaser 4通常版 | v3.90.0 package.json（93559b9383a2766256113efa7b8ce2953df808fc）、LICENSE.md（48792fed249c6ac1ef1b491f4b22dc8f30af7c12）、MIT。v3.90.0はeventemitter3依存。4通常版の公式説明 | レンダリング・入力・音声の豊富な機能。採用時にも本ゲーム固有ルールと設定・保存の実装は必要。今回は実機比較なし | 不採用（盤面規模に対し導入・依存が増える）。有料Fallerも従来どおり不採用 |
+| Native Web Audio API | MDN decodeAudioData、ChromiumのAudioContext.resume、合成WAV decode、OfflineAudioContext 2音源gainを実測 | デコード・バス別音量・多重再生・ループの設計。BGM長時間のメモリ・端末再生制限は後続で検証 | 採用（SE/BGM、共通音量バス） |
+| howler.js v2.2.4 | package.json（82ea2c02f3077bb9a48bbe7b2470c8b7a6dbee3c）、LICENSE.md（29686f511f6fbe01c49365d7cea7469180fe89b3）、src/howler.core.js（5198bdfcd09ee0cf8ae7135c9e455cc493873fc3）、MIT、runtime依存なし | loop・volume・unload・autoUnlockを実コードで確認。Blob等ではformat明示の注意がある。実機比較なし | 不採用（Native方式で必要な基礎機能確認済み）。HTMLAudioElement単独方式も音量バス等が別管理になるため採用外 |
+| Native IndexedDB | W3C/MDN、既存の保存検証ログ | Blobと設定を同一DB・同一トランザクションで保持する設計。環境制限で永続化6ケース未実施 | 採用方式の決定（永続化合格ではない）。01-Dで詳細、01-Eで試験条件と実環境確認。localStorage単独方式は容量と不整合のため不採用 |
+| idb v8.0.3 | package.json（9a3da22d62fc5ef9f83dfb88643f47aa3b55140d）、LICENSE（f8b22cee1143cb62423718deeddc4ed898d08d8a） **ISC**、READMEのトランザクション説明 | Promiseラッパー、基礎DB機能はNativeと同じ。実DB動作未確認 | 不採用（追加依存なしを選ぶ） |
+| File/Blob/URL、Pointer Events、KeyboardEvent、Gamepad API（採否は01-D） | MDN・Chromium 144、既存入力研究 | 画像・音のローカル選択、入力、差替え用のWeb標準。Gamepad APIの存在だけを確認。実コントローラは未検証 | 標準API採用、ゲームパッド機能の採否は後続01-D。輸出入の採否も01-D |
+| 静的HTML/CSS/JS + GitHub Pages | https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site | サーバ側PHP等不要、同一オリジンの相対URLで配信。起動時ネットワーク必要、キャッシュ等での完全オフライン起動は未指定機能。公開試験は02/03 | 採用、公開設定は変更しない |
+
+### 実証と保守性
+- 原本取得・保存：docs/01/third_party/sergiss-grid/grid.mjs（blob 002bcd3b2206bca21fa71e20d5ca96c12466537f）、LICENSE（1ce519014e671f40a8340886e3cfc7f2fd8196f2）。双方取得元SHAと一致。変更は拡張子のみでバイト不変。
+- upstream-grid-audit-20261216.json：既存14盤面14/14一致（上流Gridの連結・消去を実行、重力・群集約は検査用アダプタ。得点・ゲーム本体は検査外）。不適合3/3再現。grid-adaptation-probe-20261216.json：採用する12段Grid＋隠し段分離＋範囲検査の研究プローブ7/7一致。
+- grid-benchmark-20261216.json：72個同色の全探索10000回、720000個訪問、407ms（平均0.0407ms/探索、V8隔離実行の一測定。実ブラウザFPSや端末性能の保証ではない）。
+- tech-browser-probe-20261216.json：Chromium 144.0.7559.96、実行4件（画像描画、音声コンテキスト復帰、WAV復号、複数音源gain）とAPI存在3件（IndexedDB、PointerEvent、Gamepad）すべて成功。永続化・実聴取・物理入力とは区別。
+- 追加実行依存0、Grid原本はimport/外部通信/HTML注入なし、2021年著作権表記の小規模コードを固定。取得元の更新を自動追従しない。公開の脆弱性がないとは断定しない。採用版のコード範囲を限定し、画像/音の不正データ検査やブラウザ更新は後続で扱う。
+- コンテナからのraw.githubusercontent.com直接取得はDNS失敗。GitHub接続経由で固定版の原本を取得・実行・保存する代替経路に成功した。ローカルHTTP遷移の管理者制限は既存の保存試験ログどおり、回避しない。
+- 原典： https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage 、https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData 、https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB 、https://phaser.io/oss/docs/phaser/getting-started/what-is-phaser 、https://github.com/goldfire/howler.js/tree/v2.2.4 、https://github.com/jakearchibald/idb/tree/v8.0.3 、https://github.com/goldfire/howler.js/issues/1730 。確認日2026-12-16。
