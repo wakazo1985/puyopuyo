@@ -1,0 +1,142 @@
+{
+  "scope": "Actual upstream png-tools source executed using mechanical ESM loader, no product implementation or full decoder; acTL marker test not a complete valid APNG",
+  "sourceBlobs": [
+    {
+      "path": "index.js",
+      "sha": "881dfc6101b613d495477ab8d576962646d1ea4e"
+    },
+    {
+      "path": "src/chunks.js",
+      "sha": "7310e07d43ffc1a72c029e4ca2103d47df621027"
+    },
+    {
+      "path": "src/constants.js",
+      "sha": "56ffab84e4f1001be6640428028512e62f47cdad"
+    },
+    {
+      "path": "src/crc32.js",
+      "sha": "42a1b0f81da9014ca949abf79fae456f6f820b90"
+    },
+    {
+      "path": "src/decode.js",
+      "sha": "f27a2413041c0b6df1fe8ab32315c99dd2e5ca9b"
+    },
+    {
+      "path": "src/encode.js",
+      "sha": "34847e8f2e65934154e9df4d5422826429265ed7"
+    },
+    {
+      "path": "src/util.js",
+      "sha": "5bac32c126f6cee2e72c32e17fa8d7c7ab602390"
+    }
+  ],
+  "checks": [
+    {
+      "id": "round-red-prototype.png",
+      "pass": true,
+      "actual": {
+        "header": {
+          "width": 128,
+          "height": 128,
+          "depth": 8,
+          "colorType": 3,
+          "compression": 0,
+          "filter": 0,
+          "interlace": 0
+        },
+        "chunks": [
+          "IHDR",
+          "gAMA",
+          "PLTE",
+          "tRNS",
+          "IDAT",
+          "IEND"
+        ],
+        "blob": "0bd5d17e283e21bc252c326e2898c058568caba5"
+      }
+    },
+    {
+      "id": "CRC damage",
+      "pass": true,
+      "actual": "CRC value for IHDR does not match, PNG file may be corrupted"
+    },
+    {
+      "id": "truncated",
+      "pass": true,
+      "actual": "Invalid PNG: truncated chunk"
+    },
+    {
+      "id": "declared huge chunk",
+      "pass": true,
+      "actual": "Invalid PNG: truncated chunk data"
+    },
+    {
+      "id": "bad signature",
+      "pass": true,
+      "actual": "Invalid PNG file header"
+    },
+    {
+      "id": "acTL marker detected",
+      "pass": true,
+      "actual": [
+        "IHDR",
+        "acTL",
+        "gAMA",
+        "PLTE",
+        "tRNS",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "id": "round-purple-prototype.png",
+      "pass": true,
+      "actual": {
+        "header": {
+          "width": 128,
+          "height": 128,
+          "depth": 8,
+          "colorType": 3,
+          "compression": 0,
+          "filter": 0,
+          "interlace": 0
+        },
+        "chunks": [
+          "IHDR",
+          "gAMA",
+          "PLTE",
+          "tRNS",
+          "IDAT",
+          "IEND"
+        ],
+        "blob": "aa0cdb918d2a7bf8169d1047121489a600c228a1"
+      }
+    },
+    {
+      "id": "puyo-grey.png",
+      "pass": true,
+      "actual": {
+        "header": {
+          "width": 128,
+          "height": 128,
+          "depth": 8,
+          "colorType": 3,
+          "compression": 0,
+          "filter": 0,
+          "interlace": 0
+        },
+        "chunks": [
+          "IHDR",
+          "gAMA",
+          "PLTE",
+          "tRNS",
+          "IDAT",
+          "IEND"
+        ],
+        "blob": "2ecc6e96c1a609377a957c89018b040fe36f109b"
+      }
+    }
+  ],
+  "pass": 8,
+  "total": 8
+}
