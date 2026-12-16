@@ -35,6 +35,10 @@
 settings.gamepad = {version:1,profiles:[{signature:{id,mapping,buttonCount,axisCount},game:{left:[token],right:[token],cw:[token],ccw:[token],soft:[token],pause:[token]},menu:{previous:[token],next:[token],confirm:[token],back:[token]}}]}。tokenは {kind:"button",index:整数} または {kind:"axis",index:整数,direction:-1または1}。各操作1～2個、同一コンテキストの重複不可。signatureはブラウザが報告する種類情報の完全一致（個体の永続識別ではない）。標準初期値はCONTROL_SPECから生成し未編集なら保存不要。非標準は全10操作が有効な場合のみ保存・使用可。現在の接続index・保持入力・候補割当て・中立待ち状態は永続化しない。
 保存時はスキーマと選択機器の実配列範囲を検査し既存settings+metaの同一transactionでrevision更新。complete後のみ適用・説明更新。旧v1でgamepad欠落ならprofiles空を補完し他設定を保持。破損プロファイルは使用せず警告、未知versionを無断上書きせず明示初期化へ。プロファイル別初期化は対象signatureのみ除去（標準の既定値へ、非標準は再設定へ）、キー初期化はkeysのみ、全設定初期化は両方を含む。素材・記録は変更なし。競合/abort/容量拒否は旧値維持、外部送信禁止。保存完了の根拠 https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/complete_event （2026-12-16）。TC-G01/S01～S04/C01/U04に対応。
 
+
+## 保存UIの具体的な遷移
+[追加設計正本](UI_PC_SUPPLEMENT_20261216.md) の6分類・遅延/状態不明と候補維持を適用。保存完了前に確定表示しない。
+
 ---
 
 ## 旧調査履歴（上記確定仕様を優先）

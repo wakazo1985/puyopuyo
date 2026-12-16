@@ -1,0 +1,841 @@
+{
+  "stage": "01-D",
+  "scope": "設計グラフ・契約の静的照合のみ",
+  "screens": {
+    "BOOT": {
+      "loaded": "TITLE",
+      "storageFailure": "TITLE"
+    },
+    "TITLE": {
+      "start": "READY",
+      "seedFailure": "ERROR_TITLE",
+      "settings": "SETTINGS",
+      "help": "HELP",
+      "credits": "CREDITS"
+    },
+    "HELP": {
+      "back": "TITLE"
+    },
+    "CREDITS": {
+      "back": "TITLE"
+    },
+    "SETTINGS": {
+      "audio": "AUDIO",
+      "images": "IMAGES",
+      "controls": "CONTROLS",
+      "display": "DISPLAY",
+      "storage": "STORAGE",
+      "back": "TITLE"
+    },
+    "AUDIO": {
+      "chain": "CHAIN",
+      "normal": "NORMAL",
+      "bgm": "BGM",
+      "volume": "VOLUME",
+      "back": "SETTINGS"
+    },
+    "IMAGES": {
+      "select": "EDIT_IMAGE",
+      "batch": "BATCH_IMAGE",
+      "back": "SETTINGS"
+    },
+    "CHAIN": {
+      "select": "EDIT_CHAIN",
+      "batch": "BATCH_CHAIN",
+      "back": "AUDIO"
+    },
+    "NORMAL": {
+      "select": "EDIT_NORMAL",
+      "batch": "BATCH_NORMAL",
+      "back": "AUDIO"
+    },
+    "BGM": {
+      "select": "EDIT_BGM",
+      "batch": "BATCH_BGM",
+      "back": "AUDIO"
+    },
+    "VOLUME": {
+      "apply": "SAVE_VOLUME",
+      "back": "AUDIO"
+    },
+    "CONTROLS": {
+      "capture": "CAPTURE",
+      "reset": "CONFIRM_KEYS",
+      "back": "SETTINGS",
+      "pad": "PAD_SELECT"
+    },
+    "CAPTURE": {
+      "valid": "KEY_DRAFT",
+      "invalid": "CAPTURE",
+      "cancel": "CONTROLS"
+    },
+    "CONFIRM_KEYS": {
+      "yes": "SAVE_KEYS",
+      "no": "CONTROLS"
+    },
+    "DISPLAY": {
+      "apply": "SAVE_DISPLAY",
+      "back": "SETTINGS"
+    },
+    "STORAGE": {
+      "resetAssets": "CONFIRM_ASSETS",
+      "resetSettings": "CONFIRM_SETTINGS",
+      "resetRecord": "CONFIRM_RECORD",
+      "back": "SETTINGS"
+    },
+    "CONFIRM_ASSETS": {
+      "yes": "SAVE_ASSETS",
+      "no": "STORAGE"
+    },
+    "CONFIRM_SETTINGS": {
+      "yes": "SAVE_SETTINGS",
+      "no": "STORAGE"
+    },
+    "CONFIRM_RECORD": {
+      "yes": "SAVE_RECORD",
+      "no": "STORAGE"
+    },
+    "READY": {
+      "ready": "PLAY",
+      "pause": "PAUSE",
+      "blur": "PAUSE",
+      "resize": "PAUSE",
+      "disconnect": "PAUSE"
+    },
+    "PLAY": {
+      "pause": "PAUSE",
+      "blur": "PAUSE",
+      "lose": "GAME_OVER",
+      "resize": "PAUSE",
+      "disconnect": "PAUSE"
+    },
+    "GAME_OVER": {
+      "resolved": "RESULT"
+    },
+    "RESULT": {
+      "retry": "READY",
+      "seedFailure": "ERROR_RESULT",
+      "title": "TITLE"
+    },
+    "PAUSE": {
+      "resumeReady": "READY",
+      "resumePlay": "PLAY",
+      "retry": "CONFIRM_RETRY",
+      "title": "CONFIRM_TITLE",
+      "pad": "PAD_PAUSE_SELECT",
+      "resumeBlocked": "PAUSE"
+    },
+    "CONFIRM_RETRY": {
+      "yes": "READY",
+      "seedFailure": "ERROR_PAUSE",
+      "no": "PAUSE"
+    },
+    "CONFIRM_TITLE": {
+      "yes": "TITLE",
+      "no": "PAUSE"
+    },
+    "ERROR_TITLE": {
+      "close": "TITLE"
+    },
+    "ERROR_RESULT": {
+      "close": "RESULT"
+    },
+    "ERROR_PAUSE": {
+      "close": "PAUSE"
+    },
+    "EDIT_IMAGE": {
+      "choose": "EDIT_IMAGE",
+      "preview": "EDIT_IMAGE",
+      "apply": "SAVING_EDIT_IMAGE",
+      "reset": "RESET_EDIT_IMAGE",
+      "cancel": "IMAGES",
+      "error": "ERROR_EDIT_IMAGE"
+    },
+    "SAVING_EDIT_IMAGE": {
+      "commit": "IMAGES",
+      "abort": "ERROR_EDIT_IMAGE"
+    },
+    "RESET_EDIT_IMAGE": {
+      "yes": "SAVING_EDIT_IMAGE",
+      "no": "EDIT_IMAGE"
+    },
+    "ERROR_EDIT_IMAGE": {
+      "close": "EDIT_IMAGE"
+    },
+    "BATCH_IMAGE": {
+      "choose": "BATCH_IMAGE",
+      "preview": "BATCH_IMAGE",
+      "apply": "SAVING_BATCH_IMAGE",
+      "reset": "RESET_BATCH_IMAGE",
+      "cancel": "IMAGES",
+      "error": "ERROR_BATCH_IMAGE"
+    },
+    "SAVING_BATCH_IMAGE": {
+      "commit": "IMAGES",
+      "abort": "ERROR_BATCH_IMAGE"
+    },
+    "RESET_BATCH_IMAGE": {
+      "yes": "SAVING_BATCH_IMAGE",
+      "no": "BATCH_IMAGE"
+    },
+    "ERROR_BATCH_IMAGE": {
+      "close": "BATCH_IMAGE"
+    },
+    "EDIT_CHAIN": {
+      "choose": "EDIT_CHAIN",
+      "preview": "EDIT_CHAIN",
+      "apply": "SAVING_EDIT_CHAIN",
+      "reset": "RESET_EDIT_CHAIN",
+      "cancel": "CHAIN",
+      "error": "ERROR_EDIT_CHAIN"
+    },
+    "SAVING_EDIT_CHAIN": {
+      "commit": "CHAIN",
+      "abort": "ERROR_EDIT_CHAIN"
+    },
+    "RESET_EDIT_CHAIN": {
+      "yes": "SAVING_EDIT_CHAIN",
+      "no": "EDIT_CHAIN"
+    },
+    "ERROR_EDIT_CHAIN": {
+      "close": "EDIT_CHAIN"
+    },
+    "BATCH_CHAIN": {
+      "choose": "BATCH_CHAIN",
+      "preview": "BATCH_CHAIN",
+      "apply": "SAVING_BATCH_CHAIN",
+      "reset": "RESET_BATCH_CHAIN",
+      "cancel": "CHAIN",
+      "error": "ERROR_BATCH_CHAIN"
+    },
+    "SAVING_BATCH_CHAIN": {
+      "commit": "CHAIN",
+      "abort": "ERROR_BATCH_CHAIN"
+    },
+    "RESET_BATCH_CHAIN": {
+      "yes": "SAVING_BATCH_CHAIN",
+      "no": "BATCH_CHAIN"
+    },
+    "ERROR_BATCH_CHAIN": {
+      "close": "BATCH_CHAIN"
+    },
+    "EDIT_NORMAL": {
+      "choose": "EDIT_NORMAL",
+      "preview": "EDIT_NORMAL",
+      "apply": "SAVING_EDIT_NORMAL",
+      "reset": "RESET_EDIT_NORMAL",
+      "cancel": "NORMAL",
+      "error": "ERROR_EDIT_NORMAL"
+    },
+    "SAVING_EDIT_NORMAL": {
+      "commit": "NORMAL",
+      "abort": "ERROR_EDIT_NORMAL"
+    },
+    "RESET_EDIT_NORMAL": {
+      "yes": "SAVING_EDIT_NORMAL",
+      "no": "EDIT_NORMAL"
+    },
+    "ERROR_EDIT_NORMAL": {
+      "close": "EDIT_NORMAL"
+    },
+    "BATCH_NORMAL": {
+      "choose": "BATCH_NORMAL",
+      "preview": "BATCH_NORMAL",
+      "apply": "SAVING_BATCH_NORMAL",
+      "reset": "RESET_BATCH_NORMAL",
+      "cancel": "NORMAL",
+      "error": "ERROR_BATCH_NORMAL"
+    },
+    "SAVING_BATCH_NORMAL": {
+      "commit": "NORMAL",
+      "abort": "ERROR_BATCH_NORMAL"
+    },
+    "RESET_BATCH_NORMAL": {
+      "yes": "SAVING_BATCH_NORMAL",
+      "no": "BATCH_NORMAL"
+    },
+    "ERROR_BATCH_NORMAL": {
+      "close": "BATCH_NORMAL"
+    },
+    "EDIT_BGM": {
+      "choose": "EDIT_BGM",
+      "preview": "EDIT_BGM",
+      "apply": "SAVING_EDIT_BGM",
+      "reset": "RESET_EDIT_BGM",
+      "cancel": "BGM",
+      "error": "ERROR_EDIT_BGM"
+    },
+    "SAVING_EDIT_BGM": {
+      "commit": "BGM",
+      "abort": "ERROR_EDIT_BGM"
+    },
+    "RESET_EDIT_BGM": {
+      "yes": "SAVING_EDIT_BGM",
+      "no": "EDIT_BGM"
+    },
+    "ERROR_EDIT_BGM": {
+      "close": "EDIT_BGM"
+    },
+    "BATCH_BGM": {
+      "choose": "BATCH_BGM",
+      "preview": "BATCH_BGM",
+      "apply": "SAVING_BATCH_BGM",
+      "reset": "RESET_BATCH_BGM",
+      "cancel": "BGM",
+      "error": "ERROR_BATCH_BGM"
+    },
+    "SAVING_BATCH_BGM": {
+      "commit": "BGM",
+      "abort": "ERROR_BATCH_BGM"
+    },
+    "RESET_BATCH_BGM": {
+      "yes": "SAVING_BATCH_BGM",
+      "no": "BATCH_BGM"
+    },
+    "ERROR_BATCH_BGM": {
+      "close": "BATCH_BGM"
+    },
+    "PAD_SELECT": {
+      "choose": "PAD_EDIT",
+      "unavailable": "PAD_SELECT",
+      "back": "CONTROLS"
+    },
+    "PAD_EDIT": {
+      "capture": "PAD_CAPTURE",
+      "apply": "PAD_SAVE",
+      "reset": "PAD_RESET",
+      "back": "PAD_DISCARD"
+    },
+    "PAD_CAPTURE": {
+      "neutral": "PAD_CAPTURE",
+      "valid": "PAD_EDIT",
+      "invalid": "PAD_CAPTURE",
+      "cancel": "PAD_EDIT"
+    },
+    "PAD_SAVE": {
+      "commit": "PAD_EDIT",
+      "abort": "PAD_ERROR",
+      "timeout": "PAD_SAVE_UNKNOWN"
+    },
+    "PAD_ERROR": {
+      "close": "PAD_EDIT",
+      "retry": "PAD_SAVE"
+    },
+    "PAD_RESET": {
+      "confirm": "PAD_SAVE",
+      "cancel": "PAD_EDIT"
+    },
+    "PAD_DISCARD": {
+      "confirm": "PAD_SELECT",
+      "cancel": "PAD_EDIT"
+    },
+    "PAD_PAUSE_SELECT": {
+      "choose": "PAD_PAUSE_NEUTRAL",
+      "unavailable": "PAD_PAUSE_SELECT",
+      "back": "PAUSE"
+    },
+    "PAD_PAUSE_NEUTRAL": {
+      "neutral": "PAUSE",
+      "cancel": "PAUSE",
+      "disconnect": "PAD_PAUSE_SELECT"
+    },
+    "KEY_DRAFT": {
+      "apply": "SAVE_KEYS",
+      "cancel": "CONTROLS",
+      "capture": "CAPTURE"
+    },
+    "SAVE_VOLUME": {
+      "commit": "VOLUME",
+      "abort": "SAVE_ERROR_VOLUME",
+      "timeout": "SAVE_UNKNOWN_VOLUME"
+    },
+    "SAVE_UNKNOWN_VOLUME": {
+      "commit": "VOLUME",
+      "abort": "SAVE_ERROR_VOLUME",
+      "reload": "BOOT"
+    },
+    "SAVE_ERROR_VOLUME": {
+      "close": "VOLUME",
+      "retry": "SAVE_VOLUME"
+    },
+    "SAVE_DISPLAY": {
+      "commit": "DISPLAY",
+      "abort": "SAVE_ERROR_DISPLAY",
+      "timeout": "SAVE_UNKNOWN_DISPLAY"
+    },
+    "SAVE_UNKNOWN_DISPLAY": {
+      "commit": "DISPLAY",
+      "abort": "SAVE_ERROR_DISPLAY",
+      "reload": "BOOT"
+    },
+    "SAVE_ERROR_DISPLAY": {
+      "close": "DISPLAY",
+      "retry": "SAVE_DISPLAY"
+    },
+    "SAVE_KEYS": {
+      "commit": "CONTROLS",
+      "abort": "SAVE_ERROR_KEYS",
+      "timeout": "SAVE_UNKNOWN_KEYS"
+    },
+    "SAVE_UNKNOWN_KEYS": {
+      "commit": "CONTROLS",
+      "abort": "SAVE_ERROR_KEYS",
+      "reload": "BOOT"
+    },
+    "SAVE_ERROR_KEYS": {
+      "close": "KEY_DRAFT",
+      "retry": "SAVE_KEYS"
+    },
+    "SAVE_ASSETS": {
+      "commit": "STORAGE",
+      "abort": "SAVE_ERROR_ASSETS",
+      "timeout": "SAVE_UNKNOWN_ASSETS"
+    },
+    "SAVE_UNKNOWN_ASSETS": {
+      "commit": "STORAGE",
+      "abort": "SAVE_ERROR_ASSETS",
+      "reload": "BOOT"
+    },
+    "SAVE_ERROR_ASSETS": {
+      "close": "STORAGE",
+      "retry": "SAVE_ASSETS"
+    },
+    "SAVE_SETTINGS": {
+      "commit": "STORAGE",
+      "abort": "SAVE_ERROR_SETTINGS",
+      "timeout": "SAVE_UNKNOWN_SETTINGS"
+    },
+    "SAVE_UNKNOWN_SETTINGS": {
+      "commit": "STORAGE",
+      "abort": "SAVE_ERROR_SETTINGS",
+      "reload": "BOOT"
+    },
+    "SAVE_ERROR_SETTINGS": {
+      "close": "STORAGE",
+      "retry": "SAVE_SETTINGS"
+    },
+    "SAVE_RECORD": {
+      "commit": "STORAGE",
+      "abort": "SAVE_ERROR_RECORD",
+      "timeout": "SAVE_UNKNOWN_RECORD"
+    },
+    "SAVE_UNKNOWN_RECORD": {
+      "commit": "STORAGE",
+      "abort": "SAVE_ERROR_RECORD",
+      "reload": "BOOT"
+    },
+    "SAVE_ERROR_RECORD": {
+      "close": "STORAGE",
+      "retry": "SAVE_RECORD"
+    },
+    "PAD_SAVE_UNKNOWN": {
+      "commit": "PAD_EDIT",
+      "abort": "PAD_ERROR",
+      "reload": "BOOT"
+    }
+  },
+  "audio": {
+    "LOCKED": {
+      "trustedInput": "REQUEST",
+      "padInput": "REQUEST",
+      "silentContinue": "LOCKED"
+    },
+    "REQUEST": {
+      "confirmed": "UNLOCKED",
+      "denied": "LOCKED",
+      "timeout": "LOCKED",
+      "stale": "LOCKED"
+    },
+    "UNLOCKED": {
+      "suspended": "LOCKED",
+      "pageHidden": "SUSPENDED"
+    },
+    "SUSPENDED": {
+      "explicitResume": "REQUEST",
+      "denied": "LOCKED"
+    }
+  },
+  "layout": {
+    "minBoardWidth": 120,
+    "maxBoardWidth": 240,
+    "minCell": 20,
+    "ratio": "1:2",
+    "minButton": 48,
+    "gap": 8,
+    "settingsMinViewport": 320,
+    "textScale": [
+      100,
+      125,
+      150
+    ],
+    "normalText": 16,
+    "contrastText": 4.5,
+    "contrastUI": 3,
+    "desktop": {
+      "outerPadding": 16,
+      "gap": 16,
+      "hudMinWidth": 160,
+      "hudMinHeight": 128
+    },
+    "compact": {
+      "outerPadding": 8,
+      "gap": 8,
+      "hudMinHeight": 128
+    }
+  },
+  "geometryExamples": [
+    {
+      "w": 1280,
+      "h": 720,
+      "layout": "side",
+      "board": 240,
+      "expected": "play"
+    },
+    {
+      "w": 1024,
+      "h": 600,
+      "layout": "side",
+      "board": 240,
+      "expected": "play"
+    },
+    {
+      "w": 800,
+      "h": 600,
+      "layout": "side",
+      "board": 240,
+      "expected": "play"
+    },
+    {
+      "w": 640,
+      "h": 480,
+      "layout": "side",
+      "board": 224,
+      "expected": "play"
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "layout": "side",
+      "board": 144,
+      "expected": "play"
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "layout": "stack",
+      "board": 208,
+      "expected": "play"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "layout": "stack",
+      "board": 44,
+      "expected": "pause-advice"
+    }
+  ],
+  "checks": [
+    {
+      "id": "全状態到達",
+      "pass": true,
+      "observed": 90
+    },
+    {
+      "id": "全遷移先存在",
+      "pass": true,
+      "observed": 251
+    },
+    {
+      "id": "VOLUME 成功",
+      "pass": true,
+      "observed": "VOLUME"
+    },
+    {
+      "id": "VOLUME 失敗",
+      "pass": true,
+      "observed": "VOLUME"
+    },
+    {
+      "id": "VOLUME 再試行",
+      "pass": true,
+      "observed": "VOLUME"
+    },
+    {
+      "id": "VOLUME 遅延成功",
+      "pass": true,
+      "observed": "VOLUME"
+    },
+    {
+      "id": "VOLUME 遅延失敗",
+      "pass": true,
+      "observed": "VOLUME"
+    },
+    {
+      "id": "VOLUME 状態不明再取得",
+      "pass": true,
+      "observed": "TITLE"
+    },
+    {
+      "id": "DISPLAY 成功",
+      "pass": true,
+      "observed": "DISPLAY"
+    },
+    {
+      "id": "DISPLAY 失敗",
+      "pass": true,
+      "observed": "DISPLAY"
+    },
+    {
+      "id": "DISPLAY 再試行",
+      "pass": true,
+      "observed": "DISPLAY"
+    },
+    {
+      "id": "DISPLAY 遅延成功",
+      "pass": true,
+      "observed": "DISPLAY"
+    },
+    {
+      "id": "DISPLAY 遅延失敗",
+      "pass": true,
+      "observed": "DISPLAY"
+    },
+    {
+      "id": "DISPLAY 状態不明再取得",
+      "pass": true,
+      "observed": "TITLE"
+    },
+    {
+      "id": "KEYS 成功",
+      "pass": true,
+      "observed": "CONTROLS"
+    },
+    {
+      "id": "KEYS 失敗",
+      "pass": true,
+      "observed": "KEY_DRAFT"
+    },
+    {
+      "id": "KEYS 再試行",
+      "pass": true,
+      "observed": "CONTROLS"
+    },
+    {
+      "id": "KEYS 遅延成功",
+      "pass": true,
+      "observed": "CONTROLS"
+    },
+    {
+      "id": "KEYS 遅延失敗",
+      "pass": true,
+      "observed": "KEY_DRAFT"
+    },
+    {
+      "id": "KEYS 状態不明再取得",
+      "pass": true,
+      "observed": "TITLE"
+    },
+    {
+      "id": "ASSETS 成功",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "ASSETS 失敗",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "ASSETS 再試行",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "ASSETS 遅延成功",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "ASSETS 遅延失敗",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "ASSETS 状態不明再取得",
+      "pass": true,
+      "observed": "TITLE"
+    },
+    {
+      "id": "SETTINGS 成功",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "SETTINGS 失敗",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "SETTINGS 再試行",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "SETTINGS 遅延成功",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "SETTINGS 遅延失敗",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "SETTINGS 状態不明再取得",
+      "pass": true,
+      "observed": "TITLE"
+    },
+    {
+      "id": "RECORD 成功",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "RECORD 失敗",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "RECORD 再試行",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "RECORD 遅延成功",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "RECORD 遅延失敗",
+      "pass": true,
+      "observed": "STORAGE"
+    },
+    {
+      "id": "RECORD 状態不明再取得",
+      "pass": true,
+      "observed": "TITLE"
+    },
+    {
+      "id": "音声許可拒否",
+      "pass": true,
+      "observed": "LOCKED"
+    },
+    {
+      "id": "クリック許可",
+      "pass": true,
+      "observed": "UNLOCKED"
+    },
+    {
+      "id": "ゲームパッド許可可の場合",
+      "pass": true,
+      "observed": "UNLOCKED"
+    },
+    {
+      "id": "非表示から明示復帰",
+      "pass": true,
+      "observed": "UNLOCKED"
+    },
+    {
+      "id": "音声遅延",
+      "pass": true,
+      "observed": "LOCKED"
+    },
+    {
+      "id": "旧70状態維持",
+      "pass": true,
+      "observed": 70
+    },
+    {
+      "id": "既存試験ID存在",
+      "pass": true,
+      "observed": [
+        "TC-U01",
+        "TC-U03",
+        "TC-U04",
+        "TC-C01",
+        "TC-C02",
+        "TC-C05",
+        "TC-G01",
+        "TC-S01",
+        "TC-S02",
+        "TC-S03",
+        "TC-S04",
+        "TC-A05",
+        "TC-A07",
+        "TC-P04"
+      ]
+    },
+    {
+      "id": "寸法算定例の境界",
+      "pass": true,
+      "observed": [
+        {
+          "w": 1280,
+          "h": 720,
+          "layout": "side",
+          "board": 240,
+          "expected": "play"
+        },
+        {
+          "w": 1024,
+          "h": 600,
+          "layout": "side",
+          "board": 240,
+          "expected": "play"
+        },
+        {
+          "w": 800,
+          "h": 600,
+          "layout": "side",
+          "board": 240,
+          "expected": "play"
+        },
+        {
+          "w": 640,
+          "h": 480,
+          "layout": "side",
+          "board": 224,
+          "expected": "play"
+        },
+        {
+          "w": 568,
+          "h": 320,
+          "layout": "side",
+          "board": 144,
+          "expected": "play"
+        },
+        {
+          "w": 320,
+          "h": 568,
+          "layout": "stack",
+          "board": 208,
+          "expected": "play"
+        },
+        {
+          "w": 320,
+          "h": 240,
+          "layout": "stack",
+          "board": 44,
+          "expected": "pause-advice"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "states": 90,
+    "edges": 251,
+    "pass": 46,
+    "total": 46,
+    "productTests": 0
+  }
+}

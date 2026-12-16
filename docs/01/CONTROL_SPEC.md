@@ -69,6 +69,10 @@ Tab/Shift+TabとネイティブボタンのEnter/Spaceを維持。ゲーム入�
 - 原本：gamepad-manager f36a0253c5d3e13403000d2b618752936f05ffc3 の Controller._setButton / GamepadController.update・_deadZoneScale、web-gamepad-starterのOR/edge、bind-managerの割当・profile、gamepad-rumble-kitの中立待ち（TECH_RESELECTION_FINAL_20261216.json）。原本の変更・実行は行わない。
 - 原典：W3C https://www.w3.org/TR/gamepad/ 、MDN https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API 、上流 https://gkjohnson.github.io/tools/docs/gamepad-manager/Controller/ 、https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/ 、https://igda-gasig.org/get-involved/sig-initiatives/resources-for-game-developers/sig-guidelines/on-mobility-disabilities/ （2026-12-16参照）。
 
+
+## 音声許可と入力の連携
+[追加設計正本](UI_PC_SUPPLEMENT_20261216.md) に従う。ゲームパッドの入力認識と音声許可を独立に確認し、拒否でもプレイを止めない。キー再割当ては捕捉→候補→適用→保存完了→反映。
+
 ---
 
 ## 旧調査履歴（上記確定仕様を優先）
