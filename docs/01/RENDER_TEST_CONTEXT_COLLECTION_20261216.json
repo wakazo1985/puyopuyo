@@ -1,0 +1,239 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "HJOW/puyow",
+      "ref": "c9779394bdf607d4c8c32136b8dda4111fd9e4f6",
+      "source": "tests/common/gamepage.js",
+      "path": "docs/01/third_party/puyow-tech-research/upstream/tests/common/gamepage.js",
+      "sha": "15ce82a17aeb9e71f6ada071353cdf824aacb39d",
+      "bytes": 16009
+    },
+    {
+      "repository": "HJOW/puyow",
+      "ref": "c9779394bdf607d4c8c32136b8dda4111fd9e4f6",
+      "source": "tests/common/modulesource.js",
+      "path": "docs/01/third_party/puyow-tech-research/upstream/tests/common/modulesource.js",
+      "sha": "dacc4e79ecf37d3d5992d9daa4e5cfd8e1b30f8a",
+      "bytes": 1922
+    },
+    {
+      "repository": "HJOW/puyow",
+      "ref": "c9779394bdf607d4c8c32136b8dda4111fd9e4f6",
+      "source": "playwright.config.mjs",
+      "path": "docs/01/third_party/puyow-tech-research/upstream/playwright.config.mjs",
+      "sha": "38e0d285e291f597af1d06f881a4037ea8464f76",
+      "bytes": 3327
+    },
+    {
+      "repository": "HJOW/puyow",
+      "ref": "c9779394bdf607d4c8c32136b8dda4111fd9e4f6",
+      "source": "package.json",
+      "path": "docs/01/third_party/puyow-tech-research/upstream/package.json",
+      "sha": "e0a7d699eda11af61e66fcfb653f49c07d6165cd",
+      "bytes": 985
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/main.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/main.js",
+      "sha": "a61a0237659cee3fdc5d8bc02446dcd25175ed16",
+      "bytes": 31450
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/cascade.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/cascade.js",
+      "sha": "6fb9912defc5c7d66133bec400f168c90967abf6",
+      "bytes": 34874
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/grid.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/grid.js",
+      "sha": "ececac5b387a0aaa49541636b109b871a7d70b55",
+      "bytes": 13894
+    }
+  ],
+  "findings": [
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/tests/common/gamepage.js",
+      "imports": [],
+      "symbols": [
+        {
+          "line": 113,
+          "text": "export function setupGamePage() {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/tests/common/modulesource.js",
+      "imports": [
+        "..."
+      ],
+      "symbols": [
+        {
+          "line": 28,
+          "text": "export function readClassicScript(filePath, exportName = 'PuyoW') {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/playwright.config.mjs",
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/package.json",
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/main.js",
+      "imports": [
+        "./render.js",
+        "./input.js",
+        "./storage.js",
+        "./achievements.js",
+        "./sound.js",
+        "./toasts.js",
+        "./debugHud.js",
+        "./i18n.js",
+        "./dialogs.js",
+        "./tabLock.js",
+        "./rng.js",
+        "./config.js",
+        "./scenes/title.js",
+        "./scenes/levelSelect.js",
+        "./scenes/gameZen.js",
+        "./scenes/gameClassic.js",
+        "./scenes/gameDaily.js",
+        "./scenes/gameBlitz.js",
+        "./scenes/gamePuzzle.js",
+        "./scenes/puzzleSelect.js",
+        "./scenes/stats.js",
+        "./scenes/result.js",
+        "./scenes/gempedia.js",
+        "./scenes/dailyHistory.js",
+        "./scenes/gallery.js"
+      ],
+      "symbols": [
+        {
+          "line": 66,
+          "text": "export function clockMs() { return _clockMs; }"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/cascade.js",
+      "imports": [
+        "./config.js",
+        "./grid.js",
+        "./matcher.js",
+        "./specials.js",
+        "./animations.js"
+      ],
+      "symbols": [
+        {
+          "line": 15,
+          "text": "export const STATE = {"
+        },
+        {
+          "line": 60,
+          "text": "// Last committed swap {a, b}, set just before onMoveCommitted."
+        },
+        {
+          "line": 70,
+          "text": "this.onMatchCleared   = null; // (cells: [{r,c,type}], depth) => void"
+        },
+        {
+          "line": 76,
+          "text": "this.onMoveCommitted  = null; // ()=>void  — called once per valid swap (scenes track their own movesLeft)"
+        },
+        {
+          "line": 77,
+          "text": "this.onIdleReached    = null; // ()=>void  — for save-state snapshot trigger"
+        },
+        {
+          "line": 78,
+          "text": "this.onScoreChanged   = null; // (newScore, delta) => void"
+        },
+        {
+          "line": 140,
+          "text": "this.onIdleReached?.();"
+        },
+        {
+          "line": 162,
+          "text": "this.onIdleReached?.();"
+        },
+        {
+          "line": 338,
+          "text": "this.onIdleReached?.();"
+        },
+        {
+          "line": 385,
+          "text": "this.onMoveCommitted?.();"
+        },
+        {
+          "line": 443,
+          "text": "this.onIdleReached?.();"
+        },
+        {
+          "line": 456,
+          "text": "this.onIdleReached?.();"
+        },
+        {
+          "line": 542,
+          "text": "// Emit match-cleared BEFORE onScoreChanged: scenes use the callback's"
+        },
+        {
+          "line": 545,
+          "text": "if (this.onMatchCleared) {"
+        },
+        {
+          "line": 552,
+          "text": "this.onMatchCleared(cells, this.cascadeDepth);"
+        },
+        {
+          "line": 554,
+          "text": "this.onScoreChanged?.(this.score, total);"
+        },
+        {
+          "line": 607,
+          "text": "this.onScoreChanged?.(this.score, SCORE.SPECIAL_SPAWN_BONUS);"
+        },
+        {
+          "line": 639,
+          "text": "// fire onMatchCleared with an empty cell list (centroid 0/0 = NaN in the"
+        },
+        {
+          "line": 672,
+          "text": "this.onMatchCleared?.(liveCells, this.cascadeDepth);"
+        },
+        {
+          "line": 673,
+          "text": "// Fire score callback AFTER onMatchCleared so scenes that read the"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/grid.js",
+      "imports": [
+        "./config.js",
+        "./matcher.js"
+      ],
+      "symbols": [
+        {
+          "line": 234,
+          "text": "export function findModestHint(g) {"
+        }
+      ]
+    }
+  ],
+  "scope": "PuyoWのCanvas描画順実検査の共通ヘルパーと実行設定、Jeweledの時計・連鎖表示イベント・盤面参照の原本。02-E/Lの既存選択部品とテストの参照境界を確定するため。全ゲームや他モード・ランキング・PWA・別時計は非採用。全上流テストは未実行。",
+  "license": "PuyoW Apache-2.0とJeweled MITの既存通知を維持。"
+}
