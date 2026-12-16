@@ -1,0 +1,282 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "auditedBase": "44c836fe93115c35486b085163b4cf9b007a3312",
+  "checks": [
+    {
+      "name": "順序13",
+      "pass": true
+    },
+    {
+      "name": "依存順序",
+      "pass": true
+    },
+    {
+      "name": "構造15欄",
+      "pass": true
+    },
+    {
+      "name": "本文13欄",
+      "pass": true
+    },
+    {
+      "name": "61機能対応",
+      "pass": true
+    },
+    {
+      "name": "54採用/7非採用",
+      "pass": true
+    },
+    {
+      "name": "54担当一意",
+      "pass": true
+    },
+    {
+      "name": "全テスト参照",
+      "pass": true
+    },
+    {
+      "name": "固定技術版・権利",
+      "pass": true
+    },
+    {
+      "name": "79採用原本",
+      "pass": true
+    },
+    {
+      "name": "36仕様参照",
+      "pass": true
+    },
+    {
+      "name": "38素材＋15UI",
+      "pass": true
+    },
+    {
+      "name": "90画面",
+      "pass": true
+    },
+    {
+      "name": "54テスト必須欄",
+      "pass": true
+    },
+    {
+      "name": "非採用境界",
+      "pass": true
+    },
+    {
+      "name": "工程公開境界",
+      "pass": true
+    },
+    {
+      "name": "修正回帰ゲート",
+      "pass": true
+    },
+    {
+      "name": "03引継ぎ",
+      "pass": true
+    },
+    {
+      "name": "実機数値条件",
+      "pass": true
+    },
+    {
+      "name": "6依存順訂正",
+      "pass": true
+    },
+    {
+      "name": "66固有原本",
+      "pass": true
+    },
+    {
+      "name": "59直接依存",
+      "pass": true
+    },
+    {
+      "name": "58具体参照",
+      "pass": true
+    },
+    {
+      "name": "13作業参照統合",
+      "pass": true
+    }
+  ],
+  "counts": {
+    "passed": 24,
+    "total": 24,
+    "sourceFiles": 41,
+    "productTests": 0,
+    "additionalOriginals": 114,
+    "selectedReferences": 79,
+    "selectedFiles": 66,
+    "dependencyEdges": 59,
+    "scopeReferences": 58
+  },
+  "sourceFiles": [
+    {
+      "path": "ROADMAP_02.md",
+      "sha": "fd11d13c564090fe40509aacd9cd28a53bc2c45d"
+    },
+    {
+      "path": "docs/01/ROADMAP_02_EXECUTION_20261216.json",
+      "sha": "dad0d77566cb8dff6ebc3f425d6543b4e6b66e83"
+    },
+    {
+      "path": "docs/01/HANDOFF_TRACE_CURRENT_20261216.json",
+      "sha": "3292f5f0ec457ccc3e5d62e14e0cd0d67b1e71d1"
+    },
+    {
+      "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+      "sha": "aa77dae9d8a6cd2a9aa9bab5882dc695a3c5bd46"
+    },
+    {
+      "path": "docs/01/assets/ASSET_MANIFEST.json",
+      "sha": "5feff7c6c6dc3fb770a0cb1670676d8bf1ce5fa6"
+    },
+    {
+      "path": "docs/01/TECH_RESELECTION_FINAL_20261216.json",
+      "sha": "6ff34671206acd716c56a1082c455d147d95fdf4"
+    },
+    {
+      "path": "docs/01/test_data/ui-pc-supplement-20261216.json",
+      "sha": "c6efe4008278cfc973047bb4b6fbfc27541fc458"
+    },
+    {
+      "path": "docs/01/HANDOFF_TO_02.md",
+      "sha": "6aee230a36ad0accd48878bf6b1384f8411c97bf"
+    },
+    {
+      "path": "docs/01/TECH_DEPENDENCIES.md",
+      "sha": "18d243bba62272594d31f1462543661f86d8e805"
+    },
+    {
+      "path": "docs/01/DEPLOY_PLAN.md",
+      "sha": "67c754b4176a8a2d26b508305fec54f85d1e03c0"
+    },
+    {
+      "path": "docs/01/COMPATIBILITY_MATRIX.md",
+      "sha": "9ee8c8570faac811038ea0a683a42ff00c71b8cb"
+    },
+    {
+      "path": "docs/01/TEST_CASES.md",
+      "sha": "35e3ff44c335225e725e6d41946a1757a9262b38"
+    },
+    {
+      "path": "docs/01/RULE_SPEC.md",
+      "sha": "ef00402d23dfb9ab747195c8c4158b888c3cd9ae"
+    },
+    {
+      "path": "docs/01/MODE_SCOPE.md",
+      "sha": "668ba98954dfbebdf582f607957b3b934608dc3d"
+    },
+    {
+      "path": "docs/01/RULE_FINAL_SCOPE_AUDIT_20261216.md",
+      "sha": "c24621eddeeb39961c726d72a8bd5e76eef92050"
+    },
+    {
+      "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+      "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+    },
+    {
+      "path": "docs/01/test_data/high-chain-reference-20261216.json",
+      "sha": "17964d51f02b1e86b695eeca1da0ec61c0678f35"
+    },
+    {
+      "path": "docs/01/test_data/maximum-score-event-vector-20261216.json",
+      "sha": "15d2e2a16b98e0eafe5d9b168625040abbd517da"
+    },
+    {
+      "path": "docs/01/test_data/rotation-contact-input-edge-final-20261216.json",
+      "sha": "8a3f36a664bd99bec16435a24535f5c1d99e0b38"
+    },
+    {
+      "path": "docs/01/CONTROL_SPEC.md",
+      "sha": "5fbad2088a0d63fabde4ad4c00a9f8524aa8e9b4"
+    },
+    {
+      "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+      "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+    },
+    {
+      "path": "docs/01/test_data/simultaneous-action-reference-20261216.json",
+      "sha": "37acf28983cf3cd5740d0814a7a8bbdbee3bee61"
+    },
+    {
+      "path": "docs/01/test_data/gravity-clock-recheck-20261216.json",
+      "sha": "cd51c8ae2f733acc30a341fc7b2c32ffec95db5a"
+    },
+    {
+      "path": "docs/01/SCREEN_FLOW.md",
+      "sha": "b541b93e7a6399322cc6d3ad1203cb7a840c45ef"
+    },
+    {
+      "path": "docs/01/UI_WIREFRAMES.md",
+      "sha": "55c8b16a4be4ee79ce63f6aa070ba8dd3f0e11bb"
+    },
+    {
+      "path": "docs/01/UI_FINAL_DESIGN_20261216.md",
+      "sha": "69d93b5f403a8e747fc9839f42ac5c46814d23c6"
+    },
+    {
+      "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+      "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+    },
+    {
+      "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+      "sha": "103193b287f8f7ec0f7e9f1d910a96915a65ede9"
+    },
+    {
+      "path": "docs/01/ASSET_PRODUCTION_REFERENCE_20261216.md",
+      "sha": "14d245c976cd704e9e99516e607a4ac003b23e1a"
+    },
+    {
+      "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+      "sha": "77c773ce3470d6ea589cc70392f46e0a4501d9de"
+    },
+    {
+      "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+      "sha": "33b5bb1dbd7102268e081c138ddbeb26e4bd1240"
+    },
+    {
+      "path": "docs/01/QUALITY_CRITERIA.md",
+      "sha": "4fcb5310a9f6ba8be5a417db94e81c99335f5c0e"
+    },
+    {
+      "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+      "sha": "ea5aa88631372be4f81226b2eae66af95a620a62"
+    },
+    {
+      "path": "docs/01/WPT_GAMEPAD_TEST_REFERENCE_20261216.json",
+      "sha": "89a7fcc220c50e207f03c0484cba6d5a8925d952"
+    },
+    {
+      "path": "docs/01/DECISIONS.md",
+      "sha": "7d5935880e33d6e7c6cc57341dfedc393d1122a6"
+    },
+    {
+      "path": "docs/01/FEATURE_MATRIX.md",
+      "sha": "831824fcc0f626af6f48feb5e0e91164cec6ae42"
+    },
+    {
+      "path": "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+      "sha": "806d3d582dc9e5171db0b51377a9b170619355be"
+    },
+    {
+      "path": "docs/01/QA_PC_CURRENT_20261216.md",
+      "sha": "0934c77c78a20caae2885d1f42abba136c68eee1"
+    },
+    {
+      "path": "docs/01/CODE_DEPENDENCY_FINAL_20261216.json",
+      "sha": "16b4d4f9a20d726e67614eee25916184fb7d914a"
+    },
+    {
+      "path": "docs/01/CODE_DEPENDENCY_FINAL_20261216.md",
+      "sha": "ebd95892f895e3f5d57cb4a285f36f71785d5a5b"
+    },
+    {
+      "path": "docs/01/dependency_audit/selected-direct-dependencies-final.json",
+      "sha": "efbca959485e516c2c9233f294193726889a241f"
+    }
+  ],
+  "method": "保存済み資料を再取得し旧20検査と追加4検査を再実行。別の処理による静的整合性監査、完全な上流コールグラフ解析・実機試験ではない。",
+  "limitations": "未採用上流全アプリを導入せず選択部品のみ。実装・実ブラウザ・実DB・実音・実機・公開は02/03。"
+}
