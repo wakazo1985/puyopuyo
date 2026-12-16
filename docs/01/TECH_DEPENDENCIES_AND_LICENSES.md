@@ -9,3 +9,6 @@
 | 不採用 | Phaser v3.90.0 MIT、通常版4、AE/Faller有料版、howler 2.2.4 MIT、idb 8.0.3 ISC、HJOW/puyow 0.4.137 Apache-2.0 | 研究比較のみ。依存に追加しない。 |
 | 素材 | 上流の画像・音・favicon等 | 採用しない。01-Cで別途権利・素材を確定。 |
 原本SHA: Grid 002bcd3b2206bca21fa71e20d5ca96c12466537f、LICENSE 1ce519014e671f40a8340886e3cfc7f2fd8196f2、研究専用Pair ada21c303dc4e065d01c6741888627f438716870、Cell db55f3ef5a493ad353c5ca3101c81fd8cfeb5488。保存後の全4ファイルと元のGit Blob SHA一致。配布時は採用ソースの由来・変更箇所・ライセンスを明記する。
+
+
+**上記は旧選定履歴。現行の依存・権利は [TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) および [再収集後の確定採否](TECH_RESELECTION_FINAL_20261216.json) を正本とする。**

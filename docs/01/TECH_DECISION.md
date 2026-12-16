@@ -82,3 +82,25 @@ Gridのみでは制作全体のコード収集として不足。回転・連鎖�
 
 ## 01-B追加選定：保存移行と巻戻し（2026-12-16）
 [idb-migrate 0.1.0固定原本・採否台帳](STORAGE_MIGRATION_COLLECTION_20261216.json) に基づき、02-I/Lの部分参照とする。idb-migrate 0.1.0 MIT、Node>=18、runtime npm依存なし、TypeScriptソース。versionchange単一transaction、昇順移行、同一transactionのcursor更新、失敗時abort、エラー識別。既存idb-keyvalと38素材ID・revision・epoch・v0/v1仕様を維持。追加ライブラリ・内部log storeの採用なし。onblockedでrejectするが後続onsuccess/upgradeの抑止・closeなし、versionchangeで他接続を閉じる処理なし、任意外部awaitはtransaction終了を招くため一括採用不可。上流rollback/backfillはfake-indexeddbによる模擬試験定義、実行なし。quota/SecurityError/遅延応答・将来版・複数タブ実機は02-I/L。 01-B全体は未合格。
+
+
+## 01-B再収集後の確定採否（2026-12-16、現行正本）
+[確定採否・原本照合台帳](TECH_RESELECTION_FINAL_20261216.json) を最新正本とする。既存の基本構成を維持し、各機能の利用元・固定版・部品範囲・権利・制約を確定した。表に選定されていない原本は比較・履歴のみで製品非採用。既存後続仕様と製品検証条件を変更しない。
+
+| 02対応 | 採用方式 | 利用範囲・非採用 | 02への制約 |
+|---|---|---|---|
+| 02-A | Howler 2.2.4 + idb-keyval 6.3.0 | ローカル同梱。ES modules、Canvas、DOM。Phaser全体・有料Faller・CDN非採用。 | 固定版の通知を保持。実起動・変換は02。 |
+| 02-B | PuyoW連結、PuyoSim重力・得点、puyoai移動・回転・接地 | 既存確定ルールの差分のみ適合。sergiss Gridと重複導入しない。 | 既存18盤面・係数32一致、PuyoW回転3/6不一致。C++をJSに移植、座標・隠し段・接地を02で検証。 |
+| 02-C | Canvas Arcade入力部品 + 01-A固定整数時計 | input.tsの押下/解放/clearを優先参照、既存01-A時刻割当てを維持。Natrix時計は比較のみ。 | 既存入力研究1009/1009、上流単独の時刻割当て不可。停止・実ブラウザ統合は02。 |
+| 02-D | DOM画面状態・メニュー、ネイティブdialog | NEON-RUSHのMenu/GameStateの該当分岐のみ参照、focus-trap/tabbableはフォーカス処理の参照、全依存導入なし。 | NEON-RUSH固有importは使用しない。dialog基礎4/5の記録、Tab循環・状態統合は02。 |
+| 02-E | sergiss Canvas描画 + FilePond fitToBounds + Jeweled Tween/粒子 | 色ID別画像、描画補間・寿命・プール処理のみ参照。付属画像とゲーム固有ルール非採用。 | 負dt/乱数分離/停止・縦横比は02。上流演出未実行。 |
+| 02-F | Howler 2.2.4 + PuyoW音声仕様参照 | 19段別のHowl、標準/無音/カスタム、同時発音・優先順位は01-C仕様に接続。 | 既存非再生契約7/7。実音と連鎖同期は02。上流音声資産を使わない。 |
+| 02-G | Howler 2.2.4 | BGM別Howl、ループ・アンロック・停止・音量。Web Audio/HTMLAudioElementの差異はHowlerの既存処理を利用。 | 実ブラウザ再生・画面遷移は02。NEON-RUSH音生成は比較のみ。 |
+| 02-H | 標準File/Blob/URL + PNG・WAV・MP3・Oggの選択部品 | png-tools構造/CRC、audiojs WAV、audiobox frame header、ts-audio ogg page、FilePond fitToBoundsを部品参照。最終復号はブラウザ標準、異常時拒否・旧素材維持。 | 既存MP3厳格試作11/11・Ogg18/18は履歴。完全検証・URL解放・rollbackは02。file-preview権利通知未確認、codec-parser LGPL、WASM依存未解決、music-metadata部分取得は非採用。 |
+| 02-I | idb-keyval 6.3.0 + IndexedDB + idb-migrate移行部品 | 既存38素材IDとrevision/epoch保持。idb-migrateのabort/cursor処理参照、log store追加・全ライブラリ導入なし。 | 既存模擬4/4。実DB未成功。blocked遅延・quota・移行は02。 |
+| 02-J | Gamepad API + gamepad-manager軸、web-gamepad-starter入力、bind-manager割当、gamepad-rumble-kit中立待ち | 既存キーボード維持。Controller._setButton・GamepadController軸、starter OR/edge、bind-manager設定・profile、rumble-kit中立待ちだけを利用。振動・3Dモデル・未知mappingの自動解釈は非採用。 | 全Manager無変更導入不可。例外拒否、切断中立、実機、閾値は01-D/02既存条件維持。API標準mappingはMDN原典。 |
+| 02-K | 追加モード非採用 | MODE_SCOPEの既定を維持。 | 非採用機能混入防止。 |
+| 02-L | 既存期待データ・node:test・Playwright + 上流テスト参照 | PuyoW、Canvas Arcade、Jeweled、idb-migrate、puyoai等の保存テストを参照。上流テスト環境は製品に導入しない。 | 実行は02。WPTは既存参照、権利通知保持。 |
+| 02-M | 静的GitHub Pages手動公開 | gh-pages include/excludeと静的配布テストを参照のみ。npm自動deployは採用しない。 | 既存HTTP試験6/6の記録。公開・実製品distは02/03。 |
+
+01-B調査・選定合格、02未着手。次は01-C。原本台帳283/283と対応参照70/70をtree照合、今回製品試験0件。
