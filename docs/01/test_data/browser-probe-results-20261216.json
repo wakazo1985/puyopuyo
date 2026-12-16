@@ -1,0 +1,74 @@
+{
+  "phase": "01",
+  "tasks": [
+    "01-D 画面・操作・ユーザー設定の全調査",
+    "01-E 検証資料・公開環境・非機能要件を集める"
+  ],
+  "scope": "Only the isolated browser API research probe, NOT game implementation",
+  "date_utc": "2026-12-16T01:45:05.755536+00:00",
+  "browser": {
+    "engine": "Chromium",
+    "version": "144.0.7559.96",
+    "headless": true,
+    "exe": "/usr/bin/chromium"
+  },
+  "navigation": "opaque_origin_fallback",
+  "navigation_error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:40579/browser-capability-probe.html",
+  "case_count": 9,
+  "passed": 5,
+  "skipped": [
+    "settings_write_read",
+    "blob_write_read",
+    "settings_after_reload",
+    "blob_after_reload"
+  ],
+  "failed": [],
+  "cases": {
+    "settings_write_read": {
+      "status": "blocked",
+      "reason": "Opaque origin due to navigation being administratively blocked",
+      "browser_error": ""
+    },
+    "blob_write_read": {
+      "status": "blocked",
+      "reason": "Opaque origin due to navigation being administratively blocked",
+      "browser_error": ""
+    },
+    "wav_decode": {
+      "pass": true,
+      "detail": "44100 Hz"
+    },
+    "png_decode": {
+      "pass": true,
+      "detail": "119 bytes"
+    },
+    "corrupt_image_rejected": {
+      "pass": true,
+      "detail": "EncodingError: The source image cannot be decoded."
+    },
+    "audio_source_onended": {
+      "pass": true,
+      "detail": ""
+    },
+    "corrupt_audio_rejected": {
+      "pass": true,
+      "detail": "EncodingError: Unable to decode audio data"
+    },
+    "settings_after_reload": {
+      "status": "not_run",
+      "reason": "No permitted persistent document origin"
+    },
+    "blob_after_reload": {
+      "status": "not_run",
+      "reason": "No permitted persistent document origin"
+    }
+  },
+  "format_declarations": {
+    "mp3": "probably",
+    "ogg": "probably",
+    "wav": "maybe"
+  },
+  "page_errors": [],
+  "persistent_after_reload": null,
+  "note": "canPlayTypeは申告値。ブラウザ別・実際の差替素材・端末・保存の最終検証ではない。"
+}
