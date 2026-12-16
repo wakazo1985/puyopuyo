@@ -1,0 +1,65 @@
+{
+  "name": "png-tools",
+  "version": "1.1.0",
+  "description": "low-level PNG codec tools",
+  "main": "./index.js",
+  "license": "MIT",
+  "type": "module",
+  "author": {
+    "name": "Matt DesLauriers",
+    "url": "https://github.com/mattdesl"
+  },
+  "devDependencies": {
+    "esdoc2-ecmascript-proposal-plugin": "^2.1.1",
+    "buffer": "^6.0.3",
+    "canvas-dimensions": "^1.0.0",
+    "canvas-sketch": "^0.7.7",
+    "cli-progress": "^3.12.0",
+    "convert-length": "^1.0.1",
+    "fast-png": "^6.2.0",
+    "icc": "^3.0.0",
+    "jsdoc": "^4.0.3",
+    "lcms-wasm": "^1.0.2",
+    "pako": "^2.1.0",
+    "pretty-bytes": "^6.1.1",
+    "tape": "^5.7.5",
+    "vite": "^5.2.11"
+  },
+  "scripts": {
+    "test": "node test/test.js",
+    "benchmark": "node --expose-gc test/benchmark-node.js",
+    "test:build": "node test/generate-png-fixtures.js",
+    "demo": "vite examples/",
+    "demo:build": "vite build ./examples/ --outDir ../docs/demo --base='./' --emptyOutDir",
+    "docs": "jsdoc -c .jsdoc.json -d docs -R DOC.md"
+  },
+  "keywords": [
+    "png",
+    "parallel",
+    "encoder",
+    "ppi",
+    "pixelsPerInch",
+    "dpi",
+    "pHYs",
+    "iCCP",
+    "chunk",
+    "chunks",
+    "metadata",
+    "exif",
+    "tag",
+    "encoding",
+    "resolution",
+    "color",
+    "profile",
+    "embedded"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/mattdesl/png-tools.git"
+  },
+  "homepage": "https://github.com/mattdesl/png-tools",
+  "bugs": {
+    "url": "https://github.com/mattdesl/png-tools/issues"
+  },
+  "dependencies": {}
+}
