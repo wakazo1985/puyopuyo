@@ -1,0 +1,59 @@
+{
+  "scope": "01-A specification counterexample; unbounded falling clock only, no game implementation; 600 ticks are mathematical probe, not actual board travel",
+  "ruleBlob": "23322ed6d2d2de06390f5ec4fee3d27a28c7aed3",
+  "ruleExcerpt": "通常/ソフトの切替では落下カウンタを0にして新しい周期で開始",
+  "results": [
+    {
+      "id": "normal72",
+      "ticks": 72,
+      "expectedCarry": 2,
+      "asSpecified": 2,
+      "carryCandidate": 2
+    },
+    {
+      "id": "soft9",
+      "ticks": 9,
+      "expectedCarry": 3,
+      "asSpecified": 3,
+      "carryCandidate": 3
+    },
+    {
+      "id": "alternate60",
+      "ticks": 60,
+      "expectedCarry": 10,
+      "asSpecified": 0,
+      "carryCandidate": 10
+    },
+    {
+      "id": "alternate600",
+      "ticks": 600,
+      "expectedCarry": 108,
+      "asSpecified": 0,
+      "carryCandidate": 108
+    }
+  ],
+  "code": "(inputs,carry)=>{let mode=null,n=0,fall=0;for(const soft of inputs){if(!carry&&mode!==soft)n=0;mode=soft;n+=carry?(soft?12:1):1;const threshold=carry?36:(soft?3:36);if(n>=threshold){fall++;n-=threshold;}}return fall;}",
+  "sequences": [
+    {
+      "id": "normal72",
+      "input": "000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": 2
+    },
+    {
+      "id": "soft9",
+      "input": "111111111",
+      "expected": 3
+    },
+    {
+      "id": "alternate60",
+      "input": "010101010101010101010101010101010101010101010101010101010101",
+      "expected": 10
+    },
+    {
+      "id": "alternate600",
+      "input": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101",
+      "expected": 108
+    }
+  ],
+  "decision": "Existing switching rule can indefinitely prevent gravity. Candidate carry-preserving clock is not yet adopted. Reopen 01-A."
+}
