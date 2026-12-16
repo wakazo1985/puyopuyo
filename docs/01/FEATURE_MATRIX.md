@@ -1,77 +1,67 @@
-# 01 機能・制作準備台帳（調査段階）
+# 01 機能・制作準備台帳（01-F確定、2026-12-16）
 
-**対象範囲の訂正（2026-12-16 ユーザー明示）：PC向けゲームのみ。既存のPCブラウザ方式を維持し、スマートフォン・タブレット・タッチ専用ゲーム操作は非採用・検証対象外。PCキーボード、マウスによるメニュー/設定、PCの表示・アクセシビリティは維持。ゲームパッドはユーザー明示によりPC版の必須機能（キーボード操作も維持）。過去のスマホ関連資料・試験は歴史的証拠として保持し、現行必須条件にしない。**
+PC専用、キーボード・マウス・ゲームパッド必須。全61行を02必須／採用／不採用に確定。採用は初期範囲、非採用は混入防止を検査。01資料確定と製品合格を区別する。PLAN-060/061の01-G最終検査は未実施。
 
-更新：2026-12-16。**ここでの「必須」は要件として必須であり、実装・調査完了を示しません。**
-
-## 判定規約
-- 必須：02に必要。01で仕様・画面・素材・検証・02作業を確定する。
-- 要採否：必要性、コスト、権利、互換性を調べて採用/不採用の根拠を書く。無断で実装対象にしない。
-- 完了欄：資料・実データ・期待結果・証拠まである場合のみ「合格」。推測や計画の登録だけでは「未完」。
-- 具体的なテストIDとの対応を REQUIREMENT_TEST_TRACE.md に記録し、02ロードマップで作業IDも対応させる。
-
-| ID | 領域 | 調査・確定する事項 | 要件上の扱い | 01で必要な判断 | 01進捗 |
+| ID | 領域 | 要件 | 採否 | 根拠 | 状態 |
 |---|---|---|---|---|---|
-| RULE-001 | 盤面 | 6列と12表示段・隠し段・入場禁止領域 | 必須 | RULE_SPECとテスト期待値に定義済み | 01-A外部資料の追加調査・採否再評価中・製品未検証 |
-| RULE-002 | 組ぷよ | 2個1組と軸子・NEXT・初手3色集合・乱数・再現シード | 必須 | RULE_SPECとテスト期待値に定義済み | 01-A外部資料の追加調査・採否再評価中・製品未検証 |
-| RULE-003 | 操作状態 | 左右移動、左右回転、壁床補正、落下、固定 | 必須 | RULE_SPECとテスト期待値に定義済み | 01-A外部資料の追加調査・採否再評価中・製品未検証 |
-| RULE-004 | 消去 | 上下左右4個以上、斜め非連結、同時消し | 必須 | RULE_SPECとテスト期待値に定義済み | 01-A外部資料の追加調査・採否再評価中・製品未検証 |
-| RULE-005 | 連鎖 | 消去後の落下、再評価、連鎖数、全消し | 必須 | RULE_SPECとテスト期待値に定義済み | 01-A外部資料の追加調査・採否再評価中・製品未検証 |
-| RULE-006 | 得点 | 基礎点、連鎖、多色、同時消し、全消し、端数・安全整数上限 | 必須 | RULE_SPECとテスト期待値に定義済み | 01-A外部資料の追加調査・採否再評価中・製品未検証 |
-| RULE-007 | ゲーム状態 | 起動、タイトル、準備、プレイ、連鎖、ポーズ、中断・再挑戦、終了 | 必須 | RULE_SPECとテスト期待値に定義済み | 01-A外部資料の追加調査・採否再評価中・製品未検証 |
-| RULE-008 | 難易度 | 速度推移、入力受付、固定猶予 | 要採否 | 固定速度・接地を採用／速度上昇・難易度選択なし | 01-A外部資料の追加調査・採否再評価中・製品未検証 |
-| RULE-009 | モード | とことん・時間制限・練習 | 要採否 | とことん採用／時間制限・練習不採用 | 01-A外部資料の追加調査・採否再評価中・製品未検証 |
-| RULE-010 | 対戦 | ローカル対戦・AI対戦・オンライン・おじゃま | 要採否 | 対戦・AI・オンライン・おじゃま不採用 | 01-A外部資料の追加調査・採否再評価中・製品未検証 |
-| UI-011 | タイトル | ロゴ、背景、BGM、スタート、設定、ヘルプ | 必須 | 仕様・素材・検証を確定する | 未完 |
-| UI-012 | ゲーム画面 | 盤面、NEXT、得点、連鎖数、ポーズ | 必須 | 仕様・素材・検証を確定する | 未完 |
-| UI-013 | ゲーム結果 | ゲームオーバー、リトライ、タイトル戻り、ハイスコア | 必須 | 仕様・素材・検証を確定する | 未完 |
-| UI-014 | 設定画面 | 音声、画像、操作、保存、初期化への導線 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| UI-015 | 説明画面 | 操作説明と実際のキー割当て同期 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| UI-016 | エラー画面 | 破損素材・容量不足・拒否・読み込み失敗時の通知 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| UI-017 | アクセシビリティ | コントラスト、色の識別、演出軽減、フォーカス | 必須 | 仕様・素材・検証を確定する | 未完 |
-| UI-018 | 多言語 | 日本語以外の切替 | 要採否 | 採否調査未完 | 未完 |
-| AUDIO-019 | 連鎖別SE | 1連鎖から高連鎖、各段階個別割当て | 必須 | 仕様・素材・検証を確定する | 未完 |
-| AUDIO-020 | SE管理 | 着地・消去・全消し・決定・取消・警告・開始・終了 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| AUDIO-021 | SE差し替え | ファイル選択、プレビュー、割当て、復元 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| AUDIO-022 | 高連鎖時 | 音源未設定・上限超過時のフォールバック | 必須 | 仕様・素材・検証を確定する | 未完 |
-| AUDIO-023 | 多重再生 | SE競合、優先度、同時発音制限、遅延 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| AUDIO-024 | BGM | タイトル、プレイ、結果など画面別曲 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| AUDIO-025 | BGM差し替え | プレビュー、ループ、停止、フェード採否、初期化 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| AUDIO-026 | 音量 | マスター・BGM・SE別音量、ミュート | 必須 | 仕様・素材・検証を確定する | 未完 |
-| AUDIO-027 | 自動再生制限 | 操作前無音、解除、再生拒否の通知 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| AUDIO-028 | ファイル検証 | 対応形式・コーデック・容量・長さ・破損・無音 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| AUDIO-029 | ボイス | 読み上げ・掛け声・個別差し替え | 要採否 | 採否調査未完 | 未完 |
-| IMG-030 | 色別ぷよ | 各色画像、ファイル選択、プレビュー、復元 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| IMG-031 | 状態別ぷよ | 落下・連結・消去・影・NEXTへの適用方式 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| IMG-032 | 画像品質 | 透過、比率、拡大、描画補間、負荷 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| IMG-033 | 画像エラー | 巨大・破損・不正形式・欠損時代替表示 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| IMG-034 | タイトル素材 | ロゴ・背景・メニュー・UI・結果画面 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| IMG-035 | 演出素材 | 消去、連鎖、全消し、落下エフェクト | 必須 | 仕様・素材・検証を確定する | 未完 |
-| IMG-036 | 一括テーマ | プリセットやスキン一括差し替え | 要採否 | 採否調査未完 | 未完 |
-| IMG-037 | ユーザー背景 | 背景画像の差し替え | 要採否 | 採否調査未完 | 未完 |
-| INPUT-038 | PC操作 | 左右・回転・落下・ポーズ・決定・キャンセル | 必須 | 仕様・素材・検証を確定する | 未完 |
-| INPUT-039 | キー設定 | キー再割当て、重複防止、デフォルト復元 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| INPUT-040 | 連続入力 | 長押し、左右同時、連打、回転中入力 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| INPUT-041 | フォーカス | タブ移動・キー押下保持・テキスト入力との競合 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| INPUT-042 | スマホ操作 | スマホ・タブレット・タッチ専用ゲーム操作 | 非採用 | ユーザー明示：PCゲームのみ | 非採用（混入防止確認は未実施） |
-| INPUT-043 | ゲームパッド | 十字キー・スティック・ボタン、接続、再割当て、再接続、複数台 | 必須 | ユーザー明示：PCコントローラー対応 | 仕様・実機検証未完 |
-| SET-044 | 設定保存 | 変更、プレビュー、確定、再起動復元、初期化 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| SET-045 | 画像・音声保存 | ブラウザ内バイナリ保存方式、容量管理 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| SET-046 | 破損時復旧 | 無効ストレージ、容量超過、マイグレーション | 必須 | 仕様・素材・検証を確定する | 未完 |
-| SET-047 | 設定輸出入 | JSON/zip等のエクスポート・インポート | 要採否 | 採否調査未完 | 未完 |
-| SET-048 | 個人データ | 外部送信有無・プライバシー・権限 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| TEST-049 | 盤面テスト | 固定入力から消去・重力・連鎖・得点の期待結果 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| TEST-050 | 表示テスト | タイトル～結果、PC、ズーム、色識別 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| TEST-051 | 音声テスト | SE段階、BGM遷移、消音、再生ブロック | 必須 | 仕様・素材・検証を確定する | 未完 |
-| TEST-052 | 差し替えテスト | 画像・音源、プレビュー、復元、保存 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| TEST-053 | 操作テスト | キーボード、マウスによるメニュー/設定、ゲームパッド | 必須 | 仕様・素材・検証を確定する | 未完 |
-| TEST-054 | 障害系テスト | 不正形式、404、容量不足、破損・拒否 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| TEST-055 | 回帰テスト | 変更後に既存のゲーム機能が正常か確認 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| SHIP-056 | 公開方式 | GitHub Pagesのソース・パス・HTTPS・キャッシュ | 必須 | 仕様・素材・検証を確定する | 未完 |
-| SHIP-057 | 権利 | 公式ブランド・画像・音声無断流用防止・ライセンス台帳 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| SHIP-058 | 操作マニュアル | PCの操作、素材差し替え、初期化 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| SHIP-059 | 無料運用 | 追加課金禁止・サーバ依存機能の採否 | 必須 | 仕様・素材・検証を確定する | 未完 |
-| PLAN-060 | 02詳細ロードマップ | 実装順、依存関係、成果、検証、修正、03引継ぎ | 必須 | 仕様・素材・検証を確定する | 未完 |
-| PLAN-061 | 01証拠と照合 | 原典、素材、テスト、仕様、02の行対応 | 必須 | 仕様・素材・検証を確定する | 未完 |
-
-**台帳登録行数：61。** 各行の細部は関連仕様書に記録する。01完成前に対応ID・02タスク・テストIDを照合する。
+| RULE-001 | 盤面 | 6列と12表示段・隠し段・入場禁止領域 | 02必須 | 現行仕様・資料で確定／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| RULE-002 | 組ぷよ | 2個1組と軸子・NEXT・初手3色集合・乱数・再現シード | 02必須 | 現行仕様・資料で確定／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| RULE-003 | 操作状態 | 左右移動、左右回転、壁床補正、落下、固定 | 02必須 | 現行仕様・資料で確定／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| RULE-004 | 消去 | 上下左右4個以上、斜め非連結、同時消し | 02必須 | 現行仕様・資料で確定／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| RULE-005 | 連鎖 | 消去後の落下、再評価、連鎖数、全消し | 02必須 | 現行仕様・資料で確定／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| RULE-006 | 得点 | 基礎点、連鎖、多色、同時消し、全消し、端数・安全整数上限 | 02必須 | 現行仕様・資料で確定／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| RULE-007 | ゲーム状態 | 起動、タイトル、準備、プレイ、連鎖、ポーズ、中断・再挑戦、終了 | 02必須 | 現行仕様・資料で確定／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| RULE-008 | 難易度 | 速度推移、入力受付、固定猶予 | 採用 | 固定36/3tick・固定猶予30tick。速度上昇・難易度選択は不採用。／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| RULE-009 | モード | とことん・時間制限・練習 | 採用 | 一人用とことんのみ。時間制限・練習・特殊モードなし。／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| RULE-010 | 対戦 | ローカル対戦・AI対戦・オンライン・おじゃま | 不採用 | 対戦・AI・オンライン・おじゃまなし。／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| UI-011 | タイトル | ロゴ、背景、BGM、スタート、設定、ヘルプ | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| UI-012 | ゲーム画面 | 盤面、NEXT、得点、連鎖数、ポーズ | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| UI-013 | ゲーム結果 | ゲームオーバー、リトライ、タイトル戻り、ハイスコア | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md) | 01設計・資料確定、製品未実施 |
+| UI-014 | 設定画面 | 音声、画像、操作、保存、初期化への導線 | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md) | 01設計・資料確定、製品未実施 |
+| UI-015 | 説明画面 | 操作説明と実際のキー割当て同期 | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[CONTROL_SPEC.md](CONTROL_SPEC.md) | 01設計・資料確定、製品未実施 |
+| UI-016 | エラー画面 | 破損素材・容量不足・拒否・読み込み失敗時の通知 | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md) | 01設計・資料確定、製品未実施 |
+| UI-017 | アクセシビリティ | コントラスト、色の識別、演出軽減、フォーカス | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| UI-018 | 多言語 | 日本語以外の切替 | 不採用 | 日本語のみ。／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| AUDIO-019 | 連鎖別SE | 1連鎖から高連鎖、各段階個別割当て | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| AUDIO-020 | SE管理 | 着地・消去・全消し・決定・取消・警告・開始・終了 | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| AUDIO-021 | SE差し替え | ファイル選択、プレビュー、割当て、復元 | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| AUDIO-022 | 高連鎖時 | 音源未設定・上限超過時のフォールバック | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| AUDIO-023 | 多重再生 | SE競合、優先度、同時発音制限、遅延 | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| AUDIO-024 | BGM | タイトル、プレイ、結果など画面別曲 | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| AUDIO-025 | BGM差し替え | プレビュー、ループ、停止、フェード採否、初期化 | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| AUDIO-026 | 音量 | マスター・BGM・SE別音量、ミュート | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| AUDIO-027 | 自動再生制限 | 操作前無音、解除、再生拒否の通知 | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json)・[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| AUDIO-028 | ファイル検証 | 対応形式・コーデック・容量・長さ・破損・無音 | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| AUDIO-029 | ボイス | 読み上げ・掛け声・個別差し替え | 不採用 | 専用ボイス・読み上げ・移動SEなし。ユーザー音源差し替えは維持。／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| IMG-030 | 色別ぷよ | 各色画像、ファイル選択、プレビュー、復元 | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| IMG-031 | 状態別ぷよ | 落下・連結・消去・影・NEXTへの適用方式 | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| IMG-032 | 画像品質 | 透過、比率、拡大、描画補間、負荷 | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| IMG-033 | 画像エラー | 巨大・破損・不正形式・欠損時代替表示 | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| IMG-034 | タイトル素材 | ロゴ・背景・メニュー・UI・結果画面 | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json)・[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| IMG-035 | 演出素材 | 消去、連鎖、全消し、落下エフェクト | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| IMG-036 | 一括テーマ | プリセットやスキン一括差し替え | 不採用 | テーマプリセットは非採用。38枠の明示一括割当ては必須として維持。／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| IMG-037 | ユーザー背景 | 背景画像の差し替え | 不採用 | 背景画像は標準UI制作のみ、ユーザー背景変更なし。／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| INPUT-038 | PC操作 | 左右・回転・落下・ポーズ・決定・キャンセル | 02必須 | 現行仕様・資料で確定／[CONTROL_SPEC.md](CONTROL_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| INPUT-039 | キー設定 | キー再割当て、重複防止、デフォルト復元 | 02必須 | 現行仕様・資料で確定／[CONTROL_SPEC.md](CONTROL_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md) | 01設計・資料確定、製品未実施 |
+| INPUT-040 | 連続入力 | 長押し、左右同時、連打、回転中入力 | 02必須 | 現行仕様・資料で確定／[CONTROL_SPEC.md](CONTROL_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| INPUT-041 | フォーカス | タブ移動・キー押下保持・テキスト入力との競合 | 02必須 | 現行仕様・資料で確定／[CONTROL_SPEC.md](CONTROL_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| INPUT-042 | スマホ操作 | スマホ・タブレット・タッチ専用ゲーム操作 | 不採用 | スマホ・タブレット専用操作・仮想タッチパッドなし。／[CONTROL_SPEC.md](CONTROL_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| INPUT-043 | ゲームパッド | 十字キー・スティック・ボタン、接続、再割当て、再接続、複数台 | 02必須 | 現行仕様・資料で確定／[CONTROL_SPEC.md](CONTROL_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md) | 01設計・資料確定、製品未実施 |
+| SET-044 | 設定保存 | 変更、プレビュー、確定、再起動復元、初期化 | 02必須 | 現行仕様・資料で確定／[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json)・[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md) | 01設計・資料確定、製品未実施 |
+| SET-045 | 画像・音声保存 | ブラウザ内バイナリ保存方式、容量管理 | 02必須 | 現行仕様・資料で確定／[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| SET-046 | 破損時復旧 | 無効ストレージ、容量超過、マイグレーション | 02必須 | 現行仕様・資料で確定／[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| SET-047 | 設定輸出入 | JSON/zip等のエクスポート・インポート | 不採用 | 自動輸出入・端末同期なし。手動バックアップ説明。／[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| SET-048 | 個人データ | 外部送信有無・プライバシー・権限 | 02必須 | 現行仕様・資料で確定／[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| TEST-049 | 盤面テスト | 固定入力から消去・重力・連鎖・得点の期待結果 | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json)・[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| TEST-050 | 表示テスト | タイトル～結果、PC、ズーム、色識別 | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json)・[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| TEST-051 | 音声テスト | SE段階、BGM遷移、消音、再生ブロック | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json)・[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| TEST-052 | 差し替えテスト | 画像・音源、プレビュー、復元、保存 | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json)・[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json)・[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md) | 01設計・資料確定、製品未実施 |
+| TEST-053 | 操作テスト | キーボード、マウスによるメニュー/設定、ゲームパッド | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json)・[CONTROL_SPEC.md](CONTROL_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| TEST-054 | 障害系テスト | 不正形式、404、容量不足、破損・拒否 | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| TEST-055 | 回帰テスト | 変更後に既存のゲーム機能が正常か確認 | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json) | 01設計・資料確定、製品未実施 |
+| SHIP-056 | 公開方式 | GitHub Pagesのソース・パス・HTTPS・キャッシュ | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) | 01設計・資料確定、製品未実施 |
+| SHIP-057 | 権利 | 公式ブランド・画像・音声無断流用防止・ライセンス台帳 | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md)・[PROVENANCE.md](assets/PROVENANCE.md) | 01設計・資料確定、製品未実施 |
+| SHIP-058 | 操作マニュアル | PCの操作、素材差し替え、初期化 | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) | 01設計・資料確定、製品未実施 |
+| SHIP-059 | 無料運用 | 追加課金禁止・サーバ依存機能の採否 | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) | 01設計・資料確定、製品未実施 |
+| PLAN-060 | 02詳細ロードマップ | 実装順、依存関係、成果、検証、修正、03引継ぎ | 02必須 | 現行仕様・資料で確定／[HANDOFF_TO_02.md](HANDOFF_TO_02.md)・[TECH_RESELECTION_FINAL_20261216.json](TECH_RESELECTION_FINAL_20261216.json)・[ROADMAP_02.md](../../ROADMAP_02.md) | 01-G最終照合待ち |
+| PLAN-061 | 01証拠と照合 | 原典、素材、テスト、仕様、02の行対応 | 02必須 | 現行仕様・資料で確定／[HANDOFF_TO_02.md](HANDOFF_TO_02.md)・[EVIDENCE_LOG.md](EVIDENCE_LOG.md)・[DECISIONS.md](DECISIONS.md)・[TECH_RESELECTION_FINAL_20261216.json](TECH_RESELECTION_FINAL_20261216.json) | 01-G最終照合待ち |

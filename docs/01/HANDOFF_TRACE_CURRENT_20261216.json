@@ -1,0 +1,3429 @@
+{
+  "stage": "01-F",
+  "date": "2026-12-16",
+  "base": "df8da12c3618bfd79921a966df5f4511f4ae1877",
+  "counts": {
+    "features": 61,
+    "required": 52,
+    "adopted": 2,
+    "excluded": 7,
+    "undecided": 0,
+    "assets": 38,
+    "uiAssets": 15,
+    "screens": 90,
+    "tests": 54,
+    "selectedCodeRefs": 79,
+    "uniqueSelectedCodePaths": 66,
+    "productPass": 0
+  },
+  "rows": [
+    {
+      "id": "RULE-001",
+      "area": "盤面",
+      "requirement": "6列と12表示段・隠し段・入場禁止領域",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-B",
+      "work": [
+        "02-B"
+      ],
+      "tests": [
+        "TC-R08",
+        "TC-R12"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-B"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "RULE-002",
+      "area": "組ぷよ",
+      "requirement": "2個1組と軸子・NEXT・初手3色集合・乱数・再現シード",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-B",
+      "work": [
+        "02-B"
+      ],
+      "tests": [
+        "TC-R12",
+        "TC-R11"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-B"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "RULE-003",
+      "area": "操作状態",
+      "requirement": "左右移動、左右回転、壁床補正、落下、固定",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-B・02-C",
+      "work": [
+        "02-B",
+        "02-C"
+      ],
+      "tests": [
+        "TC-R07",
+        "TC-R14",
+        "TC-R10",
+        "TC-R13"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-B",
+        "02-C"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "RULE-004",
+      "area": "消去",
+      "requirement": "上下左右4個以上、斜め非連結、同時消し",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-B",
+      "work": [
+        "02-B"
+      ],
+      "tests": [
+        "TC-R01",
+        "TC-R02",
+        "TC-R03",
+        "TC-R04"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-B"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "RULE-005",
+      "area": "連鎖",
+      "requirement": "消去後の落下、再評価、連鎖数、全消し",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-B",
+      "work": [
+        "02-B"
+      ],
+      "tests": [
+        "TC-R05",
+        "TC-R06",
+        "TC-R11"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-B"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "RULE-006",
+      "area": "得点",
+      "requirement": "基礎点、連鎖、多色、同時消し、全消し、端数・安全整数上限",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-B",
+      "work": [
+        "02-B"
+      ],
+      "tests": [
+        "TC-R09",
+        "TC-R11"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-B"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "RULE-007",
+      "area": "ゲーム状態",
+      "requirement": "起動、タイトル、準備、プレイ、連鎖、ポーズ、中断・再挑戦、終了",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-C・02-D",
+      "work": [
+        "02-C",
+        "02-D"
+      ],
+      "tests": [
+        "TC-R10",
+        "TC-U01",
+        "TC-U02",
+        "TC-R14"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-C",
+        "02-D"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "RULE-008",
+      "area": "難易度",
+      "requirement": "速度推移、入力受付、固定猶予",
+      "decision": "採用",
+      "reason": "固定36/3tick・固定猶予30tick。速度上昇・難易度選択は不採用。",
+      "relatedWork": "02-C",
+      "work": [
+        "02-C"
+      ],
+      "tests": [
+        "TC-R13"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-C"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "RULE-009",
+      "area": "モード",
+      "requirement": "とことん・時間制限・練習",
+      "decision": "採用",
+      "reason": "一人用とことんのみ。時間制限・練習・特殊モードなし。",
+      "relatedWork": "02-C・02-D・02-K",
+      "work": [
+        "02-C",
+        "02-D",
+        "02-K"
+      ],
+      "tests": [
+        "TC-M01"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-C",
+        "02-D",
+        "02-K"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "RULE-010",
+      "area": "対戦",
+      "requirement": "ローカル対戦・AI対戦・オンライン・おじゃま",
+      "decision": "不採用",
+      "reason": "対戦・AI・オンライン・おじゃまなし。",
+      "relatedWork": "02-K",
+      "work": [
+        "02-K"
+      ],
+      "tests": [
+        "TC-M02"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-K"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "UI-011",
+      "area": "タイトル",
+      "requirement": "ロゴ、背景、BGM、スタート、設定、ヘルプ",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-D",
+      "work": [
+        "02-D"
+      ],
+      "tests": [
+        "TC-U01",
+        "TC-A05",
+        "TC-A06",
+        "TC-P03"
+      ],
+      "specs": [
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "BOOT",
+        "TITLE",
+        "HELP",
+        "CREDITS"
+      ],
+      "assets": [
+        "ui.logo",
+        "ui.titleBackground",
+        "ui.buttons",
+        "ui.font",
+        "ui.favicon",
+        "ui.help",
+        "bgm.title"
+      ],
+      "codeRows": [
+        "02-D"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "UI-012",
+      "area": "ゲーム画面",
+      "requirement": "盤面、NEXT、得点、連鎖数、ポーズ",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-D",
+      "work": [
+        "02-D"
+      ],
+      "tests": [
+        "TC-U03",
+        "TC-I04",
+        "TC-R10"
+      ],
+      "specs": [
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [
+        "ui.boardFrame",
+        "ui.boardBackground",
+        "ui.nextFrame",
+        "ui.scoreDigits",
+        "ui.buttons",
+        "ui.ghost",
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5"
+      ],
+      "codeRows": [
+        "02-D"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "UI-013",
+      "area": "ゲーム結果",
+      "requirement": "ゲームオーバー、リトライ、タイトル戻り、ハイスコア",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-D",
+      "work": [
+        "02-D"
+      ],
+      "tests": [
+        "TC-U02",
+        "TC-S02"
+      ],
+      "specs": [
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md"
+      ],
+      "screens": [
+        "GAME_OVER",
+        "RESULT",
+        "ERROR_RESULT",
+        "CONFIRM_RETRY",
+        "CONFIRM_TITLE"
+      ],
+      "assets": [
+        "ui.result",
+        "ui.scoreDigits",
+        "ui.buttons",
+        "bgm.result",
+        "se.game.over",
+        "se.game.result"
+      ],
+      "codeRows": [
+        "02-D"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "UI-014",
+      "area": "設定画面",
+      "requirement": "音声、画像、操作、保存、初期化への導線",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-D・02-H",
+      "work": [
+        "02-D",
+        "02-H"
+      ],
+      "tests": [
+        "TC-U01",
+        "TC-U04"
+      ],
+      "specs": [
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md"
+      ],
+      "screens": [
+        "SETTINGS",
+        "DISPLAY",
+        "AUDIO",
+        "CHAIN",
+        "NORMAL",
+        "BGM",
+        "VOLUME",
+        "EDIT_CHAIN",
+        "SAVING_EDIT_CHAIN",
+        "RESET_EDIT_CHAIN",
+        "ERROR_EDIT_CHAIN",
+        "BATCH_CHAIN",
+        "SAVING_BATCH_CHAIN",
+        "RESET_BATCH_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "EDIT_NORMAL",
+        "SAVING_EDIT_NORMAL",
+        "RESET_EDIT_NORMAL",
+        "ERROR_EDIT_NORMAL",
+        "BATCH_NORMAL",
+        "SAVING_BATCH_NORMAL",
+        "RESET_BATCH_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "EDIT_BGM",
+        "SAVING_EDIT_BGM",
+        "RESET_EDIT_BGM",
+        "ERROR_EDIT_BGM",
+        "BATCH_BGM",
+        "SAVING_BATCH_BGM",
+        "RESET_BATCH_BGM",
+        "ERROR_BATCH_BGM",
+        "SAVE_VOLUME",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME",
+        "IMAGES",
+        "EDIT_IMAGE",
+        "SAVING_EDIT_IMAGE",
+        "RESET_EDIT_IMAGE",
+        "ERROR_EDIT_IMAGE",
+        "BATCH_IMAGE",
+        "SAVING_BATCH_IMAGE",
+        "RESET_BATCH_IMAGE",
+        "ERROR_BATCH_IMAGE",
+        "CONTROLS",
+        "CAPTURE",
+        "CONFIRM_KEYS",
+        "KEY_DRAFT",
+        "SAVE_KEYS",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS",
+        "PAD_SELECT",
+        "PAD_EDIT",
+        "PAD_CAPTURE",
+        "PAD_SAVE",
+        "PAD_ERROR",
+        "PAD_RESET",
+        "PAD_DISCARD",
+        "PAD_PAUSE_SELECT",
+        "PAD_PAUSE_NEUTRAL",
+        "PAD_SAVE_UNKNOWN",
+        "STORAGE",
+        "CONFIRM_ASSETS",
+        "CONFIRM_SETTINGS",
+        "CONFIRM_RECORD",
+        "SAVE_DISPLAY",
+        "SAVE_UNKNOWN_DISPLAY",
+        "SAVE_ERROR_DISPLAY",
+        "SAVE_ASSETS",
+        "SAVE_UNKNOWN_ASSETS",
+        "SAVE_ERROR_ASSETS",
+        "SAVE_SETTINGS",
+        "SAVE_UNKNOWN_SETTINGS",
+        "SAVE_ERROR_SETTINGS",
+        "SAVE_RECORD",
+        "SAVE_UNKNOWN_RECORD",
+        "SAVE_ERROR_RECORD"
+      ],
+      "assets": [
+        "ui.settings",
+        "ui.buttons",
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5",
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-D",
+        "02-H"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "UI-015",
+      "area": "説明画面",
+      "requirement": "操作説明と実際のキー割当て同期",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-D・02-J",
+      "work": [
+        "02-D",
+        "02-J"
+      ],
+      "tests": [
+        "TC-C01",
+        "TC-P04",
+        "TC-G01"
+      ],
+      "specs": [
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/CONTROL_SPEC.md"
+      ],
+      "screens": [
+        "HELP",
+        "PLAY",
+        "CONTROLS",
+        "CAPTURE",
+        "CONFIRM_KEYS",
+        "KEY_DRAFT",
+        "SAVE_KEYS",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS",
+        "PAD_SELECT",
+        "PAD_EDIT",
+        "PAD_CAPTURE",
+        "PAD_SAVE",
+        "PAD_ERROR",
+        "PAD_RESET",
+        "PAD_DISCARD",
+        "PAD_PAUSE_SELECT",
+        "PAD_PAUSE_NEUTRAL",
+        "PAD_SAVE_UNKNOWN"
+      ],
+      "assets": [
+        "ui.help"
+      ],
+      "codeRows": [
+        "02-D",
+        "02-J"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "UI-016",
+      "area": "エラー画面",
+      "requirement": "破損素材・容量不足・拒否・読み込み失敗時の通知",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-D・02-H",
+      "work": [
+        "02-D",
+        "02-H"
+      ],
+      "tests": [
+        "TC-U04",
+        "TC-S01",
+        "TC-S02"
+      ],
+      "specs": [
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md"
+      ],
+      "screens": [
+        "ERROR_TITLE",
+        "ERROR_RESULT",
+        "ERROR_PAUSE",
+        "ERROR_EDIT_IMAGE",
+        "ERROR_BATCH_IMAGE",
+        "ERROR_EDIT_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "ERROR_EDIT_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "ERROR_EDIT_BGM",
+        "ERROR_BATCH_BGM",
+        "PAD_ERROR",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME",
+        "SAVE_UNKNOWN_DISPLAY",
+        "SAVE_ERROR_DISPLAY",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS",
+        "SAVE_UNKNOWN_ASSETS",
+        "SAVE_ERROR_ASSETS",
+        "SAVE_UNKNOWN_SETTINGS",
+        "SAVE_ERROR_SETTINGS",
+        "SAVE_UNKNOWN_RECORD",
+        "SAVE_ERROR_RECORD",
+        "PAD_SAVE_UNKNOWN"
+      ],
+      "assets": [
+        "ui.settings",
+        "se.warning"
+      ],
+      "codeRows": [
+        "02-D",
+        "02-H"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "UI-017",
+      "area": "アクセシビリティ",
+      "requirement": "コントラスト、色の識別、演出軽減、フォーカス",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-D・02-J",
+      "work": [
+        "02-D",
+        "02-J"
+      ],
+      "tests": [
+        "TC-U03",
+        "TC-U04"
+      ],
+      "specs": [
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "DISPLAY",
+        "BOOT",
+        "TITLE",
+        "HELP",
+        "CREDITS",
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT",
+        "SETTINGS"
+      ],
+      "assets": [
+        "ui.font",
+        "ui.buttons",
+        "ui.effects",
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5"
+      ],
+      "codeRows": [
+        "02-D",
+        "02-J"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "UI-018",
+      "area": "多言語",
+      "requirement": "日本語以外の切替",
+      "decision": "不採用",
+      "reason": "日本語のみ。",
+      "relatedWork": "02-K",
+      "work": [
+        "02-K"
+      ],
+      "tests": [
+        "TC-U05"
+      ],
+      "specs": [
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "BOOT",
+        "TITLE",
+        "HELP",
+        "CREDITS"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-K"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "AUDIO-019",
+      "area": "連鎖別SE",
+      "requirement": "1連鎖から高連鎖、各段階個別割当て",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-F・02-H",
+      "work": [
+        "02-F",
+        "02-H"
+      ],
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A08",
+        "TC-A04"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "PLAY",
+        "CHAIN",
+        "EDIT_CHAIN",
+        "BATCH_CHAIN"
+      ],
+      "assets": [
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19"
+      ],
+      "codeRows": [
+        "02-F",
+        "02-H"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "AUDIO-020",
+      "area": "SE管理",
+      "requirement": "着地・消去・全消し・決定・取消・警告・開始・終了",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-F",
+      "work": [
+        "02-F"
+      ],
+      "tests": [
+        "TC-A10",
+        "TC-A09"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause"
+      ],
+      "codeRows": [
+        "02-F"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "AUDIO-021",
+      "area": "SE差し替え",
+      "requirement": "ファイル選択、プレビュー、割当て、復元",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-H",
+      "work": [
+        "02-H"
+      ],
+      "tests": [
+        "TC-A04",
+        "TC-A11",
+        "TC-S02"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "AUDIO",
+        "CHAIN",
+        "NORMAL",
+        "BGM",
+        "VOLUME",
+        "EDIT_CHAIN",
+        "SAVING_EDIT_CHAIN",
+        "RESET_EDIT_CHAIN",
+        "ERROR_EDIT_CHAIN",
+        "BATCH_CHAIN",
+        "SAVING_BATCH_CHAIN",
+        "RESET_BATCH_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "EDIT_NORMAL",
+        "SAVING_EDIT_NORMAL",
+        "RESET_EDIT_NORMAL",
+        "ERROR_EDIT_NORMAL",
+        "BATCH_NORMAL",
+        "SAVING_BATCH_NORMAL",
+        "RESET_BATCH_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "EDIT_BGM",
+        "SAVING_EDIT_BGM",
+        "RESET_EDIT_BGM",
+        "ERROR_EDIT_BGM",
+        "BATCH_BGM",
+        "SAVING_BATCH_BGM",
+        "RESET_BATCH_BGM",
+        "ERROR_BATCH_BGM",
+        "SAVE_VOLUME",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME"
+      ],
+      "assets": [
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause"
+      ],
+      "codeRows": [
+        "02-H"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "AUDIO-022",
+      "area": "高連鎖時",
+      "requirement": "音源未設定・上限超過時のフォールバック",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-F",
+      "work": [
+        "02-F"
+      ],
+      "tests": [
+        "TC-A08"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "PLAY",
+        "CHAIN"
+      ],
+      "assets": [
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.clear"
+      ],
+      "codeRows": [
+        "02-F"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "AUDIO-023",
+      "area": "多重再生",
+      "requirement": "SE競合、優先度、同時発音制限、遅延",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-F",
+      "work": [
+        "02-F"
+      ],
+      "tests": [
+        "TC-A09"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause"
+      ],
+      "codeRows": [
+        "02-F"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "AUDIO-024",
+      "area": "BGM",
+      "requirement": "タイトル、プレイ、結果など画面別曲",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-G",
+      "work": [
+        "02-G"
+      ],
+      "tests": [
+        "TC-A05"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "BOOT",
+        "TITLE",
+        "HELP",
+        "CREDITS",
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-G"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "AUDIO-025",
+      "area": "BGM差し替え",
+      "requirement": "プレビュー、ループ、停止、フェード採否、初期化",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-G・02-H",
+      "work": [
+        "02-G",
+        "02-H"
+      ],
+      "tests": [
+        "TC-A05",
+        "TC-A11",
+        "TC-S02"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "BGM",
+        "AUDIO",
+        "CHAIN",
+        "NORMAL",
+        "VOLUME",
+        "EDIT_CHAIN",
+        "SAVING_EDIT_CHAIN",
+        "RESET_EDIT_CHAIN",
+        "ERROR_EDIT_CHAIN",
+        "BATCH_CHAIN",
+        "SAVING_BATCH_CHAIN",
+        "RESET_BATCH_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "EDIT_NORMAL",
+        "SAVING_EDIT_NORMAL",
+        "RESET_EDIT_NORMAL",
+        "ERROR_EDIT_NORMAL",
+        "BATCH_NORMAL",
+        "SAVING_BATCH_NORMAL",
+        "RESET_BATCH_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "EDIT_BGM",
+        "SAVING_EDIT_BGM",
+        "RESET_EDIT_BGM",
+        "ERROR_EDIT_BGM",
+        "BATCH_BGM",
+        "SAVING_BATCH_BGM",
+        "RESET_BATCH_BGM",
+        "ERROR_BATCH_BGM",
+        "SAVE_VOLUME",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME"
+      ],
+      "assets": [
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-G",
+        "02-H"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "AUDIO-026",
+      "area": "音量",
+      "requirement": "マスター・BGM・SE別音量、ミュート",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-F・02-G",
+      "work": [
+        "02-F",
+        "02-G"
+      ],
+      "tests": [
+        "TC-A07",
+        "TC-S02"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json",
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "VOLUME",
+        "SAVE_VOLUME",
+        "SAVE_ERROR_VOLUME",
+        "SAVE_UNKNOWN_VOLUME"
+      ],
+      "assets": [
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-F",
+        "02-G"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "AUDIO-027",
+      "area": "自動再生制限",
+      "requirement": "操作前無音、解除、再生拒否の通知",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-G",
+      "work": [
+        "02-G"
+      ],
+      "tests": [
+        "TC-A06",
+        "TC-G01"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json",
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "BOOT",
+        "TITLE",
+        "HELP",
+        "CREDITS",
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT",
+        "AUDIO"
+      ],
+      "assets": [
+        "bgm.title",
+        "bgm.play",
+        "bgm.result",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause"
+      ],
+      "codeRows": [
+        "02-G"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "AUDIO-028",
+      "area": "ファイル検証",
+      "requirement": "対応形式・コーデック・容量・長さ・破損・無音",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-F・02-H",
+      "work": [
+        "02-F",
+        "02-H"
+      ],
+      "tests": [
+        "TC-A11",
+        "TC-S01"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "AUDIO",
+        "CHAIN",
+        "NORMAL",
+        "BGM",
+        "VOLUME",
+        "EDIT_CHAIN",
+        "SAVING_EDIT_CHAIN",
+        "RESET_EDIT_CHAIN",
+        "ERROR_EDIT_CHAIN",
+        "BATCH_CHAIN",
+        "SAVING_BATCH_CHAIN",
+        "RESET_BATCH_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "EDIT_NORMAL",
+        "SAVING_EDIT_NORMAL",
+        "RESET_EDIT_NORMAL",
+        "ERROR_EDIT_NORMAL",
+        "BATCH_NORMAL",
+        "SAVING_BATCH_NORMAL",
+        "RESET_BATCH_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "EDIT_BGM",
+        "SAVING_EDIT_BGM",
+        "RESET_EDIT_BGM",
+        "ERROR_EDIT_BGM",
+        "BATCH_BGM",
+        "SAVING_BATCH_BGM",
+        "RESET_BATCH_BGM",
+        "ERROR_BATCH_BGM",
+        "SAVE_VOLUME",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME"
+      ],
+      "assets": [
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-F",
+        "02-H"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "AUDIO-029",
+      "area": "ボイス",
+      "requirement": "読み上げ・掛け声・個別差し替え",
+      "decision": "不採用",
+      "reason": "専用ボイス・読み上げ・移動SEなし。ユーザー音源差し替えは維持。",
+      "relatedWork": "02-K",
+      "work": [
+        "02-K"
+      ],
+      "tests": [
+        "TC-A12"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "AUDIO"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-K"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "IMG-030",
+      "area": "色別ぷよ",
+      "requirement": "各色画像、ファイル選択、プレビュー、復元",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-E・02-H",
+      "work": [
+        "02-E",
+        "02-H"
+      ],
+      "tests": [
+        "TC-I01",
+        "TC-I02",
+        "TC-I03",
+        "TC-S02"
+      ],
+      "specs": [
+        "docs/01/IMAGE_AND_SKIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "IMAGES",
+        "EDIT_IMAGE",
+        "SAVING_EDIT_IMAGE",
+        "RESET_EDIT_IMAGE",
+        "ERROR_EDIT_IMAGE",
+        "BATCH_IMAGE",
+        "SAVING_BATCH_IMAGE",
+        "RESET_BATCH_IMAGE",
+        "ERROR_BATCH_IMAGE"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5"
+      ],
+      "codeRows": [
+        "02-E",
+        "02-H"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "IMG-031",
+      "area": "状態別ぷよ",
+      "requirement": "落下・連結・消去・影・NEXTへの適用方式",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-E",
+      "work": [
+        "02-E"
+      ],
+      "tests": [
+        "TC-I04"
+      ],
+      "specs": [
+        "docs/01/IMAGE_AND_SKIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5",
+        "ui.ghost",
+        "ui.nextFrame"
+      ],
+      "codeRows": [
+        "02-E"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "IMG-032",
+      "area": "画像品質",
+      "requirement": "透過、比率、拡大、描画補間、負荷",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-E",
+      "work": [
+        "02-E"
+      ],
+      "tests": [
+        "TC-I03",
+        "TC-I04"
+      ],
+      "specs": [
+        "docs/01/IMAGE_AND_SKIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5"
+      ],
+      "codeRows": [
+        "02-E"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "IMG-033",
+      "area": "画像エラー",
+      "requirement": "巨大・破損・不正形式・欠損時代替表示",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-E・02-H",
+      "work": [
+        "02-E",
+        "02-H"
+      ],
+      "tests": [
+        "TC-I03"
+      ],
+      "specs": [
+        "docs/01/IMAGE_AND_SKIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "IMAGES",
+        "EDIT_IMAGE",
+        "SAVING_EDIT_IMAGE",
+        "RESET_EDIT_IMAGE",
+        "ERROR_EDIT_IMAGE",
+        "BATCH_IMAGE",
+        "SAVING_BATCH_IMAGE",
+        "RESET_BATCH_IMAGE",
+        "ERROR_BATCH_IMAGE"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5"
+      ],
+      "codeRows": [
+        "02-E",
+        "02-H"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "IMG-034",
+      "area": "タイトル素材",
+      "requirement": "ロゴ・背景・メニュー・UI・結果画面",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-D・02-E",
+      "work": [
+        "02-D",
+        "02-E"
+      ],
+      "tests": [
+        "TC-U01",
+        "TC-U03",
+        "TC-P03"
+      ],
+      "specs": [
+        "docs/01/IMAGE_AND_SKIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json",
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "BOOT",
+        "TITLE",
+        "HELP",
+        "CREDITS",
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [
+        "ui.logo",
+        "ui.titleBackground",
+        "ui.boardFrame",
+        "ui.boardBackground",
+        "ui.nextFrame",
+        "ui.scoreDigits",
+        "ui.buttons",
+        "ui.settings",
+        "ui.pause",
+        "ui.result",
+        "ui.help",
+        "ui.font",
+        "ui.favicon"
+      ],
+      "codeRows": [
+        "02-D",
+        "02-E"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "IMG-035",
+      "area": "演出素材",
+      "requirement": "消去、連鎖、全消し、落下エフェクト",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-E",
+      "work": [
+        "02-E"
+      ],
+      "tests": [
+        "TC-I04"
+      ],
+      "specs": [
+        "docs/01/IMAGE_AND_SKIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [
+        "ui.effects",
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5"
+      ],
+      "codeRows": [
+        "02-E"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "IMG-036",
+      "area": "一括テーマ",
+      "requirement": "プリセットやスキン一括差し替え",
+      "decision": "不採用",
+      "reason": "テーマプリセットは非採用。38枠の明示一括割当ては必須として維持。",
+      "relatedWork": "02-K",
+      "work": [
+        "02-K"
+      ],
+      "tests": [
+        "TC-I05"
+      ],
+      "specs": [
+        "docs/01/IMAGE_AND_SKIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "IMAGES",
+        "EDIT_IMAGE",
+        "SAVING_EDIT_IMAGE",
+        "RESET_EDIT_IMAGE",
+        "ERROR_EDIT_IMAGE",
+        "BATCH_IMAGE",
+        "SAVING_BATCH_IMAGE",
+        "RESET_BATCH_IMAGE",
+        "ERROR_BATCH_IMAGE"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-K"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "IMG-037",
+      "area": "ユーザー背景",
+      "requirement": "背景画像の差し替え",
+      "decision": "不採用",
+      "reason": "背景画像は標準UI制作のみ、ユーザー背景変更なし。",
+      "relatedWork": "02-K",
+      "work": [
+        "02-K"
+      ],
+      "tests": [
+        "TC-I05"
+      ],
+      "specs": [
+        "docs/01/IMAGE_AND_SKIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "IMAGES",
+        "EDIT_IMAGE",
+        "SAVING_EDIT_IMAGE",
+        "RESET_EDIT_IMAGE",
+        "ERROR_EDIT_IMAGE",
+        "BATCH_IMAGE",
+        "SAVING_BATCH_IMAGE",
+        "RESET_BATCH_IMAGE",
+        "ERROR_BATCH_IMAGE"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-K"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "INPUT-038",
+      "area": "PC操作",
+      "requirement": "左右・回転・落下・ポーズ・決定・キャンセル",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-C",
+      "work": [
+        "02-C"
+      ],
+      "tests": [
+        "TC-C01",
+        "TC-C03",
+        "TC-C05"
+      ],
+      "specs": [
+        "docs/01/CONTROL_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT",
+        "BOOT",
+        "TITLE",
+        "HELP",
+        "CREDITS",
+        "SETTINGS"
+      ],
+      "assets": [
+        "ui.buttons",
+        "ui.help"
+      ],
+      "codeRows": [
+        "02-C"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "INPUT-039",
+      "area": "キー設定",
+      "requirement": "キー再割当て、重複防止、デフォルト復元",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-C・02-I",
+      "work": [
+        "02-C",
+        "02-I"
+      ],
+      "tests": [
+        "TC-C01",
+        "TC-C02"
+      ],
+      "specs": [
+        "docs/01/CONTROL_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md"
+      ],
+      "screens": [
+        "CONTROLS",
+        "CAPTURE",
+        "CONFIRM_KEYS",
+        "KEY_DRAFT",
+        "SAVE_KEYS",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS"
+      ],
+      "assets": [
+        "ui.help"
+      ],
+      "codeRows": [
+        "02-C",
+        "02-I"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "INPUT-040",
+      "area": "連続入力",
+      "requirement": "長押し、左右同時、連打、回転中入力",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-C",
+      "work": [
+        "02-C"
+      ],
+      "tests": [
+        "TC-C03"
+      ],
+      "specs": [
+        "docs/01/CONTROL_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-C"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "INPUT-041",
+      "area": "フォーカス",
+      "requirement": "タブ移動・キー押下保持・テキスト入力との競合",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-C・02-J",
+      "work": [
+        "02-C",
+        "02-J"
+      ],
+      "tests": [
+        "TC-C05"
+      ],
+      "specs": [
+        "docs/01/CONTROL_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT",
+        "CONTROLS",
+        "CAPTURE",
+        "CONFIRM_KEYS",
+        "KEY_DRAFT",
+        "SAVE_KEYS",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-C",
+        "02-J"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "INPUT-042",
+      "area": "スマホ操作",
+      "requirement": "スマホ・タブレット・タッチ専用ゲーム操作",
+      "decision": "不採用",
+      "reason": "スマホ・タブレット専用操作・仮想タッチパッドなし。",
+      "relatedWork": "02-J",
+      "work": [
+        "02-J"
+      ],
+      "tests": [
+        "TC-C04"
+      ],
+      "specs": [
+        "docs/01/CONTROL_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-J"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "INPUT-043",
+      "area": "ゲームパッド",
+      "requirement": "十字キー・スティック・ボタン、接続、再割当て、再接続、複数台",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-J",
+      "work": [
+        "02-J"
+      ],
+      "tests": [
+        "TC-G01",
+        "TC-A06",
+        "TC-S03",
+        "TC-P04"
+      ],
+      "specs": [
+        "docs/01/CONTROL_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md"
+      ],
+      "screens": [
+        "PAD_SELECT",
+        "PAD_EDIT",
+        "PAD_CAPTURE",
+        "PAD_SAVE",
+        "PAD_ERROR",
+        "PAD_RESET",
+        "PAD_DISCARD",
+        "PAD_PAUSE_SELECT",
+        "PAD_PAUSE_NEUTRAL",
+        "PAD_SAVE_UNKNOWN",
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [
+        "ui.help",
+        "ui.buttons"
+      ],
+      "codeRows": [
+        "02-J"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "SET-044",
+      "area": "設定保存",
+      "requirement": "変更、プレビュー、確定、再起動復元、初期化",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-H・02-I",
+      "work": [
+        "02-H",
+        "02-I"
+      ],
+      "tests": [
+        "TC-I02",
+        "TC-S02",
+        "TC-A04",
+        "TC-A07",
+        "TC-C01",
+        "TC-G01",
+        "TC-U04"
+      ],
+      "specs": [
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json",
+        "docs/01/IMAGE_AND_SKIN_SPEC.md"
+      ],
+      "screens": [
+        "SETTINGS",
+        "CONFIRM_KEYS",
+        "STORAGE",
+        "CONFIRM_ASSETS",
+        "CONFIRM_SETTINGS",
+        "CONFIRM_RECORD",
+        "PAD_SAVE",
+        "SAVE_VOLUME",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME",
+        "SAVE_DISPLAY",
+        "SAVE_UNKNOWN_DISPLAY",
+        "SAVE_ERROR_DISPLAY",
+        "SAVE_KEYS",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS",
+        "SAVE_ASSETS",
+        "SAVE_UNKNOWN_ASSETS",
+        "SAVE_ERROR_ASSETS",
+        "SAVE_SETTINGS",
+        "SAVE_UNKNOWN_SETTINGS",
+        "SAVE_ERROR_SETTINGS",
+        "SAVE_RECORD",
+        "SAVE_UNKNOWN_RECORD",
+        "SAVE_ERROR_RECORD",
+        "PAD_SAVE_UNKNOWN",
+        "AUDIO",
+        "CHAIN",
+        "NORMAL",
+        "BGM",
+        "VOLUME",
+        "EDIT_CHAIN",
+        "SAVING_EDIT_CHAIN",
+        "RESET_EDIT_CHAIN",
+        "ERROR_EDIT_CHAIN",
+        "BATCH_CHAIN",
+        "SAVING_BATCH_CHAIN",
+        "RESET_BATCH_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "EDIT_NORMAL",
+        "SAVING_EDIT_NORMAL",
+        "RESET_EDIT_NORMAL",
+        "ERROR_EDIT_NORMAL",
+        "BATCH_NORMAL",
+        "SAVING_BATCH_NORMAL",
+        "RESET_BATCH_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "EDIT_BGM",
+        "SAVING_EDIT_BGM",
+        "RESET_EDIT_BGM",
+        "ERROR_EDIT_BGM",
+        "BATCH_BGM",
+        "SAVING_BATCH_BGM",
+        "RESET_BATCH_BGM",
+        "ERROR_BATCH_BGM",
+        "IMAGES",
+        "EDIT_IMAGE",
+        "SAVING_EDIT_IMAGE",
+        "RESET_EDIT_IMAGE",
+        "ERROR_EDIT_IMAGE",
+        "BATCH_IMAGE",
+        "SAVING_BATCH_IMAGE",
+        "RESET_BATCH_IMAGE",
+        "ERROR_BATCH_IMAGE",
+        "CONTROLS",
+        "CAPTURE",
+        "KEY_DRAFT",
+        "PAD_SELECT",
+        "PAD_EDIT",
+        "PAD_CAPTURE",
+        "PAD_ERROR",
+        "PAD_RESET",
+        "PAD_DISCARD",
+        "PAD_PAUSE_SELECT",
+        "PAD_PAUSE_NEUTRAL"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5",
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-H",
+        "02-I"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "SET-045",
+      "area": "画像・音声保存",
+      "requirement": "ブラウザ内バイナリ保存方式、容量管理",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-I",
+      "work": [
+        "02-I"
+      ],
+      "tests": [
+        "TC-I02",
+        "TC-S02",
+        "TC-S01"
+      ],
+      "specs": [
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "CONFIRM_KEYS",
+        "STORAGE",
+        "CONFIRM_ASSETS",
+        "CONFIRM_SETTINGS",
+        "CONFIRM_RECORD",
+        "PAD_SAVE",
+        "SAVE_VOLUME",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME",
+        "SAVE_DISPLAY",
+        "SAVE_UNKNOWN_DISPLAY",
+        "SAVE_ERROR_DISPLAY",
+        "SAVE_KEYS",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS",
+        "SAVE_ASSETS",
+        "SAVE_UNKNOWN_ASSETS",
+        "SAVE_ERROR_ASSETS",
+        "SAVE_SETTINGS",
+        "SAVE_UNKNOWN_SETTINGS",
+        "SAVE_ERROR_SETTINGS",
+        "SAVE_RECORD",
+        "SAVE_UNKNOWN_RECORD",
+        "SAVE_ERROR_RECORD",
+        "PAD_SAVE_UNKNOWN"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5",
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-I"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "SET-046",
+      "area": "破損時復旧",
+      "requirement": "無効ストレージ、容量超過、マイグレーション",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-I",
+      "work": [
+        "02-I"
+      ],
+      "tests": [
+        "TC-S02",
+        "TC-S03"
+      ],
+      "specs": [
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "CONFIRM_KEYS",
+        "STORAGE",
+        "CONFIRM_ASSETS",
+        "CONFIRM_SETTINGS",
+        "CONFIRM_RECORD",
+        "PAD_SAVE",
+        "SAVE_VOLUME",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME",
+        "SAVE_DISPLAY",
+        "SAVE_UNKNOWN_DISPLAY",
+        "SAVE_ERROR_DISPLAY",
+        "SAVE_KEYS",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS",
+        "SAVE_ASSETS",
+        "SAVE_UNKNOWN_ASSETS",
+        "SAVE_ERROR_ASSETS",
+        "SAVE_SETTINGS",
+        "SAVE_UNKNOWN_SETTINGS",
+        "SAVE_ERROR_SETTINGS",
+        "SAVE_RECORD",
+        "SAVE_UNKNOWN_RECORD",
+        "SAVE_ERROR_RECORD",
+        "PAD_SAVE_UNKNOWN",
+        "ERROR_TITLE",
+        "ERROR_RESULT",
+        "ERROR_PAUSE",
+        "ERROR_EDIT_IMAGE",
+        "ERROR_BATCH_IMAGE",
+        "ERROR_EDIT_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "ERROR_EDIT_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "ERROR_EDIT_BGM",
+        "ERROR_BATCH_BGM",
+        "PAD_ERROR"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5",
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-I"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "SET-047",
+      "area": "設定輸出入",
+      "requirement": "JSON/zip等のエクスポート・インポート",
+      "decision": "不採用",
+      "reason": "自動輸出入・端末同期なし。手動バックアップ説明。",
+      "relatedWork": "02-I",
+      "work": [
+        "02-I"
+      ],
+      "tests": [
+        "TC-S03"
+      ],
+      "specs": [
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "STORAGE"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-I"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "SET-048",
+      "area": "個人データ",
+      "requirement": "外部送信有無・プライバシー・権限",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-I",
+      "work": [
+        "02-I"
+      ],
+      "tests": [
+        "TC-S04"
+      ],
+      "specs": [
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "STORAGE",
+        "SETTINGS"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5",
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-I"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "TEST-049",
+      "area": "盤面テスト",
+      "requirement": "固定入力から消去・重力・連鎖・得点の期待結果",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-B・02-L",
+      "work": [
+        "02-B",
+        "02-L"
+      ],
+      "tests": [
+        "TC-R01",
+        "TC-R02",
+        "TC-R04",
+        "TC-R05",
+        "TC-R11",
+        "TC-R03",
+        "TC-R06",
+        "TC-R07",
+        "TC-R08",
+        "TC-R09",
+        "TC-R12",
+        "TC-R13",
+        "TC-R14"
+      ],
+      "specs": [
+        "docs/01/TEST_CASES.md",
+        "docs/01/QUALITY_CRITERIA.md",
+        "docs/01/COMPATIBILITY_MATRIX.md",
+        "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "screens": [
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-B",
+        "02-L"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "TEST-050",
+      "area": "表示テスト",
+      "requirement": "タイトル～結果、PC、ズーム、色識別",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-D・02-L",
+      "work": [
+        "02-D",
+        "02-L"
+      ],
+      "tests": [
+        "TC-U01",
+        "TC-U02",
+        "TC-U03"
+      ],
+      "specs": [
+        "docs/01/TEST_CASES.md",
+        "docs/01/QUALITY_CRITERIA.md",
+        "docs/01/COMPATIBILITY_MATRIX.md",
+        "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "BOOT",
+        "TITLE",
+        "HELP",
+        "CREDITS",
+        "SETTINGS",
+        "AUDIO",
+        "IMAGES",
+        "CHAIN",
+        "NORMAL",
+        "BGM",
+        "VOLUME",
+        "CONTROLS",
+        "CAPTURE",
+        "CONFIRM_KEYS",
+        "DISPLAY",
+        "STORAGE",
+        "CONFIRM_ASSETS",
+        "CONFIRM_SETTINGS",
+        "CONFIRM_RECORD",
+        "READY",
+        "PLAY",
+        "GAME_OVER",
+        "RESULT",
+        "PAUSE",
+        "CONFIRM_RETRY",
+        "CONFIRM_TITLE",
+        "ERROR_TITLE",
+        "ERROR_RESULT",
+        "ERROR_PAUSE",
+        "EDIT_IMAGE",
+        "SAVING_EDIT_IMAGE",
+        "RESET_EDIT_IMAGE",
+        "ERROR_EDIT_IMAGE",
+        "BATCH_IMAGE",
+        "SAVING_BATCH_IMAGE",
+        "RESET_BATCH_IMAGE",
+        "ERROR_BATCH_IMAGE",
+        "EDIT_CHAIN",
+        "SAVING_EDIT_CHAIN",
+        "RESET_EDIT_CHAIN",
+        "ERROR_EDIT_CHAIN",
+        "BATCH_CHAIN",
+        "SAVING_BATCH_CHAIN",
+        "RESET_BATCH_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "EDIT_NORMAL",
+        "SAVING_EDIT_NORMAL",
+        "RESET_EDIT_NORMAL",
+        "ERROR_EDIT_NORMAL",
+        "BATCH_NORMAL",
+        "SAVING_BATCH_NORMAL",
+        "RESET_BATCH_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "EDIT_BGM",
+        "SAVING_EDIT_BGM",
+        "RESET_EDIT_BGM",
+        "ERROR_EDIT_BGM",
+        "BATCH_BGM",
+        "SAVING_BATCH_BGM",
+        "RESET_BATCH_BGM",
+        "ERROR_BATCH_BGM",
+        "PAD_SELECT",
+        "PAD_EDIT",
+        "PAD_CAPTURE",
+        "PAD_SAVE",
+        "PAD_ERROR",
+        "PAD_RESET",
+        "PAD_DISCARD",
+        "PAD_PAUSE_SELECT",
+        "PAD_PAUSE_NEUTRAL",
+        "KEY_DRAFT",
+        "SAVE_VOLUME",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME",
+        "SAVE_DISPLAY",
+        "SAVE_UNKNOWN_DISPLAY",
+        "SAVE_ERROR_DISPLAY",
+        "SAVE_KEYS",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS",
+        "SAVE_ASSETS",
+        "SAVE_UNKNOWN_ASSETS",
+        "SAVE_ERROR_ASSETS",
+        "SAVE_SETTINGS",
+        "SAVE_UNKNOWN_SETTINGS",
+        "SAVE_ERROR_SETTINGS",
+        "SAVE_RECORD",
+        "SAVE_UNKNOWN_RECORD",
+        "SAVE_ERROR_RECORD",
+        "PAD_SAVE_UNKNOWN"
+      ],
+      "assets": [
+        "ui.logo",
+        "ui.titleBackground",
+        "ui.boardFrame",
+        "ui.boardBackground",
+        "ui.nextFrame",
+        "ui.scoreDigits",
+        "ui.buttons",
+        "ui.settings",
+        "ui.pause",
+        "ui.result",
+        "ui.effects",
+        "ui.ghost",
+        "ui.help",
+        "ui.font",
+        "ui.favicon"
+      ],
+      "codeRows": [
+        "02-D",
+        "02-L"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "TEST-051",
+      "area": "音声テスト",
+      "requirement": "SE段階、BGM遷移、消音、再生ブロック",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-F・02-G・02-L",
+      "work": [
+        "02-F",
+        "02-G",
+        "02-L"
+      ],
+      "tests": [
+        "TC-A01",
+        "TC-A05",
+        "TC-A08",
+        "TC-A09",
+        "TC-A02",
+        "TC-A03",
+        "TC-A06",
+        "TC-A07",
+        "TC-A10",
+        "TC-A11"
+      ],
+      "specs": [
+        "docs/01/TEST_CASES.md",
+        "docs/01/QUALITY_CRITERIA.md",
+        "docs/01/COMPATIBILITY_MATRIX.md",
+        "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json"
+      ],
+      "screens": [
+        "AUDIO",
+        "CHAIN",
+        "NORMAL",
+        "BGM",
+        "VOLUME",
+        "EDIT_CHAIN",
+        "SAVING_EDIT_CHAIN",
+        "RESET_EDIT_CHAIN",
+        "ERROR_EDIT_CHAIN",
+        "BATCH_CHAIN",
+        "SAVING_BATCH_CHAIN",
+        "RESET_BATCH_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "EDIT_NORMAL",
+        "SAVING_EDIT_NORMAL",
+        "RESET_EDIT_NORMAL",
+        "ERROR_EDIT_NORMAL",
+        "BATCH_NORMAL",
+        "SAVING_BATCH_NORMAL",
+        "RESET_BATCH_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "EDIT_BGM",
+        "SAVING_EDIT_BGM",
+        "RESET_EDIT_BGM",
+        "ERROR_EDIT_BGM",
+        "BATCH_BGM",
+        "SAVING_BATCH_BGM",
+        "RESET_BATCH_BGM",
+        "ERROR_BATCH_BGM",
+        "SAVE_VOLUME",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME"
+      ],
+      "assets": [
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-F",
+        "02-G",
+        "02-L"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "TEST-052",
+      "area": "差し替えテスト",
+      "requirement": "画像・音源、プレビュー、復元、保存",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-H・02-L",
+      "work": [
+        "02-H",
+        "02-L"
+      ],
+      "tests": [
+        "TC-A04",
+        "TC-I01",
+        "TC-I02",
+        "TC-A11"
+      ],
+      "specs": [
+        "docs/01/TEST_CASES.md",
+        "docs/01/QUALITY_CRITERIA.md",
+        "docs/01/COMPATIBILITY_MATRIX.md",
+        "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json",
+        "docs/01/IMAGE_AND_SKIN_SPEC.md"
+      ],
+      "screens": [
+        "AUDIO",
+        "CHAIN",
+        "NORMAL",
+        "BGM",
+        "VOLUME",
+        "EDIT_CHAIN",
+        "SAVING_EDIT_CHAIN",
+        "RESET_EDIT_CHAIN",
+        "ERROR_EDIT_CHAIN",
+        "BATCH_CHAIN",
+        "SAVING_BATCH_CHAIN",
+        "RESET_BATCH_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "EDIT_NORMAL",
+        "SAVING_EDIT_NORMAL",
+        "RESET_EDIT_NORMAL",
+        "ERROR_EDIT_NORMAL",
+        "BATCH_NORMAL",
+        "SAVING_BATCH_NORMAL",
+        "RESET_BATCH_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "EDIT_BGM",
+        "SAVING_EDIT_BGM",
+        "RESET_EDIT_BGM",
+        "ERROR_EDIT_BGM",
+        "BATCH_BGM",
+        "SAVING_BATCH_BGM",
+        "RESET_BATCH_BGM",
+        "ERROR_BATCH_BGM",
+        "SAVE_VOLUME",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME",
+        "IMAGES",
+        "EDIT_IMAGE",
+        "SAVING_EDIT_IMAGE",
+        "RESET_EDIT_IMAGE",
+        "ERROR_EDIT_IMAGE",
+        "BATCH_IMAGE",
+        "SAVING_BATCH_IMAGE",
+        "RESET_BATCH_IMAGE",
+        "ERROR_BATCH_IMAGE"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5",
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-H",
+        "02-L"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "TEST-053",
+      "area": "操作テスト",
+      "requirement": "キーボード、マウスによるメニュー/設定、ゲームパッド",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-C・02-J・02-L",
+      "work": [
+        "02-C",
+        "02-J",
+        "02-L"
+      ],
+      "tests": [
+        "TC-C01",
+        "TC-C04",
+        "TC-G01",
+        "TC-C02",
+        "TC-C03",
+        "TC-C05"
+      ],
+      "specs": [
+        "docs/01/TEST_CASES.md",
+        "docs/01/QUALITY_CRITERIA.md",
+        "docs/01/COMPATIBILITY_MATRIX.md",
+        "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "docs/01/CONTROL_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "CONTROLS",
+        "CAPTURE",
+        "CONFIRM_KEYS",
+        "KEY_DRAFT",
+        "SAVE_KEYS",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS",
+        "PAD_SELECT",
+        "PAD_EDIT",
+        "PAD_CAPTURE",
+        "PAD_SAVE",
+        "PAD_ERROR",
+        "PAD_RESET",
+        "PAD_DISCARD",
+        "PAD_PAUSE_SELECT",
+        "PAD_PAUSE_NEUTRAL",
+        "PAD_SAVE_UNKNOWN",
+        "READY",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "RESULT"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-C",
+        "02-J",
+        "02-L"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "TEST-054",
+      "area": "障害系テスト",
+      "requirement": "不正形式、404、容量不足、破損・拒否",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-H・02-I・02-L",
+      "work": [
+        "02-H",
+        "02-I",
+        "02-L"
+      ],
+      "tests": [
+        "TC-S01",
+        "TC-S02",
+        "TC-S03",
+        "TC-U04",
+        "TC-P01"
+      ],
+      "specs": [
+        "docs/01/TEST_CASES.md",
+        "docs/01/QUALITY_CRITERIA.md",
+        "docs/01/COMPATIBILITY_MATRIX.md",
+        "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "screens": [
+        "ERROR_TITLE",
+        "ERROR_RESULT",
+        "ERROR_PAUSE",
+        "ERROR_EDIT_IMAGE",
+        "ERROR_BATCH_IMAGE",
+        "ERROR_EDIT_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "ERROR_EDIT_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "ERROR_EDIT_BGM",
+        "ERROR_BATCH_BGM",
+        "PAD_ERROR",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME",
+        "SAVE_UNKNOWN_DISPLAY",
+        "SAVE_ERROR_DISPLAY",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS",
+        "SAVE_UNKNOWN_ASSETS",
+        "SAVE_ERROR_ASSETS",
+        "SAVE_UNKNOWN_SETTINGS",
+        "SAVE_ERROR_SETTINGS",
+        "SAVE_UNKNOWN_RECORD",
+        "SAVE_ERROR_RECORD",
+        "PAD_SAVE_UNKNOWN"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5",
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result"
+      ],
+      "codeRows": [
+        "02-H",
+        "02-I",
+        "02-L"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "TEST-055",
+      "area": "回帰テスト",
+      "requirement": "変更後に既存のゲーム機能が正常か確認",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-L",
+      "work": [
+        "02-L"
+      ],
+      "tests": [
+        "TC-P02"
+      ],
+      "specs": [
+        "docs/01/TEST_CASES.md",
+        "docs/01/QUALITY_CRITERIA.md",
+        "docs/01/COMPATIBILITY_MATRIX.md",
+        "docs/01/test_data/EXECUTION_CASE_CATALOG.json"
+      ],
+      "screens": [
+        "BOOT",
+        "TITLE",
+        "HELP",
+        "CREDITS",
+        "SETTINGS",
+        "AUDIO",
+        "IMAGES",
+        "CHAIN",
+        "NORMAL",
+        "BGM",
+        "VOLUME",
+        "CONTROLS",
+        "CAPTURE",
+        "CONFIRM_KEYS",
+        "DISPLAY",
+        "STORAGE",
+        "CONFIRM_ASSETS",
+        "CONFIRM_SETTINGS",
+        "CONFIRM_RECORD",
+        "READY",
+        "PLAY",
+        "GAME_OVER",
+        "RESULT",
+        "PAUSE",
+        "CONFIRM_RETRY",
+        "CONFIRM_TITLE",
+        "ERROR_TITLE",
+        "ERROR_RESULT",
+        "ERROR_PAUSE",
+        "EDIT_IMAGE",
+        "SAVING_EDIT_IMAGE",
+        "RESET_EDIT_IMAGE",
+        "ERROR_EDIT_IMAGE",
+        "BATCH_IMAGE",
+        "SAVING_BATCH_IMAGE",
+        "RESET_BATCH_IMAGE",
+        "ERROR_BATCH_IMAGE",
+        "EDIT_CHAIN",
+        "SAVING_EDIT_CHAIN",
+        "RESET_EDIT_CHAIN",
+        "ERROR_EDIT_CHAIN",
+        "BATCH_CHAIN",
+        "SAVING_BATCH_CHAIN",
+        "RESET_BATCH_CHAIN",
+        "ERROR_BATCH_CHAIN",
+        "EDIT_NORMAL",
+        "SAVING_EDIT_NORMAL",
+        "RESET_EDIT_NORMAL",
+        "ERROR_EDIT_NORMAL",
+        "BATCH_NORMAL",
+        "SAVING_BATCH_NORMAL",
+        "RESET_BATCH_NORMAL",
+        "ERROR_BATCH_NORMAL",
+        "EDIT_BGM",
+        "SAVING_EDIT_BGM",
+        "RESET_EDIT_BGM",
+        "ERROR_EDIT_BGM",
+        "BATCH_BGM",
+        "SAVING_BATCH_BGM",
+        "RESET_BATCH_BGM",
+        "ERROR_BATCH_BGM",
+        "PAD_SELECT",
+        "PAD_EDIT",
+        "PAD_CAPTURE",
+        "PAD_SAVE",
+        "PAD_ERROR",
+        "PAD_RESET",
+        "PAD_DISCARD",
+        "PAD_PAUSE_SELECT",
+        "PAD_PAUSE_NEUTRAL",
+        "KEY_DRAFT",
+        "SAVE_VOLUME",
+        "SAVE_UNKNOWN_VOLUME",
+        "SAVE_ERROR_VOLUME",
+        "SAVE_DISPLAY",
+        "SAVE_UNKNOWN_DISPLAY",
+        "SAVE_ERROR_DISPLAY",
+        "SAVE_KEYS",
+        "SAVE_UNKNOWN_KEYS",
+        "SAVE_ERROR_KEYS",
+        "SAVE_ASSETS",
+        "SAVE_UNKNOWN_ASSETS",
+        "SAVE_ERROR_ASSETS",
+        "SAVE_SETTINGS",
+        "SAVE_UNKNOWN_SETTINGS",
+        "SAVE_ERROR_SETTINGS",
+        "SAVE_RECORD",
+        "SAVE_UNKNOWN_RECORD",
+        "SAVE_ERROR_RECORD",
+        "PAD_SAVE_UNKNOWN"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5",
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result",
+        "ui.logo",
+        "ui.titleBackground",
+        "ui.boardFrame",
+        "ui.boardBackground",
+        "ui.nextFrame",
+        "ui.scoreDigits",
+        "ui.buttons",
+        "ui.settings",
+        "ui.pause",
+        "ui.result",
+        "ui.effects",
+        "ui.ghost",
+        "ui.help",
+        "ui.font",
+        "ui.favicon"
+      ],
+      "codeRows": [
+        "02-L"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "SHIP-056",
+      "area": "公開方式",
+      "requirement": "GitHub Pagesのソース・パス・HTTPS・キャッシュ",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-M",
+      "work": [
+        "02-M"
+      ],
+      "tests": [
+        "TC-P01"
+      ],
+      "specs": [
+        "docs/01/DEPLOY_PLAN.md",
+        "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+        "docs/01/TECH_DEPENDENCIES.md"
+      ],
+      "screens": [
+        "BOOT",
+        "TITLE",
+        "ERROR_TITLE"
+      ],
+      "assets": [],
+      "codeRows": [
+        "02-M"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "SHIP-057",
+      "area": "権利",
+      "requirement": "公式ブランド・画像・音声無断流用防止・ライセンス台帳",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-M",
+      "work": [
+        "02-M"
+      ],
+      "tests": [
+        "TC-P03"
+      ],
+      "specs": [
+        "docs/01/DEPLOY_PLAN.md",
+        "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+        "docs/01/TECH_DEPENDENCIES.md",
+        "docs/01/assets/PROVENANCE.md"
+      ],
+      "screens": [
+        "CREDITS"
+      ],
+      "assets": [
+        "puyo.color.1",
+        "puyo.color.2",
+        "puyo.color.3",
+        "puyo.color.4",
+        "puyo.color.5",
+        "chain.1",
+        "chain.2",
+        "chain.3",
+        "chain.4",
+        "chain.5",
+        "chain.6",
+        "chain.7",
+        "chain.8",
+        "chain.9",
+        "chain.10",
+        "chain.11",
+        "chain.12",
+        "chain.13",
+        "chain.14",
+        "chain.15",
+        "chain.16",
+        "chain.17",
+        "chain.18",
+        "chain.19",
+        "se.land",
+        "se.clear",
+        "se.allclear",
+        "se.rotate",
+        "se.menu.select",
+        "se.menu.cancel",
+        "se.game.start",
+        "se.game.over",
+        "se.game.result",
+        "se.warning",
+        "se.pause",
+        "bgm.title",
+        "bgm.play",
+        "bgm.result",
+        "ui.logo",
+        "ui.titleBackground",
+        "ui.boardFrame",
+        "ui.boardBackground",
+        "ui.nextFrame",
+        "ui.scoreDigits",
+        "ui.buttons",
+        "ui.settings",
+        "ui.pause",
+        "ui.result",
+        "ui.effects",
+        "ui.ghost",
+        "ui.help",
+        "ui.font",
+        "ui.favicon"
+      ],
+      "codeRows": [
+        "02-M"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "SHIP-058",
+      "area": "操作マニュアル",
+      "requirement": "PCの操作、素材差し替え、初期化",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-M",
+      "work": [
+        "02-M"
+      ],
+      "tests": [
+        "TC-P04"
+      ],
+      "specs": [
+        "docs/01/DEPLOY_PLAN.md",
+        "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+        "docs/01/TECH_DEPENDENCIES.md"
+      ],
+      "screens": [
+        "HELP",
+        "SETTINGS",
+        "PAD_SELECT",
+        "PAD_EDIT",
+        "PAD_CAPTURE",
+        "PAD_SAVE",
+        "PAD_ERROR",
+        "PAD_RESET",
+        "PAD_DISCARD",
+        "PAD_PAUSE_SELECT",
+        "PAD_PAUSE_NEUTRAL",
+        "PAD_SAVE_UNKNOWN"
+      ],
+      "assets": [
+        "ui.help"
+      ],
+      "codeRows": [
+        "02-M"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "SHIP-059",
+      "area": "無料運用",
+      "requirement": "追加課金禁止・サーバ依存機能の採否",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "02-M",
+      "work": [
+        "02-M"
+      ],
+      "tests": [
+        "TC-P05"
+      ],
+      "specs": [
+        "docs/01/DEPLOY_PLAN.md",
+        "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+        "docs/01/TECH_DEPENDENCIES.md"
+      ],
+      "screens": [],
+      "assets": [],
+      "codeRows": [
+        "02-M"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "PLAN-060",
+      "area": "02詳細ロードマップ",
+      "requirement": "実装順、依存関係、成果、検証、修正、03引継ぎ",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "01-G・02-M",
+      "work": [
+        "02-M"
+      ],
+      "tests": [
+        "TC-P06"
+      ],
+      "specs": [
+        "docs/01/HANDOFF_TO_02.md",
+        "docs/01/TECH_RESELECTION_FINAL_20261216.json",
+        "ROADMAP_02.md"
+      ],
+      "screens": [],
+      "assets": [],
+      "codeRows": [
+        "02-M"
+      ],
+      "productStatus": "未実施"
+    },
+    {
+      "id": "PLAN-061",
+      "area": "01証拠と照合",
+      "requirement": "原典、素材、テスト、仕様、02の行対応",
+      "decision": "02必須",
+      "reason": "現行仕様・資料で確定",
+      "relatedWork": "01-F・01-G・02-M",
+      "work": [
+        "02-M"
+      ],
+      "tests": [
+        "TC-P06"
+      ],
+      "specs": [
+        "docs/01/HANDOFF_TO_02.md",
+        "docs/01/EVIDENCE_LOG.md",
+        "docs/01/DECISIONS.md",
+        "docs/01/TECH_RESELECTION_FINAL_20261216.json"
+      ],
+      "screens": [],
+      "assets": [],
+      "codeRows": [
+        "02-M"
+      ],
+      "productStatus": "未実施"
+    }
+  ],
+  "coverage": {
+    "missingAssets": [],
+    "missingScreens": [],
+    "invalidRefs": [],
+    "missingCode": []
+  },
+  "scope": "01-F資料照合、01-G独立検査未実施。画面素材の件数は各行で重複あり。"
+}

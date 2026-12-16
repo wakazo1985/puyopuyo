@@ -1,89 +1,67 @@
-# 01-F/G 要求 ↔ 02作業 ↔ **具体テストID**の対応台帳
+# 01-F/G 要求→仕様→画面→素材→制作→検証対応（2026-12-16）
 
-**対象範囲の訂正（2026-12-16 ユーザー明示）：PC向けゲームのみ。既存のPCブラウザ方式を維持し、スマートフォン・タブレット・タッチ専用ゲーム操作は非採用・検証対象外。PCキーボード、マウスによるメニュー/設定、PCの表示・アクセシビリティは維持。ゲームパッドはユーザー明示によりPC版の必須機能（キーボード操作も維持）。過去のスマホ関連資料・試験は歴史的証拠として保持し、現行必須条件にしない。**
+[全行の機械可読対応表](HANDOFF_TRACE_CURRENT_20261216.json)。全61行。仕様・画面・素材の該当なしは—、非採用は混入防止。全製品テスト未実施。01-Gのロードマップ独立監査は未実施。
 
-更新：2026-12-16。GitHubの`FEATURE_MATRIX.md` **全61行**と照合して、各行に具体的なテストIDを割り当てた。**対象テストは設計のみであり、全機能が検証合格したわけではない。**
-
-- 必須機能はテストを実施し、**期待結果・実測・証拠・合否**を01で定義した基準で判定する。
-- 要採否の機能は、まず`DECISIONS.md`で採用/不採用を決定する。採用時に該当の条件付きテストを02の実行対象にする。不採用なら実装を追加しない。
-- この表は**対応先の存在確認**。技術、ルールのパラメータ、UIの正式仕様、ライセンスと素材の適合、02ロードマップの最終独立検査はまだ未完。
-
-| 機能ID | 必須/要採否 | 内容 | 関連01作業／02作業 | テストID | 現在の判定 |
+| 機能ID | 採否 | 仕様 | 画面/素材 | 関連作業 | テストID |
 |---|---|---|---|---|---|
-| RULE-001 | 必須 | 6列と12表示段・隠し段・入場禁止領域 | 02-B | `TC-R08` / `TC-R12` | 要件とテストの設計上の紐付けのみ |
-| RULE-002 | 必須 | 2個1組と軸子・NEXT・初手3色集合・乱数・再現シード | 02-B | `TC-R12` | 要件とテストの設計上の紐付けのみ |
-| RULE-003 | 必須 | 左右移動、左右回転、壁床補正、落下、固定 | 02-B・02-C | `TC-R07` / `TC-R14` | 要件とテストの設計上の紐付けのみ |
-| RULE-004 | 必須 | 上下左右4個以上、斜め非連結、同時消し | 02-B | `TC-R01` / `TC-R02` / `TC-R03` / `TC-R04` | 要件とテストの設計上の紐付けのみ |
-| RULE-005 | 必須 | 消去後の落下、再評価、連鎖数、全消し | 02-B | `TC-R05` / `TC-R06` / `TC-R11` | 要件とテストの設計上の紐付けのみ |
-| RULE-006 | 必須 | 基礎点、連鎖、多色、同時消し、全消し、端数・安全整数上限 | 02-B | `TC-R09` / `TC-R11` | 要件とテストの設計上の紐付けのみ |
-| RULE-007 | 必須 | 起動、タイトル、準備、プレイ、連鎖、ポーズ、中断・再挑戦、終了 | 02-C・02-D | `TC-R10` / `TC-U01` / `TC-U02` | 要件とテストの設計上の紐付けのみ |
-| RULE-008 | 要採否 | 速度推移、入力受付、固定猶予 | 02-C | `TC-R13` | 固定速度・接地の試験必須、速度上昇なし |
-| RULE-009 | 要採否 | とことん・時間制限・練習 | 02-C・02-D・02-K | `TC-M01` | とことん必須、他モード不採用 |
-| RULE-010 | 要採否 | ローカル対戦・AI対戦・オンライン・おじゃま | 02-K | `TC-M02` | 不採用、混入防止のみ検査 |
-| UI-011 | 必須 | ロゴ、背景、BGM、スタート、設定、ヘルプ | 02-D | `TC-U01` | 要件とテストの設計上の紐付けのみ |
-| UI-012 | 必須 | 盤面、NEXT、得点、連鎖数、ポーズ | 02-D | `TC-U03` | 要件とテストの設計上の紐付けのみ |
-| UI-013 | 必須 | ゲームオーバー、リトライ、タイトル戻り、ハイスコア | 02-D | `TC-U02` | 要件とテストの設計上の紐付けのみ |
-| UI-014 | 必須 | 音声、画像、操作、保存、初期化への導線 | 02-D・02-H | `TC-U01` / `TC-U04` | 要件とテストの設計上の紐付けのみ |
-| UI-015 | 必須 | 操作説明と実際のキー割当て同期 | 02-D・02-J | `TC-C01` / `TC-P04` | 要件とテストの設計上の紐付けのみ |
-| UI-016 | 必須 | 破損素材・容量不足・拒否・読み込み失敗時の通知 | 02-D・02-H | `TC-U04` / `TC-S01` | 要件とテストの設計上の紐付けのみ |
-| UI-017 | 必須 | コントラスト、色の識別、演出軽減、フォーカス | 02-D・02-J | `TC-U03` | 要件とテストの設計上の紐付けのみ |
-| UI-018 | 要採否 | 日本語以外の切替 | 02-K | `TC-U05` | 採否未決定・採用時実施 |
-| AUDIO-019 | 必須 | 1連鎖から高連鎖、各段階個別割当て | 02-F・02-H | `TC-A01` / `TC-A02` / `TC-A08` | 要件とテストの設計上の紐付けのみ |
-| AUDIO-020 | 必須 | 着地・消去・全消し・決定・取消・警告・開始・終了 | 02-F | `TC-A10` | 要件とテストの設計上の紐付けのみ |
-| AUDIO-021 | 必須 | ファイル選択、プレビュー、割当て、復元 | 02-H | `TC-A04` / `TC-A11` | 要件とテストの設計上の紐付けのみ |
-| AUDIO-022 | 必須 | 音源未設定・上限超過時のフォールバック | 02-F | `TC-A08` | 要件とテストの設計上の紐付けのみ |
-| AUDIO-023 | 必須 | SE競合、優先度、同時発音制限、遅延 | 02-F | `TC-A09` | 要件とテストの設計上の紐付けのみ |
-| AUDIO-024 | 必須 | タイトル、プレイ、結果など画面別曲 | 02-G | `TC-A05` | 要件とテストの設計上の紐付けのみ |
-| AUDIO-025 | 必須 | プレビュー、ループ、停止、フェード採否、初期化 | 02-G・02-H | `TC-A05` / `TC-A11` | 要件とテストの設計上の紐付けのみ |
-| AUDIO-026 | 必須 | マスター・BGM・SE別音量、ミュート | 02-F・02-G | `TC-A07` | 要件とテストの設計上の紐付けのみ |
-| AUDIO-027 | 必須 | 操作前無音、解除、再生拒否の通知 | 02-G | `TC-A06` | 要件とテストの設計上の紐付けのみ |
-| AUDIO-028 | 必須 | 対応形式・コーデック・容量・長さ・破損・無音 | 02-F・02-H | `TC-A11` / `TC-S01` | 要件とテストの設計上の紐付けのみ |
-| AUDIO-029 | 要採否 | 読み上げ・掛け声・個別差し替え | 02-K | `TC-A12` | 採否未決定・採用時実施 |
-| IMG-030 | 必須 | 各色画像、ファイル選択、プレビュー、復元 | 02-E・02-H | `TC-I01` / `TC-I02` | 要件とテストの設計上の紐付けのみ |
-| IMG-031 | 必須 | 落下・連結・消去・影・NEXTへの適用方式 | 02-E | `TC-I04` | 要件とテストの設計上の紐付けのみ |
-| IMG-032 | 必須 | 透過、比率、拡大、描画補間、負荷 | 02-E | `TC-I03` / `TC-I04` | 要件とテストの設計上の紐付けのみ |
-| IMG-033 | 必須 | 巨大・破損・不正形式・欠損時代替表示 | 02-E・02-H | `TC-I03` | 要件とテストの設計上の紐付けのみ |
-| IMG-034 | 必須 | ロゴ・背景・メニュー・UI・結果画面 | 02-D・02-E | `TC-U01` / `TC-U03` | 要件とテストの設計上の紐付けのみ |
-| IMG-035 | 必須 | 消去、連鎖、全消し、落下エフェクト | 02-E | `TC-I04` | 要件とテストの設計上の紐付けのみ |
-| IMG-036 | 要採否 | プリセットやスキン一括差し替え | 02-K | `TC-I05` | 採否未決定・採用時実施 |
-| IMG-037 | 要採否 | 背景画像の差し替え | 02-K | `TC-I05` | 採否未決定・採用時実施 |
-| INPUT-038 | 必須 | 左右・回転・落下・ポーズ・決定・キャンセル | 02-C | `TC-C01` / `TC-C03` | 要件とテストの設計上の紐付けのみ |
-| INPUT-039 | 必須 | キー再割当て、重複防止、デフォルト復元 | 02-C・02-I | `TC-C01` / `TC-C02` | 要件とテストの設計上の紐付けのみ |
-| INPUT-040 | 必須 | 長押し、左右同時、連打、回転中入力 | 02-C | `TC-C03` | 要件とテストの設計上の紐付けのみ |
-| INPUT-041 | 必須 | タブ移動・キー押下保持・テキスト入力との競合 | 02-C・02-J | `TC-C05` | 要件とテストの設計上の紐付けのみ |
-| INPUT-042 | 非採用 | スマホ・タブレット・タッチ専用ゲーム操作は対象外 | 02-J | `TC-C04`（非採用確認） | ユーザー明示・製品混入防止は未検査 |
-| INPUT-043 | 必須 | PCコントローラー全操作・割当て・接続/切断/再接続・複数台 | 02-J | `TC-G01` | ユーザー明示・製品未検証 |
-| SET-044 | 必須 | 変更、プレビュー、確定、再起動復元、初期化 | 02-H・02-I | `TC-I02` / `TC-S02` | 要件とテストの設計上の紐付けのみ |
-| SET-045 | 必須 | ブラウザ内バイナリ保存方式、容量管理 | 02-I | `TC-I02` / `TC-S02` | 要件とテストの設計上の紐付けのみ |
-| SET-046 | 必須 | 無効ストレージ、容量超過、マイグレーション | 02-I | `TC-S02` / `TC-S03` | 要件とテストの設計上の紐付けのみ |
-| SET-047 | 要採否 | JSON/zip等のエクスポート・インポート | 02-I | `TC-S03` | 採否未決定・採用時実施 |
-| SET-048 | 必須 | 外部送信有無・プライバシー・権限 | 02-I | `TC-S04` | 要件とテストの設計上の紐付けのみ |
-| TEST-049 | 必須 | 固定入力から消去・重力・連鎖・得点の期待結果 | 02-B・02-L | `TC-R01` / `TC-R02` / `TC-R04` / `TC-R05` / `TC-R11` | 要件とテストの設計上の紐付けのみ |
-| TEST-050 | 必須 | タイトル～結果、PC、ズーム、色識別 | 02-D・02-L | `TC-U01` / `TC-U02` / `TC-U03` | 要件とテストの設計上の紐付けのみ |
-| TEST-051 | 必須 | SE段階、BGM遷移、消音、再生ブロック | 02-F・02-G・02-L | `TC-A01` / `TC-A05` / `TC-A08` / `TC-A09` | 要件とテストの設計上の紐付けのみ |
-| TEST-052 | 必須 | 画像・音源、プレビュー、復元、保存 | 02-H・02-L | `TC-A04` / `TC-I01` / `TC-I02` / `TC-A11` | 要件とテストの設計上の紐付けのみ |
-| TEST-053 | 必須 | キーボード、マウスによるメニュー/設定、ゲームパッド | 02-C・02-J・02-L | `TC-C01` / `TC-C04` / `TC-G01` | 要件とテストの設計上の紐付けのみ |
-| TEST-054 | 必須 | 不正形式、404、容量不足、破損・拒否 | 02-H・02-I・02-L | `TC-S01` / `TC-S02` / `TC-S03` / `TC-U04` | 要件とテストの設計上の紐付けのみ |
-| TEST-055 | 必須 | 変更後に既存のゲーム機能が正常か確認 | 02-L | `TC-P02` | 要件とテストの設計上の紐付けのみ |
-| SHIP-056 | 必須 | GitHub Pagesのソース・パス・HTTPS・キャッシュ | 02-M | `TC-P01` | 要件とテストの設計上の紐付けのみ |
-| SHIP-057 | 必須 | 公式ブランド・画像・音声無断流用防止・ライセンス台帳 | 02-M | `TC-P03` | 要件とテストの設計上の紐付けのみ |
-| SHIP-058 | 必須 | PCの操作、素材差し替え、初期化 | 02-M | `TC-P04` | 要件とテストの設計上の紐付けのみ |
-| SHIP-059 | 必須 | 追加課金禁止・サーバ依存機能の採否 | 02-M | `TC-P05` | 要件とテストの設計上の紐付けのみ |
-| PLAN-060 | 必須 | 実装順、依存関係、成果、検証、修正、03引継ぎ | 01-G・02-M | `TC-P06` | 要件とテストの設計上の紐付けのみ |
-| PLAN-061 | 必須 | 原典、素材、テスト、仕様、02の行対応 | 01-F・01-G・02-M | `TC-P06` | 要件とテストの設計上の紐付けのみ |
-
-## 今回の形式的な照合結果
-- 機能台帳：**61件**。
-- 02作業IDの参照あり：**61/61件**（設計上の対応）。
-- 具体的なテストIDの参照あり：**61/61件**（設計上の対応）。
-- 記載したテストIDが`TEST_CASES.md`に存在：**未定義0件**（当該コミット内の文字列突合）。
-- **採否決定、個別の数値/対応端末/サンプルの期待値の確定：未完**。
-- ゲーム本体の実動作テスト：**0件**。
-- 02ロードマップの**最終独立検査：未合格**。対応率だけで01完了としない。
-
-## 02ロードマップ完了前の検証
-1. 必須機能の合格基準を採用版仕様の数値と実際の入力データに合わせる。
-2. 個別テストには対象ファイル・素材ハッシュ・入力・期待出力・OS/ブラウザを記載する。
-3. 未指定/要採否の機能について決定記録を追加し、採用分だけを02へ載せる。
-4. 追加コード/素材にライセンス・権利と無料運用確認があるか監査する。
-5. 不合格時の修正→再検証→回帰と、03への成果物をROADMAP_02に反映する。
+| RULE-001 | 02必須 | RULE_SPEC.md・MODE_SCOPE.md | 5状態/0素材（詳細JSON） | 02-B | `TC-R08` / `TC-R12` |
+| RULE-002 | 02必須 | RULE_SPEC.md・MODE_SCOPE.md | 5状態/0素材（詳細JSON） | 02-B | `TC-R12` / `TC-R11` |
+| RULE-003 | 02必須 | RULE_SPEC.md・MODE_SCOPE.md | 5状態/0素材（詳細JSON） | 02-B・02-C | `TC-R07` / `TC-R14` / `TC-R10` / `TC-R13` |
+| RULE-004 | 02必須 | RULE_SPEC.md・MODE_SCOPE.md | 5状態/0素材（詳細JSON） | 02-B | `TC-R01` / `TC-R02` / `TC-R03` / `TC-R04` |
+| RULE-005 | 02必須 | RULE_SPEC.md・MODE_SCOPE.md | 5状態/0素材（詳細JSON） | 02-B | `TC-R05` / `TC-R06` / `TC-R11` |
+| RULE-006 | 02必須 | RULE_SPEC.md・MODE_SCOPE.md | 5状態/0素材（詳細JSON） | 02-B | `TC-R09` / `TC-R11` |
+| RULE-007 | 02必須 | RULE_SPEC.md・MODE_SCOPE.md | 5状態/0素材（詳細JSON） | 02-C・02-D | `TC-R10` / `TC-U01` / `TC-U02` / `TC-R14` |
+| RULE-008 | 採用 | RULE_SPEC.md・MODE_SCOPE.md | 5状態/0素材（詳細JSON） | 02-C | `TC-R13` |
+| RULE-009 | 採用 | RULE_SPEC.md・MODE_SCOPE.md | 5状態/0素材（詳細JSON） | 02-C・02-D・02-K | `TC-M01` |
+| RULE-010 | 不採用 | RULE_SPEC.md・MODE_SCOPE.md | 5状態/0素材（詳細JSON） | 02-K | `TC-M02` |
+| UI-011 | 02必須 | SCREEN_FLOW.md・UI_WIREFRAMES.md・UI_PC_SUPPLEMENT_20261216.md | 4状態/7素材（詳細JSON） | 02-D | `TC-U01` / `TC-A05` / `TC-A06` / `TC-P03` |
+| UI-012 | 02必須 | SCREEN_FLOW.md・UI_WIREFRAMES.md・UI_PC_SUPPLEMENT_20261216.md・RULE_SPEC.md・MODE_SCOPE.md | 5状態/11素材（詳細JSON） | 02-D | `TC-U03` / `TC-I04` / `TC-R10` |
+| UI-013 | 02必須 | SCREEN_FLOW.md・UI_WIREFRAMES.md・UI_PC_SUPPLEMENT_20261216.md・SETTINGS_AND_STORAGE_SPEC.md | 5状態/6素材（詳細JSON） | 02-D | `TC-U02` / `TC-S02` |
+| UI-014 | 02必須 | SCREEN_FLOW.md・UI_WIREFRAMES.md・UI_PC_SUPPLEMENT_20261216.md・SETTINGS_AND_STORAGE_SPEC.md | 76状態/40素材（詳細JSON） | 02-D・02-H | `TC-U01` / `TC-U04` |
+| UI-015 | 02必須 | SCREEN_FLOW.md・UI_WIREFRAMES.md・UI_PC_SUPPLEMENT_20261216.md・CONTROL_SPEC.md | 19状態/1素材（詳細JSON） | 02-D・02-J | `TC-C01` / `TC-P04` / `TC-G01` |
+| UI-016 | 02必須 | SCREEN_FLOW.md・UI_WIREFRAMES.md・UI_PC_SUPPLEMENT_20261216.md・SETTINGS_AND_STORAGE_SPEC.md | 25状態/2素材（詳細JSON） | 02-D・02-H | `TC-U04` / `TC-S01` / `TC-S02` |
+| UI-017 | 02必須 | SCREEN_FLOW.md・UI_WIREFRAMES.md・UI_PC_SUPPLEMENT_20261216.md | 11状態/8素材（詳細JSON） | 02-D・02-J | `TC-U03` / `TC-U04` |
+| UI-018 | 不採用 | SCREEN_FLOW.md・UI_WIREFRAMES.md・UI_PC_SUPPLEMENT_20261216.md | 4状態/0素材（詳細JSON） | 02-K | `TC-U05` |
+| AUDIO-019 | 02必須 | AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 4状態/19素材（詳細JSON） | 02-F・02-H | `TC-A01` / `TC-A02` / `TC-A08` / `TC-A04` |
+| AUDIO-020 | 02必須 | AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 5状態/11素材（詳細JSON） | 02-F | `TC-A10` / `TC-A09` |
+| AUDIO-021 | 02必須 | AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 32状態/30素材（詳細JSON） | 02-H | `TC-A04` / `TC-A11` / `TC-S02` |
+| AUDIO-022 | 02必須 | AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 2状態/20素材（詳細JSON） | 02-F | `TC-A08` |
+| AUDIO-023 | 02必須 | AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 5状態/30素材（詳細JSON） | 02-F | `TC-A09` |
+| AUDIO-024 | 02必須 | AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 9状態/3素材（詳細JSON） | 02-G | `TC-A05` |
+| AUDIO-025 | 02必須 | AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 32状態/3素材（詳細JSON） | 02-G・02-H | `TC-A05` / `TC-A11` / `TC-S02` |
+| AUDIO-026 | 02必須 | AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json・SETTINGS_AND_STORAGE_SPEC.md・UI_PC_SUPPLEMENT_20261216.md | 4状態/33素材（詳細JSON） | 02-F・02-G | `TC-A07` / `TC-S02` |
+| AUDIO-027 | 02必須 | AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json・SCREEN_FLOW.md・UI_WIREFRAMES.md・UI_PC_SUPPLEMENT_20261216.md | 10状態/14素材（詳細JSON） | 02-G | `TC-A06` / `TC-G01` |
+| AUDIO-028 | 02必須 | AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 32状態/33素材（詳細JSON） | 02-F・02-H | `TC-A11` / `TC-S01` |
+| AUDIO-029 | 不採用 | AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 1状態/0素材（詳細JSON） | 02-K | `TC-A12` |
+| IMG-030 | 02必須 | IMAGE_AND_SKIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 9状態/5素材（詳細JSON） | 02-E・02-H | `TC-I01` / `TC-I02` / `TC-I03` / `TC-S02` |
+| IMG-031 | 02必須 | IMAGE_AND_SKIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 5状態/7素材（詳細JSON） | 02-E | `TC-I04` |
+| IMG-032 | 02必須 | IMAGE_AND_SKIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 5状態/5素材（詳細JSON） | 02-E | `TC-I03` / `TC-I04` |
+| IMG-033 | 02必須 | IMAGE_AND_SKIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 9状態/5素材（詳細JSON） | 02-E・02-H | `TC-I03` |
+| IMG-034 | 02必須 | IMAGE_AND_SKIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json・SCREEN_FLOW.md・UI_WIREFRAMES.md・UI_PC_SUPPLEMENT_20261216.md | 9状態/13素材（詳細JSON） | 02-D・02-E | `TC-U01` / `TC-U03` / `TC-P03` |
+| IMG-035 | 02必須 | IMAGE_AND_SKIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 5状態/6素材（詳細JSON） | 02-E | `TC-I04` |
+| IMG-036 | 不採用 | IMAGE_AND_SKIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 9状態/0素材（詳細JSON） | 02-K | `TC-I05` |
+| IMG-037 | 不採用 | IMAGE_AND_SKIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 9状態/0素材（詳細JSON） | 02-K | `TC-I05` |
+| INPUT-038 | 02必須 | CONTROL_SPEC.md・UI_PC_SUPPLEMENT_20261216.md | 10状態/2素材（詳細JSON） | 02-C | `TC-C01` / `TC-C03` / `TC-C05` |
+| INPUT-039 | 02必須 | CONTROL_SPEC.md・UI_PC_SUPPLEMENT_20261216.md・SETTINGS_AND_STORAGE_SPEC.md | 7状態/1素材（詳細JSON） | 02-C・02-I | `TC-C01` / `TC-C02` |
+| INPUT-040 | 02必須 | CONTROL_SPEC.md・UI_PC_SUPPLEMENT_20261216.md | 5状態/0素材（詳細JSON） | 02-C | `TC-C03` |
+| INPUT-041 | 02必須 | CONTROL_SPEC.md・UI_PC_SUPPLEMENT_20261216.md | 12状態/0素材（詳細JSON） | 02-C・02-J | `TC-C05` |
+| INPUT-042 | 不採用 | CONTROL_SPEC.md・UI_PC_SUPPLEMENT_20261216.md | 5状態/0素材（詳細JSON） | 02-J | `TC-C04` |
+| INPUT-043 | 02必須 | CONTROL_SPEC.md・UI_PC_SUPPLEMENT_20261216.md・SETTINGS_AND_STORAGE_SPEC.md | 15状態/2素材（詳細JSON） | 02-J | `TC-G01` / `TC-A06` / `TC-S03` / `TC-P04` |
+| SET-044 | 02必須 | SETTINGS_AND_STORAGE_SPEC.md・UI_PC_SUPPLEMENT_20261216.md・AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json・IMAGE_AND_SKIN_SPEC.md | 75状態/38素材（詳細JSON） | 02-H・02-I | `TC-I02` / `TC-S02` / `TC-A04` / `TC-A07` / `TC-C01` / `TC-G01` / `TC-U04` |
+| SET-045 | 02必須 | SETTINGS_AND_STORAGE_SPEC.md・UI_PC_SUPPLEMENT_20261216.md | 25状態/38素材（詳細JSON） | 02-I | `TC-I02` / `TC-S02` / `TC-S01` |
+| SET-046 | 02必須 | SETTINGS_AND_STORAGE_SPEC.md・UI_PC_SUPPLEMENT_20261216.md | 37状態/38素材（詳細JSON） | 02-I | `TC-S02` / `TC-S03` |
+| SET-047 | 不採用 | SETTINGS_AND_STORAGE_SPEC.md・UI_PC_SUPPLEMENT_20261216.md | 1状態/0素材（詳細JSON） | 02-I | `TC-S03` |
+| SET-048 | 02必須 | SETTINGS_AND_STORAGE_SPEC.md・UI_PC_SUPPLEMENT_20261216.md | 2状態/38素材（詳細JSON） | 02-I | `TC-S04` |
+| TEST-049 | 02必須 | TEST_CASES.md・QUALITY_CRITERIA.md・COMPATIBILITY_MATRIX.md・EXECUTION_CASE_CATALOG.json・RULE_SPEC.md・MODE_SCOPE.md | 5状態/0素材（詳細JSON） | 02-B・02-L | `TC-R01` / `TC-R02` / `TC-R04` / `TC-R05` / `TC-R11` / `TC-R03` / `TC-R06` / `TC-R07` / `TC-R08` / `TC-R09` / `TC-R12` / `TC-R13` / `TC-R14` |
+| TEST-050 | 02必須 | TEST_CASES.md・QUALITY_CRITERIA.md・COMPATIBILITY_MATRIX.md・EXECUTION_CASE_CATALOG.json・SCREEN_FLOW.md・UI_WIREFRAMES.md・UI_PC_SUPPLEMENT_20261216.md | 90状態/15素材（詳細JSON） | 02-D・02-L | `TC-U01` / `TC-U02` / `TC-U03` |
+| TEST-051 | 02必須 | TEST_CASES.md・QUALITY_CRITERIA.md・COMPATIBILITY_MATRIX.md・EXECUTION_CASE_CATALOG.json・AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json | 32状態/33素材（詳細JSON） | 02-F・02-G・02-L | `TC-A01` / `TC-A05` / `TC-A08` / `TC-A09` / `TC-A02` / `TC-A03` / `TC-A06` / `TC-A07` / `TC-A10` / `TC-A11` |
+| TEST-052 | 02必須 | TEST_CASES.md・QUALITY_CRITERIA.md・COMPATIBILITY_MATRIX.md・EXECUTION_CASE_CATALOG.json・AUDIO_AND_CHAIN_SPEC.md・ASSET_REPLACEMENT_SPEC.md・ASSET_MANIFEST.json・IMAGE_AND_SKIN_SPEC.md | 41状態/38素材（詳細JSON） | 02-H・02-L | `TC-A04` / `TC-I01` / `TC-I02` / `TC-A11` |
+| TEST-053 | 02必須 | TEST_CASES.md・QUALITY_CRITERIA.md・COMPATIBILITY_MATRIX.md・EXECUTION_CASE_CATALOG.json・CONTROL_SPEC.md・UI_PC_SUPPLEMENT_20261216.md | 22状態/0素材（詳細JSON） | 02-C・02-J・02-L | `TC-C01` / `TC-C04` / `TC-G01` / `TC-C02` / `TC-C03` / `TC-C05` |
+| TEST-054 | 02必須 | TEST_CASES.md・QUALITY_CRITERIA.md・COMPATIBILITY_MATRIX.md・EXECUTION_CASE_CATALOG.json・SETTINGS_AND_STORAGE_SPEC.md・UI_PC_SUPPLEMENT_20261216.md | 25状態/38素材（詳細JSON） | 02-H・02-I・02-L | `TC-S01` / `TC-S02` / `TC-S03` / `TC-U04` / `TC-P01` |
+| TEST-055 | 02必須 | TEST_CASES.md・QUALITY_CRITERIA.md・COMPATIBILITY_MATRIX.md・EXECUTION_CASE_CATALOG.json | 90状態/53素材（詳細JSON） | 02-L | `TC-P02` |
+| SHIP-056 | 02必須 | DEPLOY_PLAN.md・TEST_AND_RELEASE_TEMPLATES.md・TECH_DEPENDENCIES.md | 3状態/0素材（詳細JSON） | 02-M | `TC-P01` |
+| SHIP-057 | 02必須 | DEPLOY_PLAN.md・TEST_AND_RELEASE_TEMPLATES.md・TECH_DEPENDENCIES.md・PROVENANCE.md | 1状態/53素材（詳細JSON） | 02-M | `TC-P03` |
+| SHIP-058 | 02必須 | DEPLOY_PLAN.md・TEST_AND_RELEASE_TEMPLATES.md・TECH_DEPENDENCIES.md | 12状態/1素材（詳細JSON） | 02-M | `TC-P04` |
+| SHIP-059 | 02必須 | DEPLOY_PLAN.md・TEST_AND_RELEASE_TEMPLATES.md・TECH_DEPENDENCIES.md | 0状態/0素材（詳細JSON） | 02-M | `TC-P05` |
+| PLAN-060 | 02必須 | HANDOFF_TO_02.md・TECH_RESELECTION_FINAL_20261216.json・ROADMAP_02.md | 0状態/0素材（詳細JSON） | 01-G・02-M | `TC-P06` |
+| PLAN-061 | 02必須 | HANDOFF_TO_02.md・EVIDENCE_LOG.md・DECISIONS.md・TECH_RESELECTION_FINAL_20261216.json | 0状態/0素材（詳細JSON） | 01-F・01-G・02-M | `TC-P06` |
