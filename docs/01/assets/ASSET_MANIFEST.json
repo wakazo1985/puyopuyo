@@ -1400,7 +1400,7 @@
       "role": "操作説明・チュートリアル",
       "format": "DOM text/CSS",
       "count": "1 layout",
-      "production": "キーとタッチUIを01-D確定後に表示。独自説明・図形",
+      "production": "PCキーボードとゲームパッドの操作説明を01-D確定後に表示。独自説明・図形",
       "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
       "replacement": "固定（初期は個別差し替え対象外）",
       "storage": "同梱／CSS・DOM、ユーザーBlobなし",
