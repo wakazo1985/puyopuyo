@@ -1,0 +1,467 @@
+{
+  "batch": 1,
+  "sourceCommit": "0bf6a26dc3c84ae1e6f05e5e95c6dcde9a02c1f7",
+  "method": "saved full text read; lexical import/include and declaration scan, not compilation or full call-graph",
+  "rows": [
+    {
+      "path": "docs/01/third_party/howler-2.2.4/dist/howler.core.min.js",
+      "sha": "3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31",
+      "match": true,
+      "lines": 2,
+      "work": [
+        "02-A"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/LICENSE.md",
+      "sha": "29686f511f6fbe01c49365d7cea7469180fe89b3",
+      "match": true,
+      "lines": 20,
+      "work": [
+        "02-A",
+        "02-F",
+        "02-G"
+      ],
+      "license": [
+        "Copyright (c) 2013-2020 James Simpson and GoldFire Studios, Inc.",
+        "Permission is hereby granted, free of charge, to any person obtaining",
+        "The above copyright notice and this permission notice shall be",
+        "NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
+      "sha": "229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084",
+      "match": true,
+      "lines": 277,
+      "work": [
+        "02-A",
+        "02-I"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 1,
+          "code": "export function promisifyRequest<T = undefined>("
+        },
+        {
+          "line": 12,
+          "code": "export function createStore(dbName: string, storeName: string): UseStore {"
+        },
+        {
+          "line": 15,
+          "code": "const getDB = () => {"
+        },
+        {
+          "line": 47,
+          "code": "function defaultGetStore() {"
+        },
+        {
+          "line": 60,
+          "code": "export function get<T = any>("
+        },
+        {
+          "line": 74,
+          "code": "export function set("
+        },
+        {
+          "line": 92,
+          "code": "export function setMany("
+        },
+        {
+          "line": 108,
+          "code": "export function getMany<T = any>("
+        },
+        {
+          "line": 124,
+          "code": "export function update<T = any>("
+        },
+        {
+          "line": 156,
+          "code": "export function del("
+        },
+        {
+          "line": 172,
+          "code": "export function delMany("
+        },
+        {
+          "line": 187,
+          "code": "export function clear(customStore = defaultGetStore()): Promise<void> {"
+        },
+        {
+          "line": 194,
+          "code": "function eachCursor("
+        },
+        {
+          "line": 211,
+          "code": "export function keys<KeyType extends IDBValidKey>("
+        },
+        {
+          "line": 235,
+          "code": "export function values<T = any>(customStore = defaultGetStore()): Promise<T[]> {"
+        },
+        {
+          "line": 255,
+          "code": "export function entries<KeyType extends IDBValidKey, ValueType = any>("
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/idb-keyval-6.3.0/LICENCE",
+      "sha": "e234988309ac5645fdf88a85156381bbb6820dbe",
+      "match": true,
+      "lines": 13,
+      "work": [
+        "02-A",
+        "02-I"
+      ],
+      "license": [
+        "Copyright 2016, Jake Archibald",
+        "Licensed under the Apache License, Version 2.0 (the \"License\");",
+        "    http://www.apache.org/licenses/LICENSE-2.0",
+        "See the License for the specific language governing permissions and"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/src/js/puyow.js",
+      "sha": "f5bc31531bf6b895b9a89de2a3e460600e6d378f",
+      "match": true,
+      "lines": 23515,
+      "work": [
+        "02-B"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./json5.js",
+          "resolved": "docs/01/third_party/puyow-tech-research/upstream/src/js/json5.js"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 358,
+          "code": "function getOnnxChainReward(combo, feverActive) {"
+        },
+        {
+          "line": 1020,
+          "code": "function createPlayerDirectionInput() {"
+        },
+        {
+          "line": 1026,
+          "code": "function resetKeyboardDirectionInput() {"
+        },
+        {
+          "line": 1040,
+          "code": "function getPlayerInputIndex(player) {"
+        },
+        {
+          "line": 1052,
+          "code": "function getPlayerDirectionInput(player) {"
+        },
+        {
+          "line": 1062,
+          "code": "function pressPlayerDirection(playerIndex, action) {"
+        },
+        {
+          "line": 1082,
+          "code": "function releasePlayerDirection(playerIndex, action) {"
+        },
+        {
+          "line": 1218,
+          "code": "function randomFloat() {"
+        },
+        {
+          "line": 1226,
+          "code": "function parseJSON(jsonString) {"
+        },
+        {
+          "line": 1238,
+          "code": "class StorageManager {"
+        },
+        {
+          "line": 1245,
+          "code": "getItem(key) {"
+        },
+        {
+          "line": 1255,
+          "code": "setItem(key, value) {"
+        },
+        {
+          "line": 1263,
+          "code": "clear() {"
+        },
+        {
+          "line": 1282,
+          "code": "function setStorageManager(storageManagerObject) {"
+        },
+        {
+          "line": 1294,
+          "code": "function setFirebaseServices(analytics = null, performance = null) {"
+        },
+        {
+          "line": 1313,
+          "code": "function callFirebaseAnalytics(method, ...args) {"
+        },
+        {
+          "line": 1326,
+          "code": "function syncFirebaseAnalyticsUserId() {"
+        },
+        {
+          "line": 1335,
+          "code": "function quoteFontNameIfNeeded(fontName) {"
+        },
+        {
+          "line": 1343,
+          "code": "function buildFontStack(primaryFontName) {"
+        },
+        {
+          "line": 1350,
+          "code": "function getAiServiceProviders() {"
+        },
+        {
+          "line": 1355,
+          "code": "function hasNoAiProvider(settings) {"
+        },
+        {
+          "line": 1360,
+          "code": "function isLocalAiProvider(settings) {"
+        },
+        {
+          "line": 1371,
+          "code": "function normalizeAiProvider(provider) {"
+        },
+        {
+          "line": 1381,
+          "code": "function getLocalAiServerURL() {"
+        },
+        {
+          "line": 1393,
+          "code": "async function refreshLocalAiAvailability() {"
+        },
+        {
+          "line": 1415,
+          "code": "async function refreshOnlinePlayAvailability() {"
+        },
+        {
+          "line": 1438,
+          "code": "async function refreshLeaderboardServerAvailability() {"
+        },
+        {
+          "line": 1461,
+          "code": "async function fetchLeaderboardServerData() {"
+        },
+        {
+          "line": 1526,
+          "code": "function getOnlineErrorText(code) {"
+        },
+        {
+          "line": 1538,
+          "code": "async function hashOnlinePassword(password) {"
+        },
+        {
+          "line": 1553,
+          "code": "async function requestOnlinePlayApi(action, payload) {"
+        },
+        {
+          "line": 1573,
+          "code": "function getOnlineSocketURL() {"
+        },
+        {
+          "line": 1583,
+          "code": "function connectOnlineSocket() {"
+        },
+        {
+          "line": 1619,
+          "code": "function closeOnlineSocket() {"
+        },
+        {
+          "line": 1635,
+          "code": "function sendOnlineMessage(message) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/LICENSE",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "match": true,
+      "lines": 202,
+      "work": [
+        "02-B",
+        "02-F",
+        "02-L"
+      ],
+      "license": [
+        "                                 Apache License",
+        "                        http://www.apache.org/licenses/",
+        "      \"Licensor\" shall mean the copyright owner or entity authorized by",
+        "      the copyright owner that is granting the License.",
+        "      exercising permissions granted by this License."
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/puyosim-tech-research/resources/scripts/simulator.js",
+      "sha": "e999e6d54716a89e5bd00665faae9dcdba96afbe",
+      "match": true,
+      "lines": 2380,
+      "work": [
+        "02-B"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./../json/attackpowers.json",
+          "resolved": "docs/01/third_party/puyosim-tech-research/resources/json/attackpowers.json"
+        },
+        {
+          "specifier": "./../json/chains.json",
+          "resolved": null
+        },
+        {
+          "specifier": "./../html/content.html",
+          "resolved": null
+        }
+      ],
+      "includes": [],
+      "external": [
+        "jquery",
+        "clipboard",
+        "bootstrap/js/dropdown.js"
+      ],
+      "symbols": [
+        {
+          "line": 89,
+          "code": "function Puyo(p) {"
+        },
+        {
+          "line": 1032,
+          "code": "function getXPosition(x, y, p) { // Returns the X position of the puyo"
+        },
+        {
+          "line": 2342,
+          "code": "function easteregg(keys, surprise) { // Set up the main easter egg function"
+        },
+        {
+          "line": 2361,
+          "code": "easteregg([38, 38, 40, 40, 37, 39, 37, 39, 66, 65, 13], function() {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyosim-tech-research/LICENSE",
+      "sha": "eeaf22f20477939325b8a516d93f567f79d66dd0",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-B"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2017 Nick Woronekin",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc",
+      "sha": "f14f1a8a76cad57c47300b097a91d460b72c1ca0",
+      "match": true,
+      "lines": 314,
+      "work": [
+        "02-B"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [
+        {
+          "specifier": "core/kumipuyo_moving_state.h",
+          "resolved": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.h"
+        },
+        {
+          "specifier": "core/key.h",
+          "resolved": "docs/01/third_party/puyoai-rule-research/src/core/key.h"
+        },
+        {
+          "specifier": "core/key_set.h",
+          "resolved": "docs/01/third_party/puyoai-rule-research/src/core/key_set.h"
+        },
+        {
+          "specifier": "core/plain_field.h",
+          "resolved": "docs/01/third_party/puyoai-rule-research/src/core/plain_field.h"
+        },
+        {
+          "specifier": "core/puyo_color.h",
+          "resolved": "docs/01/third_party/puyoai-rule-research/src/core/puyo_color.h"
+        }
+      ],
+      "external": [
+        "glog/logging.h",
+        "tuple"
+      ],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state_test.cc",
+      "sha": "628f4869746268d43a449c708c57b4749ed647e8",
+      "match": true,
+      "lines": 637,
+      "work": [
+        "02-B"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [
+        {
+          "specifier": "core/kumipuyo_moving_state.h",
+          "resolved": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.h"
+        },
+        {
+          "specifier": "core/core_field.h",
+          "resolved": "docs/01/third_party/puyoai-rule-research/src/core/core_field.h"
+        },
+        {
+          "specifier": "core/frame.h",
+          "resolved": "docs/01/third_party/puyoai-rule-research/src/core/frame.h"
+        },
+        {
+          "specifier": "core/key.h",
+          "resolved": "docs/01/third_party/puyoai-rule-research/src/core/key.h"
+        },
+        {
+          "specifier": "core/key_set.h",
+          "resolved": "docs/01/third_party/puyoai-rule-research/src/core/key_set.h"
+        }
+      ],
+      "external": [
+        "gtest/gtest.h"
+      ],
+      "symbols": []
+    }
+  ]
+}
