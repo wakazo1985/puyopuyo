@@ -1,0 +1,165 @@
+{
+  "scope": "Actual offline Python/Pillow/wave fixture generation and metadata reference, not product, browser or IDB validation",
+  "scriptBlob": "253fb5a8a6079f8fd335fcadc4deee9826634ff8",
+  "environment": {
+    "python": "3.13.5",
+    "pillow": "12.3.0"
+  },
+  "results": [
+    {
+      "file": "png-2m.png",
+      "bytes": 2097152,
+      "sha256": "bb5e6db246fd00c1bc7e42a4d144ba5c7b72ab213889aa1b15822b4eb30b706c",
+      "width": 128,
+      "height": 128,
+      "frames": 1,
+      "referenceAccept": true,
+      "expectedAccept": true,
+      "pass": true
+    },
+    {
+      "file": "png-2m-plus1.png",
+      "bytes": 2097153,
+      "sha256": "1436061024593ee7f5757aa8b4fc31b2e8652ac1de5a9c15f8149672f23d5725",
+      "width": 128,
+      "height": 128,
+      "frames": 1,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    },
+    {
+      "file": "animated.png",
+      "bytes": 841,
+      "sha256": "8cecc2631d8bdd817a8bef0f9541875dbc1635085d40cb340c84e41cff2bb564",
+      "width": 128,
+      "height": 128,
+      "frames": 2,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    },
+    {
+      "file": "se-5s.wav",
+      "bytes": 441044,
+      "sha256": "27b608c0addf2c8b02478085d61f850b23508f929f1c51dea4667ddc06f66ef2",
+      "frames": 220500,
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 5,
+      "referenceAccept": true,
+      "expectedAccept": true,
+      "pass": true
+    },
+    {
+      "file": "se-5s-plus1sample.wav",
+      "bytes": 441046,
+      "sha256": "9bfe122d57968dc250b919eb843c04a727d340afb28302213f521d704d8e2894",
+      "frames": 220501,
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 5.000022675736961,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    },
+    {
+      "file": "se-2m.wav",
+      "bytes": 2097152,
+      "sha256": "e2dc3227582e99f1ce6ab642de2207c9801371cf2d90ec2acf357c4280343247",
+      "frames": 4410,
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 0.1,
+      "referenceAccept": true,
+      "expectedAccept": true,
+      "pass": true
+    },
+    {
+      "file": "se-2m-plus1.wav",
+      "bytes": 2097153,
+      "sha256": "4c7eb8a270ad46d19dcb4f7e1d171d43c20e40eb3d8b4884eeed66eb963b7008",
+      "frames": 4410,
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 0.1,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    },
+    {
+      "file": "bgm-180s.wav",
+      "bytes": 15876044,
+      "sha256": "aca1b386ff31603f790011b655da48de41d9621bf4adf2296c666f254fa2f54a",
+      "frames": 7938000,
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 180,
+      "referenceAccept": true,
+      "expectedAccept": true,
+      "pass": true
+    },
+    {
+      "file": "bgm-180s-plus1sample.wav",
+      "bytes": 15876046,
+      "sha256": "c35ff42721876019907305fa59cb7a78160bd78552a3058d03b48c66262a1739",
+      "frames": 7938001,
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 180.00002267573697,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    },
+    {
+      "file": "bgm-16m.wav",
+      "bytes": 16777216,
+      "sha256": "a0392393e3ddd0327e84e0e2c0c9c1d30fce9f1adcd1b84eb2e730886a27313d",
+      "frames": 4410,
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 0.1,
+      "referenceAccept": true,
+      "expectedAccept": true,
+      "pass": true
+    },
+    {
+      "file": "bgm-16m-plus1.wav",
+      "bytes": 16777217,
+      "sha256": "fcfbfc706a9728e3b22b7f38e1682c5a76301d56691e3caa83e9250c09e70d41",
+      "frames": 4410,
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 0.1,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    },
+    {
+      "file": "three-channel.wav",
+      "bytes": 26504,
+      "sha256": "e65ac45a4fcb8324c676b5fe32d0549ace5c0a0af1337900ef024075273c76d1",
+      "frames": 4410,
+      "rate": 44100,
+      "channels": 3,
+      "seconds": 0.1,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    }
+  ],
+  "aggregateCases": [
+    {
+      "bytes": 67108864,
+      "expectedAccept": true,
+      "pass": true
+    },
+    {
+      "bytes": 67108865,
+      "expectedAccept": false,
+      "pass": true
+    }
+  ],
+  "pass": 14,
+  "total": 14
+}
