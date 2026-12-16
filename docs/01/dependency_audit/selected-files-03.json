@@ -1,0 +1,274 @@
+{
+  "batch": 3,
+  "sourceCommit": "dacc0fafb93b21fe3be03af28692b482f48fdb13",
+  "method": "saved full text read; lexical import/include and declaration scan, not compilation or full call-graph",
+  "rows": [
+    {
+      "path": "docs/01/third_party/tabbable-research/LICENSE",
+      "sha": "6d347c0662da9206da1e92cc6dc452bf4765c230",
+      "match": true,
+      "lines": 23,
+      "work": [
+        "02-D"
+      ],
+      "license": [
+        "The MIT License (MIT)",
+        "Copyright (c) 2015 David Clark",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/sergiss-grid/reference/resources/js/game.js",
+      "sha": "ddf61b0b349a87bd658890c6a7c9c33c236a57cc",
+      "match": true,
+      "lines": 308,
+      "work": [
+        "02-E"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./pair.js",
+          "resolved": "docs/01/third_party/sergiss-grid/reference/resources/js/pair.js"
+        },
+        {
+          "specifier": "./grid.js",
+          "resolved": "docs/01/third_party/sergiss-grid/reference/resources/js/grid.js"
+        },
+        {
+          "specifier": "./ai.js",
+          "resolved": null
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 78,
+          "code": "function step(timestamp) {"
+        },
+        {
+          "line": 117,
+          "code": "function update(dt) {"
+        },
+        {
+          "line": 229,
+          "code": "function restart() {"
+        },
+        {
+          "line": 242,
+          "code": "function updateUI() {"
+        },
+        {
+          "line": 271,
+          "code": "function render() {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/sergiss-grid/LICENSE",
+      "sha": "1ce519014e671f40a8340886e3cfc7f2fd8196f2",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-E"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2021 Sergio S.",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js",
+      "sha": "e6eca4d3f97e50f997c11597cf9746d1f331e075",
+      "match": true,
+      "lines": 8,
+      "work": [
+        "02-E",
+        "02-H"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 1,
+          "code": "export const fitToBounds = (width, height, boundsWidth, boundsHeight) => {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/filepond-image-preview-research/LICENSE",
+      "sha": "ac1473d8c383f654bc2740212709625c5643156e",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-E",
+        "02-H"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2018-2021 PQINA | Rik Schennink",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/src/animations.js",
+      "sha": "f6411ad0a7e150d8a4f85b10481b523056bc98a3",
+      "match": true,
+      "lines": 66,
+      "work": [
+        "02-E"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 27,
+          "code": "export class Tween {"
+        },
+        {
+          "line": 28,
+          "code": "constructor({ from, to, duration, delay = 0, ease = easings.easeOutCubic, onDone = null, onUpdate = null, onStart = null }) {"
+        },
+        {
+          "line": 42,
+          "code": "update(dt) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/src/particles.js",
+      "sha": "5b7a43651e8b34c4ff691066695485e9485a55e0",
+      "match": true,
+      "lines": 104,
+      "work": [
+        "02-E"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./config.js",
+          "resolved": "docs/01/third_party/jeweled-animation-research/src/config.js"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 8,
+          "code": "class Particle {"
+        },
+        {
+          "line": 9,
+          "code": "constructor() {"
+        },
+        {
+          "line": 28,
+          "code": "export function spawnBurst(x, y, color, count = 12, opts = {}) {"
+        },
+        {
+          "line": 50,
+          "code": "function findDead() {"
+        },
+        {
+          "line": 63,
+          "code": "export function update(dt) {"
+        },
+        {
+          "line": 82,
+          "code": "export function draw(ctx) {"
+        },
+        {
+          "line": 99,
+          "code": "export function clear() {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/src/config.js",
+      "sha": "93bc61259f704e45d28cdd9ffe2d852f0e6d914d",
+      "match": true,
+      "lines": 126,
+      "work": [
+        "02-E"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/LICENSE",
+      "sha": "2ad9dc47466b5eb70e0bad762f34aab385d190e4",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-E",
+        "02-L"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Lucas Daddiego",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/src/howler.core.js",
+      "sha": "5198bdfcd09ee0cf8ae7135c9e455cc493873fc3",
+      "match": true,
+      "lines": 2588,
+      "work": [
+        "02-F",
+        "02-G"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 879,
+          "code": "setTimeout(function() {"
+        },
+        {
+          "line": 1902,
+          "code": "setTimeout(function(fn) {"
+        },
+        {
+          "line": 2561,
+          "code": "define([], function() {"
+        }
+      ]
+    }
+  ]
+}
