@@ -1,0 +1,23 @@
+{
+  "phase": "01",
+  "scope": "native browser research; not game implementation",
+  "date_utc": "2026-12-16T02:09:15.613501+00:00",
+  "cases": {
+    "write_settings": "not_run",
+    "write_blob": "not_run",
+    "abort_preserves_previous": "not_run",
+    "restart_settings": "not_run",
+    "restart_blob": "not_run",
+    "restart_local_storage": "not_run"
+  },
+  "errors": [
+    {
+      "stage": "write",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:36477/"
+    }
+  ],
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/144.0.0.0 Safari/537.36",
+  "passed": 0,
+  "failed": 0,
+  "not_run": 6
+}
