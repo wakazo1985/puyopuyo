@@ -1,3 +1,35 @@
+# 01-E テストケース実行仕様（2026-12-16確定設計）
+
+**全54既存IDを維持。製品合格0件。** [EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json)を対象別の具体入力/前提/手順/実施環境/期待結果/合否条件の正本とする。元テストの要件・既存データを削除せず、確定RULE_SPEC、01-C素材仕様、01-D画面・入力・保存仕様、QUALITY_CRITERIA、COMPATIBILITY_MATRIXの数値を採用。旧「候補」「採否待ち」の履歴は現行正本に従う。
+
+## データ・再現コマンド
+実行済みの研究素材と実行コード（リポジトリをcloneした環境で実行。Python等はCOMPATIBILITY_MATRIXの固定基準版）:
+```bash
+python docs/01/test_data/fixture_probe.py /tmp/puyo-fixtures
+python docs/01/test_data/boundary_fixture_probe.py /tmp/puyo-fixtures-boundary
+python docs/01/test_data/layout_threshold_probe.py
+```
+Windowsでは出力パスをテスト用ディレクトリに変更し、Chromium executable_pathをインストール済みの実ブラウザへ設定（ソース保存版はLinux実測のため/usr/bin/chromium）。大容量fixtureは自動再生成。権利：生成物は単色PNG/PCM合成波で外部イラスト・楽曲なし、テスト用途の再利用可。標準/置換素材はASSET_MANIFEST/PROVENANCEのCC0と生成素材のみ。旧MP3の保留素材は使わない。
+- [14盤面確定正解](test_data/final-board-fixtures-20261216.json)：12段の旧7盤面＋7境界盤面へ空の隠し段を追加、確定係数・消去・重力を独立V8参照14/14一致。旧期待値を変更せず対応。TC-R03は重力前の連結判定。
+- 既存の19連鎖・5連鎖・通常seed・入力時計/回転・状態の証拠はカタログから参照（原本・期待値は維持）。上界イベントを到達可能盤面とみなさない。
+- [実デコード11件](test_data/fixture-probe-results-20261216.json)、[境界fixture14条件](test_data/boundary-fixture-results-20261216.json)：PNG透過/完全透明/破損/最大寸法/超過、WAV/MP3/Ogg正常、無音/破損/長さ超過、APNG、2MiB・16MiB・5秒・180秒の境界と超過1、3ch、64MiB境界。前者は実Chromium、後者はPythonの参照判定。実保存や製品バリデータではない。
+- [表示27条件](test_data/layout-threshold-results-20261216.json)、[UI参照71件](test_data/ui-control-storage-design-20261216.json)、01-Cの48素材（標準38枠）。音の全段階イベント、未割当て/破損、状態別画像/音声、保存競合の期待値はカタログ。
+- S02/S03/S04: 既知v0（version省略の既知値）とv1、未知v2、型不正、abort/quota/revision不一致、epoch不一致、記録max、private mode/実DB削除、複数タブ、外部通信監視。制御可能な故障注入と物理ブラウザ異常ケースを別々に記録。全64MiBはBGM3×16MiB＋SE8×2MiB、+1は別の有効サイズの素材を追加して拒否させる。試験用DBのみ、実利用者データを消さない。
+
+## 02での実行手順・環境
+1. 固定版採用部品を使用し、02-Aでテスト用の決定的アダプタとコマンドを作成。ルール単体はNode built-in node:test（予定 `node --test tests/unit/*.test.mjs`）、固定seed・盤面・tick入力を注入、正解データは製品コードから独立。既存独立検算器は参考/回帰に用いる。
+2. ブラウザ統合はPlaywright1.57.0（Python）、許可されたlocalhostでdistステージング（DEPLOY_PLAN）。02で作る `python tests/browser/run.py --browser chromium --url http://127.0.0.1:8000/puyopuyo/` と同等のFirefox/WebKitランナー。現時点でこれら製品テストファイルは未制作。製品を作る前に実行済みと報告しない。Playwrightの実行ブラウザ版を記録、インストールは許可された端末・無料の範囲内。
+3. 物理6環境で該当ケース・音声・入力・表示・性能・保存再起動を検証。エミュレーションは追加試験。未確保端末を合格扱いしない。音声実出力、片手操作、ブラウザズーム、セーフエリアを実確認。各ケースにlog/screenshot/HAR/実測値を付ける。P01の02ローカル・03公開HTTPSは分離。
+4. 失敗時はログと入力、期待値、差分、原因、修正、再検査、影響範囲の回帰。未実施や不合格のまま次に進まない。非採用機能の条件付きテストはUI/依存/ルールへの混入0を確認して記録。54件の製品試験すべて未実施、個別の研究結果は別ファイル。ユーザーの承認のない機能追加なし。
+
+## 01-E照合
+既存61機能の対応台帳の参照テストIDは全件存在、54件の入力・環境・期待結果を確定。これは既存対応先の点検であり01-Fの全行採否・100%横断照合や01-Gの独立監査を先行合格にしない。品質数値はQUALITY_CRITERIA、公開条件はDEPLOY_PLAN、環境と未検査の区別はCOMPATIBILITY_MATRIX。証拠の雛形はTEST_AND_RELEASE_TEMPLATES.md。
+
+
+---
+
+## 旧調査履歴（上記確定仕様を優先）
+
 # 01-E / 02用 検証ケース原案
 
 更新：2026-12-16。**以下は入力と期待結果を記した検証仕様で、ゲームを動かしたテスト結果ではありません。** 各ケースは02で実施してログ・環境・日時・合否を保存する。
