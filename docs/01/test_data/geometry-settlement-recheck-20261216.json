@@ -1,0 +1,569 @@
+{
+  "scope": "01-A reference rule geometry/settlement check; not production engine, not actual playability",
+  "ruleBlob": "b09d6329fc28aae0d89da6651dfd41285ffa9d7f",
+  "source": "function probe(){\nconst D=[[0,-1],[1,0],[0,1],[-1,0]],key=(x,y)=>x+','+y,inside=(x,y)=>x>=0&&x<6&&y>=-2&&y<=11;\nconst cells=([x,y,o])=>[[x,y],[x+D[o][0],y+D[o][1]]];\nconst valid=(p,b)=>cells(p).every(([x,y])=>inside(x,y)&&!b.has(key(x,y)));\nfunction rotate(p,d,b){const [x,y,o]=p,n=(o+d+4)%4,q=[x,y,n];if(valid(q,b))return q;const [dx,dy]=D[n],k=dx?[x-dx,y,n]:dy===1?[x,y-1,n]:null;return k&&valid(k,b)?k:p;}\nlet n=0,failed=0,first=null;\nfor(let x=0;x<6;x++)for(let y=-2;y<=11;y++)for(let o=0;o<4;o++){\nconst p=[x,y,o];if(!valid(p,new Set()))continue;\nfor(const d of [-1,1]){\nconst t=(o+d+4)%4,[dx,dy]=D[t],candidates=[[x,y,t],...(dx?[[x-dx,y,t]]:dy===1?[[x,y-1,t]]:[])];\nconst active=new Set(cells(p).map(c=>key(...c)));\nconst relevant=[...new Set(candidates.flatMap(cells).filter(c=>inside(...c)&&!active.has(key(...c))).map(c=>key(...c)))];\nfor(let mask=0;mask<2**relevant.length;mask++){\nconst b=new Set(relevant.filter((_,i)=>mask&(1<<i)));\nconst expected=candidates.find(q=>valid(q,b))||p,actual=rotate(p,d,b);\nconst ok=actual.join(',')===expected.join(',')&&valid(actual,b);\nn++;if(!ok){failed++;if(!first)first={p,d,b:[...b],actual,expected};}\n}\n}\n}\nfunction settle(placed){\nlet board=new Map(placed.filter(c=>c[1]>=-1).map(([x,y,c])=>[key(x,y),c]));\nconst events=[],steps=[];let initial=board.size;\nfunction gravity(){let max=0;const next=new Map();for(let x=0;x<6;x++){let w=11;for(let y=11;y>=-1;y--){const c=board.get(key(x,y));if(c!==undefined){max=Math.max(max,w-y);next.set(key(x,w--),c);}}}board=next;return max;}\nlet g=gravity();if(g)events.push(['GRAVITY',g*6]);\nfor(let chain=1;chain<=19;chain++){\nconst seen=new Set(),groups=[];\nfor(let y=0;y<=11;y++)for(let x=0;x<6;x++){const k=key(x,y),c=board.get(k);if(!c||seen.has(k))continue;\nconst q=[[x,y]],group=[];seen.add(k);\nfor(let i=0;i<q.length;i++){const [a,b]=q[i];group.push(key(a,b));for(const [dx,dy] of D){const u=a+dx,v=b+dy,h=key(u,v);if(u>=0&&u<6&&v>=0&&v<=11&&!seen.has(h)&&board.get(h)===c){seen.add(h);q.push([u,v]);}}}\nif(group.length>=4)groups.push({c,group});}\nif(!groups.length)break;\nconst count=groups.reduce((s,g)=>s+g.group.length,0);events.push(['ERASE',12]);steps.push(count);for(const g of groups)for(const k of g.group)board.delete(k);\nconst distance=gravity();if(distance)events.push(['GRAVITY',distance*6]);\n}\nreturn {steps,remaining:board.size,allClear:steps.length>0&&board.size===0,defeat:board.has('2,0')||board.has('2,-1'),animationTicks:events.reduce((n,e)=>n+e[1],0),events,conservation:initial===board.size+steps.reduce((a,b)=>a+b,0)};\n}\nconst cases=[\n['empty-no-clear',[],{steps:[],remaining:0,allClear:false,defeat:false,animationTicks:0}],\n['discard-only',[[0,-2,'A']],{steps:[],remaining:0,allClear:false,defeat:false,animationTicks:0}],\n['hidden-gravity',[[0,-1,'A']],{steps:[],remaining:1,allClear:false,defeat:false,animationTicks:72}],\n['four-same',[[0,11,'A'],[1,11,'A'],[2,11,'A'],[3,11,'A']],{steps:[4],remaining:0,allClear:true,defeat:false,animationTicks:12}],\n['two-chain',[[0,11,'A'],[1,11,'A'],[2,11,'A'],[3,11,'A'],[3,10,'A'],[0,10,'B'],[1,10,'B'],[2,10,'B'],[3,9,'B']],{steps:[5,4],remaining:0,allClear:true,defeat:false,animationTicks:36}],\n['other-column-full',Array.from({length:13},(_,i)=>[0,i-1,'ABCDE'[i%5]]),{steps:[],remaining:13,allClear:false,defeat:false,animationTicks:0}],\n['spawn-column-full',Array.from({length:12},(_,i)=>[2,i,'ABCDE'[i%5]]),{steps:[],remaining:12,allClear:false,defeat:true,animationTicks:0}],\n['hidden-rescue',Array.from({length:13},(_,i)=>[2,i-1,i>=9?'A':'BCDE'[i%4]]),{steps:[4],remaining:9,allClear:false,defeat:false,animationTicks:36}],\n['different-groups',[[0,11,'A'],[1,11,'A'],[2,11,'A'],[3,11,'A'],[4,11,'B'],[5,11,'B'],[4,10,'B'],[5,10,'B']],{steps:[8],remaining:0,allClear:true,defeat:false,animationTicks:12}]\n];\nconst results=cases.map(([id,placed,expected])=>{const actual=settle(placed),pass=actual.conservation&&Object.entries(expected).every(([k,v])=>JSON.stringify(actual[k])===JSON.stringify(v));return {id,placed,expected,actual,pass}});\nreturn {rotation:{tested:n,failed,first},results};\n}",
+  "rotation": {
+    "tested": 1830,
+    "failed": 0,
+    "first": null
+  },
+  "results": [
+    {
+      "id": "empty-no-clear",
+      "placed": [],
+      "expected": {
+        "steps": [],
+        "remaining": 0,
+        "allClear": false,
+        "defeat": false,
+        "animationTicks": 0
+      },
+      "actual": {
+        "steps": [],
+        "remaining": 0,
+        "allClear": false,
+        "defeat": false,
+        "animationTicks": 0,
+        "events": [],
+        "conservation": true
+      },
+      "pass": true
+    },
+    {
+      "id": "discard-only",
+      "placed": [
+        [
+          0,
+          -2,
+          "A"
+        ]
+      ],
+      "expected": {
+        "steps": [],
+        "remaining": 0,
+        "allClear": false,
+        "defeat": false,
+        "animationTicks": 0
+      },
+      "actual": {
+        "steps": [],
+        "remaining": 0,
+        "allClear": false,
+        "defeat": false,
+        "animationTicks": 0,
+        "events": [],
+        "conservation": true
+      },
+      "pass": true
+    },
+    {
+      "id": "hidden-gravity",
+      "placed": [
+        [
+          0,
+          -1,
+          "A"
+        ]
+      ],
+      "expected": {
+        "steps": [],
+        "remaining": 1,
+        "allClear": false,
+        "defeat": false,
+        "animationTicks": 72
+      },
+      "actual": {
+        "steps": [],
+        "remaining": 1,
+        "allClear": false,
+        "defeat": false,
+        "animationTicks": 72,
+        "events": [
+          [
+            "GRAVITY",
+            72
+          ]
+        ],
+        "conservation": true
+      },
+      "pass": true
+    },
+    {
+      "id": "four-same",
+      "placed": [
+        [
+          0,
+          11,
+          "A"
+        ],
+        [
+          1,
+          11,
+          "A"
+        ],
+        [
+          2,
+          11,
+          "A"
+        ],
+        [
+          3,
+          11,
+          "A"
+        ]
+      ],
+      "expected": {
+        "steps": [
+          4
+        ],
+        "remaining": 0,
+        "allClear": true,
+        "defeat": false,
+        "animationTicks": 12
+      },
+      "actual": {
+        "steps": [
+          4
+        ],
+        "remaining": 0,
+        "allClear": true,
+        "defeat": false,
+        "animationTicks": 12,
+        "events": [
+          [
+            "ERASE",
+            12
+          ]
+        ],
+        "conservation": true
+      },
+      "pass": true
+    },
+    {
+      "id": "two-chain",
+      "placed": [
+        [
+          0,
+          11,
+          "A"
+        ],
+        [
+          1,
+          11,
+          "A"
+        ],
+        [
+          2,
+          11,
+          "A"
+        ],
+        [
+          3,
+          11,
+          "A"
+        ],
+        [
+          3,
+          10,
+          "A"
+        ],
+        [
+          0,
+          10,
+          "B"
+        ],
+        [
+          1,
+          10,
+          "B"
+        ],
+        [
+          2,
+          10,
+          "B"
+        ],
+        [
+          3,
+          9,
+          "B"
+        ]
+      ],
+      "expected": {
+        "steps": [
+          5,
+          4
+        ],
+        "remaining": 0,
+        "allClear": true,
+        "defeat": false,
+        "animationTicks": 36
+      },
+      "actual": {
+        "steps": [
+          5,
+          4
+        ],
+        "remaining": 0,
+        "allClear": true,
+        "defeat": false,
+        "animationTicks": 36,
+        "events": [
+          [
+            "ERASE",
+            12
+          ],
+          [
+            "GRAVITY",
+            12
+          ],
+          [
+            "ERASE",
+            12
+          ]
+        ],
+        "conservation": true
+      },
+      "pass": true
+    },
+    {
+      "id": "other-column-full",
+      "placed": [
+        [
+          0,
+          -1,
+          "A"
+        ],
+        [
+          0,
+          0,
+          "B"
+        ],
+        [
+          0,
+          1,
+          "C"
+        ],
+        [
+          0,
+          2,
+          "D"
+        ],
+        [
+          0,
+          3,
+          "E"
+        ],
+        [
+          0,
+          4,
+          "A"
+        ],
+        [
+          0,
+          5,
+          "B"
+        ],
+        [
+          0,
+          6,
+          "C"
+        ],
+        [
+          0,
+          7,
+          "D"
+        ],
+        [
+          0,
+          8,
+          "E"
+        ],
+        [
+          0,
+          9,
+          "A"
+        ],
+        [
+          0,
+          10,
+          "B"
+        ],
+        [
+          0,
+          11,
+          "C"
+        ]
+      ],
+      "expected": {
+        "steps": [],
+        "remaining": 13,
+        "allClear": false,
+        "defeat": false,
+        "animationTicks": 0
+      },
+      "actual": {
+        "steps": [],
+        "remaining": 13,
+        "allClear": false,
+        "defeat": false,
+        "animationTicks": 0,
+        "events": [],
+        "conservation": true
+      },
+      "pass": true
+    },
+    {
+      "id": "spawn-column-full",
+      "placed": [
+        [
+          2,
+          0,
+          "A"
+        ],
+        [
+          2,
+          1,
+          "B"
+        ],
+        [
+          2,
+          2,
+          "C"
+        ],
+        [
+          2,
+          3,
+          "D"
+        ],
+        [
+          2,
+          4,
+          "E"
+        ],
+        [
+          2,
+          5,
+          "A"
+        ],
+        [
+          2,
+          6,
+          "B"
+        ],
+        [
+          2,
+          7,
+          "C"
+        ],
+        [
+          2,
+          8,
+          "D"
+        ],
+        [
+          2,
+          9,
+          "E"
+        ],
+        [
+          2,
+          10,
+          "A"
+        ],
+        [
+          2,
+          11,
+          "B"
+        ]
+      ],
+      "expected": {
+        "steps": [],
+        "remaining": 12,
+        "allClear": false,
+        "defeat": true,
+        "animationTicks": 0
+      },
+      "actual": {
+        "steps": [],
+        "remaining": 12,
+        "allClear": false,
+        "defeat": true,
+        "animationTicks": 0,
+        "events": [],
+        "conservation": true
+      },
+      "pass": true
+    },
+    {
+      "id": "hidden-rescue",
+      "placed": [
+        [
+          2,
+          -1,
+          "B"
+        ],
+        [
+          2,
+          0,
+          "C"
+        ],
+        [
+          2,
+          1,
+          "D"
+        ],
+        [
+          2,
+          2,
+          "E"
+        ],
+        [
+          2,
+          3,
+          "B"
+        ],
+        [
+          2,
+          4,
+          "C"
+        ],
+        [
+          2,
+          5,
+          "D"
+        ],
+        [
+          2,
+          6,
+          "E"
+        ],
+        [
+          2,
+          7,
+          "B"
+        ],
+        [
+          2,
+          8,
+          "A"
+        ],
+        [
+          2,
+          9,
+          "A"
+        ],
+        [
+          2,
+          10,
+          "A"
+        ],
+        [
+          2,
+          11,
+          "A"
+        ]
+      ],
+      "expected": {
+        "steps": [
+          4
+        ],
+        "remaining": 9,
+        "allClear": false,
+        "defeat": false,
+        "animationTicks": 36
+      },
+      "actual": {
+        "steps": [
+          4
+        ],
+        "remaining": 9,
+        "allClear": false,
+        "defeat": false,
+        "animationTicks": 36,
+        "events": [
+          [
+            "ERASE",
+            12
+          ],
+          [
+            "GRAVITY",
+            24
+          ]
+        ],
+        "conservation": true
+      },
+      "pass": true
+    },
+    {
+      "id": "different-groups",
+      "placed": [
+        [
+          0,
+          11,
+          "A"
+        ],
+        [
+          1,
+          11,
+          "A"
+        ],
+        [
+          2,
+          11,
+          "A"
+        ],
+        [
+          3,
+          11,
+          "A"
+        ],
+        [
+          4,
+          11,
+          "B"
+        ],
+        [
+          5,
+          11,
+          "B"
+        ],
+        [
+          4,
+          10,
+          "B"
+        ],
+        [
+          5,
+          10,
+          "B"
+        ]
+      ],
+      "expected": {
+        "steps": [
+          8
+        ],
+        "remaining": 0,
+        "allClear": true,
+        "defeat": false,
+        "animationTicks": 12
+      },
+      "actual": {
+        "steps": [
+          8
+        ],
+        "remaining": 0,
+        "allClear": true,
+        "defeat": false,
+        "animationTicks": 12,
+        "events": [
+          [
+            "ERASE",
+            12
+          ]
+        ],
+        "conservation": true
+      },
+      "pass": true
+    }
+  ]
+}
