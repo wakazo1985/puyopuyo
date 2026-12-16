@@ -1,0 +1,88 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "HJOW/puyow",
+      "ref": "c9779394bdf607d4c8c32136b8dda4111fd9e4f6",
+      "source": "src/js/json5.js",
+      "path": "docs/01/third_party/puyow-tech-research/upstream/src/js/json5.js",
+      "sha": "b92b533bcabe696a181e244ee4e9de22c1557c9f",
+      "bytes": 46428
+    },
+    {
+      "repository": "HJOW/puyow",
+      "ref": "c9779394bdf607d4c8c32136b8dda4111fd9e4f6",
+      "source": "README.en.md",
+      "path": "docs/01/third_party/puyow-tech-research/upstream/README.en.md",
+      "sha": "ea4302338125cd80e6d8e975c1ed753daf51d183",
+      "bytes": 10050
+    },
+    {
+      "repository": "HJOW/puyow",
+      "ref": "c9779394bdf607d4c8c32136b8dda4111fd9e4f6",
+      "source": "src/notice/notice_en.txt",
+      "path": "docs/01/third_party/puyow-tech-research/upstream/src/notice/notice_en.txt",
+      "sha": "c4a74a7e05c2549cc2d12d37c305d1eacdf7dee4",
+      "bytes": 198
+    },
+    {
+      "repository": "json5/json5",
+      "ref": "c3a75242772a5026a49c4017a16d9b3543b62776",
+      "source": "LICENSE.md",
+      "path": "docs/01/third_party/json5-license-reference/LICENSE.md",
+      "sha": "2171aca5a833acbc6fb2b402433d8f10ff95c73f",
+      "bytes": 1145
+    },
+    {
+      "repository": "sergiss/puyo-puyo",
+      "ref": "443137de379cb29f46b3c10c69c7d9f4b0a989e8",
+      "source": "resources/js/grid.js",
+      "path": "docs/01/third_party/sergiss-grid/reference/resources/js/grid.js",
+      "sha": "002bcd3b2206bca21fa71e20d5ca96c12466537f",
+      "bytes": 3944
+    },
+    {
+      "repository": "puyonexus/puyosim",
+      "ref": "7f009eb6419bb41be5232e016ca3f59081dffe8a",
+      "source": "resources/json/attackpowers.json",
+      "path": "docs/01/third_party/puyosim-tech-research/resources/json/attackpowers.json",
+      "sha": "c5f1c536ad4b86b233f6266246273755e1425d12",
+      "bytes": 73551
+    }
+  ],
+  "notes": [
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/src/js/json5.js",
+      "lines": 1427,
+      "imports": []
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/README.en.md",
+      "lines": 177,
+      "imports": []
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/src/notice/notice_en.txt",
+      "lines": 5,
+      "imports": []
+    },
+    {
+      "path": "docs/01/third_party/json5-license-reference/LICENSE.md",
+      "lines": 24,
+      "imports": []
+    },
+    {
+      "path": "docs/01/third_party/sergiss-grid/reference/resources/js/grid.js",
+      "lines": 138,
+      "imports": []
+    },
+    {
+      "path": "docs/01/third_party/puyosim-tech-research/resources/json/attackpowers.json",
+      "lines": 7329,
+      "imports": []
+    }
+  ],
+  "scope": "PuyoWのJSON5生成物・通知、sergissの盤面読取り、PuyoSim得点表の比較原典。JSON5の具体的な生成版は上流で未記載、v2.2.3のライセンスを参照保存するが当該生成物の版と断定しない。PuyoWの連結関数はJSON5不要。Grid全体・AI・preset・追加runtime非採用。",
+  "license": "各上流通知を維持。PuyoW READMEにJSON5 MITの権利記載。JSON5は参考のみ。"
+}

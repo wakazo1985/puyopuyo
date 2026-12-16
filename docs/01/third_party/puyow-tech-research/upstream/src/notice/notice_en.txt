@@ -1,0 +1,4 @@
+Sound playback is implemented, but the sound files
+cannot be provided directly due to copyright issues.
+Please refer to the following document.
+https://github.com/HJOW/puyow/blob/main/docs/Sound.md
