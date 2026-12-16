@@ -1,0 +1,1442 @@
+{
+  "scope": "01-A reference research: bounded first-opening correction, abstract lifecycle, fixed-script speed sensitivity, timing comparison. No game UI or persistence test.",
+  "source": "function evaluate(){\nconst C='ABCDE',MAX=Number.MAX_SAFE_INTEGER;\nfunction next(x){x^=x<<13;x^=x>>>17;x^=x<<5;return x>>>0;}\nfunction opening(seed){let s=seed,batches=0,raw='',fallback=false;if(!Number.isInteger(s)||s<1||s>4294967295)throw Error('invalid seed');do{raw='';for(let i=0;i<4;i++){s=next(s);raw+=C[(s-1)%5];}batches++;}while(new Set(raw).size===4&&batches<64);\nif(new Set(raw).size===4){raw=raw.slice(0,3)+raw[0];fallback=true;}return {opening:raw,state:s,words:batches*4,batches,fallback};}\nfunction continued(seed,n){const a=opening(seed);let s=a.state,p=a.opening;while(p.length<n*2){s=next(s);p+=C[(s-1)%5];}return {pairs:p.match(/../g),words:a.words+Math.max(0,n*2-4),state:s};}\nconst sample={count:65536,fail:0,maxWords:0,fallback:0,colorCounts:[0,0,0,0,0],rejected:0};\nfor(let seed=1;seed<=sample.count;seed++){let r=opening(seed);if(new Set(r.opening).size>3||r.words>256||r.state===0||r.opening.length!==4)sample.fail++;if(r.fallback)sample.fallback++;if(r.batches>1)sample.rejected++;sample.maxWords=Math.max(sample.maxWords,r.words);for(let c of r.opening)sample.colorCounts[C.indexOf(c)]++;}\nconst seeds=[1,2,3,4,65536,4294967295].map(seed=>({seed,...opening(seed),sequence:continued(seed,10)}));\nfunction validScore(v){return Number.isSafeInteger(v)&&v>=0;}\nfunction record(stored){return {best:validScore(stored)?stored:0,warning:stored!==undefined&&!validScore(stored)};}\nfunction event(s,e){s={...s};if(e==='pause'&&['READY','FALLING','ERASE','GRAVITY'].includes(s.state)){s.suspended=s.state;s.state='PAUSE';}\nelse if(e==='resume'&&s.state==='PAUSE'){s.state=s.suspended;s.suspended=null;s.held=[];}\nelse if((e==='retry'||e==='title')&&['PAUSE','RESULT'].includes(s.state)){s.state=e==='retry'?'READY':'TITLE';s.score=0;s.phase=0;s.contact=0;s.recontacts=0;s.chain=0;s.rngWords=0;s.boardCount=0;s.held=[];s.suspended=null;s.session++;s.resultWritten=false;}\nelse if(e==='defeat'&&s.state==='NEXT'&&!s.resultWritten){s.state='RESULT';s.best=Math.max(s.best,s.score);s.resultWritten=true;s.saveRequests++;}\nreturn s;}\nconst start=(state='FALLING',score=420,best=100)=>({state,score,best,phase:23,contact:19,recontacts:2,chain:2,rngWords:12,boardCount:14,held:['L','CW'],suspended:null,session:1,resultWritten:false,saveRequests:0});\nconst scenarios=[\n['retry-during-pause',start(),['pause','retry'],{state:'READY',score:0,best:100,phase:0,contact:0,recontacts:0,chain:0,rngWords:0,boardCount:0,session:2,saveRequests:0}],\n['title-during-chain',start('ERASE'),['pause','title'],{state:'TITLE',score:0,best:100,chain:0,saveRequests:0}],\n['resume',start('GRAVITY'),['pause','resume'],{state:'GRAVITY',score:420,phase:23,contact:19,chain:2,saveRequests:0}],\n['duplicate-result',start('NEXT'),['defeat','defeat'],{state:'RESULT',score:420,best:420,saveRequests:1}],\n['result-retry',start('NEXT'),['defeat','retry'],{state:'READY',score:0,best:420,saveRequests:1,rngWords:0,session:2}],\n['result-title',start('NEXT'),['defeat','title'],{state:'TITLE',score:0,best:420,saveRequests:1}],\n['invalid-retry-during-fall',start(),['retry'],{state:'FALLING',score:420,session:1,saveRequests:0}],\n['lower-score-result',start('NEXT',40,420),['defeat'],{state:'RESULT',best:420,saveRequests:1}],\n['pause-repeat',start(),['pause','pause','resume'],{state:'FALLING',score:420,best:100,session:1}],\n['result-pause-ignored',start('NEXT'),['defeat','pause'],{state:'RESULT',best:420,saveRequests:1}]];\nconst states=scenarios.map(([id,s,events,expected])=>{let actual=events.reduce(event,s);return {id,initial:s,events,expected,actual,pass:Object.keys(expected).every(k=>actual[k]===expected[k])};});\nconst records=[[undefined,0,false],[100,100,false],[MAX,MAX,false],['100',0,true],[-1,0,true],[1.5,0,true],[null,0,true],[MAX+1,0,true]].map(([v,best,warning])=>{let actual=record(v);return {input:String(v),actual,expected:{best,warning},pass:actual.best===best&&actual.warning===warning};});\nreturn {sample,seeds,states,records};}",
+  "ruleBlob": "a769e6ae83e165c80d9730bfd5e3c4d9373aff7e",
+  "replayBlob": "f8df07da599707b3a770e624d4a204b281b4f943",
+  "results": {
+    "sample": {
+      "count": 65536,
+      "fail": 0,
+      "maxWords": 28,
+      "fallback": 0,
+      "colorCounts": [
+        52637,
+        52097,
+        52210,
+        52506,
+        52694
+      ],
+      "rejected": 12569
+    },
+    "seeds": [
+      {
+        "seed": 1,
+        "opening": "DDAE",
+        "state": 307599695,
+        "words": 4,
+        "batches": 1,
+        "fallback": false,
+        "sequence": {
+          "pairs": [
+            "DD",
+            "AE",
+            "CD",
+            "BE",
+            "DB",
+            "DC",
+            "BC",
+            "DC",
+            "BD",
+            "DB"
+          ],
+          "words": 20,
+          "state": 4283899417
+        }
+      },
+      {
+        "seed": 2,
+        "opening": "DAEE",
+        "state": 1401905590,
+        "words": 8,
+        "batches": 2,
+        "fallback": false,
+        "sequence": {
+          "pairs": [
+            "DA",
+            "EE",
+            "DE",
+            "CE",
+            "DC",
+            "AD",
+            "BA",
+            "CD",
+            "EA",
+            "BB"
+          ],
+          "words": 24,
+          "state": 3498974617
+        }
+      },
+      {
+        "seed": 3,
+        "opening": "BABC",
+        "state": 1909268553,
+        "words": 4,
+        "batches": 1,
+        "fallback": false,
+        "sequence": {
+          "pairs": [
+            "BA",
+            "BC",
+            "CB",
+            "CA",
+            "EE",
+            "CD",
+            "DC",
+            "EC",
+            "BB",
+            "CA"
+          ],
+          "words": 20,
+          "state": 3477245826
+        }
+      },
+      {
+        "seed": 4,
+        "opening": "BCCB",
+        "state": 1697498707,
+        "words": 8,
+        "batches": 2,
+        "fallback": false,
+        "sequence": {
+          "pairs": [
+            "BC",
+            "CB",
+            "BA",
+            "DA",
+            "CE",
+            "AA",
+            "AD",
+            "BB",
+            "CA",
+            "CC"
+          ],
+          "words": 24,
+          "state": 3471715598
+        }
+      },
+      {
+        "seed": 65536,
+        "opening": "CCBB",
+        "state": 3582921717,
+        "words": 4,
+        "batches": 1,
+        "fallback": false,
+        "sequence": {
+          "pairs": [
+            "CC",
+            "BB",
+            "BA",
+            "AB",
+            "BD",
+            "EC",
+            "AB",
+            "AB",
+            "EE",
+            "AD"
+          ],
+          "words": 20,
+          "state": 245795094
+        }
+      },
+      {
+        "seed": 4294967295,
+        "opening": "CBBD",
+        "state": 4056713434,
+        "words": 4,
+        "batches": 1,
+        "fallback": false,
+        "sequence": {
+          "pairs": [
+            "CB",
+            "BD",
+            "EC",
+            "CD",
+            "AC",
+            "CA",
+            "AC",
+            "EE",
+            "AA",
+            "BB"
+          ],
+          "words": 20,
+          "state": 1419052832
+        }
+      }
+    ],
+    "states": [
+      {
+        "id": "retry-during-pause",
+        "initial": {
+          "state": "FALLING",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "events": [
+          "pause",
+          "retry"
+        ],
+        "expected": {
+          "state": "READY",
+          "score": 0,
+          "best": 100,
+          "phase": 0,
+          "contact": 0,
+          "recontacts": 0,
+          "chain": 0,
+          "rngWords": 0,
+          "boardCount": 0,
+          "session": 2,
+          "saveRequests": 0
+        },
+        "actual": {
+          "state": "READY",
+          "score": 0,
+          "best": 100,
+          "phase": 0,
+          "contact": 0,
+          "recontacts": 0,
+          "chain": 0,
+          "rngWords": 0,
+          "boardCount": 0,
+          "held": [],
+          "suspended": null,
+          "session": 2,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "pass": true
+      },
+      {
+        "id": "title-during-chain",
+        "initial": {
+          "state": "ERASE",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "events": [
+          "pause",
+          "title"
+        ],
+        "expected": {
+          "state": "TITLE",
+          "score": 0,
+          "best": 100,
+          "chain": 0,
+          "saveRequests": 0
+        },
+        "actual": {
+          "state": "TITLE",
+          "score": 0,
+          "best": 100,
+          "phase": 0,
+          "contact": 0,
+          "recontacts": 0,
+          "chain": 0,
+          "rngWords": 0,
+          "boardCount": 0,
+          "held": [],
+          "suspended": null,
+          "session": 2,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "pass": true
+      },
+      {
+        "id": "resume",
+        "initial": {
+          "state": "GRAVITY",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "events": [
+          "pause",
+          "resume"
+        ],
+        "expected": {
+          "state": "GRAVITY",
+          "score": 420,
+          "phase": 23,
+          "contact": 19,
+          "chain": 2,
+          "saveRequests": 0
+        },
+        "actual": {
+          "state": "GRAVITY",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "pass": true
+      },
+      {
+        "id": "duplicate-result",
+        "initial": {
+          "state": "NEXT",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "events": [
+          "defeat",
+          "defeat"
+        ],
+        "expected": {
+          "state": "RESULT",
+          "score": 420,
+          "best": 420,
+          "saveRequests": 1
+        },
+        "actual": {
+          "state": "RESULT",
+          "score": 420,
+          "best": 420,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": true,
+          "saveRequests": 1
+        },
+        "pass": true
+      },
+      {
+        "id": "result-retry",
+        "initial": {
+          "state": "NEXT",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "events": [
+          "defeat",
+          "retry"
+        ],
+        "expected": {
+          "state": "READY",
+          "score": 0,
+          "best": 420,
+          "saveRequests": 1,
+          "rngWords": 0,
+          "session": 2
+        },
+        "actual": {
+          "state": "READY",
+          "score": 0,
+          "best": 420,
+          "phase": 0,
+          "contact": 0,
+          "recontacts": 0,
+          "chain": 0,
+          "rngWords": 0,
+          "boardCount": 0,
+          "held": [],
+          "suspended": null,
+          "session": 2,
+          "resultWritten": false,
+          "saveRequests": 1
+        },
+        "pass": true
+      },
+      {
+        "id": "result-title",
+        "initial": {
+          "state": "NEXT",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "events": [
+          "defeat",
+          "title"
+        ],
+        "expected": {
+          "state": "TITLE",
+          "score": 0,
+          "best": 420,
+          "saveRequests": 1
+        },
+        "actual": {
+          "state": "TITLE",
+          "score": 0,
+          "best": 420,
+          "phase": 0,
+          "contact": 0,
+          "recontacts": 0,
+          "chain": 0,
+          "rngWords": 0,
+          "boardCount": 0,
+          "held": [],
+          "suspended": null,
+          "session": 2,
+          "resultWritten": false,
+          "saveRequests": 1
+        },
+        "pass": true
+      },
+      {
+        "id": "invalid-retry-during-fall",
+        "initial": {
+          "state": "FALLING",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "events": [
+          "retry"
+        ],
+        "expected": {
+          "state": "FALLING",
+          "score": 420,
+          "session": 1,
+          "saveRequests": 0
+        },
+        "actual": {
+          "state": "FALLING",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "pass": true
+      },
+      {
+        "id": "lower-score-result",
+        "initial": {
+          "state": "NEXT",
+          "score": 40,
+          "best": 420,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "events": [
+          "defeat"
+        ],
+        "expected": {
+          "state": "RESULT",
+          "best": 420,
+          "saveRequests": 1
+        },
+        "actual": {
+          "state": "RESULT",
+          "score": 40,
+          "best": 420,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": true,
+          "saveRequests": 1
+        },
+        "pass": true
+      },
+      {
+        "id": "pause-repeat",
+        "initial": {
+          "state": "FALLING",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "events": [
+          "pause",
+          "pause",
+          "resume"
+        ],
+        "expected": {
+          "state": "FALLING",
+          "score": 420,
+          "best": 100,
+          "session": 1
+        },
+        "actual": {
+          "state": "FALLING",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "pass": true
+      },
+      {
+        "id": "result-pause-ignored",
+        "initial": {
+          "state": "NEXT",
+          "score": 420,
+          "best": 100,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": false,
+          "saveRequests": 0
+        },
+        "events": [
+          "defeat",
+          "pause"
+        ],
+        "expected": {
+          "state": "RESULT",
+          "best": 420,
+          "saveRequests": 1
+        },
+        "actual": {
+          "state": "RESULT",
+          "score": 420,
+          "best": 420,
+          "phase": 23,
+          "contact": 19,
+          "recontacts": 2,
+          "chain": 2,
+          "rngWords": 12,
+          "boardCount": 14,
+          "held": [
+            "L",
+            "CW"
+          ],
+          "suspended": null,
+          "session": 1,
+          "resultWritten": true,
+          "saveRequests": 1
+        },
+        "pass": true
+      }
+    ],
+    "records": [
+      {
+        "input": "undefined",
+        "actual": {
+          "best": 0,
+          "warning": false
+        },
+        "expected": {
+          "best": 0,
+          "warning": false
+        },
+        "pass": true
+      },
+      {
+        "input": "100",
+        "actual": {
+          "best": 100,
+          "warning": false
+        },
+        "expected": {
+          "best": 100,
+          "warning": false
+        },
+        "pass": true
+      },
+      {
+        "input": "9007199254740991",
+        "actual": {
+          "best": 9007199254740991,
+          "warning": false
+        },
+        "expected": {
+          "best": 9007199254740991,
+          "warning": false
+        },
+        "pass": true
+      },
+      {
+        "input": "100",
+        "actual": {
+          "best": 0,
+          "warning": true
+        },
+        "expected": {
+          "best": 0,
+          "warning": true
+        },
+        "pass": true
+      },
+      {
+        "input": "-1",
+        "actual": {
+          "best": 0,
+          "warning": true
+        },
+        "expected": {
+          "best": 0,
+          "warning": true
+        },
+        "pass": true
+      },
+      {
+        "input": "1.5",
+        "actual": {
+          "best": 0,
+          "warning": true
+        },
+        "expected": {
+          "best": 0,
+          "warning": true
+        },
+        "pass": true
+      },
+      {
+        "input": "null",
+        "actual": {
+          "best": 0,
+          "warning": true
+        },
+        "expected": {
+          "best": 0,
+          "warning": true
+        },
+        "pass": true
+      },
+      {
+        "input": "9007199254740992",
+        "actual": {
+          "best": 0,
+          "warning": true
+        },
+        "expected": {
+          "best": 0,
+          "warning": true
+        },
+        "pass": true
+      }
+    ]
+  },
+  "speedComparisons": [
+    {
+      "speed": 36,
+      "boards": [
+        {
+          "id": "PARARA-1",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 7103,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-2",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 7103,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-3",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 7103,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-4",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 7103,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-5",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 7137,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-6",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 7103,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-7",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 7175,
+          "firstError": null
+        }
+      ],
+      "passed": 7
+    },
+    {
+      "speed": 30,
+      "boards": [
+        {
+          "id": "PARARA-1",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 6107,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-2",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 6107,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-3",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 6107,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-4",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 6107,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-5",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 6135,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-6",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 6107,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-7",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 6167,
+          "firstError": null
+        }
+      ],
+      "passed": 7
+    },
+    {
+      "speed": 18,
+      "boards": [
+        {
+          "id": "PARARA-1",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 4115,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-2",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 4115,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-3",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 4115,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-4",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 4115,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-5",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 4131,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-6",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 4115,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-7",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 4151,
+          "firstError": null
+        }
+      ],
+      "passed": 7
+    },
+    {
+      "speed": 12,
+      "boards": [
+        {
+          "id": "PARARA-1",
+          "pass": false,
+          "turns": 25,
+          "totalTicks": 2521,
+          "firstError": {
+            "i": 25,
+            "why": "lock mismatch",
+            "actual": [
+              2,
+              4,
+              1,
+              83
+            ],
+            "expected": [
+              3,
+              -1,
+              1,
+              38
+            ]
+          }
+        },
+        {
+          "id": "PARARA-2",
+          "pass": false,
+          "turns": 25,
+          "totalTicks": 2521,
+          "firstError": {
+            "i": 25,
+            "why": "lock mismatch",
+            "actual": [
+              2,
+              4,
+              1,
+              83
+            ],
+            "expected": [
+              3,
+              -1,
+              1,
+              38
+            ]
+          }
+        },
+        {
+          "id": "PARARA-3",
+          "pass": false,
+          "turns": 25,
+          "totalTicks": 2521,
+          "firstError": {
+            "i": 25,
+            "why": "lock mismatch",
+            "actual": [
+              2,
+              4,
+              1,
+              83
+            ],
+            "expected": [
+              3,
+              -1,
+              1,
+              38
+            ]
+          }
+        },
+        {
+          "id": "PARARA-4",
+          "pass": false,
+          "turns": 25,
+          "totalTicks": 2521,
+          "firstError": {
+            "i": 25,
+            "why": "lock mismatch",
+            "actual": [
+              2,
+              4,
+              1,
+              83
+            ],
+            "expected": [
+              3,
+              -1,
+              1,
+              38
+            ]
+          }
+        },
+        {
+          "id": "PARARA-5",
+          "pass": true,
+          "turns": 38,
+          "totalTicks": 3129,
+          "firstError": null
+        },
+        {
+          "id": "PARARA-6",
+          "pass": false,
+          "turns": 25,
+          "totalTicks": 2521,
+          "firstError": {
+            "i": 25,
+            "why": "lock mismatch",
+            "actual": [
+              2,
+              4,
+              1,
+              83
+            ],
+            "expected": [
+              3,
+              -1,
+              1,
+              38
+            ]
+          }
+        },
+        {
+          "id": "PARARA-7",
+          "pass": false,
+          "turns": 24,
+          "totalTicks": 2420,
+          "firstError": {
+            "i": 24,
+            "why": "lock mismatch",
+            "actual": [
+              2,
+              6,
+              1,
+              107
+            ],
+            "expected": [
+              3,
+              -1,
+              1,
+              38
+            ]
+          }
+        }
+      ],
+      "passed": 1
+    },
+    {
+      "speed": 3,
+      "boards": [
+        {
+          "id": "PARARA-1",
+          "pass": false,
+          "turns": 23,
+          "totalTicks": 1116,
+          "firstError": {
+            "i": 23,
+            "why": "lock mismatch",
+            "actual": [
+              3,
+              1,
+              1,
+              32
+            ],
+            "expected": [
+              4,
+              0,
+              1,
+              34
+            ]
+          }
+        },
+        {
+          "id": "PARARA-2",
+          "pass": false,
+          "turns": 23,
+          "totalTicks": 1116,
+          "firstError": {
+            "i": 23,
+            "why": "lock mismatch",
+            "actual": [
+              3,
+              1,
+              1,
+              32
+            ],
+            "expected": [
+              4,
+              0,
+              1,
+              34
+            ]
+          }
+        },
+        {
+          "id": "PARARA-3",
+          "pass": false,
+          "turns": 23,
+          "totalTicks": 1116,
+          "firstError": {
+            "i": 23,
+            "why": "lock mismatch",
+            "actual": [
+              3,
+              1,
+              1,
+              32
+            ],
+            "expected": [
+              4,
+              0,
+              1,
+              34
+            ]
+          }
+        },
+        {
+          "id": "PARARA-4",
+          "pass": false,
+          "turns": 23,
+          "totalTicks": 1116,
+          "firstError": {
+            "i": 23,
+            "why": "lock mismatch",
+            "actual": [
+              3,
+              1,
+              1,
+              32
+            ],
+            "expected": [
+              4,
+              0,
+              1,
+              34
+            ]
+          }
+        },
+        {
+          "id": "PARARA-5",
+          "pass": false,
+          "turns": 25,
+          "totalTicks": 1135,
+          "firstError": {
+            "i": 25,
+            "why": "lock mismatch",
+            "actual": [
+              4,
+              3,
+              0,
+              36
+            ],
+            "expected": [
+              4,
+              0,
+              1,
+              32
+            ]
+          }
+        },
+        {
+          "id": "PARARA-6",
+          "pass": false,
+          "turns": 23,
+          "totalTicks": 1116,
+          "firstError": {
+            "i": 23,
+            "why": "lock mismatch",
+            "actual": [
+              3,
+              1,
+              1,
+              32
+            ],
+            "expected": [
+              4,
+              0,
+              1,
+              34
+            ]
+          }
+        },
+        {
+          "id": "PARARA-7",
+          "pass": false,
+          "turns": 22,
+          "totalTicks": 1069,
+          "firstError": {
+            "i": 22,
+            "why": "lock mismatch",
+            "actual": [
+              3,
+              1,
+              1,
+              32
+            ],
+            "expected": [
+              4,
+              0,
+              1,
+              34
+            ]
+          }
+        }
+      ],
+      "passed": 0
+    }
+  ],
+  "animationComparisons": [
+    {
+      "id": "PARARA-1",
+      "falls": [
+        1,
+        2,
+        1,
+        4,
+        2,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1,
+        3,
+        2,
+        1,
+        1,
+        2,
+        0
+      ],
+      "current": 414,
+      "sportsReferenceEstimate": 1521,
+      "comparisonScope": "sports reference 0..4 example-derived; 10..12 extrapolated; not measured for these boards"
+    },
+    {
+      "id": "PARARA-2",
+      "falls": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        3,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "current": 408,
+      "sportsReferenceEstimate": 1519,
+      "comparisonScope": "sports reference 0..4 example-derived; 10..12 extrapolated; not measured for these boards"
+    },
+    {
+      "id": "PARARA-3",
+      "falls": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "current": 450,
+      "sportsReferenceEstimate": 1533,
+      "comparisonScope": "sports reference 0..4 example-derived; 10..12 extrapolated; not measured for these boards"
+    },
+    {
+      "id": "PARARA-4",
+      "falls": [
+        1,
+        2,
+        1,
+        1,
+        3,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        1,
+        2,
+        2,
+        0
+      ],
+      "current": 456,
+      "sportsReferenceEstimate": 1535,
+      "comparisonScope": "sports reference 0..4 example-derived; 10..12 extrapolated; not measured for these boards"
+    },
+    {
+      "id": "PARARA-5",
+      "falls": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        4,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        0
+      ],
+      "current": 468,
+      "sportsReferenceEstimate": 1539,
+      "comparisonScope": "sports reference 0..4 example-derived; 10..12 extrapolated; not measured for these boards"
+    },
+    {
+      "id": "PARARA-6",
+      "falls": [
+        1,
+        1,
+        3,
+        1,
+        2,
+        4,
+        1,
+        2,
+        3,
+        3,
+        2,
+        2,
+        4,
+        3,
+        3,
+        2,
+        3,
+        1,
+        0
+      ],
+      "current": 474,
+      "sportsReferenceEstimate": 1541,
+      "comparisonScope": "sports reference 0..4 example-derived; 10..12 extrapolated; not measured for these boards"
+    },
+    {
+      "id": "PARARA-7",
+      "falls": [
+        3,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "current": 462,
+      "sportsReferenceEstimate": 1537,
+      "comparisonScope": "sports reference 0..4 example-derived; 10..12 extrapolated; not measured for these boards"
+    }
+  ]
+}
