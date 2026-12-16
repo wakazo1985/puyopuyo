@@ -4,6 +4,9 @@ import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_pr
 const sha=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const call=(cmd,args)=>execFileSync(cmd,args,{encoding:'utf8',stdio:['ignore','pipe','pipe']});
 export async function produceSE(root,dist){
+ const ffmpeg=call('ffmpeg',['-version']).split('\n')[0],ffprobe=call('ffprobe',['-version']).split('\n')[0];
+ const configuration=call('ffmpeg',['-buildconf']);
+ const tools={};for(const bin of ['ffmpeg','ffprobe']){const path=call('which',[bin]).trim();tools[bin]={path,sha256:createHash('sha256').update(await readFile(path)).digest('hex')};}
  const manifest=JSON.parse(await readFile(join(root,'docs/01/assets/ASSET_MANIFEST.json'),'utf8'));
  const report=[];
  for(const x of manifest.assetSlots.filter(s=>s.id.startsWith('chain.')||s.id.startsWith('se.'))){
@@ -18,6 +21,6 @@ export async function produceSE(root,dist){
   report.push({id:x.id,path:x.production.path,original:x.sourceBlob,format:meta.codec_name,rate:Number(meta.sample_rate),channels:meta.channels,duration:Number(meta.duration),bytes:wav.length,peak,rms:Math.sqrt(energy/count)});
  }
  if(report.length!==30)throw Error('SE count');
- await writeFile(join(dist,'se-production.json'),JSON.stringify({ffmpeg:call('ffmpeg',['-version']).split('\n')[0],ffprobe:call('ffprobe',['-version']).split('\n')[0],reference:'n7.1.4',files:report},null,2)+'\n');
+ await writeFile(join(dist,'se-production.json'),JSON.stringify({ffmpeg,ffprobe,configuration,tools,reference:'n7.1.4',distribution:'Ubuntu package; actual version recorded separately',files:report},null,2)+'\n');
  return report;
 }
