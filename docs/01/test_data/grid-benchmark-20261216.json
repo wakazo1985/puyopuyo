@@ -1,0 +1,9 @@
+{
+  "scope": "isolated V8 grid microbenchmark; not browser game FPS",
+  "sourceBlob": "002bcd3b2206bca21fa71e20d5ca96c12466537f",
+  "iterations": 10000,
+  "connectedCellsPerIteration": 72,
+  "visited": 720000,
+  "elapsedMs": 407,
+  "msPerSearch": 0.0407
+}
