@@ -1,0 +1,1604 @@
+{
+  "scope": "01-C asset design and stock-candidate lock; not a shipped game or audio quality signoff",
+  "date": "2026-12-16",
+  "sampleCount": 48,
+  "oldIntegrity20": true,
+  "newIntegrity28": true,
+  "sampleListingAgreement": 48,
+  "assetSlots": [
+    {
+      "id": "puyo.color.1",
+      "role": "A:red",
+      "sourceFile": "samples/round-red-prototype.png",
+      "sourceBlob": "0bd5d17e283e21bc252c326e2898c058568caba5",
+      "sourceBytes": 878,
+      "sourceFormat": "PNG indexed RGBA via tRNS",
+      "license": "CC0-1.0 (Kenney derivative)",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/puzzle-pack-2",
+      "tests": [
+        "TC-I01",
+        "TC-I02",
+        "TC-I03",
+        "TC-I04",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/puyo/A.png",
+        "width": 128,
+        "height": 128,
+        "method": "use same-shape prototype as initial stock image; optional polish in 02 retains logical color IDs"
+      },
+      "rgb": "#E85C58",
+      "derivativeBaseBlob": "2ecc6e96c1a609377a957c89018b040fe36f109b",
+      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS"
+    },
+    {
+      "id": "puyo.color.2",
+      "role": "B:green",
+      "sourceFile": "samples/round-green-prototype.png",
+      "sourceBlob": "e0d2c411931b4490130a2c2366ee805b79d570d5",
+      "sourceBytes": 878,
+      "sourceFormat": "PNG indexed RGBA via tRNS",
+      "license": "CC0-1.0 (Kenney derivative)",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/puzzle-pack-2",
+      "tests": [
+        "TC-I01",
+        "TC-I02",
+        "TC-I03",
+        "TC-I04",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/puyo/B.png",
+        "width": 128,
+        "height": 128,
+        "method": "use same-shape prototype as initial stock image; optional polish in 02 retains logical color IDs"
+      },
+      "rgb": "#48B875",
+      "derivativeBaseBlob": "2ecc6e96c1a609377a957c89018b040fe36f109b",
+      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS"
+    },
+    {
+      "id": "puyo.color.3",
+      "role": "C:blue",
+      "sourceFile": "samples/round-blue-prototype.png",
+      "sourceBlob": "b2259e7e37dedc67c40c15c67a3b27858e146811",
+      "sourceBytes": 878,
+      "sourceFormat": "PNG indexed RGBA via tRNS",
+      "license": "CC0-1.0 (Kenney derivative)",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/puzzle-pack-2",
+      "tests": [
+        "TC-I01",
+        "TC-I02",
+        "TC-I03",
+        "TC-I04",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/puyo/C.png",
+        "width": 128,
+        "height": 128,
+        "method": "use same-shape prototype as initial stock image; optional polish in 02 retains logical color IDs"
+      },
+      "rgb": "#4F9CEB",
+      "derivativeBaseBlob": "2ecc6e96c1a609377a957c89018b040fe36f109b",
+      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS"
+    },
+    {
+      "id": "puyo.color.4",
+      "role": "D:yellow",
+      "sourceFile": "samples/round-yellow-prototype.png",
+      "sourceBlob": "b420f88621ffa7be169d5b602caf6379cd76063e",
+      "sourceBytes": 878,
+      "sourceFormat": "PNG indexed RGBA via tRNS",
+      "license": "CC0-1.0 (Kenney derivative)",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/puzzle-pack-2",
+      "tests": [
+        "TC-I01",
+        "TC-I02",
+        "TC-I03",
+        "TC-I04",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/puyo/D.png",
+        "width": 128,
+        "height": 128,
+        "method": "use same-shape prototype as initial stock image; optional polish in 02 retains logical color IDs"
+      },
+      "rgb": "#F6CC49",
+      "derivativeBaseBlob": "2ecc6e96c1a609377a957c89018b040fe36f109b",
+      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS"
+    },
+    {
+      "id": "puyo.color.5",
+      "role": "E:purple",
+      "sourceFile": "samples/round-purple-prototype.png",
+      "sourceBlob": "aa0cdb918d2a7bf8169d1047121489a600c228a1",
+      "sourceBytes": 878,
+      "sourceFormat": "PNG indexed RGBA via tRNS",
+      "license": "CC0-1.0 (Kenney derivative)",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/puzzle-pack-2",
+      "tests": [
+        "TC-I01",
+        "TC-I02",
+        "TC-I03",
+        "TC-I04",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/puyo/E.png",
+        "width": 128,
+        "height": 128,
+        "method": "use same-shape prototype as initial stock image; optional polish in 02 retains logical color IDs"
+      },
+      "rgb": "#A878D8",
+      "derivativeBaseBlob": "2ecc6e96c1a609377a957c89018b040fe36f109b",
+      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS"
+    },
+    {
+      "id": "chain.1",
+      "role": "1連鎖",
+      "sourceFile": "samples/maximize_001.ogg",
+      "sourceBlob": "c0a359bd3f298731a4b29af5d2be4fb1e460aed2",
+      "sourceBytes": 12111,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-01.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.25839
+    },
+    {
+      "id": "chain.2",
+      "role": "2連鎖",
+      "sourceFile": "samples/maximize_002.ogg",
+      "sourceBlob": "9284ec2eacc4421c6ac4d4c3fb23721550973511",
+      "sourceBytes": 9915,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-02.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.258277
+    },
+    {
+      "id": "chain.3",
+      "role": "3連鎖",
+      "sourceFile": "samples/maximize_003.ogg",
+      "sourceBlob": "3b65187239b99e18f8ac658358ff4da7e3539f2e",
+      "sourceBytes": 11748,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-03.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.211859
+    },
+    {
+      "id": "chain.4",
+      "role": "4連鎖",
+      "sourceFile": "samples/maximize_004.ogg",
+      "sourceBlob": "0250b1bb720ea7ea8c2c3f708466f9fb6d56a32b",
+      "sourceBytes": 17723,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-04.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.417959
+    },
+    {
+      "id": "chain.5",
+      "role": "5連鎖",
+      "sourceFile": "samples/maximize_005.ogg",
+      "sourceBlob": "0d32c25504200f3e501dfef55e4dad68cf16286f",
+      "sourceBytes": 20900,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-05.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.526372
+    },
+    {
+      "id": "chain.6",
+      "role": "6連鎖",
+      "sourceFile": "samples/maximize_006.ogg",
+      "sourceBlob": "7bac35d78c8e1fca5766433ffcf4f4873755a118",
+      "sourceBytes": 11618,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-06.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.3799546485260771
+    },
+    {
+      "id": "chain.7",
+      "role": "7連鎖",
+      "sourceFile": "samples/maximize_007.ogg",
+      "sourceBlob": "123a76c34835bd67551e9c02dbe7b122846d0368",
+      "sourceBytes": 8097,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-07.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.18575963718820862
+    },
+    {
+      "id": "chain.8",
+      "role": "8連鎖",
+      "sourceFile": "samples/maximize_008.ogg",
+      "sourceBlob": "2ad6ab820920ec0a0591487764f71d85dbf4b123",
+      "sourceBytes": 9085,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-08.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.2253514739229025
+    },
+    {
+      "id": "chain.9",
+      "role": "9連鎖",
+      "sourceFile": "samples/maximize_009.ogg",
+      "sourceBlob": "ea3425b25e9a52ca3e6aeb61fe0a0d081c72cff8",
+      "sourceBytes": 7650,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-09.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.2247845804988662
+    },
+    {
+      "id": "chain.10",
+      "role": "10連鎖",
+      "sourceFile": "samples/confirmation_002.ogg",
+      "sourceBlob": "4e01396f1e0f5e247848bfceb8c6a05a780ef3a3",
+      "sourceBytes": 14169,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-10.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.5390022675736962
+    },
+    {
+      "id": "chain.11",
+      "role": "11連鎖",
+      "sourceFile": "samples/confirmation_003.ogg",
+      "sourceBlob": "673b0a04c1abd661f72c2403ee8e86f6af4f89b6",
+      "sourceBytes": 9535,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-11.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.3220181405895692
+    },
+    {
+      "id": "chain.12",
+      "role": "12連鎖",
+      "sourceFile": "samples/confirmation_004.ogg",
+      "sourceBlob": "1586187af48e23a69bcb54f52a12ed7a43a4c30d",
+      "sourceBytes": 12391,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-12.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.4904081632653061
+    },
+    {
+      "id": "chain.13",
+      "role": "13連鎖",
+      "sourceFile": "samples/pluck_001.ogg",
+      "sourceBlob": "106118c380a40b890f51fde97bd9467f392cf037",
+      "sourceBytes": 6317,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-13.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.10242630385487528
+    },
+    {
+      "id": "chain.14",
+      "role": "14連鎖",
+      "sourceFile": "samples/pluck_002.ogg",
+      "sourceBlob": "40e135d5187b1c8973e602b1d8bb9cc6827805ff",
+      "sourceBytes": 6941,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-14.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.1645578231292517
+    },
+    {
+      "id": "chain.15",
+      "role": "15連鎖",
+      "sourceFile": "samples/glass_001.ogg",
+      "sourceBlob": "fe0a11eb2c3f427e528239776352f552c1944ca6",
+      "sourceBytes": 6103,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-15.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.27843537414965985
+    },
+    {
+      "id": "chain.16",
+      "role": "16連鎖",
+      "sourceFile": "samples/glass_002.ogg",
+      "sourceBlob": "2b0df026005235eb69207e1fe77dcfacbf29c387",
+      "sourceBytes": 4917,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-16.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.1253061224489796
+    },
+    {
+      "id": "chain.17",
+      "role": "17連鎖",
+      "sourceFile": "samples/glass_003.ogg",
+      "sourceBlob": "ba812ed0d8f19347a28c123a9cb71759bc270eee",
+      "sourceBytes": 5732,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-17.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.1236734693877551
+    },
+    {
+      "id": "chain.18",
+      "role": "18連鎖",
+      "sourceFile": "samples/glass_005.ogg",
+      "sourceBlob": "c5f7b9ded3359776faefbb08a06b957ec738913c",
+      "sourceBytes": 6206,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-18.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.11079365079365079
+    },
+    {
+      "id": "chain.19",
+      "role": "19連鎖",
+      "sourceFile": "samples/glass_006.ogg",
+      "sourceBlob": "3a4cfa9b536e9c112a5c25e3ad485730092f37bc",
+      "sourceBytes": 6956,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A04",
+        "TC-A08",
+        "TC-A09",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/chain-19.wav",
+        "format": "WAV PCM16 mono/stereo 44100 Hz",
+        "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
+      },
+      "durationSeconds": 0.11079365079365079
+    },
+    {
+      "id": "se.land",
+      "role": "se.land",
+      "sourceFile": "samples/drop_001.ogg",
+      "sourceBlob": "091750a730dafb33f7aefd781af78ea9633b08d9",
+      "sourceBytes": 5859,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A09",
+        "TC-A10",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/land.wav",
+        "format": "WAV PCM16 44100 Hz",
+        "method": "02 decode and peak guard"
+      },
+      "durationSeconds": 0.109819
+    },
+    {
+      "id": "se.clear",
+      "role": "se.clear",
+      "sourceFile": "samples/bong_001.ogg",
+      "sourceBlob": "562ddb329e06f5913232c866909eecf6ece87f7d",
+      "sourceBytes": 4848,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A09",
+        "TC-A10",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/clear.wav",
+        "format": "WAV PCM16 44100 Hz",
+        "method": "02 decode and peak guard"
+      },
+      "durationSeconds": 0.122834
+    },
+    {
+      "id": "se.allclear",
+      "role": "se.allclear",
+      "sourceFile": "samples/confirmation_001.ogg",
+      "sourceBlob": "78f119c626bd8e9c18a19c0c9175d3e37d3a7a22",
+      "sourceBytes": 8968,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A09",
+        "TC-A10",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/allclear.wav",
+        "format": "WAV PCM16 44100 Hz",
+        "method": "02 decode and peak guard"
+      },
+      "durationSeconds": 0.289841
+    },
+    {
+      "id": "se.rotate",
+      "role": "se.rotate",
+      "sourceFile": "samples/toggle_004.ogg",
+      "sourceBlob": "c744f1b5f856c29a2ecae8b58fa2f9bd37f8665c",
+      "sourceBytes": 6695,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A09",
+        "TC-A10",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/rotate.wav",
+        "format": "WAV PCM16 44100 Hz",
+        "method": "02 decode and peak guard"
+      },
+      "durationSeconds": 0.06616780045351474
+    },
+    {
+      "id": "se.menu.select",
+      "role": "se.menu.select",
+      "sourceFile": "samples/click_001.ogg",
+      "sourceBlob": "7ca77c7186126ce177640aad0c7ccc4c59bf4446",
+      "sourceBytes": 4876,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A09",
+        "TC-A10",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/menu-select.wav",
+        "format": "WAV PCM16 44100 Hz",
+        "method": "02 decode and peak guard"
+      },
+      "durationSeconds": 0.100023
+    },
+    {
+      "id": "se.menu.cancel",
+      "role": "se.menu.cancel",
+      "sourceFile": "samples/back_002.ogg",
+      "sourceBlob": "79ecd8ca4bf5d07e041bfcac2523301e79f37ac1",
+      "sourceBytes": 7029,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A09",
+        "TC-A10",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/menu-cancel.wav",
+        "format": "WAV PCM16 44100 Hz",
+        "method": "02 decode and peak guard"
+      },
+      "durationSeconds": 0.06984126984126984
+    },
+    {
+      "id": "se.game.start",
+      "role": "se.game.start",
+      "sourceFile": "samples/open_001.ogg",
+      "sourceBlob": "699b498488d18c97987680c723a7c289a2c9624a",
+      "sourceBytes": 9834,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A09",
+        "TC-A10",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/game-start.wav",
+        "format": "WAV PCM16 44100 Hz",
+        "method": "02 decode and peak guard"
+      },
+      "durationSeconds": 0.14777777777777779
+    },
+    {
+      "id": "se.game.over",
+      "role": "se.game.over",
+      "sourceFile": "samples/error_003.ogg",
+      "sourceBlob": "f7e413727d47a67a9b025e7ba828319140bc593b",
+      "sourceBytes": 12256,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A09",
+        "TC-A10",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/game-over.wav",
+        "format": "WAV PCM16 44100 Hz",
+        "method": "02 decode and peak guard"
+      },
+      "durationSeconds": 0.533469387755102
+    },
+    {
+      "id": "se.game.result",
+      "role": "se.game.result",
+      "sourceFile": "samples/select_001.ogg",
+      "sourceBlob": "0f81a639ca63328d5c065b27d4000cbabc22065d",
+      "sourceBytes": 5468,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A09",
+        "TC-A10",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/game-result.wav",
+        "format": "WAV PCM16 44100 Hz",
+        "method": "02 decode and peak guard"
+      },
+      "durationSeconds": 0.04328798185941043
+    },
+    {
+      "id": "se.warning",
+      "role": "se.warning",
+      "sourceFile": "samples/question_001.ogg",
+      "sourceBlob": "10697e40751f8f90349942d5ad26d750db951041",
+      "sourceBytes": 11700,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A09",
+        "TC-A10",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/warning.wav",
+        "format": "WAV PCM16 44100 Hz",
+        "method": "02 decode and peak guard"
+      },
+      "durationSeconds": 0.4906802721088435
+    },
+    {
+      "id": "se.pause",
+      "role": "se.pause",
+      "sourceFile": "samples/close_001.ogg",
+      "sourceBlob": "b2545e717336d5fdb7a6f87d048eb950b7fca212",
+      "sourceBytes": 9915,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "tests": [
+        "TC-A09",
+        "TC-A10",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/se/pause.wav",
+        "format": "WAV PCM16 44100 Hz",
+        "method": "02 decode and peak guard"
+      },
+      "durationSeconds": 0.14777777777777779
+    },
+    {
+      "id": "bgm.title",
+      "role": "bgm.title",
+      "sourceFile": "samples/bgm-qubodup-menu.ogg",
+      "sourceBlob": "527d9d0089962c00b94ad241cd24cfa0caee65d7",
+      "sourceBytes": 786754,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "qubodup",
+      "source": "https://opengameart.org/content/two-simple-game-music-loops",
+      "tests": [
+        "TC-A05",
+        "TC-A06",
+        "TC-A07",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/bgm/menu.ogg",
+        "fallbackPath": "assets/audio/bgm/menu.wav",
+        "format": "Ogg Vorbis + PCM16 stereo 44100 fallback",
+        "method": "02 copy Ogg bytes and decode WAV preserving samples; check loop boundary"
+      },
+      "durationSeconds": 51.612925170068024,
+      "sourceRef": "1028a3b739ef54efdcbe5a2ef0ad1714fe569c47"
+    },
+    {
+      "id": "bgm.play",
+      "role": "bgm.play",
+      "sourceFile": "samples/bgm-qubodup-play.ogg",
+      "sourceBlob": "fd6998c8c1aeee30cf21e013b706c0a60c421cb5",
+      "sourceBytes": 708976,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "qubodup",
+      "source": "https://opengameart.org/content/two-simple-game-music-loops",
+      "tests": [
+        "TC-A05",
+        "TC-A06",
+        "TC-A07",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/bgm/play.ogg",
+        "fallbackPath": "assets/audio/bgm/play.wav",
+        "format": "Ogg Vorbis + PCM16 stereo 44100 fallback",
+        "method": "02 copy Ogg bytes and decode WAV preserving samples; check loop boundary"
+      },
+      "durationSeconds": 41.290340136054425,
+      "sourceRef": "1028a3b739ef54efdcbe5a2ef0ad1714fe569c47"
+    },
+    {
+      "id": "bgm.result",
+      "role": "bgm.result",
+      "sourceFile": "samples/bgm-qubodup-menu.ogg",
+      "sourceBlob": "527d9d0089962c00b94ad241cd24cfa0caee65d7",
+      "sourceBytes": 786754,
+      "sourceFormat": "Ogg Vorbis",
+      "license": "CC0-1.0",
+      "author": "qubodup",
+      "source": "https://opengameart.org/content/two-simple-game-music-loops",
+      "tests": [
+        "TC-A05",
+        "TC-A06",
+        "TC-A07",
+        "TC-A11",
+        "TC-P03"
+      ],
+      "production": {
+        "path": "assets/audio/bgm/menu.ogg",
+        "fallbackPath": "assets/audio/bgm/menu.wav",
+        "format": "Ogg Vorbis + PCM16 stereo 44100 fallback",
+        "method": "02 copy Ogg bytes and decode WAV preserving samples; check loop boundary"
+      },
+      "durationSeconds": 51.612925170068024,
+      "sourceRef": "1028a3b739ef54efdcbe5a2ef0ad1714fe569c47"
+    }
+  ],
+  "uiProduction": [
+    {
+      "id": "ui.logo",
+      "role": "タイトルロゴ",
+      "format": "DOM/CSS text",
+      "count": "1",
+      "production": "仮称『連鎖パズル』。正式名は未指定。独自テキスト組み、ブランドロゴ不使用",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-U01",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.titleBackground",
+      "role": "タイトル背景",
+      "format": "CSS gradient",
+      "count": "1 responsive",
+      "production": "単色/グラデーションと自作幾何。画面全面、外部画像なし",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-U01",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.boardFrame",
+      "role": "盤面枠",
+      "format": "CSS",
+      "count": "1 responsive",
+      "production": "6×12、各セル等幅。盤面境界に線と余白",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-I04",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.boardBackground",
+      "role": "盤面背景",
+      "format": "CSS/Canvas",
+      "count": "1 responsive",
+      "production": "論理盤面と独立した低彩度背景・セル区切り",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-I04",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.nextFrame",
+      "role": "NEXT枠",
+      "format": "CSS",
+      "count": "1 2セル",
+      "production": "NEXT1組の2セル分、ラベル文字",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-I04",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.scoreDigits",
+      "role": "得点・連鎖・最高点",
+      "format": "DOM text",
+      "count": "3 groups",
+      "production": "安全整数全桁表示、tabular numbers、描画切れ禁止",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-I04",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.buttons",
+      "role": "ボタン・カーソル・フォーカス",
+      "format": "HTML/CSS/SVG primitive",
+      "count": "8 actions + 設定各操作",
+      "production": "開始・設定・説明・戻る・決定・取消・再挑戦・ポーズ。実際のキー名は01-D",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-U04",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.settings",
+      "role": "設定・プレビュー・エラー",
+      "format": "HTML/CSS",
+      "count": "1 layout",
+      "production": "音声/画像/操作/保存のタブ、プレビュー枠、警告。01-Dで遷移・UI確定",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-U04",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.pause",
+      "role": "ポーズ",
+      "format": "HTML/CSS",
+      "count": "1 overlay",
+      "production": "盤面を覆う半透明パネル。状態保持と再開/中断の表示",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-R10",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.result",
+      "role": "結果・ゲームオーバー",
+      "format": "HTML/CSS",
+      "count": "1 layout",
+      "production": "得点、最高点、再挑戦、タイトル戻り",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-U04",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.effects",
+      "role": "消去・連鎖・全消し・落下",
+      "format": "Canvas transforms/DOM text",
+      "count": "4 types",
+      "production": "既存セル画像を再利用、消去12tick、重力6tick/セル。追加外部粒子不要、演出軽減あり",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-I04",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.ghost",
+      "role": "落下先の影",
+      "format": "Canvas",
+      "count": "5 color aliases",
+      "production": "対応色画像をopacity 0.25で表示。判定は論理状態から",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-I04",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.help",
+      "role": "操作説明・チュートリアル",
+      "format": "DOM text/CSS",
+      "count": "1 layout",
+      "production": "キーとタッチUIを01-D確定後に表示。独自説明・図形",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-P04",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.font",
+      "role": "フォント",
+      "format": "system font stack",
+      "count": "1 stack",
+      "production": "system-ui, sans-serif、日本語環境フォールバック。フォントファイル再配布なし",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-P03",
+        "TC-P03"
+      ]
+    },
+    {
+      "id": "ui.favicon",
+      "role": "サイトアイコン・OGアイキャッチ",
+      "format": "SVG/PNG production spec",
+      "count": "2:64×64,1200×630",
+      "production": "独自5色丸と仮タイトルで作成、公式ロゴ不使用",
+      "rights": "本プロジェクトの新規制作（外部素材は上記CC0丸のみ）。フォントはOS提供を参照。",
+      "replacement": "固定（初期は個別差し替え対象外）",
+      "storage": "同梱／CSS・DOM、ユーザーBlobなし",
+      "fallback": "標準テキスト・基本図形",
+      "tests": [
+        "TC-P03",
+        "TC-P03"
+      ]
+    }
+  ],
+  "limits": {
+    "image": {
+      "format": "PNG",
+      "minWidth": 1,
+      "minHeight": 1,
+      "maxWidth": 1024,
+      "maxHeight": 1024,
+      "maxBytes": 2097152
+    },
+    "se": {
+      "formats": [
+        "WAV PCM16",
+        "MP3 MPEG Layer III",
+        "Ogg Vorbis"
+      ],
+      "maxBytes": 2097152,
+      "maxSeconds": 5,
+      "maxChannels": 2
+    },
+    "bgm": {
+      "formats": [
+        "WAV PCM16",
+        "MP3 MPEG Layer III",
+        "Ogg Vorbis"
+      ],
+      "maxBytes": 16777216,
+      "maxSeconds": 180,
+      "maxChannels": 2
+    },
+    "aggregateCustomBytes": 67108864
+  },
+  "nonAdopted": {
+    "voice": "no",
+    "moveSound": "no",
+    "separateUITheme": "no",
+    "userBackground": "no",
+    "externalFonts": "no",
+    "originalBrandAssets": "no"
+  },
+  "alternativeOnly": [
+    "bgm-menu-source.mp3",
+    "bgm-level-theme.mp3"
+  ],
+  "sourceAudit": [
+    {
+      "file": "puyo-blue.png",
+      "sha": "b1414b789a86008d27c87a386ae28a363756318c",
+      "bytes": 878,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "puyo-yellow.png",
+      "sha": "0ac4064be30e8d150b47ead455a3661e3cd2aecf",
+      "bytes": 878,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "puyo-grey.png",
+      "sha": "2ecc6e96c1a609377a957c89018b040fe36f109b",
+      "bytes": 878,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "puyo-black.png",
+      "sha": "dae52606ecd1bbcfb97d98001bd9fa4c597ef2c2",
+      "bytes": 878,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "polygon-red.png",
+      "sha": "f9688ddb4506f260891ea931cfb97878bf56582f",
+      "bytes": 1474,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "polygon-green.png",
+      "sha": "d3bbd1cf5670347ae52d92ce15977d21cf1fc9c6",
+      "bytes": 1503,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "polygon-blue.png",
+      "sha": "c2a85639cf03c885732ab29c02828f73385bdbb0",
+      "bytes": 1514,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "polygon-yellow.png",
+      "sha": "a70514a48d4c987925ebe63ed8cc096b1cd2a909",
+      "bytes": 1522,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "polygon-purple.png",
+      "sha": "69d92c8afdfd8fe1a274f62c5c1f8b585bb64948",
+      "bytes": 1466,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "click_001.ogg",
+      "sha": "7ca77c7186126ce177640aad0c7ccc4c59bf4446",
+      "bytes": 4876,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "confirmation_001.ogg",
+      "sha": "78f119c626bd8e9c18a19c0c9175d3e37d3a7a22",
+      "bytes": 8968,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "drop_001.ogg",
+      "sha": "091750a730dafb33f7aefd781af78ea9633b08d9",
+      "bytes": 5859,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "bong_001.ogg",
+      "sha": "562ddb329e06f5913232c866909eecf6ece87f7d",
+      "bytes": 4848,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "maximize_001.ogg",
+      "sha": "c0a359bd3f298731a4b29af5d2be4fb1e460aed2",
+      "bytes": 12111,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "maximize_002.ogg",
+      "sha": "9284ec2eacc4421c6ac4d4c3fb23721550973511",
+      "bytes": 9915,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "maximize_003.ogg",
+      "sha": "3b65187239b99e18f8ac658358ff4da7e3539f2e",
+      "bytes": 11748,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "maximize_004.ogg",
+      "sha": "0250b1bb720ea7ea8c2c3f708466f9fb6d56a32b",
+      "bytes": 17723,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "maximize_005.ogg",
+      "sha": "0d32c25504200f3e501dfef55e4dad68cf16286f",
+      "bytes": 20900,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "bgm-menu-source.mp3",
+      "sha": "fcd031f312755b435d81468e91446a6117f0b0cf",
+      "bytes": 2634971,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "bgm-level-theme.mp3",
+      "sha": "0f5a91ce3174b553538378ce13575f31902d2c1f",
+      "bytes": 2183627,
+      "integrityScope": "previous structural audit",
+      "pass": true
+    },
+    {
+      "file": "round-red-prototype.png",
+      "sha": "0bd5d17e283e21bc252c326e2898c058568caba5",
+      "bytes": 878,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "round-green-prototype.png",
+      "sha": "e0d2c411931b4490130a2c2366ee805b79d570d5",
+      "bytes": 878,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "round-blue-prototype.png",
+      "sha": "b2259e7e37dedc67c40c15c67a3b27858e146811",
+      "bytes": 878,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "round-yellow-prototype.png",
+      "sha": "b420f88621ffa7be169d5b602caf6379cd76063e",
+      "bytes": 878,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "round-purple-prototype.png",
+      "sha": "aa0cdb918d2a7bf8169d1047121489a600c228a1",
+      "bytes": 878,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "bgm-qubodup-menu.ogg",
+      "sha": "527d9d0089962c00b94ad241cd24cfa0caee65d7",
+      "bytes": 786754,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "bgm-qubodup-play.ogg",
+      "sha": "fd6998c8c1aeee30cf21e013b706c0a60c421cb5",
+      "bytes": 708976,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "maximize_006.ogg",
+      "sha": "7bac35d78c8e1fca5766433ffcf4f4873755a118",
+      "bytes": 11618,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "maximize_007.ogg",
+      "sha": "123a76c34835bd67551e9c02dbe7b122846d0368",
+      "bytes": 8097,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "maximize_008.ogg",
+      "sha": "2ad6ab820920ec0a0591487764f71d85dbf4b123",
+      "bytes": 9085,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "maximize_009.ogg",
+      "sha": "ea3425b25e9a52ca3e6aeb61fe0a0d081c72cff8",
+      "bytes": 7650,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "confirmation_002.ogg",
+      "sha": "4e01396f1e0f5e247848bfceb8c6a05a780ef3a3",
+      "bytes": 14169,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "confirmation_003.ogg",
+      "sha": "673b0a04c1abd661f72c2403ee8e86f6af4f89b6",
+      "bytes": 9535,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "confirmation_004.ogg",
+      "sha": "1586187af48e23a69bcb54f52a12ed7a43a4c30d",
+      "bytes": 12391,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "pluck_001.ogg",
+      "sha": "106118c380a40b890f51fde97bd9467f392cf037",
+      "bytes": 6317,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "pluck_002.ogg",
+      "sha": "40e135d5187b1c8973e602b1d8bb9cc6827805ff",
+      "bytes": 6941,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "glass_001.ogg",
+      "sha": "fe0a11eb2c3f427e528239776352f552c1944ca6",
+      "bytes": 6103,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "glass_002.ogg",
+      "sha": "2b0df026005235eb69207e1fe77dcfacbf29c387",
+      "bytes": 4917,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "glass_003.ogg",
+      "sha": "ba812ed0d8f19347a28c123a9cb71759bc270eee",
+      "bytes": 5732,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "glass_005.ogg",
+      "sha": "c5f7b9ded3359776faefbb08a06b957ec738913c",
+      "bytes": 6206,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "glass_006.ogg",
+      "sha": "3a4cfa9b536e9c112a5c25e3ad485730092f37bc",
+      "bytes": 6956,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "back_002.ogg",
+      "sha": "79ecd8ca4bf5d07e041bfcac2523301e79f37ac1",
+      "bytes": 7029,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "error_003.ogg",
+      "sha": "f7e413727d47a67a9b025e7ba828319140bc593b",
+      "bytes": 12256,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "toggle_004.ogg",
+      "sha": "c744f1b5f856c29a2ecae8b58fa2f9bd37f8665c",
+      "bytes": 6695,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "open_001.ogg",
+      "sha": "699b498488d18c97987680c723a7c289a2c9624a",
+      "bytes": 9834,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "close_001.ogg",
+      "sha": "b2545e717336d5fdb7a6f87d048eb950b7fca212",
+      "bytes": 9915,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "question_001.ogg",
+      "sha": "10697e40751f8f90349942d5ad26d750db951041",
+      "bytes": 11700,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    },
+    {
+      "file": "select_001.ogg",
+      "sha": "0f81a639ca63328d5c065b27d4000cbabc22065d",
+      "bytes": 5468,
+      "integrityScope": "current re-fetch + CRC",
+      "pass": true
+    }
+  ],
+  "sourceDocuments": [
+    "INTEGRITY_AUDIT_20261216.json",
+    "ADDITIONAL_INTEGRITY_BATCH1_20261216.json",
+    "ADDITIONAL_INTEGRITY_BATCH2_20261216.json",
+    "ADDITIONAL_INTEGRITY_BATCH3_20261216.json"
+  ],
+  "decisions": "2 different stock BGM files shared title/result, 3 independently editable slots. 19 independently editable stock SE IDs, 19 distinct blobs. UI drawings specified for 02; actual stock audio listening, quality, loop, game playback and persistence not passed."
+}
