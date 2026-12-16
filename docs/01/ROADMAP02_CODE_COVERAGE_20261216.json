@@ -1,0 +1,143 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "scope": "02-A–M provisional roadmap coverage audit. References are saved code or tests, not evidence of suitability/completion. No 02 production started.",
+  "rows": [
+    {
+      "id": "02-A",
+      "title": "技術・素材基盤",
+      "paths": [
+        "docs/01/third_party/howler-2.2.4/dist/howler.core.min.js",
+        "docs/01/third_party/idb-keyval-6.3.0/src/index.ts"
+      ],
+      "remaining": "製品依存固定・ビルド・起動試験は02-A。採用表の履歴と再選定結果を照合する必要あり",
+      "status": "reference-candidate"
+    },
+    {
+      "id": "02-B",
+      "title": "盤面・組ぷよ・消去・連鎖・得点",
+      "paths": [
+        "docs/01/third_party/puyow-tech-research/upstream/src/js/puyow.js",
+        "docs/01/third_party/puyosim-tech-research/resources/scripts/simulator.js",
+        "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc"
+      ],
+      "remaining": "既存のルール適合試験あり。回転のJS移植・全状態統合未実施",
+      "status": "reference-candidate"
+    },
+    {
+      "id": "02-C",
+      "title": "ゲームループ・PC入力・ポーズ・NEXT",
+      "paths": [
+        "docs/01/third_party/canvas-arcade/src/engine/input.ts",
+        "docs/01/third_party/canvas-arcade/src/engine/loop.ts",
+        "docs/01/third_party/natrix/src/js/runtime/fixed-timestep-loop.js"
+      ],
+      "remaining": "既存固定時計/入力の候補あり。フォーカス・状態統合の選定未確定",
+      "status": "reference-candidate"
+    },
+    {
+      "id": "02-D",
+      "title": "画面・設定導線",
+      "paths": [
+        "docs/01/third_party/puyow-tech-research/upstream/tests/test01_menu.spec.js",
+        "docs/01/third_party/focus-trap-research/index.js",
+        "docs/01/third_party/tabbable-research/src/index.js"
+      ],
+      "remaining": "native dialog baseline 4/5; focus-trap候補は未実行。タイトル等の状態統合は固有仕様",
+      "status": "reference-candidate"
+    },
+    {
+      "id": "02-E",
+      "title": "画像・連鎖演出",
+      "paths": [
+        "docs/01/third_party/sergiss-grid/reference/resources/js/game.js",
+        "docs/01/third_party/png-tools/src/decode.js",
+        "docs/01/third_party/puyow-tech-research/upstream/tests/test01_render_cache.spec.js"
+      ],
+      "remaining": "PNG原本試験済み。画像ID解決・消去アニメーション・異常画像の組合せ未確定",
+      "status": "reference-candidate"
+    },
+    {
+      "id": "02-F",
+      "title": "連鎖SE",
+      "paths": [
+        "docs/01/third_party/howler-2.2.4/src/howler.core.js",
+        "docs/01/third_party/puyow-tech-research/upstream/docs/Sound.en.md"
+      ],
+      "remaining": "連鎖19段・優先順位・エラー復帰の統合方式未検証",
+      "status": "reference-candidate"
+    },
+    {
+      "id": "02-G",
+      "title": "BGM・音声状態",
+      "paths": [
+        "docs/01/third_party/howler-2.2.4/tests/js/core.webaudio.js",
+        "docs/01/third_party/howler-2.2.4/tests/js/core.html5audio.js"
+      ],
+      "remaining": "音声解放・ループ・画面遷移の実行候補。実音声・失敗時復帰未確定",
+      "status": "reference-candidate"
+    },
+    {
+      "id": "02-H",
+      "title": "差し替えUI",
+      "paths": [
+        "docs/01/third_party/png-tools/src/decode.js",
+        "docs/01/third_party/audiojs-decode-wav-2.0.1/decode-wav.js",
+        "docs/01/third_party/audiobox/src/mp3/frame.ts",
+        "docs/01/third_party/ts-audio/packages/ogg/src/ogg-page.ts"
+      ],
+      "remaining": "WAV候補・厳格構造検査候補あり。MP3/Ogg復号と構造検査の統合、URL解放、ロールバック未確定",
+      "status": "reference-candidate"
+    },
+    {
+      "id": "02-I",
+      "title": "永続保存",
+      "paths": [
+        "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
+        "docs/01/third_party/wpt-indexeddb/IndexedDB/idbtransaction_abort.any.js",
+        "docs/01/third_party/wpt-indexeddb/IndexedDB/structured-clone.any.js"
+      ],
+      "remaining": "WPT原本確保。ブラウザ実オリジン制限、保存・移行・容量不足未検証",
+      "status": "reference-candidate"
+    },
+    {
+      "id": "02-J",
+      "title": "モバイル入力・アクセシビリティ",
+      "paths": [
+        "docs/01/third_party/puyow-tech-research/upstream/tests/test01_touch_input.spec.js",
+        "docs/01/third_party/natrix/src/js/input/input-buffer.js",
+        "docs/01/third_party/focus-trap-research/index.js"
+      ],
+      "remaining": "タッチ上流試験原本確保。実端末・色識別・入力統合未検証",
+      "status": "reference-candidate"
+    },
+    {
+      "id": "02-K",
+      "title": "追加モード",
+      "paths": [],
+      "remaining": "現在MODE_SCOPEで追加なし。非採用機能の混入防止は02で確認",
+      "status": "conditional-not-adopted"
+    },
+    {
+      "id": "02-L",
+      "title": "横断・回帰",
+      "paths": [
+        "docs/01/third_party/puyow-tech-research/upstream/tests/test01_combo_render.spec.js",
+        "docs/01/third_party/canvas-arcade/tests/games/tetris.test.ts",
+        "docs/01/third_party/wpt-indexeddb/resources/testharness.js"
+      ],
+      "remaining": "独立試験素材あり。全製品統合テストは後続",
+      "status": "reference-candidate"
+    },
+    {
+      "id": "02-M",
+      "title": "公開用成果物",
+      "paths": [],
+      "remaining": "既存DEPLOY_PLANの静的配信方式。無料の静的ビルド/配布検証例の実コード収集と適合確認が必要。公開設定は変更しない",
+      "status": "missing-code-example"
+    }
+  ],
+  "referenceNote": "Paths taken from existing TECH_DEPENDENCIES and collection ledgers; previous original-match evidence retained. Only newly acquired WPT/focus source hashes were rechecked in this turn. This audit is not an all-reference new hash check.",
+  "newlyVerified": 20,
+  "gate": "01-B incomplete, 1/16 overall"
+}
