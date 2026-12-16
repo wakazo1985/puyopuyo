@@ -1,3 +1,33 @@
+# 01-E GitHub Pages公開方式・費用・検査方針（2026-12-16確定）
+
+対象 wakazo1985/puyopuyo。2026-12-16にGitHub APIで private=false、default_branch=main、has_pages=false、size=5333（APIのKB）、admin/maintain/push=trueを確認。Pages設定・公開・Actions作成は行っていない。
+
+## 採用方式
+| 方式 | 採否と根拠 |
+|---|---|
+| main root | 不採用。調査資料、研究データ、未採用素材、第三者原本と公開物が混在しやすい |
+| main /docs | 不採用。docs/01の研究資料とテストデータを公開サイトへ混入させる |
+| GitHub Actions custom | 不採用。専用ビルド/デプロイワークフローは初期不要、追加費用・実行制限を回避。branch Pages自体のGitHub管理デプロイは実行される |
+| **gh-pages 専用ブランチ root** | 採用。02ではmain内の dist/ をローカルステージングに用い、03で検査済みdistだけをgh-pages rootへコミットし、Settings→Pages→Deploy from a branch→gh-pages/(root)。.nojekyllを含める。新規branchは03で作る |
+
+想定URL https://wakazo1985.github.io/puyopuyo/ （現在は公開未確認・未有効）。独自ドメイン・有料ホスト・外部API・商用取引・ユーザー登録・データ送信なし。無料公開リポジトリの非商用独自連鎖パズル。公式ゲームをコピーしたサイトではなく独自画面/素材/OSS許諾部品による別作品。公式と無関係と明示、公式ロゴ/キャラ/音声は使用しない。
+
+## 02の構成と03へ渡すファイル
+main: src/、tests/、docs/01/（研究のみ）、dist/（検査済み製品候補）。実際の制作ファイルの詳細順は01-G/02で確定。distには index.html、.nojekyll、404.html、assets/（01-C採用素材のみ）、app/（固定版JS/CSS/モジュール）、licenses/、THIRD_PARTY_NOTICES、操作説明/変更履歴/公開バージョンを含む。配布版のHowler2.2.4とidb-keyval6.3.0（固定版TSを5.8.3でESM化）と上流の利用部分のみ。非採用・研究用音/画像・原本リポジトリ一式・テストfixture・ユーザーのローカルBlob・秘密情報をdistへコピーしない。公開物≤32MiB（ゲーム設計値）、同梱資産のSHA256台帳・作者/権利・変更通知・使用版と対応。license一覧をクレジットUIとdistに同梱。
+- index.htmlからの参照は ./app/...、./assets/... など相対URL。ES module内部の素材解決は new URL(相対パス,import.meta.url) 等で配信先サブパスを維持。SPAルーティングや外部CDN不要。404画面から ./ または明示のサイト基点へ安全復帰、深いURLを前提にしない。
+- JS/CSS・標準素材の公開URLに内容ハッシュまたは統一build versionを付ける（index.htmlはversionごとの一貫した参照）。同一バージョンを変更しない、旧キャッシュ混在による失敗は再読み込み案内。ブラウザHTTPキャッシュはホスト管理、独自Cache-Controlを設定できると仮定しない。Service Worker/PWA不採用。ページ未ロード時の完全オフライン動作は保証しない。起動済みのローカルプレイはネットワーク断で継続、未読込標準素材は代替。
+- 02は `python -m http.server 8000 --bind 127.0.0.1 --directory stage` のstage/puyopuyo/にdistを置き、http://127.0.0.1:8000/puyopuyo/ で相対パス、初回/再読込、404、キャッシュ混在、通信断、IDBを検証。現在のChatGPTローカル遷移は管理者制限の既知障害。許可された開発PCで実行し、無断で制限回避/公開しない。02のローカルHTTPはHTTPS公開検証と別、03の実HTTPS試験必須。
+- 03でgh-pages作成・版固定・Pages設定→公式デプロイ成功ログ→実URLのHTTPS、全必要ファイル200/304、初回/再読込、404、スマホ、音声unlock、IDB、クレジット、ユーザー素材外部送信0、旧版復帰を再検査。新リリース不良時は直近合格の配布コミットに通常のrevert/新コミットで戻す（履歴書換えなし）。公開未成功なら完成扱いしない。
+
+## 無料運用の制約
+GitHub Freeの公開repoでPages利用可。公式制限：ソース推奨1GB、公開物最大1GB、デプロイ10分、帯域ソフト100GB/月、branch方式ソフト10build/時、429の可能性。追加契約なしで静的非商用ゲームに使用。32MiBは本作のさらに小さな上限、初回転送3MiBを目標に遅延読込、WAV fallbackは必要時取得。研究repoも肥大化させない。制限到達/障害時に有料サービスへ自動切替しない。大容量生成fixtureは再生成スクリプトとSHA/メタデータを保存し、配布/研究repoに数十MiB単位の同一データを追加しない。
+公式資料（2026-12-16確認）：https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site 、https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits 、https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site 、https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages 。TC-P01/P03/P05、TC-S04で検査。現時点の公開URL稼働・HTTPS・ゲーム本体の実行は未検証。
+
+
+---
+
+## 旧調査履歴（上記確定仕様を優先）
+
 # 01-E GitHub Pages公開方式の調査（公開未実施）
 
 更新：2026-12-16。調査対象リポジトリは `wakazo1985/puyopuyo`（public）。**ページ公開設定・Actions作成・ゲーム配置は未実施。**
