@@ -1,4 +1,4 @@
-import { readFile, writeFile, copyFile, mkdir, rm, readdir } from 'node:fs/promises';
+import { readFile, writeFile, copyFile, cp, mkdir, rm, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -12,11 +12,12 @@ const pins = Object.freeze([
   { from: 'docs/01/third_party/howler-2.2.4/LICENSE.md', sha: '29686f511f6fbe01c49365d7cea7469180fe89b3', to: 'licenses/howler-LICENSE.md' },
   { from: 'docs/01/third_party/idb-keyval-6.3.0/src/index.ts', sha: '229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084', to: null },
   { from: 'docs/01/third_party/idb-keyval-6.3.0/LICENCE', sha: 'e234988309ac5645fdf88a85156381bbb6820dbe', to: 'licenses/idb-keyval-LICENCE' },
+  { from: 'docs/01/third_party/puyow-tech-research/LICENSE', sha: '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64', to: 'licenses/Apache-2.0.txt' },
 ]);
 const expected = Object.freeze([
   'THIRD_PARTY_NOTICES.md', 'app/contracts.mjs', 'app/main.mjs',
   'app/vendor/howler.core.min.js', 'app/vendor/index.js', 'build-provenance.json',
-  'index.html', 'licenses/howler-LICENSE.md', 'licenses/idb-keyval-LICENCE',
+  'index.html', 'licenses/Apache-2.0.txt', 'licenses/howler-LICENSE.md', 'licenses/idb-keyval-LICENCE',
 ]);
 const blobSha = (buffer) => createHash('sha1').update('blob ' + buffer.length + '\0').update(buffer).digest('hex');
 const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
@@ -76,4 +77,12 @@ const actualFiles = await treeFiles(output());
 if (JSON.stringify(actualFiles) !== JSON.stringify([...expected].sort())) {
   throw new Error('Build allowlist mismatch: ' + actualFiles.join(', '));
 }
-process.stdout.write(JSON.stringify({ stage: '02-A', built: actualFiles.length, inputs: inputs.length, outputSha256: outputs }) + '\n');
+await rm(join(root, 'stage/puyopuyo'), { force: true, recursive: true });
+await mkdir(join(root, 'stage'), { recursive: true });
+await cp(output(), join(root, 'stage/puyopuyo'), { recursive: true });
+for (const item of actualFiles) {
+  const original = await readFile(output(item));
+  const staged = await readFile(join(root, 'stage/puyopuyo', item));
+  if (sha256(original) !== sha256(staged)) throw new Error('Stage copy mismatch: ' + item);
+}
+process.stdout.write(JSON.stringify({ stage: '02-A', built: actualFiles.length, inputs: inputs.length, staged: actualFiles.length, outputSha256: outputs }) + '\n');
