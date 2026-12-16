@@ -60,9 +60,12 @@
         "docs/01/third_party/png-tools/src/decode.js",
         "docs/01/third_party/puyow-tech-research/upstream/tests/test01_render_cache.spec.js",
         "docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js",
-        "docs/01/third_party/filepond-image-preview-research/src/js/utils/createPreviewImage.js"
+        "docs/01/third_party/filepond-image-preview-research/src/js/utils/createPreviewImage.js",
+        "docs/01/third_party/jeweled-animation-research/src/animations.js",
+        "docs/01/third_party/jeweled-animation-research/src/particles.js",
+        "docs/01/third_party/jeweled-animation-research/src/config.js"
       ],
-      "remaining": "PNG原本試験済み。画像ID解決・消去アニメーション・異常画像の組合せ未確定 FilePond画像拡縮/プレビュー原本、file-preview画像・音声ローカル表示原本を追加。後者は独立ライセンス通知確認まで採用保留。実装・修正・試験は02。",
+      "remaining": "PNG原本試験済み。画像ID解決・消去アニメーション・異常画像の組合せ未確定 FilePond画像拡縮/プレビュー原本、file-preview画像・音声ローカル表示原本を追加。後者は独立ライセンス通知確認まで採用保留。実装・修正・試験は02。 Jeweled 1.0.0、MIT、固定コミット。Tweenの時間補間・遅延・完了通知、粒子プール512個・寿命・描画・clearの原本。製品ロジック・固定tickと演出の分離に利用候補。Tweenは負dt・NaN防御、明示pause/stopなし、粒子はMath.random使用、演出とゲーム乱数を分離する。既存ルール/描画方式は変更しない。上流Vitest/jsdomはNode >=24.21 <25 または >=26 を宣言するため、既存Node22.16の製品環境へ導入しない。テスト定義を02-E/Lの参考にする。上流テスト未実行、上流ロックファイル未収集、製品依存追加なし。",
       "status": "reference-candidate"
     },
     {
@@ -144,9 +147,13 @@
       "paths": [
         "docs/01/third_party/puyow-tech-research/upstream/tests/test01_combo_render.spec.js",
         "docs/01/third_party/canvas-arcade/tests/games/tetris.test.ts",
-        "docs/01/third_party/wpt-indexeddb/resources/testharness.js"
+        "docs/01/third_party/wpt-indexeddb/resources/testharness.js",
+        "docs/01/third_party/jeweled-animation-research/test/animations.test.js",
+        "docs/01/third_party/jeweled-animation-research/test/particles.test.js",
+        "docs/01/third_party/jeweled-animation-research/test/setup.js",
+        "docs/01/third_party/jeweled-animation-research/test/helpers.js"
       ],
-      "remaining": "独立試験素材あり。全製品統合テストは後続",
+      "remaining": "独立試験素材あり。全製品統合テストは後続 Jeweled上流テスト原本を追加、未実行。Node版差あり、既存テスト環境を変更しない。",
       "status": "reference-candidate"
     },
     {

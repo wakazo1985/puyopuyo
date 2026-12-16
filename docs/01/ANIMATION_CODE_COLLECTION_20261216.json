@@ -1,0 +1,119 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "previous": 256,
+  "new": 11,
+  "total": 267,
+  "scope": "PC-only; 02-E animation and 02-L verification reference. Unmodified text originals only. No game production or execution.",
+  "upstream": {
+    "repository": "lucasdaddiego/jeweled",
+    "ref": "3700742246037b1988023c14236042e58985429c",
+    "version": "1.0.0",
+    "license": "MIT",
+    "runtimeDependencies": 0,
+    "developmentNode": ">=24.21.0 <25 || >=26.0.0"
+  },
+  "originals": [
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/jeweled-animation-research/LICENSE",
+      "sha": "2ad9dc47466b5eb70e0bad762f34aab385d190e4"
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "package.json",
+      "path": "docs/01/third_party/jeweled-animation-research/package.json",
+      "sha": "442a6b388f404e21adcc224a2aa383be2ac4f265"
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "README.md",
+      "path": "docs/01/third_party/jeweled-animation-research/README.md",
+      "sha": "078d26775a54698034bef8d31c0b8d0fc23c2371"
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/animations.js",
+      "path": "docs/01/third_party/jeweled-animation-research/src/animations.js",
+      "sha": "f6411ad0a7e150d8a4f85b10481b523056bc98a3"
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/particles.js",
+      "path": "docs/01/third_party/jeweled-animation-research/src/particles.js",
+      "sha": "5b7a43651e8b34c4ff691066695485e9485a55e0"
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/config.js",
+      "path": "docs/01/third_party/jeweled-animation-research/src/config.js",
+      "sha": "93bc61259f704e45d28cdd9ffe2d852f0e6d914d"
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/animations.test.js",
+      "path": "docs/01/third_party/jeweled-animation-research/test/animations.test.js",
+      "sha": "8acedd7df2879dfe5edb1e7805f8497a51054e99"
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/particles.test.js",
+      "path": "docs/01/third_party/jeweled-animation-research/test/particles.test.js",
+      "sha": "95ec71326c4f85ee7952567958092fbb98a7a00d"
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/helpers.js",
+      "path": "docs/01/third_party/jeweled-animation-research/test/helpers.js",
+      "sha": "19894b1844ab966843e392658407cc38335a1bee"
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/setup.js",
+      "path": "docs/01/third_party/jeweled-animation-research/test/setup.js",
+      "sha": "083aadd128e00f2682f06ea793ed1c26a5f6065a"
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "vitest.config.js",
+      "path": "docs/01/third_party/jeweled-animation-research/vitest.config.js",
+      "sha": "6372be9778c43a000338088bd9947c022d8fc840"
+    }
+  ],
+  "comparison": [
+    {
+      "source": "https://github.com/tweenjs/tween.js/tree/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "observed": "Tween.ts defines pause/resume/stop/update; external library adds scope beyond current selected parts",
+      "decision": "comparison only; no dependency adoption"
+    },
+    {
+      "source": "https://github.com/lucasdaddiego/jeweled/tree/3700742246037b1988023c14236042e58985429c",
+      "observed": "Jeweled 1.0.0、MIT、固定コミット。Tweenの時間補間・遅延・完了通知、粒子プール512個・寿命・描画・clearの原本。製品ロジック・固定tickと演出の分離に利用候補。Tweenは負dt・NaN防御、明示pause/stopなし、粒子はMath.random使用、演出とゲーム乱数を分離する。既存ルール/描画方式は変更しない。上流Vitest/jsdomはNode >=24.21 <25 または >=26 を宣言するため、既存Node22.16の製品環境へ導入しない。テスト定義を02-E/Lの参考にする。上流テスト未実行、上流ロックファイル未収集、製品依存追加なし。",
+      "decision": "partial reference candidate; only animation/particle modules and upstream tests; no game rules/assets/services"
+    }
+  ],
+  "browser": "Canvas 2D and ES modules; browser behavior/performance not executed",
+  "limitations": [
+    "No explicit Tween pause/stop or invalid dt handling; freeze externally or discard in 02",
+    "Particles use Math.random; isolate from rule RNG; do not adopt original match-3 logic",
+    "No upstream test execution; package-lock not acquired; no claim of reproducibility of complete upstream project",
+    "No product modification, no new runtime dependency"
+  ],
+  "mapping": [
+    "02-E",
+    "02-L"
+  ],
+  "verification": "Original blob SHA comparison after main update required; this is not a product functional test."
+}

@@ -79,3 +79,13 @@
 
 ## 01-B 最終比較・採用（2026-12-16）
 [最終判定](TECH_FINAL_SELECTION_20261216.md)、[固定版・依存・権利一覧](TECH_DEPENDENCIES.md) を優先する。puyoai MIT固定575068dffab021cd42b0178699d480a743ca4e1fのkumipuyo_moving_state.cc/.h、kumipuyo_pos.h、key_set.hの原本4点保存。既存frame.hと16テスト定義を取得確認。回転・接地構造を移植元に採用するが、16tick落下・20tickクイックターン・入力順・即固定は本作と不一致のため仕様適合が必要。C++実行は未実施。sergissのgame.js/pair.js/cell.js/index.htmlの4原本保存、描画・入力部分を再利用する。Howler・idb-keyval採用、11/11非再生・模擬契約合格、Chromium基礎4/4、実DB open失敗。連結検出10000回72万セル一致、1335ms（隔離V8）。元素材を流用せず、採用版・取得位置・依存・権利確定。元ロードマップの01-B選定判定合格、01ゲート2/16。製品実動作未検証。
+
+
+## 2026-12-16 消去・落下演出の追加原本比較（01-B）
+
+| URL・版 | 確認実ファイル・権利 | 適合・既知制約 | 採否 |
+|---|---|---|---|
+| [Jeweled 1.0.0](https://github.com/lucasdaddiego/jeweled/tree/3700742246037b1988023c14236042e58985429c) | [原本台帳](ANIMATION_CODE_COLLECTION_20261216.json)、animations.js、particles.js、config.js、上流テスト、MIT LICENSE（Lucas Daddiego 2026）。付属素材は非採用。 | Jeweled 1.0.0、MIT、固定コミット。Tweenの時間補間・遅延・完了通知、粒子プール512個・寿命・描画・clearの原本。製品ロジック・固定tickと演出の分離に利用候補。Tweenは負dt・NaN防御、明示pause/stopなし、粒子はMath.random使用、演出とゲーム乱数を分離する。既存ルール/描画方式は変更しない。上流Vitest/jsdomはNode >=24.21 <25 または >=26 を宣言するため、既存Node22.16の製品環境へ導入しない。テスト定義を02-E/Lの参考にする。上流テスト未実行、上流ロックファイル未収集、製品依存追加なし。 | 部分流用候補、製品組込み・実動作は02 |
+| [tween.js](https://github.com/tweenjs/tween.js/tree/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba) | Tween.tsのpause/resume/stop/updateを参照、MIT表示は公開資料で確認。今回原本保存なし。 | 汎用ライブラリ。追加依存採用は現時点で不要。 | 比較のみ、依存追加なし |
+
+既存ゲート・採用基盤は変更しない。原本保存件数は11、試験実行0件。01-Bの選定・収集は継続。
