@@ -1,0 +1,793 @@
+{
+  "scope": "offline bounded placement research with actual deterministic initial stream and standard group/score rules, no AI feature or production implementation; all settled intermediate columns <=10 for upper route clearance. Logical placement search needs independent timed replay.",
+  "openingBlob": "bb04f4d61173b233a920f79e230bd68d07d2c589",
+  "source": "function search(seed,width=80,limit=50){\nconst C='ABCDE',D=[[1,0],[-1,0],[0,1],[0,-1]],coef=[0,8,16,32,64,96,128,160,192,224,256,288,320,352,384,416,448,480,512];let rng=seed;\nfunction next(){rng^=rng<<13;rng^=rng>>>17;rng^=rng<<5;return C[((rng>>>0)-1)%5];}\nlet raw='';for(let i=0;i<64;i++){raw=next()+next()+next()+next();if(new Set(raw).size<4)break;}if(new Set(raw).size===4)raw=raw.slice(0,3)+raw[0];while(raw.length<2*limit)raw+=next();const pairs=raw.match(/../g);\nfunction resolve(cols){let b=cols.map(x=>[...x]),chain=0,score=0,events=[];for(;;){let seen=new Set(),groups=[];for(let x=0;x<6;x++)for(let y=0;y<Math.min(b[x].length,12);y++){const id=y*6+x;if(seen.has(id))continue;const c=b[x][y],q=[[x,y]];seen.add(id);for(let i=0;i<q.length;i++){const [a,d]=q[i];for(const [dx,dy] of D){const u=a+dx,v=d+dy,k=v*6+u;if(u>=0&&u<6&&v>=0&&v<Math.min(b[u].length,12)&&!seen.has(k)&&b[u][v]===c){seen.add(k);q.push([u,v]);}}}if(q.length>=4)groups.push({c,q});}\nif(!groups.length)break;\nconst removed=groups.reduce((s,g)=>s+g.q.length,0),gain=10*removed*Math.max(1,Math.min(999,coef[chain]+groups.reduce((s,g)=>s+(g.q.length===4?0:g.q.length>=11?10:g.q.length-3),0)+[0,3,6,12,24][new Set(groups.map(g=>g.c)).size-1]));chain++;score+=gain;for(const {q} of groups)for(const [x,y] of q)b[x][y]='.';b=b.map(c=>c.filter(v=>v!=='.'));events.push({removed,gain});}\nreturn {cols:b.map(x=>x.join('')),chain,score,events};}\nlet expanded=0,best=null;let beam=[{cols:Array(6).fill(''),moves:[],maxChain:0,score:0,rank:0}];\nfunction rank(cols,chain,score){let size=cols.reduce((n,c)=>n+c.length,0),height=Math.max(...cols.map(c=>c.length));let potential=0,ps=0;\nfor(let x=0;x<6;x++){if(cols[x].length>=12)continue;let candidates=new Set();for(let y=Math.max(0,cols[x].length-1);y<=cols[x].length;y++){for(let dx of [-1,0,1]){let s=cols[x+dx];if(s&&s[y])candidates.add(s[y]);}}for(let c of candidates){const t=cols.slice();t[x]+=c;const rr=resolve(t);if(rr.chain>potential||rr.chain===potential&&rr.score>ps){potential=rr.chain;ps=rr.score;}}}\nlet adj=0;for(let x=0;x<6;x++)for(let y=0;y<cols[x].length;y++){if(y&&cols[x][y]===cols[x][y-1])adj++;if(x&&cols[x][y]===cols[x-1][y])adj++;}\nreturn 10000*Math.max(chain,potential)+Math.min(9999,ps*.2)+size*12+adj*4-height*height*1.5+Math.min(score*.05,2500);}\nfor(let turn=0;turn<limit;turn++){const pair=pairs[turn],cand=new Map();for(const s of beam)for(let x=0;x<6;x++)for(let o=0;o<4;o++){\nlet xx=x+(o===1?1:o===3?-1:0);if(xx<0||xx>=6)continue;let b=s.cols.slice();if(o===0)b[x]+=pair;else if(o===2)b[x]+=pair[1]+pair[0];else{b[x]+=pair[0];b[xx]+=pair[1];}if(b.some(c=>c.length>12))continue;\nconst r=resolve(b);if(r.cols.some(c=>c.length>10))continue;expanded++;let maxChain=Math.max(s.maxChain,r.chain),score=s.score+r.score;const move={turn:turn+1,pair,x,o,before:s.cols,placed:b,after:r.cols,chain:r.chain,gain:r.score,events:r.events};\nlet v={cols:r.cols,moves:[...s.moves,move],maxChain,score,rank:0};if(!best||v.maxChain>best.maxChain||v.maxChain===best.maxChain&&v.score>best.score)best=v;\nif(v.maxChain>=6)return {seed,pairs,expanded,width,limit,best:v,met:true};\nlet k=v.cols.join('/');let prior=cand.get(k);if(prior&&prior.maxChain>=v.maxChain&&prior.score>=v.score)continue;v.rank=rank(v.cols,v.maxChain,v.score);if(!prior||v.rank>prior.rank)cand.set(k,v);\n}beam=[...cand.values()].sort((a,b)=>b.rank-a.rank).slice(0,width);if(!beam.length)break;}\nreturn {seed,pairs,expanded,width,limit,best,met:best?.maxChain>=6};}",
+  "results": [
+    {
+      "seed": 1,
+      "pairs": [
+        "DD",
+        "AE",
+        "CD",
+        "BE",
+        "DB",
+        "DC",
+        "BC",
+        "DC",
+        "BD",
+        "DB",
+        "DE",
+        "BD",
+        "CE",
+        "EA",
+        "AB",
+        "CB",
+        "CE",
+        "EE",
+        "DD",
+        "DC",
+        "CB",
+        "DD",
+        "CC",
+        "CE",
+        "EE",
+        "EA",
+        "DB",
+        "DA",
+        "CC",
+        "BA",
+        "EA",
+        "CC",
+        "EA",
+        "AE",
+        "DA",
+        "DA",
+        "ED",
+        "AC",
+        "BA",
+        "EB"
+      ],
+      "expanded": 27089,
+      "width": 70,
+      "limit": 40,
+      "best": {
+        "cols": [
+          "A",
+          "C",
+          "B",
+          "AACC",
+          "EC",
+          "EC"
+        ],
+        "moves": [
+          {
+            "turn": 1,
+            "pair": "DD",
+            "x": 0,
+            "o": 1,
+            "before": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "placed": [
+              "D",
+              "D",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "after": [
+              "D",
+              "D",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 2,
+            "pair": "AE",
+            "x": 3,
+            "o": 1,
+            "before": [
+              "D",
+              "D",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "placed": [
+              "D",
+              "D",
+              "",
+              "A",
+              "E",
+              ""
+            ],
+            "after": [
+              "D",
+              "D",
+              "",
+              "A",
+              "E",
+              ""
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 3,
+            "pair": "CD",
+            "x": 1,
+            "o": 3,
+            "before": [
+              "D",
+              "D",
+              "",
+              "A",
+              "E",
+              ""
+            ],
+            "placed": [
+              "DD",
+              "DC",
+              "",
+              "A",
+              "E",
+              ""
+            ],
+            "after": [
+              "DD",
+              "DC",
+              "",
+              "A",
+              "E",
+              ""
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 4,
+            "pair": "BE",
+            "x": 4,
+            "o": 1,
+            "before": [
+              "DD",
+              "DC",
+              "",
+              "A",
+              "E",
+              ""
+            ],
+            "placed": [
+              "DD",
+              "DC",
+              "",
+              "A",
+              "EB",
+              "E"
+            ],
+            "after": [
+              "DD",
+              "DC",
+              "",
+              "A",
+              "EB",
+              "E"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 5,
+            "pair": "DB",
+            "x": 1,
+            "o": 1,
+            "before": [
+              "DD",
+              "DC",
+              "",
+              "A",
+              "EB",
+              "E"
+            ],
+            "placed": [
+              "DD",
+              "DCD",
+              "B",
+              "A",
+              "EB",
+              "E"
+            ],
+            "after": [
+              "DD",
+              "DCD",
+              "B",
+              "A",
+              "EB",
+              "E"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 6,
+            "pair": "DC",
+            "x": 2,
+            "o": 2,
+            "before": [
+              "DD",
+              "DCD",
+              "B",
+              "A",
+              "EB",
+              "E"
+            ],
+            "placed": [
+              "DD",
+              "DCD",
+              "BCD",
+              "A",
+              "EB",
+              "E"
+            ],
+            "after": [
+              "DD",
+              "DCD",
+              "BCD",
+              "A",
+              "EB",
+              "E"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 7,
+            "pair": "BC",
+            "x": 4,
+            "o": 3,
+            "before": [
+              "DD",
+              "DCD",
+              "BCD",
+              "A",
+              "EB",
+              "E"
+            ],
+            "placed": [
+              "DD",
+              "DCD",
+              "BCD",
+              "AC",
+              "EBB",
+              "E"
+            ],
+            "after": [
+              "DD",
+              "DCD",
+              "BCD",
+              "AC",
+              "EBB",
+              "E"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 8,
+            "pair": "DC",
+            "x": 1,
+            "o": 1,
+            "before": [
+              "DD",
+              "DCD",
+              "BCD",
+              "AC",
+              "EBB",
+              "E"
+            ],
+            "placed": [
+              "DD",
+              "DCDD",
+              "BCDC",
+              "AC",
+              "EBB",
+              "E"
+            ],
+            "after": [
+              "DD",
+              "DCDD",
+              "BCDC",
+              "AC",
+              "EBB",
+              "E"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 9,
+            "pair": "BD",
+            "x": 3,
+            "o": 0,
+            "before": [
+              "DD",
+              "DCDD",
+              "BCDC",
+              "AC",
+              "EBB",
+              "E"
+            ],
+            "placed": [
+              "DD",
+              "DCDD",
+              "BCDC",
+              "ACBD",
+              "EBB",
+              "E"
+            ],
+            "after": [
+              "DD",
+              "DCDD",
+              "BCDC",
+              "ACBD",
+              "EBB",
+              "E"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 10,
+            "pair": "DB",
+            "x": 2,
+            "o": 2,
+            "before": [
+              "DD",
+              "DCDD",
+              "BCDC",
+              "ACBD",
+              "EBB",
+              "E"
+            ],
+            "placed": [
+              "DD",
+              "DCDD",
+              "BCDCBD",
+              "ACBD",
+              "EBB",
+              "E"
+            ],
+            "after": [
+              "DD",
+              "DCDD",
+              "BCDCBD",
+              "ACBD",
+              "EBB",
+              "E"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 11,
+            "pair": "DE",
+            "x": 4,
+            "o": 3,
+            "before": [
+              "DD",
+              "DCDD",
+              "BCDCBD",
+              "ACBD",
+              "EBB",
+              "E"
+            ],
+            "placed": [
+              "DD",
+              "DCDD",
+              "BCDCBD",
+              "ACBDE",
+              "EBBD",
+              "E"
+            ],
+            "after": [
+              "DD",
+              "DCDD",
+              "BCDCBD",
+              "ACBDE",
+              "EBBD",
+              "E"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 12,
+            "pair": "BD",
+            "x": 2,
+            "o": 2,
+            "before": [
+              "DD",
+              "DCDD",
+              "BCDCBD",
+              "ACBDE",
+              "EBBD",
+              "E"
+            ],
+            "placed": [
+              "DD",
+              "DCDD",
+              "BCDCBDDB",
+              "ACBDE",
+              "EBBD",
+              "E"
+            ],
+            "after": [
+              "DD",
+              "DCDD",
+              "BCDCBDDB",
+              "ACBDE",
+              "EBBD",
+              "E"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 13,
+            "pair": "CE",
+            "x": 5,
+            "o": 3,
+            "before": [
+              "DD",
+              "DCDD",
+              "BCDCBDDB",
+              "ACBDE",
+              "EBBD",
+              "E"
+            ],
+            "placed": [
+              "DD",
+              "DCDD",
+              "BCDCBDDB",
+              "ACBDE",
+              "EBBDE",
+              "EC"
+            ],
+            "after": [
+              "DD",
+              "DCDD",
+              "BCDCBDDB",
+              "ACBDE",
+              "EBBDE",
+              "EC"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 14,
+            "pair": "EA",
+            "x": 3,
+            "o": 0,
+            "before": [
+              "DD",
+              "DCDD",
+              "BCDCBDDB",
+              "ACBDE",
+              "EBBDE",
+              "EC"
+            ],
+            "placed": [
+              "DD",
+              "DCDD",
+              "BCDCBDDB",
+              "ACBDEEA",
+              "EBBDE",
+              "EC"
+            ],
+            "after": [
+              "DD",
+              "DCDD",
+              "BCDCBDDB",
+              "ACBDEEA",
+              "EBBDE",
+              "EC"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 15,
+            "pair": "AB",
+            "x": 0,
+            "o": 1,
+            "before": [
+              "DD",
+              "DCDD",
+              "BCDCBDDB",
+              "ACBDEEA",
+              "EBBDE",
+              "EC"
+            ],
+            "placed": [
+              "DDA",
+              "DCDDB",
+              "BCDCBDDB",
+              "ACBDEEA",
+              "EBBDE",
+              "EC"
+            ],
+            "after": [
+              "DDA",
+              "DCDDB",
+              "BCDCBDDB",
+              "ACBDEEA",
+              "EBBDE",
+              "EC"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 16,
+            "pair": "CB",
+            "x": 1,
+            "o": 2,
+            "before": [
+              "DDA",
+              "DCDDB",
+              "BCDCBDDB",
+              "ACBDEEA",
+              "EBBDE",
+              "EC"
+            ],
+            "placed": [
+              "DDA",
+              "DCDDBBC",
+              "BCDCBDDB",
+              "ACBDEEA",
+              "EBBDE",
+              "EC"
+            ],
+            "after": [
+              "DDA",
+              "DCDDBBC",
+              "BCDCBDDB",
+              "ACBDEEA",
+              "EBBDE",
+              "EC"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 17,
+            "pair": "CE",
+            "x": 3,
+            "o": 3,
+            "before": [
+              "DDA",
+              "DCDDBBC",
+              "BCDCBDDB",
+              "ACBDEEA",
+              "EBBDE",
+              "EC"
+            ],
+            "placed": [
+              "DDA",
+              "DCDDBBC",
+              "BCDCBDDBE",
+              "ACBDEEAC",
+              "EBBDE",
+              "EC"
+            ],
+            "after": [
+              "DDA",
+              "DCDDBBC",
+              "BCDCBDDBE",
+              "ACBDEEAC",
+              "EBBDE",
+              "EC"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 18,
+            "pair": "EE",
+            "x": 1,
+            "o": 0,
+            "before": [
+              "DDA",
+              "DCDDBBC",
+              "BCDCBDDBE",
+              "ACBDEEAC",
+              "EBBDE",
+              "EC"
+            ],
+            "placed": [
+              "DDA",
+              "DCDDBBCEE",
+              "BCDCBDDBE",
+              "ACBDEEAC",
+              "EBBDE",
+              "EC"
+            ],
+            "after": [
+              "DDA",
+              "DCDDBBCEE",
+              "BCDCBDDBE",
+              "ACBDEEAC",
+              "EBBDE",
+              "EC"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 19,
+            "pair": "DD",
+            "x": 4,
+            "o": 0,
+            "before": [
+              "DDA",
+              "DCDDBBCEE",
+              "BCDCBDDBE",
+              "ACBDEEAC",
+              "EBBDE",
+              "EC"
+            ],
+            "placed": [
+              "DDA",
+              "DCDDBBCEE",
+              "BCDCBDDBE",
+              "ACBDEEAC",
+              "EBBDEDD",
+              "EC"
+            ],
+            "after": [
+              "DDA",
+              "DCDDBBCEE",
+              "BCDCBDDBE",
+              "ACBDEEAC",
+              "EBBDEDD",
+              "EC"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 20,
+            "pair": "DC",
+            "x": 4,
+            "o": 3,
+            "before": [
+              "DDA",
+              "DCDDBBCEE",
+              "BCDCBDDBE",
+              "ACBDEEAC",
+              "EBBDEDD",
+              "EC"
+            ],
+            "placed": [
+              "DDA",
+              "DCDDBBCEE",
+              "BCDCBDDBE",
+              "ACBDEEACC",
+              "EBBDEDDD",
+              "EC"
+            ],
+            "after": [
+              "DDA",
+              "DCDDBBCEE",
+              "BCDCBDDBE",
+              "ACBDEEACC",
+              "EBBDEDDD",
+              "EC"
+            ],
+            "chain": 0,
+            "gain": 0,
+            "events": []
+          },
+          {
+            "turn": 21,
+            "pair": "CB",
+            "x": 4,
+            "o": 1,
+            "before": [
+              "DDA",
+              "DCDDBBCEE",
+              "BCDCBDDBE",
+              "ACBDEEACC",
+              "EBBDEDDD",
+              "EC"
+            ],
+            "placed": [
+              "DDA",
+              "DCDDBBCEE",
+              "BCDCBDDBE",
+              "ACBDEEACC",
+              "EBBDEDDDC",
+              "ECB"
+            ],
+            "after": [
+              "A",
+              "C",
+              "B",
+              "AACC",
+              "EC",
+              "EC"
+            ],
+            "chain": 7,
+            "gain": 16640,
+            "events": [
+              {
+                "removed": 4,
+                "gain": 40
+              },
+              {
+                "removed": 4,
+                "gain": 320
+              },
+              {
+                "removed": 4,
+                "gain": 640
+              },
+              {
+                "removed": 4,
+                "gain": 1280
+              },
+              {
+                "removed": 5,
+                "gain": 3300
+              },
+              {
+                "removed": 6,
+                "gain": 5940
+              },
+              {
+                "removed": 4,
+                "gain": 5120
+              }
+            ]
+          }
+        ],
+        "maxChain": 7,
+        "score": 16640,
+        "rank": 0
+      },
+      "met": true
+    }
+  ]
+}
