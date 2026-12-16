@@ -1,0 +1,495 @@
+{
+  "stage": "01-B",
+  "sourceBlob": "2ef9faa1d3005f9d91ca36c77d954613afb93a87",
+  "sourcePath": "docs/01/third_party/gamepads-js-research/gamepads.js",
+  "scope": "V8 original Gamepads.js vs limited source adaptation; injected Gamepad snapshots and synthetic SecurityError. No physical devices or browser input. Test sequence includes release of a button held before connection; actual product needs a neutral fence and per-device logical source tracking.",
+  "original": [
+    {
+      "name": "connect",
+      "expected": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "press",
+      "expected": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "held",
+      "expected": {
+        "events": [],
+        "error": null
+      },
+      "actual": {
+        "events": [],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "release",
+      "expected": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "hold two",
+      "expected": {
+        "events": [
+          "down:0:0",
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "down:0:0",
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "disconnect release",
+      "expected": {
+        "events": [
+          "up:0:0",
+          "up:0:14",
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "pass": false
+    },
+    {
+      "name": "reconnect held",
+      "expected": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "reconnect release",
+      "expected": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "reconnect fresh press",
+      "expected": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "second device",
+      "expected": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "only lost device releases",
+      "expected": {
+        "events": [
+          "up:0:14",
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "pass": false
+    },
+    {
+      "name": "permission denied",
+      "expected": {
+        "events": [
+          "up:1:1",
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [],
+        "error": "SecurityError"
+      },
+      "pass": false
+    },
+    {
+      "name": "repeat permission denied",
+      "expected": {
+        "events": [],
+        "error": null
+      },
+      "actual": {
+        "events": [],
+        "error": "SecurityError"
+      },
+      "pass": false
+    },
+    {
+      "name": "permission restored",
+      "expected": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:1:1",
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "pass": false
+    },
+    {
+      "name": "connected false snapshot",
+      "expected": {
+        "events": [
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:1",
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "pass": false
+    }
+  ],
+  "modified": [
+    {
+      "name": "connect",
+      "expected": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "press",
+      "expected": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "held",
+      "expected": {
+        "events": [],
+        "error": null
+      },
+      "actual": {
+        "events": [],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "release",
+      "expected": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "hold two",
+      "expected": {
+        "events": [
+          "down:0:0",
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "down:0:0",
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "disconnect release",
+      "expected": {
+        "events": [
+          "up:0:0",
+          "up:0:14",
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:0:0",
+          "up:0:14",
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "reconnect held",
+      "expected": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "reconnect release",
+      "expected": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "reconnect fresh press",
+      "expected": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "second device",
+      "expected": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "only lost device releases",
+      "expected": {
+        "events": [
+          "up:0:14",
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:0:14",
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "permission denied",
+      "expected": {
+        "events": [
+          "up:1:1",
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:1:1",
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "repeat permission denied",
+      "expected": {
+        "events": [],
+        "error": null
+      },
+      "actual": {
+        "events": [],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "permission restored",
+      "expected": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:1",
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "pass": false
+    },
+    {
+      "name": "connected false snapshot",
+      "expected": {
+        "events": [
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [],
+        "error": null
+      },
+      "pass": false
+    }
+  ],
+  "limitations": [
+    "Permission denial treated as absence of all pads and recorded separately in lastPollError; product must indicate unavailable, pause only if active pad lost, and allow keyboard.",
+    "Library reconnect emits release for initially held button without preceding down. Product must ignore unmatched release and require neutral before new action.",
+    "No remap, nonstandard mapping, axis hysteresis, actual event timestamps, multi-source input, focus-loss integration or real hardware demonstrated."
+  ],
+  "decision": "Use only button edge and standard mapping subset as adaptation candidate. Original not adopted unmodified."
+}

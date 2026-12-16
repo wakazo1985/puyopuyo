@@ -110,8 +110,8 @@
         "docs/01/third_party/gamepad-api-research/src/gamepad-api.js",
         "docs/01/third_party/gamepad-api-research/test/gamepad-api.test.js"
       ],
-      "remaining": "コントローラー原本3候補を収集。Gamepads.jsの押下/解放差分・標準mapping候補。切断時解除・権限拒否、非標準mapping、軸ヒステリシス、キーボード併用、設定再割当・実機検査は未解決。",
-      "status": "reference-candidate-gamepad-gap"
+      "remaining": "Gamepads.jsの切断・権限拒否適合試作13/15。標準mapping/差分の部分流用候補。軸ヒステリシス・非標準mapping・入力元集約・再割当て・実機検査は残件。",
+      "status": "partial-reuse-only-gamepad"
     },
     {
       "id": "02-K",

@@ -3,6 +3,7 @@
 最終更新：2026-12-16。対象：`wakazo1985/puyopuyo` main。**ゲーム本体は制作していない**。
 
 ## 現在の作業位置（2026-12-16）
+- **第13回PCコントローラー適合検査（01-B継続）**：[切断・権限拒否再検査](test_data/gamepad-disconnect-recheck-20261216.json)。Gamepads.js原本9/15、限定適合試作13/15。切断時の押下解除、SecurityError時の全入力元解除、復帰、複数台、connected=falseを模擬検査。[研究コード](test_data/gamepad-disconnect-research-20261216.js.txt)。軸・非標準mapping・キーボード併用・再割当て・実機は未検証。追加原本累計212件維持。01-B未合格、1/16、02未着手。
 - **第12回PCコントローラー収集・適合検査（01-B継続）**：[原本台帳](GAMEPAD_CODE_COLLECTION_20261216.json)。3候補11原本、追加累計212件。[模擬実行](test_data/gamepad-original-compat-20261216.json)：Gamepads.js 7/9、gamepad-api 1/4。前者の差分/標準mappingを候補維持、切断解除・権限拒否は未達。後者は180ms反復・解放なしで無変更採用不可。neogeek実行未実施。実機未検査。01-B未合格、1/16、02未着手。PC限定。
 - **ユーザー指定：PCコントローラー対応必須**。INPUT-043/TC-G01/02-Jへ反映。キーボード・マウス、PCブラウザ、スマホ非採用は維持。十字キー・スティック・左右回転・ソフト落下・ポーズ・メニュー、再割当て・保存、切断/再接続を対象。標準Gamepad APIの技術候補、対応機種と具体割当・既存実コード採否・実機検査は未完。01-Bで必要コードを追加調査、01-Dで仕様確定、02-Jで制作、実機TC-G01必須。01-B未合格、1/16。02未着手、追加課金なし。
 - **第11回PC入力適合検査（01-B継続）**：[Canvas Arcade入力検査](test_data/canvas-arcade-pc-input-compat-20261216.json)。原本の押下・解放・短押下保持・連続入力・clearをV8で検査、5/6（単独の時刻割当て不合格）。01-A保存済み時刻割当てと独立オラクルを再利用し、1009/1009合格（200入力列×5描画周期を含む）。[研究コード](test_data/canvas-arcade-pc-input-adaptation-20261216.js.txt)。Natrix入力の無変更採用を除外、Canvas Arcade部分流用候補。実ブラウザ・停止逆行統合は未検証。01-B未合格、1/16、追加原本累計201件。PCのみ、02未着手。
