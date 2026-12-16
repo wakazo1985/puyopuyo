@@ -1,0 +1,1650 @@
+{
+  "scope": "alternate bounded search for PARARA-5, not proof of impossibility or natural RNG reachability",
+  "previousBlob": "5cfaa24d356daab36ffc4dcc3279a603c81cfacb",
+  "attempts": [
+    {
+      "name": "horizontal-first",
+      "source": "function research(boards){\nconst D=[[0,-1],[1,0],[0,1],[-1,0]], poseKey=p=>p.join(','), coord=(x,y)=>x+','+y;\nfunction route(targetCols,heights,removed){\n const occupied=(x,y)=>y>=12-heights[x]&&y<=11;\n const cells=([x,y,o])=>[[x,y],[x+D[o][0],y+D[o][1]]];\n const valid=p=>cells(p).every(([x,y])=>x>=0&&x<6&&y>=-2&&y<=11&&!occupied(x,y));\n const start=[2,0,0];if(!valid(start))return null;\n function rot(p,d){const [x,y,o]=p,n=(o+d+4)%4,[dx,dy]=D[n],q=[x,y,n];if(valid(q))return q;const k=dx?[x-dx,y,n]:dy===1?[x,y-1,n]:null;return k&&valid(k)?k:null;}\n const want=removed.map(c=>c.x).sort((a,b)=>a-b).join(',');\n const q=[{p:start,path:[]}],seen=new Set([poseKey(start)]);\n for(let i=0;i<q.length;i++){\n const {p,path}=q[i];if(path.length>12)continue;\n if(cells(p).map(c=>c[0]).sort((a,b)=>a-b).join(',')===want){\n let landing=p;while(valid([landing[0],landing[1]+1,landing[2]]))landing=[landing[0],landing[1]+1,landing[2]];\n let cs=cells(landing);const slots=cs.map(([x,y],idx)=>({x,y,idx})).sort((a,b)=>b.y-a.y),h=heights.slice(),pair=['',''];let ok=true;\n for(const c of slots){const expected=removed.find(r=>r.x===c.x&&r.y===11-h[c.x]);if(!expected||c.y<-1){ok=false;break;}pair[c.idx]=expected.color;h[c.x]++;}\n if(ok&&pair.every(Boolean)){\n // Explicit normal-speed tick replay: every direction pulse followed by release.\n let active=start,phase=0,contact=0,previous=false,recontacts=0,ever=false,locked=false,steps=0;\n const action=(name)=>{if(locked)return;steps++;let candidate=name==='L'?[active[0]-1,active[1],active[2]]:name==='R'?[active[0]+1,active[1],active[2]]:name==='CW'?rot(active,1):name==='CCW'?rot(active,-1):null;if(candidate&&valid(candidate))active=candidate;\n if(++phase>=36){const down=[active[0],active[1]+1,active[2]];if(valid(down)){active=down;phase-=36;}else phase=0;}\n const on=!valid([active[0],active[1]+1,active[2]]);if(on){contact++;if(!previous){if(ever)recontacts++;ever=true;}}previous=on;if(contact>=30||recontacts>=8)locked=true;};\n for(const name of path){action(name);action('none');}\n while(!locked&&steps<600)action('none');\n if(locked&&poseKey(active)===poseKey(landing))return {path,pair:pair.join(''),landing,ticks:steps,contact,recontacts,heightsBefore:heights,heightsAfter:h,removed};\n }}\n for(const [name,p2] of [['L',[p[0]-1,p[1],p[2]]],['R',[p[0]+1,p[1],p[2]]],['CW',rot(p,1)],['CCW',rot(p,-1)]])if(p2&&valid(p2)&&!seen.has(poseKey(p2))){seen.add(poseKey(p2));q.push({p:p2,path:[...path,name]});}\n }return null;\n}\nfunction hasGroup(cols,h){const seen=new Set();for(let x=0;x<6;x++)for(let y=0;y<Math.min(h[x],12);y++){const k=coord(x,y);if(seen.has(k))continue;const c=cols[x][y],q=[[x,y]];seen.add(k);for(let i=0;i<q.length;i++){const [a,b]=q[i];for(const [dx,dy] of D){const u=a+dx,v=b+dy,k=coord(u,v);if(u>=0&&u<6&&v>=0&&v<Math.min(h[u],12)&&!seen.has(k)&&cols[u][v]===c){seen.add(k);q.push([u,v]);}}}if(q.length>=4)return true;}return false;}\nreturn boards.map(board=>{\nconst cols=Array.from({length:6},(_,x)=>board.rows.slice().reverse().map(r=>r[x]).filter(c=>c!=='.')),full=cols.map(c=>c.length);\nlet explored=0,limit=90000,cache=new Set();\nfunction dfs(h,isFinal=false){if(h.every(x=>x===0))return [];const key=h.join(',');if(cache.has(key)||++explored>limit)return null;cache.add(key);\nlet choices=[];for(let x=0;x<6;x++){if(h[x]>=2)choices.push([x,x]);if(x<5&&h[x]&&h[x+1])choices.push([x,x+1]);}\nchoices.sort((a,b)=>Number(b.includes(2))-Number(a.includes(2))||Number(b[0]!==b[1])-Number(a[0]!==a[1])||Math.max(...b.map(x=>h[x]))-Math.max(...a.map(x=>h[x])));\nfor(const xs of choices){const prev=h.slice(),removed=[];for(const x of xs){const index=--prev[x];removed.push({x,y:11-index,color:cols[x][index]});}\nif(prev[2]>=12||isFinal&&hasGroup(cols,prev))continue;\nconst r=route(cols,prev,removed);if(!r)continue;const before=dfs(prev,false);if(before)return [...before,r];if(explored>limit)break;\n}return null;}\nconst moves=dfs(full,true);return {id:board.id,explored,limit,found:!!moves,pairs:moves?moves.length:0,totalTicks:moves?moves.reduce((a,m)=>a+m.ticks,0):null,moves};});\n}",
+      "result": {
+        "id": "PARARA-5",
+        "explored": 89420,
+        "limit": 90000,
+        "found": true,
+        "pairs": 38,
+        "totalTicks": 7137,
+        "moves": [
+          {
+            "path": [
+              "R",
+              "R",
+              "R"
+            ],
+            "pair": "BB",
+            "landing": [
+              5,
+              11,
+              0
+            ],
+            "ticks": 425,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "heightsAfter": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            "removed": [
+              {
+                "x": 5,
+                "y": 10,
+                "color": "B"
+              },
+              {
+                "x": 5,
+                "y": 11,
+                "color": "B"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R"
+            ],
+            "pair": "AC",
+            "landing": [
+              3,
+              11,
+              0
+            ],
+            "ticks": 425,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            "heightsAfter": [
+              0,
+              0,
+              0,
+              2,
+              0,
+              2
+            ],
+            "removed": [
+              {
+                "x": 3,
+                "y": 10,
+                "color": "C"
+              },
+              {
+                "x": 3,
+                "y": 11,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L",
+              "L"
+            ],
+            "pair": "AC",
+            "landing": [
+              0,
+              11,
+              0
+            ],
+            "ticks": 425,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              0,
+              0,
+              0,
+              2,
+              0,
+              2
+            ],
+            "heightsAfter": [
+              2,
+              0,
+              0,
+              2,
+              0,
+              2
+            ],
+            "removed": [
+              {
+                "x": 0,
+                "y": 10,
+                "color": "C"
+              },
+              {
+                "x": 0,
+                "y": 11,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "R",
+              "R"
+            ],
+            "pair": "AA",
+            "landing": [
+              5,
+              9,
+              0
+            ],
+            "ticks": 353,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              2,
+              0,
+              0,
+              2,
+              0,
+              2
+            ],
+            "heightsAfter": [
+              2,
+              0,
+              0,
+              2,
+              0,
+              4
+            ],
+            "removed": [
+              {
+                "x": 5,
+                "y": 8,
+                "color": "A"
+              },
+              {
+                "x": 5,
+                "y": 9,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R"
+            ],
+            "pair": "DD",
+            "landing": [
+              3,
+              9,
+              0
+            ],
+            "ticks": 353,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              2,
+              0,
+              0,
+              2,
+              0,
+              4
+            ],
+            "heightsAfter": [
+              2,
+              0,
+              0,
+              4,
+              0,
+              4
+            ],
+            "removed": [
+              {
+                "x": 3,
+                "y": 8,
+                "color": "D"
+              },
+              {
+                "x": 3,
+                "y": 9,
+                "color": "D"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "R",
+              "R"
+            ],
+            "pair": "CC",
+            "landing": [
+              5,
+              7,
+              0
+            ],
+            "ticks": 281,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              2,
+              0,
+              0,
+              4,
+              0,
+              4
+            ],
+            "heightsAfter": [
+              2,
+              0,
+              0,
+              4,
+              0,
+              6
+            ],
+            "removed": [
+              {
+                "x": 5,
+                "y": 6,
+                "color": "C"
+              },
+              {
+                "x": 5,
+                "y": 7,
+                "color": "C"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R"
+            ],
+            "pair": "AA",
+            "landing": [
+              3,
+              7,
+              0
+            ],
+            "ticks": 281,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              2,
+              0,
+              0,
+              4,
+              0,
+              6
+            ],
+            "heightsAfter": [
+              2,
+              0,
+              0,
+              6,
+              0,
+              6
+            ],
+            "removed": [
+              {
+                "x": 3,
+                "y": 6,
+                "color": "A"
+              },
+              {
+                "x": 3,
+                "y": 7,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "R",
+              "R"
+            ],
+            "pair": "AA",
+            "landing": [
+              5,
+              5,
+              0
+            ],
+            "ticks": 209,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              2,
+              0,
+              0,
+              6,
+              0,
+              6
+            ],
+            "heightsAfter": [
+              2,
+              0,
+              0,
+              6,
+              0,
+              8
+            ],
+            "removed": [
+              {
+                "x": 5,
+                "y": 4,
+                "color": "A"
+              },
+              {
+                "x": 5,
+                "y": 5,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L",
+              "CCW"
+            ],
+            "pair": "AB",
+            "landing": [
+              1,
+              9,
+              3
+            ],
+            "ticks": 353,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              2,
+              0,
+              0,
+              6,
+              0,
+              8
+            ],
+            "heightsAfter": [
+              3,
+              1,
+              0,
+              6,
+              0,
+              8
+            ],
+            "removed": [
+              {
+                "x": 0,
+                "y": 9,
+                "color": "B"
+              },
+              {
+                "x": 1,
+                "y": 11,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L",
+              "CCW"
+            ],
+            "pair": "CB",
+            "landing": [
+              1,
+              8,
+              3
+            ],
+            "ticks": 317,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              3,
+              1,
+              0,
+              6,
+              0,
+              8
+            ],
+            "heightsAfter": [
+              4,
+              2,
+              0,
+              6,
+              0,
+              8
+            ],
+            "removed": [
+              {
+                "x": 0,
+                "y": 8,
+                "color": "B"
+              },
+              {
+                "x": 1,
+                "y": 10,
+                "color": "C"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L",
+              "CCW"
+            ],
+            "pair": "DC",
+            "landing": [
+              1,
+              7,
+              3
+            ],
+            "ticks": 281,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              4,
+              2,
+              0,
+              6,
+              0,
+              8
+            ],
+            "heightsAfter": [
+              5,
+              3,
+              0,
+              6,
+              0,
+              8
+            ],
+            "removed": [
+              {
+                "x": 0,
+                "y": 7,
+                "color": "C"
+              },
+              {
+                "x": 1,
+                "y": 9,
+                "color": "D"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L",
+              "CCW"
+            ],
+            "pair": "DC",
+            "landing": [
+              1,
+              6,
+              3
+            ],
+            "ticks": 245,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              5,
+              3,
+              0,
+              6,
+              0,
+              8
+            ],
+            "heightsAfter": [
+              6,
+              4,
+              0,
+              6,
+              0,
+              8
+            ],
+            "removed": [
+              {
+                "x": 0,
+                "y": 6,
+                "color": "C"
+              },
+              {
+                "x": 1,
+                "y": 8,
+                "color": "D"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "CW"
+            ],
+            "pair": "BA",
+            "landing": [
+              3,
+              5,
+              1
+            ],
+            "ticks": 209,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              6,
+              4,
+              0,
+              6,
+              0,
+              8
+            ],
+            "heightsAfter": [
+              6,
+              4,
+              0,
+              7,
+              1,
+              8
+            ],
+            "removed": [
+              {
+                "x": 3,
+                "y": 5,
+                "color": "B"
+              },
+              {
+                "x": 4,
+                "y": 11,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L",
+              "CCW"
+            ],
+            "pair": "BA",
+            "landing": [
+              1,
+              5,
+              3
+            ],
+            "ticks": 209,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              6,
+              4,
+              0,
+              7,
+              1,
+              8
+            ],
+            "heightsAfter": [
+              7,
+              5,
+              0,
+              7,
+              1,
+              8
+            ],
+            "removed": [
+              {
+                "x": 0,
+                "y": 5,
+                "color": "A"
+              },
+              {
+                "x": 1,
+                "y": 7,
+                "color": "B"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "CW"
+            ],
+            "pair": "CC",
+            "landing": [
+              3,
+              4,
+              1
+            ],
+            "ticks": 173,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              7,
+              5,
+              0,
+              7,
+              1,
+              8
+            ],
+            "heightsAfter": [
+              7,
+              5,
+              0,
+              8,
+              2,
+              8
+            ],
+            "removed": [
+              {
+                "x": 3,
+                "y": 4,
+                "color": "C"
+              },
+              {
+                "x": 4,
+                "y": 10,
+                "color": "C"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L",
+              "CCW"
+            ],
+            "pair": "AD",
+            "landing": [
+              1,
+              4,
+              3
+            ],
+            "ticks": 173,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              7,
+              5,
+              0,
+              8,
+              2,
+              8
+            ],
+            "heightsAfter": [
+              8,
+              6,
+              0,
+              8,
+              2,
+              8
+            ],
+            "removed": [
+              {
+                "x": 0,
+                "y": 4,
+                "color": "D"
+              },
+              {
+                "x": 1,
+                "y": 6,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "R",
+              "CW"
+            ],
+            "pair": "BD",
+            "landing": [
+              4,
+              3,
+              1
+            ],
+            "ticks": 137,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              8,
+              6,
+              0,
+              8,
+              2,
+              8
+            ],
+            "heightsAfter": [
+              8,
+              6,
+              0,
+              8,
+              3,
+              9
+            ],
+            "removed": [
+              {
+                "x": 4,
+                "y": 9,
+                "color": "B"
+              },
+              {
+                "x": 5,
+                "y": 3,
+                "color": "D"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "CW"
+            ],
+            "pair": "AC",
+            "landing": [
+              3,
+              3,
+              1
+            ],
+            "ticks": 137,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              8,
+              6,
+              0,
+              8,
+              3,
+              9
+            ],
+            "heightsAfter": [
+              8,
+              6,
+              0,
+              9,
+              4,
+              9
+            ],
+            "removed": [
+              {
+                "x": 3,
+                "y": 3,
+                "color": "A"
+              },
+              {
+                "x": 4,
+                "y": 8,
+                "color": "C"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L",
+              "CCW"
+            ],
+            "pair": "CA",
+            "landing": [
+              1,
+              3,
+              3
+            ],
+            "ticks": 137,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              8,
+              6,
+              0,
+              9,
+              4,
+              9
+            ],
+            "heightsAfter": [
+              9,
+              7,
+              0,
+              9,
+              4,
+              9
+            ],
+            "removed": [
+              {
+                "x": 0,
+                "y": 3,
+                "color": "A"
+              },
+              {
+                "x": 1,
+                "y": 5,
+                "color": "C"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "R",
+              "CW"
+            ],
+            "pair": "DA",
+            "landing": [
+              4,
+              2,
+              1
+            ],
+            "ticks": 101,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              9,
+              7,
+              0,
+              9,
+              4,
+              9
+            ],
+            "heightsAfter": [
+              9,
+              7,
+              0,
+              9,
+              5,
+              10
+            ],
+            "removed": [
+              {
+                "x": 4,
+                "y": 7,
+                "color": "D"
+              },
+              {
+                "x": 5,
+                "y": 2,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "CW"
+            ],
+            "pair": "BD",
+            "landing": [
+              3,
+              2,
+              1
+            ],
+            "ticks": 101,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              9,
+              7,
+              0,
+              9,
+              5,
+              10
+            ],
+            "heightsAfter": [
+              9,
+              7,
+              0,
+              10,
+              6,
+              10
+            ],
+            "removed": [
+              {
+                "x": 3,
+                "y": 2,
+                "color": "B"
+              },
+              {
+                "x": 4,
+                "y": 6,
+                "color": "D"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L",
+              "CCW"
+            ],
+            "pair": "AD",
+            "landing": [
+              1,
+              2,
+              3
+            ],
+            "ticks": 101,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              9,
+              7,
+              0,
+              10,
+              6,
+              10
+            ],
+            "heightsAfter": [
+              10,
+              8,
+              0,
+              10,
+              6,
+              10
+            ],
+            "removed": [
+              {
+                "x": 0,
+                "y": 2,
+                "color": "D"
+              },
+              {
+                "x": 1,
+                "y": 4,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "R",
+              "CW"
+            ],
+            "pair": "BA",
+            "landing": [
+              4,
+              1,
+              1
+            ],
+            "ticks": 65,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              10,
+              8,
+              0,
+              10,
+              6,
+              10
+            ],
+            "heightsAfter": [
+              10,
+              8,
+              0,
+              10,
+              7,
+              11
+            ],
+            "removed": [
+              {
+                "x": 4,
+                "y": 5,
+                "color": "B"
+              },
+              {
+                "x": 5,
+                "y": 1,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "CW"
+            ],
+            "pair": "AA",
+            "landing": [
+              3,
+              1,
+              1
+            ],
+            "ticks": 65,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              10,
+              8,
+              0,
+              10,
+              7,
+              11
+            ],
+            "heightsAfter": [
+              10,
+              8,
+              0,
+              11,
+              8,
+              11
+            ],
+            "removed": [
+              {
+                "x": 3,
+                "y": 1,
+                "color": "A"
+              },
+              {
+                "x": 4,
+                "y": 4,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L",
+              "CCW"
+            ],
+            "pair": "AD",
+            "landing": [
+              1,
+              1,
+              3
+            ],
+            "ticks": 65,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              10,
+              8,
+              0,
+              11,
+              8,
+              11
+            ],
+            "heightsAfter": [
+              11,
+              9,
+              0,
+              11,
+              8,
+              11
+            ],
+            "removed": [
+              {
+                "x": 0,
+                "y": 1,
+                "color": "D"
+              },
+              {
+                "x": 1,
+                "y": 3,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "R",
+              "CW"
+            ],
+            "pair": "DC",
+            "landing": [
+              4,
+              0,
+              1
+            ],
+            "ticks": 32,
+            "contact": 30,
+            "recontacts": 1,
+            "heightsBefore": [
+              11,
+              9,
+              0,
+              11,
+              8,
+              11
+            ],
+            "heightsAfter": [
+              11,
+              9,
+              0,
+              11,
+              9,
+              12
+            ],
+            "removed": [
+              {
+                "x": 4,
+                "y": 3,
+                "color": "D"
+              },
+              {
+                "x": 5,
+                "y": 0,
+                "color": "C"
+              }
+            ]
+          },
+          {
+            "path": [
+              "R",
+              "CW"
+            ],
+            "pair": "CC",
+            "landing": [
+              3,
+              0,
+              1
+            ],
+            "ticks": 30,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              11,
+              9,
+              0,
+              11,
+              9,
+              12
+            ],
+            "heightsAfter": [
+              11,
+              9,
+              0,
+              12,
+              10,
+              12
+            ],
+            "removed": [
+              {
+                "x": 3,
+                "y": 0,
+                "color": "C"
+              },
+              {
+                "x": 4,
+                "y": 2,
+                "color": "C"
+              }
+            ]
+          },
+          {
+            "path": [
+              "CW",
+              "L",
+              "CW",
+              "R",
+              "R",
+              "CCW",
+              "R",
+              "R"
+            ],
+            "pair": "DD",
+            "landing": [
+              4,
+              -1,
+              1
+            ],
+            "ticks": 36,
+            "contact": 30,
+            "recontacts": 1,
+            "heightsBefore": [
+              11,
+              9,
+              0,
+              12,
+              10,
+              12
+            ],
+            "heightsAfter": [
+              11,
+              9,
+              0,
+              12,
+              11,
+              13
+            ],
+            "removed": [
+              {
+                "x": 4,
+                "y": 1,
+                "color": "D"
+              },
+              {
+                "x": 5,
+                "y": -1,
+                "color": "D"
+              }
+            ]
+          },
+          {
+            "path": [
+              "CW",
+              "L",
+              "CW",
+              "R",
+              "R",
+              "CCW",
+              "R"
+            ],
+            "pair": "DB",
+            "landing": [
+              3,
+              -1,
+              1
+            ],
+            "ticks": 36,
+            "contact": 30,
+            "recontacts": 1,
+            "heightsBefore": [
+              11,
+              9,
+              0,
+              12,
+              11,
+              13
+            ],
+            "heightsAfter": [
+              11,
+              9,
+              0,
+              13,
+              12,
+              13
+            ],
+            "removed": [
+              {
+                "x": 3,
+                "y": -1,
+                "color": "D"
+              },
+              {
+                "x": 4,
+                "y": 0,
+                "color": "B"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L",
+              "CCW"
+            ],
+            "pair": "DA",
+            "landing": [
+              1,
+              0,
+              3
+            ],
+            "ticks": 32,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              11,
+              9,
+              0,
+              13,
+              12,
+              13
+            ],
+            "heightsAfter": [
+              12,
+              10,
+              0,
+              13,
+              12,
+              13
+            ],
+            "removed": [
+              {
+                "x": 0,
+                "y": 0,
+                "color": "A"
+              },
+              {
+                "x": 1,
+                "y": 2,
+                "color": "D"
+              }
+            ]
+          },
+          {
+            "path": [
+              "CW"
+            ],
+            "pair": "CD",
+            "landing": [
+              1,
+              1,
+              1
+            ],
+            "ticks": 65,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              12,
+              10,
+              0,
+              13,
+              12,
+              13
+            ],
+            "heightsAfter": [
+              12,
+              11,
+              1,
+              13,
+              12,
+              13
+            ],
+            "removed": [
+              {
+                "x": 1,
+                "y": 1,
+                "color": "C"
+              },
+              {
+                "x": 2,
+                "y": 11,
+                "color": "D"
+              }
+            ]
+          },
+          {
+            "path": [
+              "L"
+            ],
+            "pair": "DA",
+            "landing": [
+              1,
+              0,
+              0
+            ],
+            "ticks": 30,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              12,
+              11,
+              1,
+              13,
+              12,
+              13
+            ],
+            "heightsAfter": [
+              12,
+              13,
+              1,
+              13,
+              12,
+              13
+            ],
+            "removed": [
+              {
+                "x": 1,
+                "y": -1,
+                "color": "A"
+              },
+              {
+                "x": 1,
+                "y": 0,
+                "color": "D"
+              }
+            ]
+          },
+          {
+            "path": [],
+            "pair": "DA",
+            "landing": [
+              2,
+              10,
+              0
+            ],
+            "ticks": 389,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              12,
+              13,
+              1,
+              13,
+              12,
+              13
+            ],
+            "heightsAfter": [
+              12,
+              13,
+              3,
+              13,
+              12,
+              13
+            ],
+            "removed": [
+              {
+                "x": 2,
+                "y": 9,
+                "color": "A"
+              },
+              {
+                "x": 2,
+                "y": 10,
+                "color": "D"
+              }
+            ]
+          },
+          {
+            "path": [],
+            "pair": "AB",
+            "landing": [
+              2,
+              8,
+              0
+            ],
+            "ticks": 317,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              12,
+              13,
+              3,
+              13,
+              12,
+              13
+            ],
+            "heightsAfter": [
+              12,
+              13,
+              5,
+              13,
+              12,
+              13
+            ],
+            "removed": [
+              {
+                "x": 2,
+                "y": 7,
+                "color": "B"
+              },
+              {
+                "x": 2,
+                "y": 8,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [],
+            "pair": "DA",
+            "landing": [
+              2,
+              6,
+              0
+            ],
+            "ticks": 245,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              12,
+              13,
+              5,
+              13,
+              12,
+              13
+            ],
+            "heightsAfter": [
+              12,
+              13,
+              7,
+              13,
+              12,
+              13
+            ],
+            "removed": [
+              {
+                "x": 2,
+                "y": 5,
+                "color": "A"
+              },
+              {
+                "x": 2,
+                "y": 6,
+                "color": "D"
+              }
+            ]
+          },
+          {
+            "path": [],
+            "pair": "CB",
+            "landing": [
+              2,
+              4,
+              0
+            ],
+            "ticks": 173,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              12,
+              13,
+              7,
+              13,
+              12,
+              13
+            ],
+            "heightsAfter": [
+              12,
+              13,
+              9,
+              13,
+              12,
+              13
+            ],
+            "removed": [
+              {
+                "x": 2,
+                "y": 3,
+                "color": "B"
+              },
+              {
+                "x": 2,
+                "y": 4,
+                "color": "C"
+              }
+            ]
+          },
+          {
+            "path": [],
+            "pair": "AA",
+            "landing": [
+              2,
+              2,
+              0
+            ],
+            "ticks": 101,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              12,
+              13,
+              9,
+              13,
+              12,
+              13
+            ],
+            "heightsAfter": [
+              12,
+              13,
+              11,
+              13,
+              12,
+              13
+            ],
+            "removed": [
+              {
+                "x": 2,
+                "y": 1,
+                "color": "A"
+              },
+              {
+                "x": 2,
+                "y": 2,
+                "color": "A"
+              }
+            ]
+          },
+          {
+            "path": [],
+            "pair": "AD",
+            "landing": [
+              2,
+              0,
+              0
+            ],
+            "ticks": 30,
+            "contact": 30,
+            "recontacts": 0,
+            "heightsBefore": [
+              12,
+              13,
+              11,
+              13,
+              12,
+              13
+            ],
+            "heightsAfter": [
+              12,
+              13,
+              13,
+              13,
+              12,
+              13
+            ],
+            "removed": [
+              {
+                "x": 2,
+                "y": -1,
+                "color": "D"
+              },
+              {
+                "x": 2,
+                "y": 0,
+                "color": "A"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
