@@ -33,6 +33,10 @@
 根拠（2026-12-16確認）：[web.dev rendering performance](https://web.dev/articles/rendering-performance)、[INP](https://web.dev/articles/optimize-inp)（Web一般200ms目標、本作の操作閾値はより厳しい設計値）、[MDN AudioContext timestamp](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp)、[outputLatency](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/outputLatency)、[WCAG 2.2](https://www.w3.org/TR/wcag/)、[Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)、[MDN Storage quotas](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)。測定基準は01で確定、02製品合格未実施。
 
 
+
+## PC現行設計の追加検査
+TC-G01は全10操作と軸0.1/0.5/0.4境界、切断・選択・再接続、音声許可、実機入力応答を含む。90状態251辺、保存6分類とパッドの遅延・失敗を既存TCで検証。FFmpeg n7.1.4は制作参照版、旧7.1.5実測とは区別。既存性能・視認性・容量閾値は維持。
+
 ---
 
 ## 旧調査履歴（上記確定仕様を優先）

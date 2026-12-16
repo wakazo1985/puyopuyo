@@ -24,6 +24,10 @@ PCのウィンドウ寸法・ブラウザ表示領域を検査する。ゲーム
 根拠（2026-12-16確認）：[Playwright browsers](https://playwright.dev/docs/browsers)、[emulation](https://playwright.dev/docs/emulation)、[WebKit Safari 18.4](https://webkit.org/blog/16574/webkit-features-in-safari-18-4/)、[MDN containers](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers)、[Storage quotas](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)、[WCAG 2.2](https://www.w3.org/TR/wcag/)。版の選定は本作の検査設計であり各版での実動作保証ではない。
 
 
+
+## PCコントローラー検査方法補強
+[WPT原本台帳](WPT_GAMEPAD_TEST_REFERENCE_20261216.json)の接続・ポーリング・timestamp・権限・tentative activationを参照。既存4実PC環境で対応実機を検証、標準mapping/非標準/USB/Bluetooth/同型複数を記録。Playwrightはモック・異常系・ブラウザ比較、Safari実機代替不可。既存9サイズと3倍率を維持。実機の確保・実DB成功は未確認。
+
 ---
 
 ## 旧調査履歴（上記確定仕様を優先）

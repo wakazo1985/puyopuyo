@@ -26,6 +26,10 @@ GitHub Freeの公開repoでPages利用可。公式制限：ソース推奨1GB、
 公式資料（2026-12-16確認）：https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site 、https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits 、https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site 、https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages 。TC-P01/P03/P05、TC-S04で検査。現時点の公開URL稼働・HTTPS・ゲーム本体の実行は未検証。
 
 
+
+## 現行公開条件再確認
+2026-12-16 GitHub API: private=false, default_branch=main, has_pages=false, admin/maintain/push=true。無料の公開repo・専用gh-pages方式を維持。公式Pages制限とbranch設定を再確認。設定・公開は未実施。
+
 ---
 
 ## 旧調査履歴（上記確定仕様を優先）

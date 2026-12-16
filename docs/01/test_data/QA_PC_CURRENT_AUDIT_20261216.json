@@ -9,7 +9,8 @@
     "traceRows": 61,
     "uiStates": 90,
     "uiEdges": 251,
-    "productPass": 0
+    "productPass": 0,
+    "testTableUnique": 54
   },
   "missing": [],
   "missingIds": [],
@@ -284,5 +285,5 @@
       "sha": "933c13cf60aacfbd5a585eedb166c8b97650a665"
     }
   ],
-  "notes": "旧監査のSHAは履歴。現行参照のみ再照合。実機/実IDB/公開未実施。"
+  "notes": "旧監査のSHAは履歴。現行参照のみ再照合。実機/実IDB/公開未実施。 TEST_CASES表は履歴の重複を含む64行・固有54 ID。"
 }

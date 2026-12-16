@@ -28,6 +28,10 @@ Windowsでは出力パスをテスト用ディレクトリに変更し、Chromiu
 既存61機能の対応台帳の参照テストIDは全件存在、54件の入力・環境・期待結果を確定。これは既存対応先の点検であり01-Fの全行採否・100%横断照合や01-Gの独立監査を先行合格にしない。品質数値はQUALITY_CRITERIA、公開条件はDEPLOY_PLAN、環境と未検査の区別はCOMPATIBILITY_MATRIX。証拠の雛形はTEST_AND_RELEASE_TEMPLATES.md。
 
 
+
+## 現行PC追補
+[現行カタログ](test_data/EXECUTION_CASE_CATALOG.json)の11既存IDの具体検査を補強済み。54固有ID・47参照先・61機能対応の存在確認。[現行監査](test_data/QA_PC_CURRENT_AUDIT_20261216.json)。全製品試験未実施。
+
 ---
 
 ## 旧調査履歴（上記確定仕様を優先）
