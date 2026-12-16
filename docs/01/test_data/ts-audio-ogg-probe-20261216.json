@@ -1,0 +1,272 @@
+{
+  "stage": "01-B",
+  "source": "stacksjs/ts-audio",
+  "ref": "cc4e670c6e92cda56ab2df078d1e304781f6f59d",
+  "sourceBlob": "14149368f53aeb8e0fd77060455b9d5e01b5e2fa",
+  "scope": "V8 execution of original page parse and CRC functions after type-only erasure, test wrapper enforces single stream and EOS. No Vorbis PCM decode or product adoption.",
+  "loaderSource": "/**\n * Ogg pages: the CRC, reading one, and packing packets into them.\n *\n * A page carries up to 255 lacing values, each a segment of 0 to 255 bytes. A\n * packet is a run of 255-byte segments ended by a shorter one -- so a packet\n * whose length is a multiple of 255 ends with a zero-length segment, which is\n * easy to forget and makes the packet run on into the next one.\n */\n\nconst OGG_MAGIC = 0x4F676753 // \"OggS\"\nconst HEADER_TYPE_CONTINUATION = 0x01\nconst HEADER_TYPE_BOS = 0x02\nconst HEADER_TYPE_EOS = 0x04\n/** \"No packet ends on this page.\" */\nconst NO_GRANULE = -1n\n\n\n\nfunction createOggCrcTable() {\n  const table = new Uint32Array(256)\n  for (let i = 0; i < 256; i++) {\n    let r = i << 24\n    for (let j = 0; j < 8; j++)\n      r = (r & 0x80000000) ? ((r << 1) ^ 0x04C11DB7) : (r << 1)\n    table[i] = r >>> 0\n  }\n  return table\n}\n\nconst OGG_CRC_TABLE = createOggCrcTable()\n\n/** Ogg's CRC-32: polynomial 0x04C11DB7, no reflection, zero start and end. */\nfunction calculateOggCrc(data) {\n  let crc = 0\n  for (let i = 0; i < data.length; i++)\n    crc = ((crc << 8) ^ OGG_CRC_TABLE[(crc >>> 24) ^ data[i]]) >>> 0\n  return crc\n}\n\n/** The page at `offset`, or null when there is not a whole one there. */\nfunction parseOggPage(data, offset) {\n  if (offset + 27 > data.length)\n    return null\n  const view = new DataView(data.buffer, data.byteOffset + offset, data.byteLength - offset)\n  if (view.getUint32(0, false) !== OGG_MAGIC)\n    return null\n  const segmentCount = view.getUint8(26)\n  if (offset + 27 + segmentCount > data.length)\n    return null\n  const segmentTable = []\n  let size = 0\n  for (let i = 0; i < segmentCount; i++) {\n    segmentTable.push(data[offset + 27 + i])\n    size += data[offset + 27 + i]\n  }\n  const start = offset + 27 + segmentCount\n  if (start + size > data.length)\n    return null\n  return {\n    version: view.getUint8(4),\n    headerType: view.getUint8(5),\n    granulePosition: view.getBigInt64(6, true),\n    serialNumber: view.getUint32(14, true),\n    pageSequence: view.getUint32(18, true),\n    checksum: view.getUint32(22, true),\n    segmentCount,\n    segmentTable,\n    data: data.subarray(start, start + size),\n    offset,\n  }\n}\n\n/** Whether a page's stored CRC matches its contents. */\nfunction oggPageCrcMatches(page) {\n  if (page.length < 27)\n    return false\n  const stored = new DataView(page.buffer, page.byteOffset, page.byteLength).getUint32(22, true)\n  const copy = page.slice()\n  copy.fill(0, 22, 26)\n  return calculateOggCrc(copy) === stored\n}\n\n/** About what libogg aims for: big enough to keep overhead under 1%, small enough to seek well. */\n",
+  "wrapper": "function inspect(d){let off=0,pages=0,serial,rate,channels,last=-1,errors=[],eos=false;while(off<d.length){const p=api.parseOggPage(d,off);if(!p){errors.push(\"truncated or invalid page\");break;}const end=off+27+p.segmentCount+p.data.length;if(!api.oggPageCrcMatches(d.subarray(off,end)))errors.push(\"CRC\");if(p.version!==0||p.pageSequence!==pages||eos)errors.push(\"sequence/version/EOS\");if(pages===0){serial=p.serialNumber;if(!(p.headerType&2)||p.data[0]!==1||String.fromCharCode(...p.data.subarray(1,7))!==\"vorbis\"||p.data.length<30)errors.push(\"identification\");else{channels=p.data[11];rate=new DataView(p.data.buffer,p.data.byteOffset,p.data.byteLength).getUint32(12,true);}}if(p.serialNumber!==serial)errors.push(\"multiple streams\");const g=Number(p.granulePosition);if(g>=0){if(g<last)errors.push(\"granule regression\");last=g;}eos=Boolean(p.headerType&4);pages++;off=end;}if(!eos||off!==d.length||!pages||!rate||last<=0)errors.push(\"incomplete\");return {pages,rate,channels,granule:last,duration:last/rate,errors,valid:errors.length===0}}",
+  "base64Decoder": "function decode(s){s=s.replace(/\\s/g,\"\");const a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\",o=new Uint8Array(Math.floor(s.length*3/4)-(s.endsWith(\"==\")?2:s.endsWith(\"=\")?1:0));let j=0;for(let i=0;i<s.length;i+=4){const x=a.indexOf(s[i]),y=a.indexOf(s[i+1]),z=Math.max(0,a.indexOf(s[i+2])),w=Math.max(0,a.indexOf(s[i+3]));o[j++]=(x<<2)|(y>>4);if(j<o.length)o[j++]=(y<<4)|(z>>2);if(j<o.length)o[j++]=(z<<6)|w;}return o}",
+  "results": [
+    {
+      "name": "back_002.ogg",
+      "sha": "79ecd8ca4bf5d07e041bfcac2523301e79f37ac1",
+      "bytes": 7029,
+      "expected": "valid",
+      "pages": 3,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 3080,
+      "duration": 0.06984126984126984,
+      "errors": [],
+      "valid": true,
+      "pass": true
+    },
+    {
+      "name": "back_002.ogg truncated",
+      "expected": "reject",
+      "pages": 2,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 0,
+      "duration": 0,
+      "errors": [
+        "truncated or invalid page",
+        "incomplete"
+      ],
+      "valid": false,
+      "pass": true
+    },
+    {
+      "name": "back_002.ogg crc mutation",
+      "expected": "reject",
+      "pages": 3,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 3080,
+      "duration": 0.06984126984126984,
+      "errors": [
+        "CRC"
+      ],
+      "valid": false,
+      "pass": true
+    },
+    {
+      "name": "maximize_001.ogg",
+      "sha": "c0a359bd3f298731a4b29af5d2be4fb1e460aed2",
+      "bytes": 12111,
+      "expected": "valid",
+      "pages": 4,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 11395,
+      "duration": 0.25839002267573696,
+      "errors": [],
+      "valid": true,
+      "pass": true
+    },
+    {
+      "name": "maximize_001.ogg truncated",
+      "expected": "reject",
+      "pages": 3,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 6080,
+      "duration": 0.13786848072562358,
+      "errors": [
+        "truncated or invalid page",
+        "incomplete"
+      ],
+      "valid": false,
+      "pass": true
+    },
+    {
+      "name": "maximize_001.ogg crc mutation",
+      "expected": "reject",
+      "pages": 4,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 11395,
+      "duration": 0.25839002267573696,
+      "errors": [
+        "CRC"
+      ],
+      "valid": false,
+      "pass": true
+    },
+    {
+      "name": "maximize_009.ogg",
+      "sha": "ea3425b25e9a52ca3e6aeb61fe0a0d081c72cff8",
+      "bytes": 7650,
+      "expected": "valid",
+      "pages": 3,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 9913,
+      "duration": 0.2247845804988662,
+      "errors": [],
+      "valid": true,
+      "pass": true
+    },
+    {
+      "name": "maximize_009.ogg truncated",
+      "expected": "reject",
+      "pages": 2,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 0,
+      "duration": 0,
+      "errors": [
+        "truncated or invalid page",
+        "incomplete"
+      ],
+      "valid": false,
+      "pass": true
+    },
+    {
+      "name": "maximize_009.ogg crc mutation",
+      "expected": "reject",
+      "pages": 3,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 9913,
+      "duration": 0.2247845804988662,
+      "errors": [
+        "CRC"
+      ],
+      "valid": false,
+      "pass": true
+    },
+    {
+      "name": "confirmation_003.ogg",
+      "sha": "673b0a04c1abd661f72c2403ee8e86f6af4f89b6",
+      "bytes": 9535,
+      "expected": "valid",
+      "pages": 4,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 14201,
+      "duration": 0.3220181405895692,
+      "errors": [],
+      "valid": true,
+      "pass": true
+    },
+    {
+      "name": "confirmation_003.ogg truncated",
+      "expected": "reject",
+      "pages": 3,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 11648,
+      "duration": 0.26412698412698415,
+      "errors": [
+        "truncated or invalid page",
+        "incomplete"
+      ],
+      "valid": false,
+      "pass": true
+    },
+    {
+      "name": "confirmation_003.ogg crc mutation",
+      "expected": "reject",
+      "pages": 4,
+      "rate": 44100,
+      "channels": 1,
+      "granule": 14201,
+      "duration": 0.3220181405895692,
+      "errors": [
+        "CRC"
+      ],
+      "valid": false,
+      "pass": true
+    },
+    {
+      "name": "bgm-qubodup-menu.ogg",
+      "sha": "527d9d0089962c00b94ad241cd24cfa0caee65d7",
+      "bytes": 786754,
+      "expected": "valid",
+      "pages": 53,
+      "rate": 44100,
+      "channels": 2,
+      "granule": 2276130,
+      "duration": 51.612925170068024,
+      "errors": [],
+      "valid": true,
+      "pass": true
+    },
+    {
+      "name": "bgm-qubodup-menu.ogg truncated",
+      "expected": "reject",
+      "pages": 52,
+      "rate": 44100,
+      "channels": 2,
+      "granule": 2241600,
+      "duration": 50.82993197278912,
+      "errors": [
+        "truncated or invalid page",
+        "incomplete"
+      ],
+      "valid": false,
+      "pass": true
+    },
+    {
+      "name": "bgm-qubodup-menu.ogg crc mutation",
+      "expected": "reject",
+      "pages": 53,
+      "rate": 44100,
+      "channels": 2,
+      "granule": 2276130,
+      "duration": 51.612925170068024,
+      "errors": [
+        "CRC"
+      ],
+      "valid": false,
+      "pass": true
+    },
+    {
+      "name": "bgm-qubodup-play.ogg",
+      "sha": "fd6998c8c1aeee30cf21e013b706c0a60c421cb5",
+      "bytes": 708976,
+      "expected": "valid",
+      "pages": 43,
+      "rate": 44100,
+      "channels": 2,
+      "granule": 1820904,
+      "duration": 41.290340136054425,
+      "errors": [],
+      "valid": true,
+      "pass": true
+    },
+    {
+      "name": "bgm-qubodup-play.ogg truncated",
+      "expected": "reject",
+      "pages": 42,
+      "rate": 44100,
+      "channels": 2,
+      "granule": 1788096,
+      "duration": 40.54639455782313,
+      "errors": [
+        "truncated or invalid page",
+        "incomplete"
+      ],
+      "valid": false,
+      "pass": true
+    },
+    {
+      "name": "bgm-qubodup-play.ogg crc mutation",
+      "expected": "reject",
+      "pages": 43,
+      "rate": 44100,
+      "channels": 2,
+      "granule": 1820904,
+      "duration": 41.290340136054425,
+      "errors": [
+        "CRC"
+      ],
+      "valid": false,
+      "pass": true
+    }
+  ],
+  "passed": 18,
+  "executed": 18
+}
