@@ -93,7 +93,14 @@
           "x",
           1
         ]
-      ]
+      ],
+      "observedAtAssertion": [
+        [
+          "highscore",
+          700
+        ]
+      ],
+      "note": "original observed array reference was appended to by the subsequent abort test; assertion ran before that append. Retain original raw observation."
     },
     {
       "id": "idb abort propagates",
@@ -163,6 +170,18 @@
         "error": "SecurityError: Failed to execute 'open' on 'IDBFactory': access to the Indexed Database API is denied in this context."
       }
     ],
-    "fileNavigation": "net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/puyo_research/probe.html"
+    "fileNavigation": "net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/puyo_research/probe.html",
+    "probeSource": "async()=>{let res=[]; async function test(id,fn){try{res.push({id,ok:!!(await fn())})}catch(e){res.push({id,ok:false,error:e.name+': '+e.message})}}; await test('canvas-image-local-blob',async()=>{let c=document.createElement('canvas');c.width=c.height=2;let g=c.getContext('2d');g.fillStyle='#ff0000';g.fillRect(0,0,2,2);let blob=await new Promise(r=>c.toBlob(r));let u=URL.createObjectURL(blob),i=new Image();i.src=u;await i.decode();g.clearRect(0,0,2,2);g.drawImage(i,0,0);URL.revokeObjectURL(u);return g.getImageData(0,0,1,1).data.join(',')==='255,0,0,255'});await test('offline-audio-mix',async()=>{let c=new OfflineAudioContext(1,128,8000);for(let v of [.2,.3]){let s=c.createBufferSource(),buf=c.createBuffer(1,128,8000);buf.getChannelData(0).fill(1);s.buffer=buf;let g=c.createGain();g.gain.value=v;s.connect(g).connect(c.destination);s.start()}let r=await c.startRendering();return Math.abs(r.getChannelData(0)[64]-.5)<.00001});await test('file-json-blob',async()=>{let f=new File([JSON.stringify({theme:'test'})],'settings.json',{type:'application/json'});return JSON.parse(await f.text()).theme==='test'});await test('pointer-cancel',()=>{let b=document.createElement('button'),seen=[];for(let n of ['pointerdown','pointercancel'])b.addEventListener(n,e=>seen.push([e.type,e.pointerId]));b.dispatchEvent(new PointerEvent('pointerdown',{pointerId:7}));b.dispatchEvent(new PointerEvent('pointercancel',{pointerId:7}));return JSON.stringify(seen)==='[[\"pointerdown\",7],[\"pointercancel\",7]]'});await test('indexeddb-origin',()=>new Promise((resolve,reject)=>{let q=indexedDB.open('probe',1);q.onsuccess=()=>{q.result.close();resolve(true)};q.onerror=()=>reject(q.error)}));return res}",
+    "playwright": "1.57.0"
+  },
+  "benchmark": {
+    "scope": "V8 isolated PuyoW group detection 72 visible red cells + hidden row; not FPS or comparable controlled benchmark to prior Grid run",
+    "iterations": 10000,
+    "visitedVisible": 720000,
+    "expected": 720000,
+    "elapsedMs": 1335,
+    "msPerSearch": 0.1335,
+    "pass": true,
+    "sourceBlob": "fe78d803e8e14c22ce63f55a2834768fcb22a1a3"
   }
 }
