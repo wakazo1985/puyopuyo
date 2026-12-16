@@ -1,0 +1,321 @@
+{
+  "scope": "specification arithmetic and reference rotation checks, not game engine tests",
+  "movementBlob": "431b2c3475c5bdf69fd0b037d2f946392cf39030",
+  "checks": [
+    {
+      "name": "normal CW",
+      "actual": [
+        2,
+        5,
+        1
+      ],
+      "expected": [
+        2,
+        5,
+        1
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "left wall",
+      "actual": [
+        1,
+        5,
+        3
+      ],
+      "expected": [
+        1,
+        5,
+        3
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "right wall",
+      "actual": [
+        4,
+        5,
+        1
+      ],
+      "expected": [
+        4,
+        5,
+        1
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "floor",
+      "actual": [
+        2,
+        10,
+        2
+      ],
+      "expected": [
+        2,
+        10,
+        2
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "ceiling",
+      "actual": [
+        2,
+        -2,
+        1
+      ],
+      "expected": [
+        2,
+        -2,
+        1
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "obstacle kick",
+      "actual": [
+        1,
+        5,
+        1
+      ],
+      "expected": [
+        1,
+        5,
+        1
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "both sides",
+      "actual": [
+        2,
+        5,
+        0
+      ],
+      "expected": [
+        2,
+        5,
+        0
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "blocked floor kick",
+      "actual": [
+        2,
+        11,
+        1
+      ],
+      "expected": [
+        2,
+        11,
+        1
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "CCW",
+      "actual": [
+        2,
+        5,
+        3
+      ],
+      "expected": [
+        2,
+        5,
+        3
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "seed vector 20 words",
+      "actual": [
+        270369,
+        67634689,
+        2647435461,
+        307599695,
+        2398689233,
+        745495504,
+        632435482,
+        435756210,
+        2005365029,
+        2916098932,
+        2657092299,
+        1495045943,
+        3031976842,
+        82049198,
+        87470069,
+        3385103793,
+        891394312,
+        3323190024,
+        321008529,
+        4283899417
+      ],
+      "expected": [
+        270369,
+        67634689,
+        2647435461,
+        307599695,
+        2398689233,
+        745495504,
+        632435482,
+        435756210,
+        2005365029,
+        2916098932,
+        2657092299,
+        1495045943,
+        3031976842,
+        82049198,
+        87470069,
+        3385103793,
+        891394312,
+        3323190024,
+        321008529,
+        4283899417
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "quick within 15 ticks",
+      "actual": [
+        2,
+        4,
+        2
+      ],
+      "expected": [
+        2,
+        4,
+        2
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "quick expired",
+      "actual": [
+        2,
+        5,
+        0
+      ],
+      "expected": [
+        2,
+        5,
+        0
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "quick opposite direction",
+      "actual": [
+        2,
+        5,
+        0
+      ],
+      "expected": [
+        2,
+        5,
+        0
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "quick held key",
+      "actual": [
+        2,
+        5,
+        0
+      ],
+      "expected": [
+        2,
+        5,
+        0
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "quick no previous",
+      "actual": [
+        2,
+        5,
+        0
+      ],
+      "expected": [
+        2,
+        5,
+        0
+      ],
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "normal 72 ticks",
+      "actual": 2,
+      "expected": 2,
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "soft 9 ticks",
+      "actual": 3,
+      "expected": 3,
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "lock before 30",
+      "actual": false,
+      "expected": false,
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "lock at 30",
+      "actual": true,
+      "expected": true,
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "recontact before 8",
+      "actual": false,
+      "expected": false,
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "recontact at 8",
+      "actual": true,
+      "expected": true,
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "high score lower",
+      "actual": 420,
+      "expected": 420,
+      "validInput": true,
+      "pass": true
+    },
+    {
+      "name": "high score higher",
+      "actual": 1240,
+      "expected": 1240,
+      "validInput": true,
+      "pass": true
+    }
+  ]
+}
