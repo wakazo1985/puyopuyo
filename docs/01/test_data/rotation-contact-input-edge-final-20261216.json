@@ -1,0 +1,940 @@
+{
+  "scope": "research reference; local constructed rotation/contact boundary fixtures and prior integrated regression; not product or real physical keys",
+  "previousBlob": "37cf813d32f1501e23b1b68fd7a23cd253341d1f",
+  "correction": "Previous assertion read counters after new pair spawn had reset them; capture actual lock-time contact and recontact values before transition. No change to lock threshold.",
+  "source": "const pools=['ABC','ABD','ABE','ACD','ACE','ADE','BCD','BCE','BDE','CDE'];\nfunction initOpening(draw){let word=0,count=0;do{word=draw();count++;}while(word>4294967290&&count<64);const pool=pools[(word-1)%10],fallback=word>4294967290;let first='';for(let i=0;i<4;i++)first+=pool[(draw()-1)%3];return {pool,first,words:count+4,fallback};}\nfunction generator(seed){if(!Number.isInteger(seed)||seed<1||seed>4294967295)throw Error('invalid seed');let s=seed;const draw=()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return s>>>0;};const opening=initOpening(draw);return {opening,next:()=>'ABCDE'[(draw()-1)%5]};}\n\n\nfunction suite(Grid,route,highRoutes){\nconst D=[[0,-1],[1,0],[0,1],[-1,0]],C='ABCDE',coef=[0,8,16,32,64,96,128,160,192,224,256,288,320,352,384,416,448,480,512],MAX=Number.MAX_SAFE_INTEGER;\nconst eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nconst required=['TITLE>READY','READY>FALLING','FALLING>LOCK','LOCK>FIND_GROUPS','LOCK>GRAVITY','GRAVITY>FIND_GROUPS','FIND_GROUPS>ERASE','ERASE>GRAVITY','ERASE>FIND_GROUPS','FIND_GROUPS>NEXT','NEXT>FALLING','NEXT>GAME_OVER','GAME_OVER>RESULT','RESULT>READY','RESULT>TITLE','READY>PAUSE','FALLING>PAUSE','ERASE>PAUSE','GRAVITY>PAUSE','PAUSE>READY','PAUSE>FALLING','PAUSE>ERASE','PAUSE>GRAVITY','PAUSE>READY','PAUSE>TITLE'];\nconst coverage=new Set(),checks=[];let totalTicks=0;\nfunction check(id,v,detail){checks.push({id,pass:!!v,...(detail===undefined?{}:{detail})});}\nfunction model(best=0){\nlet m={state:'TITLE',board:new Grid(6,12),hidden:Array(6).fill(-1),best,durable:best,pending:0,saveRequests:0,events:[],session:0,ticks:0};\nconst transition=s=>{coverage.add(m.state+'>'+s);m.state=s};\nfunction start(seed,script=null){if(!['TITLE','RESULT','PAUSE'].includes(m.state)||!Number.isInteger(seed)||seed<1||seed>4294967295)return false;let rng=seed,words=0;const draw=()=>{rng^=rng<<13;rng^=rng>>>17;rng^=rng<<5;words++;m.words=words;return rng>>>0;};Object.assign(m,{board:new Grid(6,12),hidden:Array(6).fill(-1),score:0,words:0,draw,script,pairIndex:0,current:null,next:null,p:null,phase:0,contact:0,recontacts:0,grounded:false,ever:false,quick:null,held:null,heldAge:0,prev:[...(m.prev||[])],blocked:[...(m.prev||[])],chain:0,remaining:60,session:m.session+1,turn:0,sessionTicks:0,events:[],suspended:null,allClears:0,discard:0,lockCount:0});transition('READY');return true;}\nconst at=(x,y)=>y===-2?-1:y===-1?m.hidden[x]:m.board.getCell(x,y);\nconst put=(x,y,v)=>{if(y===-1)m.hidden[x]=v;else if(y>=0)m.board.setCell(x,y,v);};\nconst cells=p=>[[p[0],p[1]],[p[0]+D[p[2]][0],p[1]+D[p[2]][1]]];\nconst valid=p=>cells(p).every(([x,y])=>x>=0&&x<6&&y>=-2&&y<=11&&at(x,y)<0);\nconst cols=()=>Array.from({length:6},(_,x)=>Array.from({length:13},(_,i)=>at(x,11-i)).filter(c=>c>=0).map(c=>C[c]).join(''));\nconst snap=()=>({state:m.state,board:cols(),score:m.score,words:m.words,p:m.p,phase:m.phase,contact:m.contact,recontacts:m.recontacts,chain:m.chain,remaining:m.remaining,sessionTicks:m.sessionTicks,current:m.current,next:m.next,turn:m.turn,events:m.events.length,lockCount:m.lockCount});\nfunction add(n){m.score=n>MAX-m.score?MAX:m.score+n;}\nfunction rot(p,d){const n=(p[2]+d+4)%4,[dx,dy]=D[n];return [[p[0],p[1],n],...(dx?[[p[0]-dx,p[1],n]]:dy===1?[[p[0],p[1]-1,n]]:[])].find(valid)||null;}\nfunction nextPair(){if(m.script)return m.script[m.pairIndex++]||'AA';return C[(m.draw()-1)%5]+C[(m.draw()-1)%5];}\nfunction spawn(){m.p=[2,0,0];if(!valid(m.p))throw Error('blocked spawn');Object.assign(m,{phase:0,contact:0,recontacts:0,grounded:false,ever:false,quick:null,chain:0,held:null,heldAge:0,blocked:[...m.prev],turn:m.turn+1});transition('FALLING');}\nfunction gravity(){let moves=[],max=0;for(let x=0;x<6;x++){let w=11;for(let y=11;y>=-1;y--){const v=at(x,y);if(v<0)continue;if(w!==y)moves.push({x,y,w,v});max=Math.max(max,w-y);w--;}}m.moves=moves;if(max){m.remaining=max*6;transition('GRAVITY');}else find();}\nfunction groups(){let seen=new Set(),out=[];for(let y=0;y<12;y++)for(let x=0;x<6;x++){const k=x*12+y;if(at(x,y)<0||seen.has(k))continue;m.board.findNeighbors(x,y,list=>{list.forEach(v=>seen.add(v));if(list.length>=4)out.push({list,color:m.board.getCellIndex(list[0])});});}return out;}\nfunction find(){transition('FIND_GROUPS');const gs=groups();if(!gs.length){transition('NEXT');if(m.chain&&cols().every(c=>!c)){m.allClears++;m.events.push({type:'allclear',turn:m.turn});}if(at(2,0)>=0||at(2,-1)>=0){transition('GAME_OVER');m.best=Math.max(m.best,m.score);m.pending=Math.max(m.pending,m.best);m.saveRequests++;m.events.push({type:'result',score:m.score});transition('RESULT');return;}m.current=m.next;m.next=nextPair();spawn();return;}m.chain++;let count=gs.reduce((n,q)=>n+q.list.length,0),gain=count*10*Math.max(1,Math.min(999,coef[m.chain-1]+gs.reduce((n,q)=>n+(q.list.length===4?0:q.list.length>=11?10:q.list.length-3),0)+[0,3,6,12,24][new Set(gs.map(q=>q.color)).size-1]));add(gain);m.events.push({type:'chain',turn:m.turn,chain:m.chain,removed:count,gain});m.groups=gs;m.remaining=12;transition('ERASE');}\nfunction lock(){transition('LOCK');m.lastLock={contact:m.contact,recontacts:m.recontacts,pose:[...m.p],turn:m.turn};m.lockCount++;cells(m.p).forEach(([x,y],i)=>{if(y===-2)m.discard++;else put(x,y,C.indexOf(m.current[i]));});m.p=null;m.quick=null;gravity();}\nfunction pause(){if(!['READY','FALLING','ERASE','GRAVITY'].includes(m.state))return false;m.suspended=m.state;m.quick=null;m.held=null;transition('PAUSE');return true;}\nfunction resume(){if(m.state!=='PAUSE')return false;transition(m.suspended);m.suspended=null;m.blocked=[...m.prev];return true;}\nfunction title(){if(!['PAUSE','RESULT'].includes(m.state))return false;transition('TITLE');Object.assign(m,{board:new Grid(6,12),hidden:Array(6).fill(-1),p:null,current:null,next:null,score:0,words:0,draw:null,script:null,pairIndex:0,phase:0,contact:0,recontacts:0,grounded:false,ever:false,quick:null,held:null,heldAge:0,blocked:[],prev:[],chain:0,remaining:0,sessionTicks:0,turn:0,lockCount:0,allClears:0,discard:0,groups:[],moves:[],events:[],suspended:null});return true;}\nfunction tick(keys=[]){totalTicks++;if(!['READY','FALLING','ERASE','GRAVITY'].includes(m.state)){m.prev=keys;return;}if(keys.includes('pause')&&!m.prev.includes('pause')&&!m.blocked.includes('pause')){pause();m.prev=keys;return;}m.sessionTicks++;m.blocked=m.blocked.filter(k=>keys.includes(k));const act=keys.filter(k=>!m.blocked.includes(k)),fresh=act.filter(k=>!m.prev.includes(k));m.prev=keys;\nif(m.state==='READY'){if(--m.remaining===0){if(m.script){m.current=nextPair();m.next=nextPair();}else{let a=initOpening(m.draw);m.current=a.first.slice(0,2);m.next=a.first.slice(2);}spawn();}return;}\nif(m.state==='ERASE'){if(--m.remaining===0){m.groups.forEach(q=>m.board.clearList(q.list));m.groups=[];gravity();}return;}\nif(m.state==='GRAVITY'){if(--m.remaining===0){m.moves.forEach(q=>put(q.x,q.y,-1));m.moves.forEach(q=>put(q.x,q.w,q.v));m.moves=[];find();}return;}\nlet direction=act.includes('L')===act.includes('R')?null:act.includes('L')?'L':'R';\nif(direction!==m.held){m.held=direction;m.heldAge=0;}else m.heldAge++;\nif(direction&&(m.heldAge===0||m.heldAge>=10&&(m.heldAge-10)%3===0)){let p=[m.p[0]+(direction==='L'?-1:1),m.p[1],m.p[2]];if(valid(p)){m.p=p;m.quick=null;}}\nif(m.quick&&m.sessionTicks-m.quick.t>15)m.quick=null;\nif(act.includes('CW')&&act.includes('CCW'))m.quick=null;\nelse {const d=fresh.includes('CW')?1:fresh.includes('CCW')?-1:0;if(d){const q=rot(m.p,d);if(q){m.p=q;m.quick=null;}else if(m.p[2]%2===0&&!rot(m.p,-d)){if(m.quick&&m.quick.d===d&&m.sessionTicks-m.quick.t>=1){let [dx,dy]=D[m.p[2]],q=[m.p[0]+dx,m.p[1]+dy,(m.p[2]+2)%4];if(valid(q))m.p=q;m.quick=null;}else m.quick={d,t:m.sessionTicks};}else m.quick=null;}}\nm.phase+=act.includes('soft')?12:1;if(m.phase>=36){let q=[m.p[0],m.p[1]+1,m.p[2]];if(valid(q)){m.p=q;m.phase-=36;m.quick=null;if(act.includes('soft'))add(1);}else m.phase=0;}\nconst on=!valid([m.p[0],m.p[1]+1,m.p[2]]);if(on){m.contact++;if(!m.grounded){if(m.ever)m.recontacts++;m.ever=true;}}m.grounded=on;if(m.contact>=30||m.recontacts>=8)lock();\n}\nfunction save(ok,score=m.pending){if(ok){m.durable=Math.max(m.durable,score);if(m.durable>=m.pending)m.pending=0;}}\nreturn {m,start,tick,pause,resume,title,save,cols,snap,valid};}\nfunction freeze(a,label){const before=a.snap(),st=a.m.state;if(!a.pause())return;for(let i=0;i<23;i++)a.tick(['soft','CW']);a.resume();check(label,eq(before,a.snap()),{state:st});a.tick([]);return true;}\nfunction ready(a){for(let i=0;i<60;i++)a.tick([]);}\nfunction play(a,steps,label,pauses=false){let seen=new Set();for(const s of steps){if(a.m.current!==s.pair){check(label+'-pair-'+s.turn,false);return;}const old=a.m.turn;let i=0;while(a.m.state==='FALLING'&&a.m.turn===old&&i<700){const k=s.actions[i++]||'none';a.tick(k==='none'?[]:[k]);}\nlet n=0;while(['GRAVITY','ERASE'].includes(a.m.state)&&n++<2000){if(pauses&&!seen.has(a.m.state)){seen.add(a.m.state);freeze(a,label+'-freeze-'+a.m.state);}else a.tick([]);}\nif(s.after&&!eq(a.cols(),s.after)){check(label+'-board-'+s.turn,false,{expected:s.after,actual:a.cols()});return;}\nif(s.score!==undefined&&a.m.score!==s.score){check(label+'-score-'+s.turn,false,{expected:s.score,actual:a.m.score});return;}}\ncheck(label+'-replay',true,{turns:steps.length,score:a.m.score,events:a.m.events.length});}\nlet a=model(100);check('invalid-seed-title',!a.start(0)&&a.m.state==='TITLE');check('start',a.start(1));freeze(a,'READY freeze');while(a.m.state==='READY')a.tick([]);\ncheck('initial seed',a.m.current==='BE'&&a.m.next==='DD'&&a.m.words===5);play(a,route.steps,'seed1',true);check('seed1 final',a.m.score===14080&&Math.max(...a.m.events.filter(e=>e.type==='chain').map(e=>e.chain))===7&&a.m.words===45&&a.m.lockCount===20);\nfreeze(a,'FALLING freeze');let old=a.snap();a.pause();let paused=a.snap();check('retry seed failure atomic',!a.start(0)&&eq(paused,a.snap()));a.resume();check('resume same',eq(old,a.snap()));\nlet t=0;while(a.m.state!=='RESULT'&&t++<50000)a.tick(['soft']);check('natural defeat',a.m.state==='RESULT',{ticks:t,score:a.m.score,words:a.m.words});check('defeat draw ledger',a.m.words===5+2*(a.m.lockCount-1));check('one result',a.m.saveRequests===1&&a.m.events.filter(e=>e.type==='result').length===1&&a.m.best===a.m.score);\nlet end=a.snap();for(let i=0;i<10;i++)a.tick(['CW','soft','pause']);check('result inert',eq(end,a.snap()));a.save(false);const best=a.m.best;check('save failure preserved',a.m.durable===100&&a.m.pending===best);a.start(2);check('result retry reset',a.m.best===best&&a.m.score===0&&a.m.words===0&&a.m.lockCount===0);ready(a);a.pause();a.start(3);check('pause retry',a.m.state==='READY'&&a.m.words===0&&a.m.best===best);a.pause();a.title();check('abort no result',a.m.saveRequests===1&&a.m.best===best);a.start(4);ready(a);let n=0;while(a.m.state!=='RESULT'&&n++<50000)a.tick(['soft']);check('second result',a.m.state==='RESULT'&&a.m.saveRequests===2&&a.m.best>=best);a.save(true);a.save(true,100);check('stale save monotonic',a.m.durable===a.m.best&&a.m.pending===0);a.title();\nfor(const h of highRoutes){let b=model();b.start(1,h.steps.map(s=>s.pair));ready(b);play(b,h.steps.map(s=>({turn:s.turn,pair:s.pair,actions:s.commands})),h.id,false);check(h.id+'-19-chain',b.m.score===175080&&b.m.allClears===1&&b.cols().every(c=>!c)&&b.m.events.filter(e=>e.type==='chain').length===19&&b.m.lockCount===38);}\n\nconst matrix=[];\nconst observable=['TITLE','READY','FALLING','ERASE','GRAVITY','PAUSE','RESULT'];\nconst commands=['start','pause','resume','title'];\nconst allowed={TITLE:['start'],READY:['pause'],FALLING:['pause'],ERASE:['pause'],GRAVITY:['pause'],PAUSE:['start','resume','title'],RESULT:['start','title']};\nfor(const state of observable)for(const cmd of commands){\n let b=model(123);if(state!=='TITLE'){b.start(1);if(state!=='READY')ready(b);}\n if(state==='ERASE'||state==='GRAVITY'){let guard=0;for(const s of route.steps){let i=0,turn=b.m.turn;while(b.m.state==='FALLING'&&b.m.turn===turn&&i<700){let k=s.actions[i++]||'none';b.tick(k==='none'?[]:[k]);}while(['ERASE','GRAVITY'].includes(b.m.state)&&guard++<10000&&b.m.state!==state)b.tick([]);if(b.m.state===state)break;}}\n if(state==='PAUSE')b.pause();\n if(state==='RESULT'){let i=0;while(b.m.state!=='RESULT'&&i++<50000)b.tick(['soft']);}\n if(b.m.state!==state){matrix.push({state,cmd,pass:false,reason:'state not reached'});continue;}\n let before=b.snap(),expected=allowed[state].includes(cmd),actual=cmd==='start'?b.start(7):b[cmd]();\n matrix.push({state,cmd,expected,actual,pass:actual===expected&&(expected||eq(before,b.snap()))});\n}\nlet c=model(123);c.start(1);ready(c);for(let i=0;i<100;i++)c.tick(['soft']);c.pause();\nlet hasCells=c.cols().some(x=>x.length>0);let s=c.m.saveRequests;c.title();\ncheck('abort discards all play state',hasCells&&c.cols().every(x=>!x)&&c.m.score===0&&c.m.words===0&&c.m.current===null&&c.m.next===null&&c.m.remaining===0&&c.m.lockCount===0&&c.m.best===123&&c.m.saveRequests===s);\nfor(const q of matrix)check('command '+q.state+' '+q.cmd,q.pass);\n\n\nfunction fixture(p,cols){let a=model();a.start(1);ready(a);for(const [x,top] of cols)for(let y=top;y<=11;y++)a.m.board.setCell(x,y,(y+x)%5);a.m.p=p;return a;}\nfor(let delay=1;delay<=20;delay++)for(const dir of ['CW','CCW'])for(const reverse of [false,true]){\n let a=fixture([2,5,0],[[1,5],[3,5]]);a.tick([dir]);\n for(let i=1;i<delay;i++)a.tick([]);\n a.tick([reverse?(dir==='CW'?'CCW':'CW'):dir]);\n let expect=delay>=2&&delay<=15&&!reverse;\n check('quick delay '+delay+' '+dir+' reverse='+reverse,eq(a.m.p,expect?[2,4,2]:[2,5,0]));\n}\nlet q=fixture([2,5,0],[[1,5],[3,5]]);q.tick(['CW']);q.tick(['CW','CCW']);q.tick([]);q.tick(['CW']);check('dual rotation clears quick pending',eq(q.m.p,[2,5,0])&&q.m.quick!==null);\nq=fixture([2,5,0],[[1,5],[3,5]]);q.m.phase=34;q.tick(['CW']);q.tick([]);check('successful descent clears quick pending',q.m.quick===null&&eq(q.m.p,[2,6,0]));\nq=fixture([2,5,0],[[1,5],[3,5]]);q.tick(['CW']);q.pause();q.resume();q.tick([]);q.tick(['CW']);check('pause clears quick pending',eq(q.m.p,[2,5,0])&&q.m.quick!==null);\nq=fixture([2,8,0],[[2,9]]);q.tick([]);for(let i=0;i<7;i++){q.tick(['L']);q.tick(['R']);}check('seventh recontact no lock',q.m.state==='FALLING'&&q.m.recontacts===7&&q.m.contact===8);q.tick(['L']);q.tick(['R']);check('eighth recontact locks',q.m.lockCount===1&&q.m.lastLock.recontacts===8&&q.m.lastLock.contact===9);\nq=fixture([2,11,0],[]);q.m.contact=29;q.m.recontacts=7;q.m.ever=true;q.m.grounded=false;q.tick([]);check('both lock thresholds only one lock',q.m.lockCount===1&&q.m.lastLock.recontacts===8&&q.m.lastLock.contact===30);\nq=model();q.start(1);ready(q);q.tick(['pause']);q.resume();q.tick(['pause']);check('held pause does not immediately repause',q.m.state==='FALLING');q.tick([]);q.tick(['pause']);check('new pause press after release',q.m.state==='PAUSE');\nq=model();q.start(1);ready(q);q.tick(['pause']);q.start(2);q.tick(['pause']);check('retry ignores carried pause',q.m.state==='READY'&&q.m.remaining===59);\nq=model();q.start(1);for(let i=0;i<59;i++)q.tick([]);q.tick(['soft','CW','L']);let oldp=q.m.p.slice();q.tick(['soft','CW','L']);check('spawn rejects held actions',eq(oldp,q.m.p)&&q.m.phase===1);q.tick([]);q.tick(['CW']);check('spawn accepts after release',q.m.p[2]===1);\n\nreturn {checks,matrix,totalTicks,coverage:[...coverage].sort(),missing:[...new Set(required)].filter(x=>!coverage.has(x)),required:[...new Set(required)],passed:checks.filter(x=>x.pass).length};\n}",
+  "result": {
+    "checks": [
+      {
+        "id": "invalid-seed-title",
+        "pass": true
+      },
+      {
+        "id": "start",
+        "pass": true
+      },
+      {
+        "id": "READY freeze",
+        "pass": true,
+        "detail": {
+          "state": "READY"
+        }
+      },
+      {
+        "id": "initial seed",
+        "pass": true
+      },
+      {
+        "id": "seed1-freeze-GRAVITY",
+        "pass": true,
+        "detail": {
+          "state": "GRAVITY"
+        }
+      },
+      {
+        "id": "seed1-freeze-ERASE",
+        "pass": true,
+        "detail": {
+          "state": "ERASE"
+        }
+      },
+      {
+        "id": "seed1-replay",
+        "pass": true,
+        "detail": {
+          "turns": 20,
+          "score": 14080,
+          "events": 8
+        }
+      },
+      {
+        "id": "seed1 final",
+        "pass": true
+      },
+      {
+        "id": "FALLING freeze",
+        "pass": true,
+        "detail": {
+          "state": "FALLING"
+        }
+      },
+      {
+        "id": "retry seed failure atomic",
+        "pass": true
+      },
+      {
+        "id": "resume same",
+        "pass": true
+      },
+      {
+        "id": "natural defeat",
+        "pass": true,
+        "detail": {
+          "ticks": 962,
+          "score": 14129,
+          "words": 57
+        }
+      },
+      {
+        "id": "defeat draw ledger",
+        "pass": true
+      },
+      {
+        "id": "one result",
+        "pass": true
+      },
+      {
+        "id": "result inert",
+        "pass": true
+      },
+      {
+        "id": "save failure preserved",
+        "pass": true
+      },
+      {
+        "id": "result retry reset",
+        "pass": true
+      },
+      {
+        "id": "pause retry",
+        "pass": true
+      },
+      {
+        "id": "abort no result",
+        "pass": true
+      },
+      {
+        "id": "second result",
+        "pass": true
+      },
+      {
+        "id": "stale save monotonic",
+        "pass": true
+      },
+      {
+        "id": "PARARA-1-replay",
+        "pass": true,
+        "detail": {
+          "turns": 38,
+          "score": 175080,
+          "events": 20
+        }
+      },
+      {
+        "id": "PARARA-1-19-chain",
+        "pass": true
+      },
+      {
+        "id": "PARARA-2-replay",
+        "pass": true,
+        "detail": {
+          "turns": 38,
+          "score": 175080,
+          "events": 20
+        }
+      },
+      {
+        "id": "PARARA-2-19-chain",
+        "pass": true
+      },
+      {
+        "id": "PARARA-3-replay",
+        "pass": true,
+        "detail": {
+          "turns": 38,
+          "score": 175080,
+          "events": 20
+        }
+      },
+      {
+        "id": "PARARA-3-19-chain",
+        "pass": true
+      },
+      {
+        "id": "PARARA-4-replay",
+        "pass": true,
+        "detail": {
+          "turns": 38,
+          "score": 175080,
+          "events": 20
+        }
+      },
+      {
+        "id": "PARARA-4-19-chain",
+        "pass": true
+      },
+      {
+        "id": "PARARA-5-replay",
+        "pass": true,
+        "detail": {
+          "turns": 38,
+          "score": 175080,
+          "events": 20
+        }
+      },
+      {
+        "id": "PARARA-5-19-chain",
+        "pass": true
+      },
+      {
+        "id": "PARARA-6-replay",
+        "pass": true,
+        "detail": {
+          "turns": 38,
+          "score": 175080,
+          "events": 20
+        }
+      },
+      {
+        "id": "PARARA-6-19-chain",
+        "pass": true
+      },
+      {
+        "id": "PARARA-7-replay",
+        "pass": true,
+        "detail": {
+          "turns": 38,
+          "score": 175080,
+          "events": 20
+        }
+      },
+      {
+        "id": "PARARA-7-19-chain",
+        "pass": true
+      },
+      {
+        "id": "abort discards all play state",
+        "pass": true
+      },
+      {
+        "id": "command TITLE start",
+        "pass": true
+      },
+      {
+        "id": "command TITLE pause",
+        "pass": true
+      },
+      {
+        "id": "command TITLE resume",
+        "pass": true
+      },
+      {
+        "id": "command TITLE title",
+        "pass": true
+      },
+      {
+        "id": "command READY start",
+        "pass": true
+      },
+      {
+        "id": "command READY pause",
+        "pass": true
+      },
+      {
+        "id": "command READY resume",
+        "pass": true
+      },
+      {
+        "id": "command READY title",
+        "pass": true
+      },
+      {
+        "id": "command FALLING start",
+        "pass": true
+      },
+      {
+        "id": "command FALLING pause",
+        "pass": true
+      },
+      {
+        "id": "command FALLING resume",
+        "pass": true
+      },
+      {
+        "id": "command FALLING title",
+        "pass": true
+      },
+      {
+        "id": "command ERASE start",
+        "pass": true
+      },
+      {
+        "id": "command ERASE pause",
+        "pass": true
+      },
+      {
+        "id": "command ERASE resume",
+        "pass": true
+      },
+      {
+        "id": "command ERASE title",
+        "pass": true
+      },
+      {
+        "id": "command GRAVITY start",
+        "pass": true
+      },
+      {
+        "id": "command GRAVITY pause",
+        "pass": true
+      },
+      {
+        "id": "command GRAVITY resume",
+        "pass": true
+      },
+      {
+        "id": "command GRAVITY title",
+        "pass": true
+      },
+      {
+        "id": "command PAUSE start",
+        "pass": true
+      },
+      {
+        "id": "command PAUSE pause",
+        "pass": true
+      },
+      {
+        "id": "command PAUSE resume",
+        "pass": true
+      },
+      {
+        "id": "command PAUSE title",
+        "pass": true
+      },
+      {
+        "id": "command RESULT start",
+        "pass": true
+      },
+      {
+        "id": "command RESULT pause",
+        "pass": true
+      },
+      {
+        "id": "command RESULT resume",
+        "pass": true
+      },
+      {
+        "id": "command RESULT title",
+        "pass": true
+      },
+      {
+        "id": "quick delay 1 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 1 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 1 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 1 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 2 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 2 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 2 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 2 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 3 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 3 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 3 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 3 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 4 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 4 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 4 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 4 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 5 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 5 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 5 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 5 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 6 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 6 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 6 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 6 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 7 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 7 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 7 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 7 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 8 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 8 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 8 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 8 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 9 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 9 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 9 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 9 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 10 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 10 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 10 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 10 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 11 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 11 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 11 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 11 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 12 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 12 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 12 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 12 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 13 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 13 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 13 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 13 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 14 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 14 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 14 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 14 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 15 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 15 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 15 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 15 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 16 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 16 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 16 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 16 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 17 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 17 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 17 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 17 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 18 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 18 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 18 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 18 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 19 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 19 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 19 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 19 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 20 CW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 20 CW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "quick delay 20 CCW reverse=false",
+        "pass": true
+      },
+      {
+        "id": "quick delay 20 CCW reverse=true",
+        "pass": true
+      },
+      {
+        "id": "dual rotation clears quick pending",
+        "pass": true
+      },
+      {
+        "id": "successful descent clears quick pending",
+        "pass": true
+      },
+      {
+        "id": "pause clears quick pending",
+        "pass": true
+      },
+      {
+        "id": "seventh recontact no lock",
+        "pass": true
+      },
+      {
+        "id": "eighth recontact locks",
+        "pass": true
+      },
+      {
+        "id": "both lock thresholds only one lock",
+        "pass": true
+      },
+      {
+        "id": "held pause does not immediately repause",
+        "pass": true
+      },
+      {
+        "id": "new pause press after release",
+        "pass": true
+      },
+      {
+        "id": "retry ignores carried pause",
+        "pass": true
+      },
+      {
+        "id": "spawn rejects held actions",
+        "pass": true
+      },
+      {
+        "id": "spawn accepts after release",
+        "pass": true
+      }
+    ],
+    "matrix": [
+      {
+        "state": "TITLE",
+        "cmd": "start",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "state": "TITLE",
+        "cmd": "pause",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "TITLE",
+        "cmd": "resume",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "TITLE",
+        "cmd": "title",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "READY",
+        "cmd": "start",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "READY",
+        "cmd": "pause",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "state": "READY",
+        "cmd": "resume",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "READY",
+        "cmd": "title",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "FALLING",
+        "cmd": "start",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "FALLING",
+        "cmd": "pause",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "state": "FALLING",
+        "cmd": "resume",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "FALLING",
+        "cmd": "title",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "ERASE",
+        "cmd": "start",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "ERASE",
+        "cmd": "pause",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "state": "ERASE",
+        "cmd": "resume",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "ERASE",
+        "cmd": "title",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "GRAVITY",
+        "cmd": "start",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "GRAVITY",
+        "cmd": "pause",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "state": "GRAVITY",
+        "cmd": "resume",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "GRAVITY",
+        "cmd": "title",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "PAUSE",
+        "cmd": "start",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "state": "PAUSE",
+        "cmd": "pause",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "PAUSE",
+        "cmd": "resume",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "state": "PAUSE",
+        "cmd": "title",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "state": "RESULT",
+        "cmd": "start",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "state": "RESULT",
+        "cmd": "pause",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "RESULT",
+        "cmd": "resume",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "state": "RESULT",
+        "cmd": "title",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      }
+    ],
+    "totalTicks": 105201,
+    "coverage": [
+      "ERASE>FIND_GROUPS",
+      "ERASE>GRAVITY",
+      "ERASE>PAUSE",
+      "FALLING>LOCK",
+      "FALLING>PAUSE",
+      "FIND_GROUPS>ERASE",
+      "FIND_GROUPS>NEXT",
+      "GAME_OVER>RESULT",
+      "GRAVITY>FIND_GROUPS",
+      "GRAVITY>PAUSE",
+      "LOCK>FIND_GROUPS",
+      "LOCK>GRAVITY",
+      "NEXT>FALLING",
+      "NEXT>GAME_OVER",
+      "PAUSE>ERASE",
+      "PAUSE>FALLING",
+      "PAUSE>GRAVITY",
+      "PAUSE>READY",
+      "PAUSE>TITLE",
+      "READY>FALLING",
+      "READY>PAUSE",
+      "RESULT>READY",
+      "RESULT>TITLE",
+      "TITLE>READY"
+    ],
+    "missing": [],
+    "required": [
+      "TITLE>READY",
+      "READY>FALLING",
+      "FALLING>LOCK",
+      "LOCK>FIND_GROUPS",
+      "LOCK>GRAVITY",
+      "GRAVITY>FIND_GROUPS",
+      "FIND_GROUPS>ERASE",
+      "ERASE>GRAVITY",
+      "ERASE>FIND_GROUPS",
+      "FIND_GROUPS>NEXT",
+      "NEXT>FALLING",
+      "NEXT>GAME_OVER",
+      "GAME_OVER>RESULT",
+      "RESULT>READY",
+      "RESULT>TITLE",
+      "READY>PAUSE",
+      "FALLING>PAUSE",
+      "ERASE>PAUSE",
+      "GRAVITY>PAUSE",
+      "PAUSE>READY",
+      "PAUSE>FALLING",
+      "PAUSE>ERASE",
+      "PAUSE>GRAVITY",
+      "PAUSE>TITLE"
+    ],
+    "passed": 155
+  }
+}
