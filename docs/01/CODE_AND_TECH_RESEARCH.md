@@ -99,3 +99,14 @@
 | [m2-md/unified-input-gamepad](https://github.com/m2-md/unified-input-gamepad/tree/3198a91bfe9b148255122ff87a4aa4efa2962a7d) | MIT | radial deadzoneとスナップショット確認、二閾値なし、タッチ統合対象外。比較のみ。 | 比較のみ・流用しない |
 | [hayase-app/interface](https://github.com/hayase-app/interface/tree/58ddd88a11602b347ddf9dc70ca75e5ac5a8bf4d) | BSL-1.1 | 二閾値あり、production利用条件付きのため流用対象外。 | 比較のみ・流用しない |
 | [MoHadiShibli/Control4Free](https://github.com/MoHadiShibli/Control4Free/tree/f18f4a80c05bee31a354a5792b47f4aafe71bfdd) | GPL-3.0 | 押下/解除閾値と設定保存を文書で確認、比較のみ。 | 比較のみ・流用しない |
+
+
+## 2026-12-16 保存移行・巻戻し採否補足（01-B）
+
+| URL・版 | 実ファイル・権利 | 機能一致・既知制約・適合 | 採否 |
+|---|---|---|---|
+| [idb-migrate 0.1.0](https://github.com/browser-storage-com/idb-migrate/tree/2e584c83923c367e46d4425a287385aeb70c0461) | [原本台帳](STORAGE_MIGRATION_COLLECTION_20261216.json)、MIT、素材同梱なし | idb-migrate 0.1.0 MIT、Node>=18、runtime npm依存なし、TypeScriptソース。versionchange単一transaction、昇順移行、同一transactionのcursor更新、失敗時abort、エラー識別。既存idb-keyvalと38素材ID・revision・epoch・v0/v1仕様を維持。追加ライブラリ・内部log storeの採用なし。onblockedでrejectするが後続onsuccess/upgradeの抑止・closeなし、versionchangeで他接続を閉じる処理なし、任意外部awaitはtransaction終了を招くため一括採用不可。上流rollback/backfillはfake-indexeddbによる模擬試験定義、実行なし。quota/SecurityError/遅延応答・将来版・複数タブ実機は02-I/L。 | 部分参照、既存idb-keyval維持 |
+| [原典](https://github.com/jakearchibald/idb) | 文書・仕様の比較 | blocked/blocking/terminated callback設計 | 比較のみ、既存idb-keyval維持 |
+| [原典](https://dexie.org/docs/Dexie/Dexie.on.versionchange) | 文書・仕様の比較 | 別タブのversionchangeに対応するclose | 比較のみ |
+| [原典](https://www.w3.org/TR/IndexedDB/) | 文書・仕様の比較 | upgrade abortとquota errorの標準仕様 | 標準仕様を参照 |
+| [原典](https://github.com/w3c/IndexedDB/issues/486) | 文書・仕様の比較 | abort時の旧version復元に関する仕様修正議論 | 実ブラウザテストを維持 |

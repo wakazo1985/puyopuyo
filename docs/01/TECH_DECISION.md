@@ -78,3 +78,7 @@ Gridのみでは制作全体のコード収集として不足。回転・連鎖�
 
 ## 01-B追加選定：ゲームパッド軸入力（2026-12-16）
 [原本・採否台帳](GAMEPAD_HYSTERESIS_COLLECTION_20261216.json) に基づき、gamepad-manager（固定コミット f36a0253c5d3e13403000d2b618752936f05ffc3）を02-Jのデジタル軸判定の第一候補とする。Controller._setButtonとGamepadControllerの軸変換を部品参照、全Manager無変更導入は非採用。既存web-gamepad-starterのキーボード併用、bind-managerの再割当、中立待ち研究を維持。 Controller._setButtonは押下0.5・解除0.4（等号は保持）、GamepadController.updateはradial deadzone 0.1で再スケールして軸をデジタル化、disconnectで全ボタン/軸解除、非標準mappingは番号付き名称。既存01-Aルール・01-D閾値を上書きしない。ControllerManagerはgetGamepads例外処理なし、再接続同フレームにupdateするため中立待ちなし、同型機識別、短いボタン/軸配列、NaN対策は02-J。上流テストファイルは固定treeに見当たらず未実行。タグv0.0.1とpackage.json 0.0.0に版差あり、コミットを正本とする。coreはローカルimportのみ、threeは任意peer、モデル/振動は非採用。 製品検証は02。01-B全体未合格。
+
+
+## 01-B追加選定：保存移行と巻戻し（2026-12-16）
+[idb-migrate 0.1.0固定原本・採否台帳](STORAGE_MIGRATION_COLLECTION_20261216.json) に基づき、02-I/Lの部分参照とする。idb-migrate 0.1.0 MIT、Node>=18、runtime npm依存なし、TypeScriptソース。versionchange単一transaction、昇順移行、同一transactionのcursor更新、失敗時abort、エラー識別。既存idb-keyvalと38素材ID・revision・epoch・v0/v1仕様を維持。追加ライブラリ・内部log storeの採用なし。onblockedでrejectするが後続onsuccess/upgradeの抑止・closeなし、versionchangeで他接続を閉じる処理なし、任意外部awaitはtransaction終了を招くため一括採用不可。上流rollback/backfillはfake-indexeddbによる模擬試験定義、実行なし。quota/SecurityError/遅延応答・将来版・複数タブ実機は02-I/L。 01-B全体は未合格。

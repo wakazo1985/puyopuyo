@@ -112,9 +112,11 @@
         "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
         "docs/01/third_party/wpt-indexeddb/IndexedDB/idbtransaction_abort.any.js",
         "docs/01/third_party/wpt-indexeddb/IndexedDB/structured-clone.any.js",
-        "docs/01/third_party/neon-rush-research/src/save/SaveSystem.js"
+        "docs/01/third_party/neon-rush-research/src/save/SaveSystem.js",
+        "docs/01/third_party/idb-migrate-research/src/migrate.ts",
+        "docs/01/third_party/idb-migrate-research/src/context.ts"
       ],
-      "remaining": "WPT原本確保。ブラウザ実オリジン制限、保存・移行・容量不足未検証 NEON-RUSHの公開原本を追加。DOM導線・入力・音量・保存の参照用、製品組込みと試験は02。",
+      "remaining": "WPT原本確保。ブラウザ実オリジン制限、保存・移行・容量不足未検証 NEON-RUSHの公開原本を追加。DOM導線・入力・音量・保存の参照用、製品組込みと試験は02。 idb-migrate 0.1.0 MIT、Node>=18、runtime npm依存なし、TypeScriptソース。versionchange単一transaction、昇順移行、同一transactionのcursor更新、失敗時abort、エラー識別。既存idb-keyvalと38素材ID・revision・epoch・v0/v1仕様を維持。追加ライブラリ・内部log storeの採用なし。onblockedでrejectするが後続onsuccess/upgradeの抑止・closeなし、versionchangeで他接続を閉じる処理なし、任意外部awaitはtransaction終了を招くため一括採用不可。上流rollback/backfillはfake-indexeddbによる模擬試験定義、実行なし。quota/SecurityError/遅延応答・将来版・複数タブ実機は02-I/L。",
       "status": "reference-candidate"
     },
     {
@@ -155,9 +157,11 @@
         "docs/01/third_party/jeweled-animation-research/test/animations.test.js",
         "docs/01/third_party/jeweled-animation-research/test/particles.test.js",
         "docs/01/third_party/jeweled-animation-research/test/setup.js",
-        "docs/01/third_party/jeweled-animation-research/test/helpers.js"
+        "docs/01/third_party/jeweled-animation-research/test/helpers.js",
+        "docs/01/third_party/idb-migrate-research/test/rollback.test.mjs",
+        "docs/01/third_party/idb-migrate-research/test/backfill.test.mjs"
       ],
-      "remaining": "独立試験素材あり。全製品統合テストは後続 Jeweled上流テスト原本を追加、未実行。Node版差あり、既存テスト環境を変更しない。",
+      "remaining": "独立試験素材あり。全製品統合テストは後続 Jeweled上流テスト原本を追加、未実行。Node版差あり、既存テスト環境を変更しない。 idb-migrate上流テスト定義を追加、未実行。",
       "status": "reference-candidate"
     },
     {
