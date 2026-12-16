@@ -257,6 +257,62 @@
       "path": "docs/01/third_party/puyoai-rule-research/src/base/strings.cc",
       "sha": "d4f0965e9ffb7305bcda19a20d71676d834a3aad",
       "bytes": 1509
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/build/build_config.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/build/build_config.h",
+      "sha": "aba9ac5790508957acba8f05f14255082447b16f",
+      "bytes": 1172
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/builtin.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/builtin.h",
+      "sha": "0452bbb6cf76d6211885cadeb79bf23880b55865",
+      "bytes": 1494
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/unit.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/unit.h",
+      "sha": "2cd0294b948dd77fd9985dc50844606877fb0d6b",
+      "bytes": 67
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/avx.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/avx.h",
+      "sha": "c6d7fb498aa34f827e7149b76b6072c82091ea46",
+      "bytes": 320
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/bmi.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/bmi.h",
+      "sha": "cc35221b7911ecf797dc5c08c35e2b459e539e9f",
+      "bytes": 1485
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/field_bits_256.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/field_bits_256.h",
+      "sha": "af4a40fd931fb216a194d6d08df01caca51184a3",
+      "bytes": 5682
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/field_bits_256.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/field_bits_256.cc",
+      "sha": "62109906cdbe0e70afde9d54ca2ba0655ca34a96",
+      "bytes": 584
     }
   ],
   "includes": [
@@ -484,6 +540,40 @@
       "path": "docs/01/third_party/puyoai-rule-research/src/base/strings.cc",
       "includes": [
         "base/strings.h"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/build/build_config.h",
+      "includes": []
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/builtin.h",
+      "includes": []
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/unit.h",
+      "includes": []
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/avx.h",
+      "includes": []
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/bmi.h",
+      "includes": []
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/field_bits_256.h",
+      "includes": [
+        "base/avx.h",
+        "base/builtin.h",
+        "core/field_bits.h"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/field_bits_256.cc",
+      "includes": [
+        "core/field_bits_256.h"
       ]
     }
   ],
