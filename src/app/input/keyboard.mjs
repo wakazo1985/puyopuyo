@@ -3,7 +3,7 @@ import {DEFAULTS,validateMapping,InputBuffer} from './actions.mjs';
 import {Clock} from '../core/clock.mjs';
 import {Session,ACTIVE} from '../core/session.mjs';
 export function runtime({mapping=DEFAULTS,now=()=>Math.round(performance.now()*1000),seedSource,onChange=()=>{},onResult,onSE}={}){
- if(!validateMapping(mapping))throw Error('invalid mapping');
+ if(!validateMapping(mapping))throw Error('invalid mapping');mapping=structuredClone(mapping);
  const clock=new Clock(),input=new InputBuffer();
  const session=new Session({seedSource,onResult,onSE,onFence:()=>input.blockHeld()});
  function start(seed){if(!session.start(seed))return false;input.clear();clock.reset(now());clock.resume(now());onChange(session.snapshot());return true;}
@@ -14,7 +14,7 @@ export function runtime({mapping=DEFAULTS,now=()=>Math.round(performance.now()*1
   clock.advance(t,b=>{const f=input.frame(b),ok=session.tick(f);if(!ok)input.clear();return ok;},reason=>{if(reason==='gap')pause();else input.clear();});
   onChange(session.snapshot());
  }
- return {clock,input,session,mapping,start,pause,resume,title,frame};
+ return {clock,input,session,mapping,start,pause,resume,title,frame,setMapping(next){if(!validateMapping(next)||ACTIVE.has(session.state))throw Error('キー設定不正/プレイ中');input.clear({forget:true});Object.assign(mapping.game,next.game);Object.assign(mapping.menu,next.menu);}};
 }
 export function bindKeyboard(rt,region,{win=window,doc=document,onMenu=()=>{},now=()=>Math.round(performance.now()*1000)}={}){
  const physical=new Map();

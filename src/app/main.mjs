@@ -24,11 +24,20 @@ import {runtime,bindKeyboard} from './input/keyboard.mjs';
 import {mountScreens} from './ui/screens.mjs';
 import {AudioManager} from './audio/manager.mjs';
 import {bindActivation} from './audio/activation.mjs';
+import {Storage} from './storage/store.mjs';
+import {SettingsSave} from './ui/settings-save.mjs';
+import {IDS,standard} from './assets/draft.mjs';
 const soundNotice=document.createElement('p');soundNotice.id='audio-notice';soundNotice.setAttribute('role','status');document.querySelector('#status').after(soundNotice);
 const audio=new AudioManager({enableBGM:true,onBGM:s=>{soundNotice.dataset.bgm=s.slot??'';soundNotice.dataset.bgmPlaying=String(s.playing);},onWarning:m=>{soundNotice.textContent=m;},onState:s=>{soundNotice.dataset.state=s;if(s==='UNLOCKED')soundNotice.textContent='';else soundNotice.textContent='音声を有効にするにはクリックまたはキー操作してください。';}});audio.load();
 bindActivation(audio,{accept:e=>Boolean(e.target?.closest?.('#screens,#modal,#audio-notice'))});
-let ui,lastState='TITLE';const rt=runtime({onSE:e=>audio.event(e),onChange:(s,meta)=>{ui?.sync(s,meta);if(s.state!==lastState){lastState=s.state;audio.sceneChanged(s.state);}}});
-ui=mountScreens(document.querySelector('#screens'),rt,{audio});
+let ui,lastState='TITLE';const storageNotice=document.createElement('p');storageNotice.id='storage-notice';storageNotice.setAttribute('role','status');soundNotice.after(storageNotice);
+const warn=m=>{storageNotice.textContent=m;};const storage=new Storage({onWarning:warn});
+const settings=new SettingsSave(storage,{onWarning:warn,onRecord:score=>ui?.setBest(score),onSettings:s=>{audio.setVolume({master:s.master/100,bgm:s.bgm/100,se:s.se/100,muted:s.mute});rt.setMapping(s.keys);ui?.setRenderOptions({marks:s.symbols,reduced:s.reducedMotion==='on'||s.reducedMotion==='system'&&matchMedia('(prefers-reduced-motion: reduce)').matches});document.documentElement.style.fontSize=(16*s.textScale/100)+'px';ui?.refreshSettings();}});
+const rt=runtime({onResult:score=>settings.result(score),onSE:e=>audio.event(e),onChange:(s,meta)=>{ui?.sync(s,meta);if(s.state!==lastState){lastState=s.state;audio.sceneChanged(s.state);}}});
+ui=mountScreens(document.querySelector('#screens'),rt,{audio,settingsService:settings,assetCommit:async assets=>{if(!settings.writable)throw Error('保存先未確認・保存禁止');return storage.commit({assets});}});
+const boot=async()=>{const root=document.querySelector('#screens');root.inert=true;try{const snap=await storage.load();const entries=IDS.map(id=>[id,snap.assets.get(id)??standard()]);const staged=await ui.assets.runtime.prepare(entries);ui.assets.runtime.activate(entries,staged);ui.assets.draft.current=new Map(entries);settings.accept(snap);ui.assets.updateLists();storageNotice.dataset.ready='true';}catch(e){warn('標準設定で続行：'+e.message);}finally{root.inert=false;storageNotice.dataset.loaded='true';ui.refreshSettings();ui.show('TITLE');}};
+await boot();
+window.addEventListener('focus',async()=>{if(!settings.ready||rt.session.state!=='TITLE')return;try{if(await storage.currentRevision()!==storage.revision)warn('別タブで設定が変更されました。再読み込みしてください。');}catch(e){warn(e.message);}});
 bindKeyboard(rt,document.querySelector('#game-input'));
 // UI focus transitions are handled by native controls; gameplay clock remains sole owner.
 function draw(t){rt.frame(Math.round(t*1000));requestAnimationFrame(draw);}

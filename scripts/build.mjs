@@ -36,6 +36,7 @@ const pins = Object.freeze([
   { from: 'docs/01/third_party/puyow-tech-research/LICENSE', sha: '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64', to: 'licenses/Apache-2.0.txt' },
 ]);
 const expected = Object.freeze([
+  'app/ui/settings-save.mjs',
   'app/storage/schema.mjs',
   'app/storage/migration.mjs',
   'app/storage/store.mjs',
@@ -204,6 +205,7 @@ for (const [from, to] of [
   ['src/app/storage/schema.mjs','app/storage/schema.mjs'],
   ['src/app/storage/migration.mjs','app/storage/migration.mjs'],
   ['src/app/storage/store.mjs','app/storage/store.mjs'],
+  ['src/app/ui/settings-save.mjs','app/ui/settings-save.mjs'],
   ...pins.filter((pin) => pin.to).map((pin) => [pin.from, pin.to]),
 ]) {
   await mkdir(dirname(output(to)), { recursive: true });

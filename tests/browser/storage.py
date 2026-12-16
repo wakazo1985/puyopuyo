@@ -12,7 +12,7 @@ def run():
           const {defaultSettings,assetKey}=await import('./app/storage/schema.mjs');
           const {validateFile}=await import('./app/assets/validate.mjs');
           const checks=[],check=(ok,n)=>{if(!ok)throw Error(n);checks.push(n);};
-          const s=new Storage(),t=new Storage();
+          const s=new Storage({name:'storage-contract-test'}),t=new Storage({name:'storage-contract-test'});
           let initial=await s.load(),other=await t.load();
           check(initial.meta.totalBytes===0&&initial.record.score===0,'empty real DB');
           const blob=await(await fetch('assets/puyo/A.png')).blob();

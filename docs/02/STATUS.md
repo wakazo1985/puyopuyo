@@ -1,6 +1,6 @@
 # 工程02｜制作・検証の進捗
 
-現在の作業位置：**02-I｜ブラウザ設定・カスタム素材の永続保存（実DB基盤・競合/容量/移行実装、検査中）**。
+現在の作業位置：**02-I｜ブラウザ設定・カスタム素材の永続保存（実DBと製品設定画面接続・検査中）**。
 
 **02-E合格（2026-12-17 JST）**：commit 203bbb7fe8c92f8ea11cfa3f730c07ea80d97b13、run 49843971760 SUCCESS。266/266 unit、Canvas追加42/42、標準5色、DPR、欠損時代替、描画/非描画960回比較、A〜D回帰合格、errors 0。証拠：[02-E_FINAL_CI_20261217.md](02-E_FINAL_CI_20261217.md)。画像ファイル検証・編集・保存はH/I、実機総合はJ/L。次は02-Fのみ。
 
@@ -96,3 +96,5 @@ TC-R14再検査252/252、旧17不合格解消。[証拠](02-C_R14_RECHECK_202612
 **02-H合格**：commit a77680254990d5751adf147d255906e346dc03d9、run 49861551956 SUCCESS。274/274 unit、38/38実復号、20/20形式・候補、8/8 UI、15/15境界、38/38個別編集画面、7/7追加反映検査、errors0。[証拠](02-H_FINAL_CI_20261217.md)。Hの保存IFはテスト注入のみ、実DBはI。8/13合格。次は02-Iのみ。
 
 02-I 初期実装：単一DB wakazo1985-puyopuyo-v1/records、固定idb-keyval custom store/entries/update、native versionchange/blocked/complete/abort、schema・Blob再検証、revision競合・実Blob台帳・容量、v0移行、未知版書込拒否、最高点max/epoch、個別リセット。実Chromium DBの原子保存・競合・再取得・SHA・abort・max/epoch・初期化試験追加。製品の設定UI/起動復元接続と全38実保存・性能等はI残件。追加CI未確定。根拠 https://www.w3.org/TR/IndexedDB/ 、https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction 、https://github.com/jakearchibald/idb-keyval/blob/main/custom-stores.md 。
+
+02-I 設定画面接続：起動時DB検証→画像/音声復元・音量/表示/キー反映、素材保存complete後のみ適用、キー捕捉・取消・初期化、最高点epoch/max、設定/記録個別初期化、未知版全削除確認、別タブrevision警告。Hの保存拒否回帰は検査用注入へ変更、製品には模擬成功を残さない。実製品UI保存→reload検査追加。実DB基盤CIは未確定。追加CI未確定。全38実保存・容量・異常・性能の最終検査は残る。根拠 MDN IDBTransaction complete/abort、idb-keyval custom stores。
