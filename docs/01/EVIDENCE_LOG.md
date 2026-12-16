@@ -66,3 +66,8 @@
 - 取得元：[Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds) CC0、`hipdiscovery/Free-Sound-Effects`のmaximize OGG5件。**SHA一致5/5**。Ogg/Vorbisのメタデータからサンプルレート・収録時間を算出。詳細 `assets/PROVENANCE.md`。
 - 新候補： [maximilianfeix/plinkfx](https://github.com/maximilianfeix/plinkfx) のLICENSEとLICENSE-SOUNDS、README、package.jsonを取得・確認。**MITはプログラム、CC0はサウンド定義と生成音源**。READMEに`combo-chain`をピッチ変更して連鎖音に使う例。まだ生成・採用していない。
 - TC-R11の3連鎖盤面を独立Pythonで検査し、A5→B5→C4の3段を確認、仮得点式で1240点。**ゲーム実機0件のまま**。
+
+
+## 工程01｜7ケース独立検査とMP3候補取得（2026-12-16）
+- GitHub mainの`TC-R01`～`TC-R06`、`TC-R11` の7つのJSONを個別に取得。V8上で独立実装した4方向グループ探索・同時消去・列ごとの重力・仮得点計算にかけ、**7/7件がexpectedの全フィールドと一致**。TC-R11：3段階、A5/B5/C4、消去14、1240点、盤面空。これは検証データの独立試験であり、ゲームエンジンおよび新しいNodeスクリプトの実行結果ではない。
+- 追加MP3：`level-theme/level_theme_0.mp3` を公開ミラーから取得し、`docs/01/assets/samples/bgm-level-theme.mp3` のGit Blob SHA `0f5a91ce3174b553538378ce13575f31902d2c1f` と一致。原典ライセンスは二次資料でCC0と表示、作品本文未確認。音の試聴・再生・ループ検査は未実施。

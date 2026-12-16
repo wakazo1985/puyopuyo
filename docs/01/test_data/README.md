@@ -20,3 +20,8 @@ node docs/01/test_data/verify-fixtures.mjs docs/01/test_data
 ## 追加TC-R11（3連鎖）
 - `TC-R11.json`：A×5 → B×5 → C×4 の3連鎖、合計14個消去。得点候補100+500+640=1240（全消し別加点なし）。独立Python計算で確認。
 - `verify-fixtures.mjs` の対象をTC-R01～R06とTC-R11の**7件**に拡張。実行方法は従来と同じ（Node.jsビルトインのみ）。この追加後のNodeスクリプト実行結果は別途検証ログで記録する。
+
+
+## 追加検証記録（2026-12-16）
+- GitHubの7 JSONを再取得して、別実装のJavaScript独立検証器で消去数・連鎖・仮得点の**7/7一致**を確認。Nodeの`verify-fixtures.mjs`は今回の独立検証とは別であり、拡張版のNode実行はまだ証拠なし。
+- 詳細：`docs/01/test_data/VERIFICATION_20261216.md`。この検証はゲームエンジンの試験ではない。

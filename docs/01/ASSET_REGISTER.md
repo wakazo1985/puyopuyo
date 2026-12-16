@@ -57,3 +57,9 @@
 - **Interface Soundsの `maximize_001～005.ogg`**：各ファイルを保存し5/5のSHA照合、OggS/Vorbisを解析。音の長さ0.212～0.526秒。**5段階別SE差し替え用サンプルであり、音響的な品質・段階感はまだ検証していない**。
 - 公式音源と公開ミラーのファイル対応・Git SHAは `assets/PROVENANCE.md` を参照。音源形式互換は [MDN canPlayType](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/canPlayType)・[decodeAudioData](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) を参考に、02の実機テストにて確認。
 - **現在の取得総数19件**（PNG9 / OGG9 / MP3 1）。タイトル/プレイ/結果の全BGM、音声の視聴、連鎖演出の品質は未完。
+
+
+## BGM追加検証用サンプル（2026-12-16）
+- `assets/samples/bgm-level-theme.mp3`（2,183,627 bytes）：tamesu作「Level Theme」の公開CC0二次情報とミラーMANIFESTを確認し、取得元/保存先のGit SHAを一致確認。
+- 原典OpenGameArtの作品ページへアクセスできず**最終的なライセンス確認は保留**。再生・ループ・音圧・ブラウザ互換も未実施。
+- 実保存済みサンプル累計：**20件（PNG9・OGG9・MP3 2）**。ただしBGMは両方未採用で、公開用の音楽が確定したわけではない。

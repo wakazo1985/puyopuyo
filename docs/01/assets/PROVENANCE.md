@@ -58,3 +58,11 @@
 - OGG 5件はOggSページとVorbis識別ヘッダーを読み、ページ末尾のgranule position/44,100Hzから**時間を算出**。実際のサウンド再生・音量・ループ・ブラウザ互換性は**未実施**。
 - サンプル収集の累計は**PNG9件（従来4＋今回5）、OGG9件（従来4＋今回5）、MP3 1件、合計19バイナリ**。画像は異なるパック由来の2種類のデザインなので混在した正式な絵柄の決定ではない。
 - CC0は素材配布元に関する権利条件。再配布先のブランド名や公式ゲーム素材を採用する許可と混同しない。
+
+
+## BGM候補追加｜Level Theme（2026-12-16）
+- 保存先：`docs/01/assets/samples/bgm-level-theme.mp3`、サイズ2,183,627 bytes。
+- 元ファイル：[zuujis-cc0/opengameart-music-19 / level-theme/level_theme_0.mp3](https://github.com/zuujis-cc0/opengameart-music-19/blob/main/level-theme/level_theme_0.mp3) 。保存先Git Blob SHA `0f5a91ce3174b553538378ce13575f31902d2c1f`、取得元Git Blob SHA `0f5a91ce3174b553538378ce13575f31902d2c1f`、**一致**。
+- 元出典リンク（ミラーMANIFESTより）：https://opengameart.org/sites/default/files/level_theme_0.mp3 。作者 tamesu、[GetAssetPack掲載](https://getassetpack.com/asset/oga-level-theme) でCC0の二次情報を確認。**OpenGameArt作品ページ本文を直接取得できていないため、原典ライセンスの最終確定は保留**。
+- ミラー [MANIFEST.tsv](https://github.com/zuujis-cc0/opengameart-music-19/blob/main/MANIFEST.tsv) に原典URL・サイズ・SHA256が掲載。今回の検査は**取得元と保存先のGit Blob SHA一致**のみ。MANIFESTにあるSHA256との別検証や音声試聴・ループ・音量評価は未実施。
+- 本ファイルはゲームプレイ用BGMの**検証候補**であり、完成用の採用曲ではない。二次情報と原典・実再生の再確認後に採否決定する。
