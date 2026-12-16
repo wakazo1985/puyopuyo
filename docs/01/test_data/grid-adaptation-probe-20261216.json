@@ -1,0 +1,48 @@
+{
+  "scope": "01-B research probe of original MIT Grid with separate hidden row and bounded adapter, not final engine",
+  "upstreamBlob": "002bcd3b2206bca21fa71e20d5ca96c12466537f",
+  "checks": [
+    {
+      "id": "hidden excluded from visible groups",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "id": "hidden preserved",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "negative row outside hidden",
+      "expected": "undefined",
+      "actual": "undefined",
+      "pass": true
+    },
+    {
+      "id": "right outside",
+      "expected": "undefined",
+      "actual": "undefined",
+      "pass": true
+    },
+    {
+      "id": "invalid coordinate write rejected",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "invalid row write rejected",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "valid visible row count",
+      "expected": 72,
+      "actual": 72,
+      "pass": true
+    }
+  ]
+}
