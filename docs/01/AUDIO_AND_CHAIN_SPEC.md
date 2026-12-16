@@ -44,6 +44,8 @@
 - ユーザー操作前は無音。信頼されたPCクリック/キー押下で音声context再開/Howler unlock。拒否時は表示と手動再試行を提供し、タイトル/ゲーム進行を止めない。古い再生要求をunlock後にまとめて再生しない。復帰は現在画面BGMのみ。
 - HowlerはユーザーBlob URLにformatを明示、Web Audio優先、HTML5 Audioフォールバックもテスト。標準SEはPCM16 WAV、標準BGMはOgg優先＋WAVをローカル同梱。変換と実復号・実音声は02-F/Gで実施。
 
+制作時の固定変換参照版・コマンド・素材選定根拠は[素材制作補強](ASSET_PRODUCTION_REFERENCE_20261216.md)。
+
 ## 入力形式と数値境界
 - WAV PCM16、MP3 MPEG Layer III、Ogg Vorbis。拡張子だけではなくヘッダーと全体の復号で判定。対応しないブラウザ・非対応コーデック・壊れた音は拒否。音声1～2ch、SEは0秒超～5秒・2MiB以下、BGMは0秒超～180秒・16MiB以下。無音（復号後全チャンネル最大絶対値<=0.0001）は拒否、意図的無音は設定から選択。デコード1件ずつ、BGMを常時全曲PCM展開しない。音声上限は製品設計値でブラウザquota保証ではない。
 - 旧SafariのOGG対応差を考慮し標準WAV経路を保持。参照：[MDN Audio codecs](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs)、[Containers](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers)、[decodeAudioData](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData)、[Autoplay](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay)、[Howler v2.2.4](https://github.com/goldfire/howler.js/tree/v2.2.4)。

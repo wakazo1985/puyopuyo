@@ -36,3 +36,7 @@
 - CC0原典表示を検索取得本文で再確認： https://kenney.nl/assets/puzzle-pack-2 、https://kenney.nl/assets/interface-sounds 、https://opengameart.org/content/two-simple-game-music-loops 、https://creativecommons.org/publicdomain/zero/1.0/ 。素材サイトの直接openはアクセス不可だったため検索取得本文と保存済み権利資料を使用。原本直接ダウンロード・聴取・復号は今回未実施。代替候補の旧MP3は配布しない。
 - 現行PC専用範囲に合わせIMAGE_AND_SKIN_SPECのモバイル文言、AUDIO_AND_CHAIN_SPECのタップ、素材manifestのタッチUI説明を訂正。キーボード・PCゲームパッドの両方を維持、画像/音/BGMの差し替え数・上限・他仕様は変更しない。
 - 既存01-Cの全4ゲート合格。合計6/16。次は01-D。標準素材の最終デザイン・実音質・製品動作は02の既存検証対象。
+
+
+## 追加補強
+[素材制作補強](ASSET_PRODUCTION_REFERENCE_20261216.md)・[照合台帳](ASSET_PRODUCTION_REFERENCE_20261216.json)に変換・UI/演出参照を追加。原本12件、素材48/48再照合、試聴・製品試験なし。01-C設計条件維持。
