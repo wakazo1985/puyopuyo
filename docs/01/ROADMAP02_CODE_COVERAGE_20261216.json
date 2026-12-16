@@ -1,7 +1,7 @@
 {
   "stage": "01-B",
   "date": "2026-12-16",
-  "scope": "02-A–M provisional roadmap coverage audit. References are saved code or tests, not evidence of suitability/completion. No 02 production started.",
+  "scope": "02-A–M provisional roadmap coverage audit. References are saved code or tests, not evidence of suitability/completion. No 02 production started. PC-only scope correction; smartphone/tablet/touch gameplay excluded.",
   "rows": [
     {
       "id": "02-A",
@@ -102,13 +102,12 @@
     },
     {
       "id": "02-J",
-      "title": "モバイル入力・アクセシビリティ",
+      "title": "PC表示・アクセシビリティと採用時ゲームパッド",
       "paths": [
-        "docs/01/third_party/puyow-tech-research/upstream/tests/test01_touch_input.spec.js",
         "docs/01/third_party/natrix/src/js/input/input-buffer.js",
         "docs/01/third_party/focus-trap-research/index.js"
       ],
-      "remaining": "タッチ上流試験原本確保。実端末・色識別・入力統合未検証",
+      "remaining": "PCウィンドウリサイズ・ズーム・色識別・フォーカス・キー操作の適合性未検証。スマホ関連コードは採用外の履歴。",
       "status": "reference-candidate"
     },
     {

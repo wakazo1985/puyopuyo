@@ -1,5 +1,7 @@
 # 01-B 公開実装と技術の実コード調査（第1回）
 
+**現行対象（2026-12-16 ユーザー明示）：PCゲームのみ。スマホ・タブレット・タッチ専用操作は非採用。従来のPCブラウザ、キーボード・マウスによる設定、PC表示・アクセシビリティを維持。過去のスマホ関連の記述・研究結果は履歴であり現行の採用・合格条件ではない。**
+
 調査日：2026-12-16。取得手段：GitHub接続経由でルート一覧・README・LICENSE・実ソースを取得。コードの動作検証は**未実施**。サイト上の紹介と実ファイルを分けて記録。
 
 ## 候補比較
@@ -20,11 +22,11 @@
 ## 技術比較・追加試験（未完）
 1. Vanilla JS + Canvas：描画と内部状態が独立しやすく静的配信が可能か実機検証。
 2. Phaser：機能、保守性、バンドル・ライセンス、UIファイル選択/IndexedDBとの接続を比較（未取得・未判定）。
-3. Web Audio API / `HTMLAudioElement` / howler.js：同時SE、ループ、プレビュー、音量分離、モバイル再生と遅延を比較（未完）。
+3. Web Audio API / `HTMLAudioElement` / howler.js：同時SE、ループ、プレビュー、音量分離、PCブラウザ再生と遅延を比較（未完）。
 4. `localStorage`（軽いJSON設定）／`IndexedDB`（Blob候補）：サイズ・失敗時挙動・セキュリティ・バックアップ方法を検証（未完）。
 5. GitHub Pages：公式 https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site 。branch / root、docs、GitHub Actions公開を選択可能。**公開設定は未変更**。
 
-**次に行うこと**：候補コードの動作テスト、ゲームパッド・タッチ差分、音声差し替え時の責務分離、依存とライセンスの再確認。採用方式はそれから `TECH_DECISION.md` で確定する。
+**次に行うこと**：候補コードの動作テスト、PCキーボード・フォーカス差分、音声差し替え時の責務分離、依存とライセンスの再確認。採用方式はそれから `TECH_DECISION.md` で確定する。
 ## 2026-12-16 新たな比較候補：HJOW/puyow
 - 取得元： https://github.com/HJOW/puyow 、main基準コミット `c9779394bdf607d4c8c32136b8dda4111fd9e4f6`（2026-12-06）。
 - 実際にLICENSE（Apache License 2.0）、README.en.md、package.json（version 0.4.137）、AGENTS.mdを取得して確認。

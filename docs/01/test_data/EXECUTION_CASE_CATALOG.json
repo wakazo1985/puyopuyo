@@ -1,5 +1,5 @@
 {
-  "scope": "01-E execution input catalog, all original 54 IDs retained; no product test passed; existing feature trace referenced, final trace audit belongs to 01-F/G",
+  "scope": "01-E execution input catalog, all original 54 IDs retained; no product test passed; existing feature trace referenced, final trace audit belongs to 01-F/G PC-only correction; original 54 IDs retained including TC-C04 as non-adoption check; historical sourceBlobs refer to original catalog creation.",
   "sourceBlobs": {
     "testCases": "76ed1f266fcbb6357f1ca600601b4834d9c469ad",
     "priorTrace": "d5d6c283a76b1aeb97224e68338b46b459f26c2c",
@@ -8,7 +8,7 @@
   "environmentDefinitions": {
     "node": "Node 22.16.0 built-in node:test deterministic tests",
     "browser": "Playwright 1.57.0 Chromium 144 baseline + Firefox/WebKit per COMPATIBILITY_MATRIX, target actual desktop browsers",
-    "physical": "six target OS/browser combinations per COMPATIBILITY_MATRIX; human inspection and actual hardware measurement",
+    "physical": "four target desktop OS/browser combinations per COMPATIBILITY_MATRIX; human inspection and actual hardware measurement",
     "scope": "source/requirements/config/rights review; no inactive feature execution"
   },
   "plans": [
@@ -710,18 +710,17 @@
     },
     {
       "id": "TC-C04",
-      "name": "スマホ操作",
-      "input": "横/縦回転、タッチ長押し、画面スクロール",
-      "expected": "各ボタンが正しく操作し、ゲーム画面が見切れない",
-      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "name": "スマホ専用機能の非採用確認",
+      "input": "PC版のUI・設定・依存",
+      "expected": "スマホ・タブレット専用操作を実装しない",
+      "prerequisite": "PC版の製品候補とソース/設定",
       "fixtures": [
         "CONTROL_SPEC.md",
-        "test_data/layout-threshold-results-20261216.json",
         "COMPATIBILITY_MATRIX.md"
       ],
-      "environment": "browser+physical",
-      "operation": "縦横9サイズ、左右寄せ、長押し、2指、pointercancel、回転",
-      "acceptance": "48px以上、盤面120px以上、誤スクロールなし、取消で解除、物理端末で片手到達",
+      "environment": "scope",
+      "operation": "仮想タッチパッド・touchMode/touchAlign・タッチゲーム操作専用依存の混入を検査",
+      "acceptance": "現行製品への混入0、PC操作はTC-C01～C03/C05等で実検証",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -980,7 +979,7 @@
     {
       "id": "TC-U03",
       "name": "小画面・視認性・演出軽減",
-      "input": "採用最小幅のPC/スマホ、画面回転、ズーム、色識別、動き軽減を操作",
+      "input": "採用最小幅のPCウィンドウ、リサイズ、ズーム、色識別、動き軽減を操作",
       "expected": "盤面・設定ボタン欠けなし。音なし・動き軽減でも必要情報を認識できる",
       "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
       "fixtures": [
@@ -991,7 +990,7 @@
         "test_data/layout_threshold_probe.py"
       ],
       "environment": "browser+physical",
-      "operation": "9サイズ×3文字倍率、200%ブラウザ拡大、実縦横/無音/軽減、性能測定",
+      "operation": "PCウィンドウ9サイズ×3文字倍率、200%ブラウザ拡大、リサイズ/無音/軽減、性能測定",
       "acceptance": "盤面120px以上/48px、重なり0、設定320pxリフロー、低寸法安全停止、色識別、Q基準",
       "productStatus": "未実施",
       "evidenceFields": [
