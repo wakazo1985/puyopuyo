@@ -19,3 +19,12 @@ export function resolveChains(b,{connectivityOnly=false,score=0}={}){
  if(allClear)events.push({type:'ALL_CLEAR'});
  return {stages,events,initialMoves,remaining,removed,gain,score,rows:snapshot(b),allClear,defeated:defeated(b)};
 }
+
+// Called once at READY completion; timer ownership belongs to 02-C.
+export function openingPairs(rng){return rng.opening();}
+// Called after chain resolution; a defeat never consumes random words.
+export function advancePair(board,next,rng){
+ if(defeated(board))return {gameOver:true,current:null,next:null};
+ if(typeof next!=='string'||!/^[ABCDE]{2}$/.test(next))throw Error('invalid NEXT');
+ return {gameOver:false,current:next,next:rng.next()};
+}

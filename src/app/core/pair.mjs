@@ -14,7 +14,7 @@ export function rotate(b,p,d,tick){
  return false;
 }
 export function stepPair(b,p,{left=false,right=false,cw=false,ccw=false,soft=false}={},tick=0){
- if(p.locked||!valid(b,p))throw Error('inactive/invalid pair');
+ if(p.locked||p.lockPending||!valid(b,p))throw Error('inactive/invalid pair');
  let delta=0;
  if(left!==right){const q={...p,x:p.x+(right?1:-1)};if(valid(b,q))Object.assign(p,q,{quick:null});}
  if(cw&&ccw)p.quick=null;else if(cw||ccw)rotate(b,p,cw?1:-1,tick);
@@ -24,6 +24,7 @@ export function stepPair(b,p,{left=false,right=false,cw=false,ccw=false,soft=fal
  if(ground){p.contact++;if(!p.grounded){if(p.ever)p.recontacts++;p.ever=true;}}
  p.grounded=ground;
  const lock=ground&&(p.contact>=30||p.recontacts>=8);
+ if(lock)p.lockPending=true;
  return {delta,lock};
 }
 export function applyPair(b,p){
