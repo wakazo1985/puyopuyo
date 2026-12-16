@@ -1,0 +1,207 @@
+{
+  "batch": 7,
+  "sourceCommit": "d6aabe4b9c8f66e50d439a7e21de25cf39a58b28",
+  "method": "saved full text read; lexical import/include and declaration scan, not compilation or full call-graph",
+  "rows": [
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/test/animations.test.js",
+      "sha": "8acedd7df2879dfe5edb1e7805f8497a51054e99",
+      "match": true,
+      "lines": 136,
+      "work": [
+        "02-L"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "../src/animations.js",
+          "resolved": "docs/01/third_party/jeweled-animation-research/src/animations.js"
+        }
+      ],
+      "includes": [],
+      "external": [
+        "vitest"
+      ],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/test/particles.test.js",
+      "sha": "95ec71326c4f85ee7952567958092fbb98a7a00d",
+      "match": true,
+      "lines": 107,
+      "work": [
+        "02-L"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "../src/particles.js",
+          "resolved": "docs/01/third_party/jeweled-animation-research/src/particles.js"
+        },
+        {
+          "specifier": "../src/config.js",
+          "resolved": "docs/01/third_party/jeweled-animation-research/src/config.js"
+        },
+        {
+          "specifier": "./helpers.js",
+          "resolved": "docs/01/third_party/jeweled-animation-research/test/helpers.js"
+        }
+      ],
+      "includes": [],
+      "external": [
+        "vitest"
+      ],
+      "symbols": [
+        {
+          "line": 14,
+          "code": "const arcs = (ctx) => ctx.__calls.filter((c) => c[0] === 'arc');"
+        },
+        {
+          "line": 15,
+          "code": "const names = (ctx) => ctx.__calls.map((c) => c[0]);"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/test/backfill.test.mjs",
+      "sha": "58a2cd3e266ca777985f4cb23100c358f9542916",
+      "match": true,
+      "lines": 152,
+      "work": [
+        "02-L"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "../dist/index.js",
+          "resolved": null
+        }
+      ],
+      "includes": [],
+      "external": [
+        "node:test",
+        "node:assert/strict",
+        "fake-indexeddb"
+      ],
+      "symbols": [
+        {
+          "line": 7,
+          "code": "function readAll(db, storeName) {"
+        },
+        {
+          "line": 16,
+          "code": "function seed(db, storeName, rows) {"
+        },
+        {
+          "line": 35,
+          "code": "up(ctx) {"
+        },
+        {
+          "line": 56,
+          "code": "up(ctx) {"
+        },
+        {
+          "line": 100,
+          "code": "up(ctx) {"
+        },
+        {
+          "line": 119,
+          "code": "up(ctx) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/lib/index.js",
+      "sha": "7b271753256ca9d73d1c36f5b5f11a108682aea2",
+      "match": true,
+      "lines": 224,
+      "work": [
+        "02-M"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./git.js",
+          "resolved": "docs/01/third_party/gh-pages-research/lib/git.js"
+        },
+        {
+          "specifier": "./util.js",
+          "resolved": "docs/01/third_party/gh-pages-research/lib/util.js"
+        }
+      ],
+      "includes": [],
+      "external": [
+        "path",
+        "util",
+        "filenamify",
+        "find-cache-dir",
+        "fs-extra",
+        "tinyglobby"
+      ],
+      "symbols": [
+        {
+          "line": 18,
+          "code": "function getCacheDir(optPath) {"
+        },
+        {
+          "line": 52,
+          "code": "async function getRepo(options) {"
+        },
+        {
+          "line": 66,
+          "code": "async function publishInternal(basePath, options) {"
+        },
+        {
+          "line": 202,
+          "code": "function done(err) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/test/integration/include.spec.js",
+      "sha": "36aa5edfc2142920ab8d443c50025306a2b2132c",
+      "match": true,
+      "lines": 33,
+      "work": [
+        "02-M"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "../../lib/index.js",
+          "resolved": "docs/01/third_party/gh-pages-research/lib/index.js"
+        },
+        {
+          "specifier": "../helper.js",
+          "resolved": "docs/01/third_party/gh-pages-research/test/helper.js"
+        }
+      ],
+      "includes": [],
+      "external": [
+        "path",
+        "mocha"
+      ],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/LICENSE",
+      "sha": "44ab00136002ae4657a47562e98316d3c491fd68",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-M"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2014 Tim Schaub",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    }
+  ]
+}
