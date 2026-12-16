@@ -24,13 +24,15 @@ test('single contract per runtime responsibility, no game logic shipped', () => 
 
 test('fixed originals, full notices and only approved static dist files', async () => {
   const built = runBuild();
-  assert.equal(built.built, 9);
-  assert.equal(built.inputs, 4);
+  assert.equal(built.built, 10);
+  assert.equal(built.staged, 10);
+  assert.equal(built.inputs, 5);
   const meta = JSON.parse(await readFile(join(root, 'dist/build-provenance.json'), 'utf8'));
-  assert.equal(meta.inputs.length, 4);
-  assert.equal(Object.keys(meta.outputs).length, 8);
+  assert.equal(meta.inputs.length, 5);
+  assert.equal(Object.keys(meta.outputs).length, 9);
   for (const [path, digest] of Object.entries(meta.outputs)) {
     assert.equal(hash(await readFile(join(root, 'dist', path))), digest, path);
+    assert.equal(hash(await readFile(join(root, 'stage/puyopuyo', path))), digest, 'stage/' + path);
   }
   const listed = await readdir(join(root, 'dist'));
   assert.ok(!listed.includes('docs'));
@@ -39,6 +41,7 @@ test('fixed originals, full notices and only approved static dist files', async 
   assert.ok(notes.includes('idb-keyval 6.3.0'));
   assert.ok((await readFile(join(root, 'dist/licenses/howler-LICENSE.md'), 'utf8')).includes('MIT'));
   assert.ok((await readFile(join(root, 'dist/licenses/idb-keyval-LICENCE'), 'utf8')).includes('Apache'));
+  assert.ok((await readFile(join(root, 'dist/licenses/Apache-2.0.txt'), 'utf8')).includes('TERMS AND CONDITIONS'));
 });
 
 test('clean build is reproducible and emitted modules parse', async () => {
