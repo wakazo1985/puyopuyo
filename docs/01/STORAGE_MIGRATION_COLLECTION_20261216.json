@@ -1,0 +1,123 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "previous": 277,
+  "new": 11,
+  "total": 288,
+  "upstream": {
+    "repository": "browser-storage-com/idb-migrate",
+    "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+    "version": "0.1.0",
+    "license": "MIT"
+  },
+  "originals": [
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/idb-migrate-research/LICENSE",
+      "sha": "025b51f7f4c8e15c0ef0397d531935aaf66e0957"
+    },
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "package.json",
+      "path": "docs/01/third_party/idb-migrate-research/package.json",
+      "sha": "2a1a9773d58cc2c4014185a69f8b21ebe83d0aaa"
+    },
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "src/context.ts",
+      "path": "docs/01/third_party/idb-migrate-research/src/context.ts",
+      "sha": "445e668c2085e24d3bd636535dcb58fa8067001a"
+    },
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "src/errors.ts",
+      "path": "docs/01/third_party/idb-migrate-research/src/errors.ts",
+      "sha": "9dd1f4d3de45e49f71d1f7a0b5c082e3661cf1f9"
+    },
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "src/index.ts",
+      "path": "docs/01/third_party/idb-migrate-research/src/index.ts",
+      "sha": "b4c1e97e583a58c0bcf86d79d9f1bc9bac506248"
+    },
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "src/migrate.ts",
+      "path": "docs/01/third_party/idb-migrate-research/src/migrate.ts",
+      "sha": "042d35a0f53337c2ac3863365342c9a8cc46f217"
+    },
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "src/plan.ts",
+      "path": "docs/01/third_party/idb-migrate-research/src/plan.ts",
+      "sha": "c2d506e410ee9b273b614fd5965d854caf9b198d"
+    },
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "src/types.ts",
+      "path": "docs/01/third_party/idb-migrate-research/src/types.ts",
+      "sha": "89f129d5793d6014b8269b7ab5eba1ef83689557"
+    },
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "test/rollback.test.mjs",
+      "path": "docs/01/third_party/idb-migrate-research/test/rollback.test.mjs",
+      "sha": "07c0678ba4a901e702b3162057b7b3e32dae6909"
+    },
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "test/backfill.test.mjs",
+      "path": "docs/01/third_party/idb-migrate-research/test/backfill.test.mjs",
+      "sha": "58a2cd3e266ca777985f4cb23100c358f9542916"
+    },
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "tsconfig.json",
+      "path": "docs/01/third_party/idb-migrate-research/tsconfig.json",
+      "sha": "4c8f8e2f46a03ed09395bd19dff95a279368a377"
+    }
+  ],
+  "selection": {
+    "use": "02-Iの移行・abortと02-Lの回帰テストの部分参照候補",
+    "limitations": "idb-migrate 0.1.0 MIT、Node>=18、runtime npm依存なし、TypeScriptソース。versionchange単一transaction、昇順移行、同一transactionのcursor更新、失敗時abort、エラー識別。既存idb-keyvalと38素材ID・revision・epoch・v0/v1仕様を維持。追加ライブラリ・内部log storeの採用なし。onblockedでrejectするが後続onsuccess/upgradeの抑止・closeなし、versionchangeで他接続を閉じる処理なし、任意外部awaitはtransaction終了を招くため一括採用不可。上流rollback/backfillはfake-indexeddbによる模擬試験定義、実行なし。quota/SecurityError/遅延応答・将来版・複数タブ実機は02-I/L。"
+  },
+  "comparisons": [
+    {
+      "url": "https://github.com/jakearchibald/idb",
+      "finding": "blocked/blocking/terminated callback設計",
+      "decision": "比較のみ、既存idb-keyval維持"
+    },
+    {
+      "url": "https://dexie.org/docs/Dexie/Dexie.on.versionchange",
+      "finding": "別タブのversionchangeに対応するclose",
+      "decision": "比較のみ"
+    },
+    {
+      "url": "https://www.w3.org/TR/IndexedDB/",
+      "finding": "upgrade abortとquota errorの標準仕様",
+      "decision": "標準仕様を参照"
+    },
+    {
+      "url": "https://github.com/w3c/IndexedDB/issues/486",
+      "finding": "abort時の旧version復元に関する仕様修正議論",
+      "decision": "実ブラウザテストを維持"
+    }
+  ],
+  "testStatus": "Not executed. Lockfile and remaining upstream tests not acquired; only selected source and tests. No production changes.",
+  "mapping": [
+    "02-I",
+    "02-L"
+  ]
+}
