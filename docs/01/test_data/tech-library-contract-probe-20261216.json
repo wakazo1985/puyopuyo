@@ -1,0 +1,168 @@
+{
+  "scope": "Howler full upstream source executed with no Audio APIs/preload; idb-keyval 3 functions type-erased, simulated request/transaction callbacks; no actual audio or database operation. Puyoai source comparison only.",
+  "sources": [
+    {
+      "path": "docs/01/third_party/howler-2.2.4/src/howler.core.js",
+      "blob": "5198bdfcd09ee0cf8ae7135c9e455cc493873fc3"
+    },
+    {
+      "path": "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
+      "blob": "229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084"
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc",
+      "blob": "f14f1a8a76cad57c47300b097a91d460b72c1ca0"
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/frame.h",
+      "blob": "a3b4244d6e92e4e98492110ef741449ce8481c09"
+    }
+  ],
+  "idbExecutableExcerpt": "function promisifyRequest(request) {\n  return new Promise((resolve, reject) => {\n    // @ts-ignore - file size hacks\n    request.oncomplete = request.onsuccess = () => resolve(request.result);\n    // @ts-ignore - file size hacks\n    request.onabort = request.onerror = () => reject(request.error);\n  });\n}\nfunction setMany(entries,customStore) {\n  return customStore('readwrite', (store) => {\n    entries.forEach((entry) => store.put(entry[1], entry[0]));\n    return promisifyRequest(store.transaction);\n  });\n}\nfunction update(key,updater,customStore) {\n  return customStore(\n    'readwrite',\n    (store) =>\n      // Need to create the promise manually.\n      // If I try to chain promises, the transaction closes in browsers\n      // that use a promise polyfill (IE10/11).\n      new Promise((resolve, reject) => {\n        const req = store.get(key);\n        req.onsuccess = function () {\n          try {\n            store.put(updater(req.result), key);\n            resolve(promisifyRequest(store.transaction));\n          } catch (err) {\n            reject(err);\n          }\n        };\n        req.onerror = () => reject(req.error);\n      }),\n  );\n}",
+  "results": [
+    {
+      "id": "howler 19 distinct handles",
+      "pass": true,
+      "observed": 20
+    },
+    {
+      "id": "format explicit",
+      "pass": true,
+      "observed": [
+        "ogg"
+      ]
+    },
+    {
+      "id": "independent volume",
+      "pass": true,
+      "observed": [
+        0.4,
+        0.6
+      ]
+    },
+    {
+      "id": "loop independent",
+      "pass": true,
+      "observed": true
+    },
+    {
+      "id": "loop toggle",
+      "pass": true,
+      "observed": false
+    },
+    {
+      "id": "replace only stage 7",
+      "pass": true,
+      "observed": 20
+    },
+    {
+      "id": "unload all",
+      "pass": true,
+      "observed": 0
+    },
+    {
+      "id": "idb batch waits transaction",
+      "pass": true,
+      "observed": [
+        [
+          "settings",
+          {
+            "v": 1
+          }
+        ],
+        [
+          "sound7",
+          "test-binary-marker"
+        ]
+      ]
+    },
+    {
+      "id": "idb batch resolves commit",
+      "pass": true,
+      "observed": true
+    },
+    {
+      "id": "idb atomic max update",
+      "pass": true,
+      "observed": [
+        [
+          "highscore",
+          700
+        ],
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "idb abort propagates",
+      "pass": true,
+      "observed": true
+    }
+  ],
+  "sourceDifferences": [
+    {
+      "name": "turn before arrows",
+      "source": true,
+      "expected": "left/right before rotation"
+    },
+    {
+      "name": "free fall",
+      "source": "16",
+      "expected": 36
+    },
+    {
+      "name": "quick turn",
+      "source": "20",
+      "expected": 15
+    },
+    {
+      "name": "ground count",
+      "source": true,
+      "expected": "first + eight recontacts or cumulative 30 ticks"
+    },
+    {
+      "name": "floor lift",
+      "source": true,
+      "expected": "axis cannot enter 14th row"
+    },
+    {
+      "name": "soft drop lock",
+      "source": true,
+      "expected": "no immediate lock"
+    }
+  ],
+  "counts": {
+    "pass": 11,
+    "total": 11
+  },
+  "browser": {
+    "version": "144.0.7559.96",
+    "url": "about:blank",
+    "actual": [
+      {
+        "id": "canvas-image-local-blob",
+        "ok": true
+      },
+      {
+        "id": "offline-audio-mix",
+        "ok": true
+      },
+      {
+        "id": "file-json-blob",
+        "ok": true
+      },
+      {
+        "id": "pointer-cancel",
+        "ok": true
+      },
+      {
+        "id": "indexeddb-origin",
+        "ok": false,
+        "error": "SecurityError: Failed to execute 'open' on 'IDBFactory': access to the Indexed Database API is denied in this context."
+      }
+    ],
+    "fileNavigation": "net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/puyo_research/probe.html"
+  }
+}
