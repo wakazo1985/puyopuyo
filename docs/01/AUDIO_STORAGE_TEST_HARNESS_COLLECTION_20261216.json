@@ -1,0 +1,77 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "goldfire/howler.js",
+      "ref": "003b917c40cb41cf382ba47ae0ed7a35ca2abe76",
+      "source": "tests/core.html5audio.html",
+      "path": "docs/01/third_party/howler-2.2.4/tests/core.html5audio.html",
+      "sha": "ecf3ae6737c98a1e1d8b60d6a5105117df1f7b3b",
+      "bytes": 445
+    },
+    {
+      "repository": "goldfire/howler.js",
+      "ref": "003b917c40cb41cf382ba47ae0ed7a35ca2abe76",
+      "source": "tests/core.webaudio.html",
+      "path": "docs/01/third_party/howler-2.2.4/tests/core.webaudio.html",
+      "sha": "7c16bae63424d3bb8e9cf0c42d8536ae118b5ae1",
+      "bytes": 415
+    },
+    {
+      "repository": "goldfire/howler.js",
+      "ref": "003b917c40cb41cf382ba47ae0ed7a35ca2abe76",
+      "source": "tests/css/styles.css",
+      "path": "docs/01/third_party/howler-2.2.4/tests/css/styles.css",
+      "sha": "501b568e0540ee5e5cbec22206305bd0f6e3edf8",
+      "bytes": 8834
+    },
+    {
+      "repository": "browser-storage-com/idb-migrate",
+      "ref": "2e584c83923c367e46d4425a287385aeb70c0461",
+      "source": "package-lock.json",
+      "path": "docs/01/third_party/idb-migrate-research/package-lock.json",
+      "sha": "25c356fcdb6418137dfdae28eba428a73b76466d",
+      "bytes": 1195
+    }
+  ],
+  "findings": [
+    {
+      "path": "docs/01/third_party/howler-2.2.4/tests/core.html5audio.html",
+      "refs": [
+        "  <link rel=\"stylesheet\" href=\"./css/styles.css\">",
+        "  <script src=\"../src/howler.core.js\"></script>",
+        "  <script src=\"./js/core.html5audio.js\"></script>"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/tests/core.webaudio.html",
+      "refs": [
+        "  <link rel=\"stylesheet\" href=\"./css/styles.css\">",
+        "  <script src=\"../src/howler.core.js\"></script>",
+        "  <script src=\"./js/core.webaudio.js\"></script>"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/tests/css/styles.css",
+      "refs": []
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/package-lock.json",
+      "refs": [
+        "  \"version\": \"0.1.0\",",
+        "      \"version\": \"0.1.0\",",
+        "        \"fake-indexeddb\": \"^6.0.0\",",
+        "        \"typescript\": \"^5.5.0\"",
+        "    \"node_modules/fake-indexeddb\": {",
+        "      \"version\": \"6.2.5\",",
+        "      \"resolved\": \"https://registry.npmjs.org/fake-indexeddb/-/fake-indexeddb-6.2.5.tgz\",",
+        "    \"node_modules/typescript\": {",
+        "      \"version\": \"5.9.3\",",
+        "      \"resolved\": \"https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz\","
+      ]
+    }
+  ],
+  "scope": "HowlerのWebAudio/HTML5 Audioブラウザ検査ハーネス原本、idb-migrateのビルド・模擬テスト依存固定証拠。Howler原版テスト音声・ロゴは製品へ採用しない。自プロジェクト既存権利確認済み試験音源で02に適合する。上流テスト未実行。",
+  "license": "既存各MIT LICENSE"
+}
