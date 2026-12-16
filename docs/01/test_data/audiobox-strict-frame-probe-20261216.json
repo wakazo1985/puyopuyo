@@ -1,0 +1,125 @@
+{
+  "stage": "01-B",
+  "source": "jmsansan/audiobox",
+  "ref": "6f89fca7eefb7367738454d64b329c96f4fd81bc",
+  "scope": "Research wrapper around upstream frame parser; no resync or trusted duration tag; rejects mixed layouts and fewer than two frames. Valid single-frame or other trailing tag files may be rejected; not final product specification. Does not verify MP3 payload CRC or PCM.",
+  "sourceEvidence": "docs/01/test_data/audiobox-mp3-probe-20261216.json",
+  "wrapper": "function strict(bytes){let off=api.id3v2Size(bytes),start=off,n=0,rate=0,channels=0,version=0,samples=0;while(off<bytes.length){if(bytes.length-off===128&&String.fromCharCode(...bytes.subarray(off,off+3))===\"TAG\"){off+=128;break;}const h=api.parseFrameHeader(bytes,off);if(!h||h.layer!==3||off+h.frameLength>bytes.length)return {valid:false,reason:\"invalid/truncated frame\",offset:off,count:n};if(n===0){rate=h.sampleRate;channels=h.channels;version=h.version;}else if(rate!==h.sampleRate||channels!==h.channels||version!==h.version)return {valid:false,reason:\"format change\",offset:off,count:n};n++;samples+=h.samplesPerFrame;off+=h.frameLength;}if(n<2||off!==bytes.length)return {valid:false,reason:\"insufficient frames or incomplete\",count:n};return {valid:true,count:n,encodedDuration:samples/rate,rate,channels,offset:start};}",
+  "results": [
+    {
+      "name": "bgm-menu-source.mp3",
+      "case": "full",
+      "expected": true,
+      "valid": true,
+      "count": 4201,
+      "encodedDuration": 109.7404081632653,
+      "rate": 44100,
+      "channels": 2,
+      "offset": 1203,
+      "pass": true
+    },
+    {
+      "name": "bgm-menu-source.mp3",
+      "case": "first16",
+      "expected": false,
+      "valid": false,
+      "reason": "invalid/truncated frame",
+      "offset": 0,
+      "count": 0,
+      "pass": true
+    },
+    {
+      "name": "bgm-menu-source.mp3",
+      "case": "last100Removed",
+      "expected": false,
+      "valid": false,
+      "reason": "invalid/truncated frame",
+      "offset": 2634344,
+      "count": 4200,
+      "pass": true
+    },
+    {
+      "name": "bgm-menu-source.mp3",
+      "case": "leadingJunk",
+      "expected": false,
+      "valid": false,
+      "reason": "invalid/truncated frame",
+      "offset": 0,
+      "count": 0,
+      "pass": true
+    },
+    {
+      "name": "bgm-menu-source.mp3",
+      "case": "headerDamage",
+      "expected": false,
+      "valid": false,
+      "reason": "invalid/truncated frame",
+      "offset": 1203,
+      "count": 0,
+      "pass": true
+    },
+    {
+      "name": "bgm-level-theme.mp3",
+      "case": "full",
+      "expected": true,
+      "valid": true,
+      "count": 3483,
+      "encodedDuration": 90.98448979591836,
+      "rate": 44100,
+      "channels": 2,
+      "offset": 0,
+      "pass": true
+    },
+    {
+      "name": "bgm-level-theme.mp3",
+      "case": "first16",
+      "expected": false,
+      "valid": false,
+      "reason": "invalid/truncated frame",
+      "offset": 0,
+      "count": 0,
+      "pass": true
+    },
+    {
+      "name": "bgm-level-theme.mp3",
+      "case": "last100Removed",
+      "expected": false,
+      "valid": false,
+      "reason": "invalid/truncated frame",
+      "offset": 2183000,
+      "count": 3482,
+      "pass": true
+    },
+    {
+      "name": "bgm-level-theme.mp3",
+      "case": "leadingJunk",
+      "expected": false,
+      "valid": false,
+      "reason": "invalid/truncated frame",
+      "offset": 0,
+      "count": 0,
+      "pass": true
+    },
+    {
+      "name": "bgm-level-theme.mp3",
+      "case": "headerDamage",
+      "expected": false,
+      "valid": false,
+      "reason": "invalid/truncated frame",
+      "offset": 0,
+      "count": 0,
+      "pass": true
+    },
+    {
+      "name": "zero",
+      "expected": false,
+      "valid": false,
+      "reason": "invalid/truncated frame",
+      "offset": 0,
+      "count": 0,
+      "pass": true
+    }
+  ],
+  "passed": 11,
+  "total": 11
+}
