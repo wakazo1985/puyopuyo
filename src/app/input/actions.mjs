@@ -33,6 +33,6 @@ export class InputBuffer {
   if(dir===null){this.direction=null;this.age=0;}
   else if(dir!==this.direction||pressed.has(dir)){this.direction=dir;this.age=0;move=true;}
   else{this.age++;move=this.age>=10&&(this.age-10)%3===0;}
-  return {left:move&&dir==='left',right:move&&dir==='right',cw:pressed.has('cw'),ccw:pressed.has('ccw'),soft:active('soft'),pause:pressed.has('pause'),held,pressed,released};
+  return {left:move&&dir==='left',right:move&&dir==='right',cw:active('cw')&&active('ccw')||pressed.has('cw'),ccw:active('cw')&&active('ccw')||pressed.has('ccw'),soft:active('soft'),pause:pressed.has('pause'),held,pressed,released};
  }
 }

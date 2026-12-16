@@ -43,15 +43,37 @@ for(const [route,script,expected] of [[normal,null,normal.score],...high.map(h=>
  test('TC-R10/R13 replay '+(route.id??'normal-seed')+' five frame cadences',()=>{const r=record(route,script);assert.equal(r.final.score,expected);assert.equal(r.final.lockCount,route.steps.length);for(const hz of [20,30,60,120,144]){replay(r,hz,script);replay(r,hz,script,{pause:true});if(!script)replay(r,hz,script,{defeat:true});}});
 }
 
-const oracle=load('integrated-clock-regression-20261216.json').result.randomized;
+// The earlier integrated reference predates the final upper-row/deepest-drop
+// rule. Reuse the collected final reference model and pinned independent Grid,
+// not product code, to compare all 960 ticks at each cadence.
+import Grid from '../../docs/01/third_party/sergiss-grid/grid.mjs';
+import {runInNewContext} from 'node:vm';
+const refSource=readFileSync(new URL('../../docs/01/test_data/upper-row-drop-bonus-research-20261216.json',import.meta.url));
+const gridSource=readFileSync(new URL('../../docs/01/third_party/sergiss-grid/grid.mjs',import.meta.url));
+function gitBlob(bytes){return createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');}
+assert.equal(gitBlob(refSource),'8cd3afe35343b102e3a654da1a785fe8734ef5ac');
+assert.equal(gitBlob(gridSource),'002bcd3b2206bca21fa71e20d5ca96c12466537f');
+const source=JSON.parse(refSource).source;
+const model=runInNewContext(source.slice(0,source.indexOf('function freeze('))+'\nreturn model; } suite(Grid);',{Grid},{timeout:1000});
+const keyMap={left:'L',right:'R',cw:'CW',ccw:'CCW',soft:'soft'};
+function productState(a){const p=a.pair;return {state:a.state,score:a.score,words:a.rng.words,pose:p?[p.x,p.y,p.r]:null,phase:p?.phase??null,contact:p?.contact??null,deep:p?.deepest??null,quick:p?.quick?[p.quick.d,p.quick.tick]:null,cols:Array.from({length:6},(_,x)=>a.board.slice().reverse().map(r=>r[x]).filter(v=>v!=='.').join(''))};}
+function referenceTrace(seed,events){
+ const ref=model();ref.start(seed);const held=new Set(),trace=[];let i=0;
+ for(let tick=1;tick<=960;tick++){
+  const fresh=new Set(),up=new Set();
+  while(i<events.length&&events[i][0]*60<=tick*1000000){const [,k,down,repeat]=events[i++],key=keyMap[k];if(!down){held.delete(key);up.add(key);}else if(!repeat&&!held.has(key)){held.add(key);fresh.add(key);}}
+  ref.tick([...held],[...fresh],[...up]);const a=ref.m;
+  trace.push(JSON.stringify({state:a.state,score:a.score,words:a.words,pose:a.p,phase:a.p?a.phase:null,contact:a.p?a.contact:null,deep:a.p?a.deepest:null,quick:a.quick?[a.quick.d,a.quick.t]:null,cols:ref.cols()}));
+ }
+ return trace;
+}
 function randomEvents(seed){let x=seed;const rand=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return x>>>0};const keys=['left','right','cw','ccw','soft'];let out=[];for(let i=0;i<500;i++){const t=1000000+rand()%14000000,k=keys[rand()%5];out.push([t,k,true,false]);if(i%7===0)out.push([t+10,k,true,true]);out.push([t+1+rand()%70000,k,false,false]);}return out.sort((a,b)=>a[0]-b[0]);}
 for(let seed=1;seed<=20;seed++)test('TC-R14 random timed input seed '+seed+' across five frame cadences',()=>{
- const events=randomEvents(seed+112);let reference;
+ const events=randomEvents(seed+112),reference=referenceTrace(seed,events);
  for(const hz of [20,30,60,120,144]){
   const rt=runtime({now:()=>0});rt.start(seed);
-  const digest=createHash('sha256'),step=rt.session.tick.bind(rt.session);rt.session.tick=f=>{const ok=step(f);digest.update(JSON.stringify(rt.session.snapshot()));return ok;};
+  let tick=0;const step=rt.session.tick.bind(rt.session);rt.session.tick=f=>{const ok=step(f);assert.equal(JSON.stringify(productState(rt.session)),reference[tick], 'seed '+seed+' Hz '+hz+' tick '+(tick+1));tick++;return ok;};
   let i=0;for(let n=1;n<=hz*16;n++){const t=Math.round(n*1000000/hz);while(i<events.length&&events[i][0]<=t){const [at,k,down,repeat]=events[i++];rt.input.offer(k,down,at,repeat);}rt.frame(t);}
-  const expected=oracle.find(o=>o.seed===seed&&o.hz===hz);assert.equal(rt.clock.processed,expected.ticks);assert.equal(rt.session.score,expected.score);assert.equal(rt.session.state,expected.state);
-  const actual=digest.digest('hex');if(reference===undefined)reference=actual;else assert.equal(actual,reference);
+  assert.equal(rt.clock.processed,960);assert.equal(tick,reference.length);
  }
 });

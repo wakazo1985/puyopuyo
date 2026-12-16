@@ -8,7 +8,7 @@ function turn(b,p,d){const r=(p.r+d+4)%4,[dx,dy]=DIRECTIONS[r];const q={...p,r};
 export function rotate(b,p,d,tick){
  const q=turn(b,p,d);if(q){Object.assign(p,q,{quick:null,deepest:Math.max(p.deepest,q.y)});return true;}
  if(p.r%2===0&&!turn(b,p,-d)){
-  if(p.quick?.d===d&&tick-p.quick.tick>=1&&tick-p.quick.tick<=15){const [,child]=cells(p),q={...p,x:child[0],y:child[1],r:(p.r+2)%4};if(valid(b,q)){Object.assign(p,q,{quick:null,deepest:Math.max(p.deepest,q.y)});return true;}}
+  if(p.quick?.d===d&&tick-p.quick.tick>=1&&tick-p.quick.tick<=15){const [,child]=cells(p),q={...p,x:child[0],y:child[1],r:(p.r+2)%4};if(valid(b,q)){Object.assign(p,q,{quick:null,deepest:Math.max(p.deepest,q.y)});return true;}p.quick=null;return false;}
   p.quick={d,tick};
  }else p.quick=null;
  return false;
@@ -17,6 +17,7 @@ export function stepPair(b,p,{left=false,right=false,cw=false,ccw=false,soft=fal
  if(p.locked||p.lockPending||!valid(b,p))throw Error('inactive/invalid pair');
  let delta=0;
  if(left!==right){const q={...p,x:p.x+(right?1:-1)};if(valid(b,q))Object.assign(p,q,{quick:null});}
+ if(p.quick&&tick-p.quick.tick>15)p.quick=null;
  if(cw&&ccw)p.quick=null;else if(cw||ccw)rotate(b,p,cw?1:-1,tick);
  p.phase+=soft?12:1;
  if(p.phase>=36){const q={...p,y:p.y+1};if(valid(b,q)){p.y=q.y;p.phase-=36;p.quick=null;if(soft&&p.y>p.deepest)delta=1;p.deepest=Math.max(p.deepest,p.y);}else p.phase=0;}
