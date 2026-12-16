@@ -1,0 +1,164 @@
+{
+  "scope": "01-B research, not game implementation. Executes extracted upstream functions, using coordinate and Field adapter",
+  "sources": [
+    {
+      "i": 0,
+      "sha": "fe78d803e8e14c22ce63f55a2834768fcb22a1a3"
+    },
+    {
+      "i": 1,
+      "sha": "e999e6d54716a89e5bd00665faae9dcdba96afbe"
+    },
+    {
+      "i": 2,
+      "sha": "17964d51f02b1e86b695eeca1da0ec61c0678f35"
+    },
+    {
+      "i": 3,
+      "sha": "f7d5de8df39aea81fa8df7040d57068eaf6f3f69"
+    }
+  ],
+  "puyoSimGravity": "\tfunction() { // Makes the puyo fall in place and returns if any puyo changed position\n\t\tvar dropped = false;\n\n\t\tfor (var x = 0; x < Field.width; x++) {\n\t\t\tfor (var y = Field.totalHeight - 2; y >= 0; y--) { // No need to check the bottom row\n\t\t\t\tif (Field.map.puyo(x, y) !== Constants.Puyo.None && Field.map.puyo(x, y) !== Constants.Puyo.Block &&\n\t\t\t\t    Field.map.puyo(x, y + 1) === Constants.Puyo.None) { // There's an empty space below this puyo!\n\t\t\t\t\tdropped = true;\n\n\t\t\t\t\tvar y2 = y;\n\t\t\t\t\twhile (y2 < Field.totalHeight - 1 && Field.map.puyo(x, y2 + 1) === Constants.Puyo.None) {\n\t\t\t\t\t\ty2++;\n\t\t\t\t\t}\n\n\t\t\t\t\tField.map.set(x, y2, Field.map.puyo(x, y));\n\t\t\t\t\tField.map.set(x, y, Constants.Puyo.None);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\treturn dropped;\n\t}",
+  "puyoSimBonus": "(function(groups, self) {\n\t\t\t\t\tvar clearBonus = 0, // Clear Bonus\n\t\t\t\t\t    colors     = 0, // Colors erased\n\t\t\t\t\t    total      = 0; // Amount of groups erased\n\n\t\t\t\t\tfor (var color = 0; color < groups.length; color++) { // Loop through all the colors.\n\t\t\t\t\t\tif (groups[color].length > 0) colors++;\n\t\t\t\t\t\tfor (var i = 0; i < groups[color].length; i++) { // Loop through all the groups\n\t\t\t\t\t\t\ttotal++;\n\n\t\t\t\t\t\t\t// Add the group bonus\n\t\t\t\t\t\t\t// When Puyo to clear is < 4, we have to use the value at (Puyo in group - puyo to clear)\n\t\t\t\t\t\t\t// When Puyo to clear is >= 4, we have to use the value at (Puyo in group - 4)\n\t\t\t\t\t\t\tvar puyoOffset = Math.min(4, self.puyoToClear);\n\t\t\t\t\t\t\tif (groups[color][i] > 6 + puyoOffset) {\n\t\t\t\t\t\t\t\tclearBonus += self.groupBonus[self.scoreMode][7];\n\t\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\t\tclearBonus += self.groupBonus[self.scoreMode][groups[color][i] - puyoOffset];\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\n\t\t\t\t\tclearBonus += self.colorBonus[self.scoreMode][colors - 1]; // Add the color bonus\n\n\t\t\t\t\t// Add the chain power now\n\t\t\t\t\tvar power = 0;\n\t\t\t\t\tif (self.chains >= self.chainPowers.length) {\n\t\t\t\t\t\tpower = self.prevChainPower + self.chainPowerInc;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tpower = self.chainPowers[self.chains];\n\t\t\t\t\t}\n\n\t\t\t\t\tself.prevChainPower = power;\n\t\t\t\t\tclearBonus += power;\n\n\t\t\t\t\tclearBonus = Math.min(Math.max(clearBonus, 1), 999); // Limit the clear bonus to between 1 to 999.\n\n\t\t\t\t\treturn clearBonus;\n\t\t\t\t})",
+  "results": [
+    {
+      "id": "PARARA-1",
+      "match": true,
+      "stages": 19,
+      "score": 175080,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-2",
+      "match": true,
+      "stages": 19,
+      "score": 175080,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-3",
+      "match": true,
+      "stages": 19,
+      "score": 175080,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-4",
+      "match": true,
+      "stages": 19,
+      "score": 175080,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-5",
+      "match": true,
+      "stages": 19,
+      "score": 175080,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-6",
+      "match": true,
+      "stages": 19,
+      "score": 175080,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-7",
+      "match": true,
+      "stages": 19,
+      "score": 175080,
+      "firstMismatch": null
+    },
+    {
+      "id": "PUYOAI-0",
+      "match": true,
+      "stages": 19,
+      "score": 175080,
+      "firstMismatch": null
+    },
+    {
+      "id": "PUYOAI-1",
+      "match": true,
+      "stages": 19,
+      "score": 175080,
+      "firstMismatch": null
+    },
+    {
+      "id": "PUYOAI-2",
+      "match": true,
+      "stages": 9,
+      "score": 49950,
+      "firstMismatch": null
+    },
+    {
+      "id": "PUYOAI-3",
+      "match": true,
+      "stages": 1,
+      "score": 7200,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-1-suffix5",
+      "match": true,
+      "stages": 5,
+      "score": 4840,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-2-suffix5",
+      "match": true,
+      "stages": 5,
+      "score": 4840,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-3-suffix5",
+      "match": true,
+      "stages": 5,
+      "score": 4840,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-4-suffix5",
+      "match": true,
+      "stages": 5,
+      "score": 4840,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-5-suffix5",
+      "match": true,
+      "stages": 5,
+      "score": 4840,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-6-suffix5",
+      "match": true,
+      "stages": 5,
+      "score": 4840,
+      "firstMismatch": null
+    },
+    {
+      "id": "PARARA-7-suffix5",
+      "match": true,
+      "stages": 5,
+      "score": 4840,
+      "firstMismatch": null
+    }
+  ],
+  "coefficients": {
+    "pass": 32,
+    "total": 32
+  },
+  "knownDifferences": {
+    "soundDataURLMax200": 200,
+    "upstreamRows": 25,
+    "visibleRows": 12
+  },
+  "counts": {
+    "pass": 18,
+    "total": 18
+  }
+}
