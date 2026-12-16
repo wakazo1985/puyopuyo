@@ -1,4 +1,4 @@
-# 01-A｜ルール・モード・ゲーム進行の仕様収集：完了判定（2026-12-16）
+# 01-A｜ルール・モード・ゲーム進行の仕様収集：旧完了判定（2026-12-16）【撤回済み】
 
 判定対象は ROADMAP_01.md の01-Aの既存判定「基本ゲームの全状態と境界条件・採用ルールが曖昧でなく、モードの採否と理由を確定している」。ゲーム本体の02での実行合格ではない。
 
@@ -33,3 +33,10 @@
 - DECISIONS.md: 6fd122057d77f415be0263d53f97afe670d29ea1
 - ROADMAP_02.md: 1176acc03fbc855c057aac32143b8b11852de8c6
 - test_data/rule-boundary-audit-20261216.json: 1734463530b6b6e4fd16262c7404ee406da071a0
+
+
+## 2026-12-16｜01-A 再検査による合格撤回
+- 原因：RULE_SPECの通常/ソフト切替時の落下カウンタ初期化により、毎tick切替で重力が停止する。仕様の参照計算では60tick・600tickとも下降0。通常72tick→2、ソフト9tick→3は一致するので従来の単独境界検査では検出できなかった。
+- 実行証拠： [gravity-switch-counterexample-20261216.json](test_data/gravity-switch-counterexample-20261216.json)（コミット 890dde755eea34b7af3a92b0280a332b75e60a88）。進捗保持方式を比較すると60tickで10回、600tickで108回の下降要求（後者は盤面制限なしの時計検査）。修正候補であり仕様の採用確定やゲーム実動作ではない。
+- ルール資料の再確認：セガ公式の一人用とことんは妨害なし https://puyo.sega.jp/puyopuyotetris/rule/tokoton/index.html 。携帯版にはレベルによる色数・速度変化、全消し3600点、隠し段消去などの仕様例 https://www.ne.jp/asahi/root/inoue/p33_101.htm 。対戦系と一人用の連鎖係数表が異なる例 https://puyonexus.com/wiki/List_of_attack_powers 。得点係数の根拠 https://puyonexus.com/wiki/Scoring 。別実装の独自endless速度表 https://www.phaser.io/packs/faller/api 。本作で採用した固定5色・固定速度・全消し別加点0・対戦系係数は独自設計値であり、原作一人用と同じという意味ではない。選定の妥当性を再確認する。無断で機能追加・仕様変更はしない。
+- 前回23件の参照計算と14件の文書照合を維持するが、それらは組合せ入力や全境界条件の検査を網羅していない。01-Aの全条件合格は撤回。01-Bの取得済み資料（PuyoSimのMITコード、LICENSE等4ファイル）を保持して保留する。後続着手禁止。
