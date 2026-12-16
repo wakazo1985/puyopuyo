@@ -1,5 +1,5 @@
 {
-  "scope": "01-E execution input catalog, all original 54 IDs retained; no product test passed; existing feature trace referenced, final trace audit belongs to 01-F/G PC-only correction; original 54 IDs retained including TC-C04 as non-adoption check; historical sourceBlobs refer to original catalog creation.",
+  "scope": "01-E execution input catalog, all original 54 IDs retained; no product test passed; existing feature trace referenced, final trace audit belongs to 01-F/G PC-only correction; original 54 IDs retained including TC-C04 as non-adoption check; historical sourceBlobs refer to original catalog creation. PC controller support mandatory; TC-G01 physical test required.",
   "sourceBlobs": {
     "testCases": "76ed1f266fcbb6357f1ca600601b4834d9c469ad",
     "priorTrace": "d5d6c283a76b1aeb97224e68338b46b459f26c2c",
@@ -1275,17 +1275,17 @@
     },
     {
       "id": "TC-G01",
-      "name": "ゲームパッド（採用時のみ）",
-      "input": "接続→操作→割当て変更→切断→再接続、複数台",
-      "expected": "採用時に正しい操作と停止/再接続。未採用時はサポート表に明記",
-      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "name": "PCゲームパッド（必須）",
+      "input": "実機の十字キー/スティック/ボタン、接続・再割当て・保存再読込・長押し・キーボード併用・切断/再接続・複数台・権限拒否",
+      "expected": "全ゲーム/メニュー操作、設定復元、切断時安全停止・保持解除、復帰は明示操作",
+      "prerequisite": "確定CONTROL_SPEC、対象PCブラウザ、対応コントローラー実機、独立テスト用保存プロファイル",
       "fixtures": [
         "CONTROL_SPEC.md",
         "COMPATIBILITY_MATRIX.md"
       ],
-      "environment": "scope",
-      "operation": "UI/実行依存・サポート表確認",
-      "acceptance": "初期ゲームパッド機能なし、対応を謳わない",
+      "environment": "browser+physical",
+      "operation": "機器名/OS/ブラウザ/USBまたはBluetooth/mappingを記録し各操作、再割当て、切断復帰と異常ケースを試験",
+      "acceptance": "全操作成功、誤入力・保持残留・意図しない自動再開0、既存入力応答基準維持、未認識時キーボード継続。模擬のみで合格不可",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",

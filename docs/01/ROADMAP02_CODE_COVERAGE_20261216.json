@@ -1,7 +1,7 @@
 {
   "stage": "01-B",
   "date": "2026-12-16",
-  "scope": "02-A–M provisional roadmap coverage audit. References are saved code or tests, not evidence of suitability/completion. No 02 production started. PC-only scope correction; smartphone/tablet/touch gameplay excluded.",
+  "scope": "02-A–M provisional roadmap coverage audit. References are saved code or tests, not evidence of suitability/completion. No 02 production started. PC-only scope correction; smartphone/tablet/touch gameplay excluded. PC gamepad is required by user; gamepad code selection open.",
   "rows": [
     {
       "id": "02-A",
@@ -102,13 +102,13 @@
     },
     {
       "id": "02-J",
-      "title": "PC表示・アクセシビリティと採用時ゲームパッド",
+      "title": "PC表示・アクセシビリティ・ゲームパッド",
       "paths": [
         "docs/01/third_party/natrix/src/js/input/input-buffer.js",
         "docs/01/third_party/focus-trap-research/index.js"
       ],
-      "remaining": "PCウィンドウリサイズ・ズーム・色識別・フォーカス・キー操作の適合性未検証。スマホ関連コードは採用外の履歴。",
-      "status": "reference-candidate"
+      "remaining": "PCコントローラー必須追加。Gamepad APIの公開実コード・対応機種・軸処理・再割当て・切断復帰を追加収集/比較。既存PC表示・フォーカス候補は維持。",
+      "status": "reference-candidate-gamepad-gap"
     },
     {
       "id": "02-K",

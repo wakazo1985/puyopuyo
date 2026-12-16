@@ -40,7 +40,7 @@ CODE_AND_TECH_RESEARCH.md の版付き採否表・実行結果に基づく。01-
 | 描画・画面 | HTML/CSS、CanvasRenderingContext2D.drawImage、DOM | ゲームの論理色IDと画像を分離。画像差し替えはFile/Blob/URLとImage.decodeを使用。 |
 | 音声 | Web Audio API、AudioContext、AudioBufferSourceNode、GainNode | 連鎖SEの段階ID、BGMとSEの音量を論理状態と分離。音源はローカル選択・decodeAudioData。BGMループ・停止・復帰は01-C/Dの確定仕様に従う。 |
 | 設定・素材保存 | IndexedDB（標準API） | JSON設定とBlob素材を同一DBの同一トランザクションで保存。永続化実証は未達、01-D/Eの合格条件を残す。 |
-| 操作 | KeyboardEvent、Pointer Events、requestAnimationFrame（描画） | 01-Aの固定tickロジックと分離。Gamepad APIは技術候補の存在確認済み、機能採否は01-D。 |
+| 操作 | KeyboardEvent、Pointer Events、requestAnimationFrame（描画） | 01-Aの固定tickロジックと分離。Gamepad APIは必須機能の技術候補。採用コード・版は01-B、操作仕様は01-D。 |
 | 配信・開発 | 静的ES modules、HTML/CSS、GitHub Pages、Node.js v22.16.0 の標準テスト機能、Playwright（研究環境・02の検証用） | runtime追加依存0、ビルド不要、CDN不要。相対パス・同一オリジン。サーバ・外部契約なし。01-Eで端末と公開試験条件を確定し、02/03で検査。 |
 
 ### 採用コード・依存・権利
@@ -66,8 +66,11 @@ Gridのみでは制作全体のコード収集として不足。回転・連鎖�
 ## 最終採用方式（正本・2026-12-16）
 [TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) を採用コード・版・権利・依存の正本とする。[最終判定](TECH_FINAL_SELECTION_20261216.md)。
 - PuyoW固定版の連結群処理、PuyoSim固定版の重力・群得点、puyoai固定版の移動・回転・接地構造、sergiss固定版の描画・入力部分を利用。01-Aの確定仕様に適合させる。Grid重複導入・PuyoW回転無変更移植は不採用。
-- Howler 2.2.4とidb-keyval 6.3.0のローカル同梱、標準Canvas/File/Pointer/Keyboard/IndexedDB、静的Pagesを採用。ゲームパッドと輸出入機能の採否は01-D、公開・端末検証条件は01-E。原本・ライセンス保存済み。今回の契約検査7/7と模擬保存4/4、Chromium基礎4/4。IndexedDB実保存・音源実聴取・回転移植は未検証。
+- Howler 2.2.4とidb-keyval 6.3.0のローカル同梱、標準Canvas/File/Pointer/Keyboard/IndexedDB、静的Pagesを採用。ゲームパッドは必須（具体方式は01-B/D）、輸出入機能の採否は01-D、公開・端末検証条件は01-E。原本・ライセンス保存済み。今回の契約検査7/7と模擬保存4/4、Chromium基礎4/4。IndexedDB実保存・音源実聴取・回転移植は未検証。
 - 01-Bの採用方式判定合格。02は未着手、既存の後続合格条件を変更しない。
 
 ## ユーザー指示に基づく実コード追加収集
 [ADDITIONAL_CODE_COLLECTION_20261216.json](ADDITIONAL_CODE_COLLECTION_20261216.json) に固定版・ライセンス・実ファイル・Blob・利用候補・制約を登録。新規44件を原本と照合。最終採用の更新は依存・適合確認後。既存ゲーム本体未制作。
+
+
+**2026-12-16 追記：ユーザー指定によりPCコントローラー対応を必須とする。キーボードを維持、スマホ・タブレット専用操作は非採用。旧ゲームパッド非採用判断は履歴であり現行の合格条件ではない。**
