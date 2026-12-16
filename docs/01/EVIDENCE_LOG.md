@@ -59,3 +59,10 @@
 - 取得サンプルPNG4件について、Base64復号してPNG署名・128×128・各878バイトを確認。OGG4件についてOggS/Vorbis/44.1kHzと正確なサイズを検査。ゲーム実機での試験とは区別。
 - 新資料：Phaser 4 MITとPhaser AE（非OSS）の別製品であること、およびAE Faller拡張が**Pro有料パック**であることを公式サイトで確認したため、追加課金禁止ルールに従い **Faller不採用**。
 - 隠し13段/14段および敗北位置にはルール差があることを利用者研究資料・公式に照合。最終採用ルール・境界試験は未確定。
+
+
+## 工程01：追加収集・3連鎖参考データ（2026-12-16）
+- 取得元：[Kenney Puzzle Pack 1](https://kenney.nl/assets/puzzle-pack-1) CC0、`shorepine/kenney`の色別ポリゴン5件。**SHA一致5/5**。
+- 取得元：[Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds) CC0、`hipdiscovery/Free-Sound-Effects`のmaximize OGG5件。**SHA一致5/5**。Ogg/Vorbisのメタデータからサンプルレート・収録時間を算出。詳細 `assets/PROVENANCE.md`。
+- 新候補： [maximilianfeix/plinkfx](https://github.com/maximilianfeix/plinkfx) のLICENSEとLICENSE-SOUNDS、README、package.jsonを取得・確認。**MITはプログラム、CC0はサウンド定義と生成音源**。READMEに`combo-chain`をピッチ変更して連鎖音に使う例。まだ生成・採用していない。
+- TC-R11の3連鎖盤面を独立Pythonで検査し、A5→B5→C4の3段を確認、仮得点式で1240点。**ゲーム実機0件のまま**。

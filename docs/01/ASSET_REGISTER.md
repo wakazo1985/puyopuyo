@@ -50,3 +50,10 @@
 - **OGG4件**：実バイナリの `OggS`、Vorbis識別子、サンプルレート **44,100Hz** を確認。実サイズ：click 4,876 bytes／confirmation 8,968／drop 5,859／bong 4,848。
 - **MP3 BGM1件**：取得元Git blobとのSHA一致を確認済み（約2.6MB）。**実デコード・再生・ループ評価は未実施**。音量・収録尺・ブラウザ対応を未検証と明記。
 - このデータ検査は **画像・音声の形式のヘッダー確認であり、視覚品質・聴覚品質・ゲーム上での動作実証ではない**。
+
+
+## 追加実収集｜5色画像と5種のSE（2026-12-16）
+- **Puzzle Pack 1の5色一式**（赤・緑・青・黄・紫の同一図形）：`assets/samples/polygon-*.png`。公式 CC0、ファイル5/5 SHA照合。輪郭は五角形なので**ぷよ球の最終画像ではなく、ユーザーによる色別画像差し替え試験用**。
+- **Interface Soundsの `maximize_001～005.ogg`**：各ファイルを保存し5/5のSHA照合、OggS/Vorbisを解析。音の長さ0.212～0.526秒。**5段階別SE差し替え用サンプルであり、音響的な品質・段階感はまだ検証していない**。
+- 公式音源と公開ミラーのファイル対応・Git SHAは `assets/PROVENANCE.md` を参照。音源形式互換は [MDN canPlayType](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/canPlayType)・[decodeAudioData](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) を参考に、02の実機テストにて確認。
+- **現在の取得総数19件**（PNG9 / OGG9 / MP3 1）。タイトル/プレイ/結果の全BGM、音声の視聴、連鎖演出の品質は未完。

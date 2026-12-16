@@ -1,0 +1,55 @@
+{
+  "schema": "research-fixture-v2",
+  "id": "TC-R11",
+  "description": "01用3連鎖データ。ゲーム本体の実行試験結果ではない",
+  "width": 6,
+  "height": 12,
+  "coordinate": "左上(0,0)、右下(5,11)",
+  "rows": [
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "...C..",
+    "...B..",
+    "CCCB..",
+    "BBBA..",
+    "AAAA.."
+  ],
+  "mode": "resolve",
+  "expected": {
+    "chain_steps": [
+      {
+        "chain": 1,
+        "colors": {
+          "A": 5
+        },
+        "removed": 5,
+        "score": 100
+      },
+      {
+        "chain": 2,
+        "colors": {
+          "B": 5
+        },
+        "removed": 5,
+        "score": 500
+      },
+      {
+        "chain": 3,
+        "colors": {
+          "C": 4
+        },
+        "removed": 4,
+        "score": 640
+      }
+    ],
+    "total_removed": 14,
+    "remaining": 0,
+    "tsu_style_score_candidate": 1240
+  },
+  "score_authority": "community-derived Puyo Puyo Tsu score candidate; not the final game score until 01 rule adoption"
+}

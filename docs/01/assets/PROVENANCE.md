@@ -32,3 +32,29 @@
 - バイナリをBase64から復号。PNG4件のシグネチャ正常、幅128×高さ128、各878バイト。
 - OGG4件の `OggS` ヘッダーと `vorbis` 識別子を確認。サンプルレート44,100Hz。内容サイズは4,876／8,968／5,859／4,848バイト。
 - 検査したのは**ファイル構造・Git blob同一性**。画像の色分布・再生時の音質・音量・MP3の途切れ・端末のコーデック可否は未確認。
+
+
+## 追加収集｜5色画像と連鎖SE検証候補（2026-12-16）
+- **色別画像5件**：Kenney公式 [Puzzle Pack 1](https://kenney.nl/assets/puzzle-pack-1) にCC0表示を確認。元ファイルは [shorepine/kenney](https://github.com/shorepine/kenney/tree/master/2d/Puzzle%20Pack%201) の同一シリーズの五角形ポリゴン。**ぷよの最終デザインとしては採用未決定**。差し替え、色違い、画像保持のテスト用。
+- **効果音5件**：Kenney公式 [Interface Sounds](https://kenney.nl/assets/interface-sounds) にCC0表示を確認。公開ミラー [hipdiscovery/Free-Sound-Effects](https://github.com/hipdiscovery/Free-Sound-Effects/tree/main/audio/kenney-interface) の `maximize` シリーズ。連鎖段階ごとの**別ファイル割当て試験候補**であり、1～5連鎖の最終音源として適合すると断定しない。
+- 各ファイルは取得元のBase64を対象リポジトリにGit Blobとして保存。**10件すべてで取得元Git Blob SHAと一致**（バイナリ同一性であり再生動作の合格ではない）。
+
+| 色 | 保存ファイル | 出典 | Git Blob SHA | 確認範囲 |
+|---|---|---|---|---|
+| red | `polygon-red.png` | [Kenney Puzzle Pack 1](https://github.com/shorepine/kenney/blob/master/2d/Puzzle%20Pack%201/element_red_polygon_glossy.png) | `f9688ddb4506f260891ea931cfb97878bf56582f` | SHA一致。参考画像の表示を確認 |
+| green | `polygon-green.png` | [Kenney Puzzle Pack 1](https://github.com/shorepine/kenney/blob/master/2d/Puzzle%20Pack%201/element_green_polygon_glossy.png) | `d3bbd1cf5670347ae52d92ce15977d21cf1fc9c6` | SHA一致。参考画像の表示を確認 |
+| blue | `polygon-blue.png` | [Kenney Puzzle Pack 1](https://github.com/shorepine/kenney/blob/master/2d/Puzzle%20Pack%201/element_blue_polygon_glossy.png) | `c2a85639cf03c885732ab29c02828f73385bdbb0` | SHA一致。参考画像の表示を確認 |
+| yellow | `polygon-yellow.png` | [Kenney Puzzle Pack 1](https://github.com/shorepine/kenney/blob/master/2d/Puzzle%20Pack%201/element_yellow_polygon_glossy.png) | `a70514a48d4c987925ebe63ed8cc096b1cd2a909` | SHA一致。参考画像の表示を確認 |
+| purple | `polygon-purple.png` | [Kenney Puzzle Pack 1](https://github.com/shorepine/kenney/blob/master/2d/Puzzle%20Pack%201/element_purple_polygon_glossy.png) | `69d92c8afdfd8fe1a274f62c5c1f8b585bb64948` | SHA一致。参考画像の表示を確認 |
+
+| 保存音源 | 出典 | Git Blob SHA | Ogg/Vorbisメタデータ |
+|---|---|---|---|
+| `maximize_001.ogg` | [Kenney Interface Sounds](https://github.com/hipdiscovery/Free-Sound-Effects/blob/main/audio/kenney-interface/maximize_001.ogg) | `c0a359bd3f298731a4b29af5d2be4fb1e460aed2` | 12111 bytes / 0.258秒 / 44100 Hz |
+| `maximize_002.ogg` | [Kenney Interface Sounds](https://github.com/hipdiscovery/Free-Sound-Effects/blob/main/audio/kenney-interface/maximize_002.ogg) | `9284ec2eacc4421c6ac4d4c3fb23721550973511` | 9915 bytes / 0.258秒 / 44100 Hz |
+| `maximize_003.ogg` | [Kenney Interface Sounds](https://github.com/hipdiscovery/Free-Sound-Effects/blob/main/audio/kenney-interface/maximize_003.ogg) | `3b65187239b99e18f8ac658358ff4da7e3539f2e` | 11748 bytes / 0.212秒 / 44100 Hz |
+| `maximize_004.ogg` | [Kenney Interface Sounds](https://github.com/hipdiscovery/Free-Sound-Effects/blob/main/audio/kenney-interface/maximize_004.ogg) | `0250b1bb720ea7ea8c2c3f708466f9fb6d56a32b` | 17723 bytes / 0.418秒 / 44100 Hz |
+| `maximize_005.ogg` | [Kenney Interface Sounds](https://github.com/hipdiscovery/Free-Sound-Effects/blob/main/audio/kenney-interface/maximize_005.ogg) | `0d32c25504200f3e501dfef55e4dad68cf16286f` | 20900 bytes / 0.526秒 / 44100 Hz |
+
+- OGG 5件はOggSページとVorbis識別ヘッダーを読み、ページ末尾のgranule position/44,100Hzから**時間を算出**。実際のサウンド再生・音量・ループ・ブラウザ互換性は**未実施**。
+- サンプル収集の累計は**PNG9件（従来4＋今回5）、OGG9件（従来4＋今回5）、MP3 1件、合計19バイナリ**。画像は異なるパック由来の2種類のデザインなので混在した正式な絵柄の決定ではない。
+- CC0は素材配布元に関する権利条件。再配布先のブランド名や公式ゲーム素材を採用する許可と混同しない。

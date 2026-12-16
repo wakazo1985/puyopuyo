@@ -55,8 +55,8 @@ function resolve(fixture) {
     tsu_style_score_candidate:steps.reduce((n,s)=>n+s.score,0)};
 }
 const directory = process.argv[2] || '.';
-const cases = fs.readdirSync(directory).filter(name=>/^TC-R0[1-6]\.json$/.test(name)).sort();
-assert.equal(cases.length, 6, '6 fixture files must exist');
+const cases = fs.readdirSync(directory).filter(name=>/^(TC-R0[1-6]|TC-R11)\.json$/.test(name)).sort();
+assert.equal(cases.length, 7, '7 fixture files must exist');
 for (const filename of cases) {
   const fixture = JSON.parse(fs.readFileSync(path.join(directory,filename),'utf8'));
   const actual = resolve(fixture);
