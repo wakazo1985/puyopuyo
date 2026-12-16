@@ -41,6 +41,62 @@
       "path": "docs/01/third_party/jeweled-ui-reference/src/config.js",
       "sha": "93bc61259f704e45d28cdd9ffe2d852f0e6d914d",
       "bytes": 4892
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/i18n.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/i18n.js",
+      "sha": "fcd9d4e22978a82245e10c5df630bf7fe8f1087c",
+      "bytes": 42928
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/sound.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/sound.js",
+      "sha": "7696e51ec0b88f95abf4636b797d39fde53759cc",
+      "bytes": 13174
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/bolts.test.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/bolts.test.js",
+      "sha": "104e31945ecc1261eb8610727fea6ae5ca5698c5",
+      "bytes": 6190
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/floaters.test.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/floaters.test.js",
+      "sha": "142ca406d67371cc54a6040127e85fed1da3c0c3",
+      "bytes": 13964
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/waves.test.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/waves.test.js",
+      "sha": "c51a643412211999fa0780b7721af836bd9eaa61",
+      "bytes": 3855
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/render-env.test.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/render-env.test.js",
+      "sha": "5784c8d04509d5b9c3d9b9439e06993c56ae7088",
+      "bytes": 8728
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/render.test.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/render.test.js",
+      "sha": "daca471f0e392b3ac4989c111edd5c8361e0f04d",
+      "bytes": 28324
     }
   ],
   "imports": [
@@ -119,8 +175,126 @@
         "export const SCORE = {",
         "export const PARTICLE_POOL = 512;"
       ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/i18n.js",
+      "imports": [
+        "./storage.js"
+      ],
+      "tests": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/sound.js",
+      "imports": [],
+      "tests": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/test/bolts.test.js",
+      "imports": [
+        "./helpers.js",
+        "../src/bolts.js"
+      ],
+      "tests": [
+        "  it('draws a lightning bolt as a glow + white core polyline', () => {",
+        "  it('draws a star trail in gold with a thicker line', () => {",
+        "  it('scales segment count with distance (short bolt → minimum 4)', () => {",
+        "  it('applies perpendicular jitter to the midpoints', () => {",
+        "  it('handles a zero-length bolt without dividing by zero', () => {",
+        "  it('draws nothing when the pool is empty', () => {",
+        "  it('advances a live bolt and keeps drawing it', () => {",
+        "  it('removes a bolt once it reaches the end of its life', () => {",
+        "  it('fades a near-dead bolt out (alpha < 0.02 is skipped, not stroked)', () => {",
+        "  it('is a no-op when nothing is alive', () => {",
+        "  it('spawnLightning reuses the oldest slot when the pool is full', () => {",
+        "  it('spawnStarTrail also reuses a slot when the pool is full', () => {"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/test/floaters.test.js",
+      "imports": [
+        "../src/floaters.js",
+        "../src/config.js",
+        "../src/i18n.js",
+        "./helpers.js"
+      ],
+      "tests": [
+        "  it('emits a burst per cell, one centroid wave, and returns the centroid', () => {",
+        "  it('paints a brushstroke per cell when painting is enabled', () => {",
+        "  it('skips brushstrokes when painting exists but is disabled', () => {",
+        "  it('fires a single 15ms haptic buzz when haptic is enabled', () => {",
+        "  it('does not buzz when haptic is off', () => {",
+        "  it('spawns no combo floater for depth < 2 (but still spawns the wave)', () => {",
+        "  it('localizes combo labels to the active locale', () => {",
+        "  it('ignores non-positive amounts', () => {",
+        "  it('spawns a one-off floater with the given text, color and size', () => {",
+        "  it('rises like a combo floater (rise = 40, not the score 56)', () => {",
+        "  it('defaults to white 20px when color/size are omitted', () => {",
+        "  it('reuses an evicted slot when the pool is exhausted', () => {"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/test/waves.test.js",
+      "imports": [
+        "./helpers.js",
+        "../src/waves.js"
+      ],
+      "tests": [
+        "  it('are no-ops when nothing is alive (early return, no draw)', () => {",
+        "  it('activates a pooled wave and strokes one expanding ring', () => {",
+        "  it('honours explicit color / endR / duration arguments', () => {",
+        "  it('skips near-expiry waves whose alpha has faded below the floor', () => {",
+        "  it('removes a wave once its lifetime elapses', () => {",
+        "  it('drops the spawn when every pooled slot is in use', () => {",
+        "  it('kills every wave so nothing draws or updates afterward', () => {"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/test/render-env.test.js",
+      "imports": [
+        "./helpers.js",
+        "../src/config.js",
+        "../src/grid.js"
+      ],
+      "tests": [
+        "  it('reduced-motion=true at import disables shake + idle wobble', async () => {",
+        "  it('falls back to the legacy addListener API when addEventListener is absent', async () => {",
+        "  it('matchMedia present but exposing no add* listener API is tolerated', async () => {",
+        "  it('no matchMedia at all -> reducedMotion defaults to false', async () => {",
+        "  it('no window at all -> reducedMotion defaults to false (import-time guards)', async () => {",
+        "  it('resize() before setupCanvas is a no-op (no canvas yet)', async () => {",
+        "  it('drawBoard before buildAtlas skips gem blits (no atlas) but still draws overlays', async () => {",
+        "  it('upgrades atlas slots on load, handles stale atlases, failures and re-entry', async () => {",
+        "  it('triggers loads from badges, then upgrades / falls back per cache state', async () => {"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/test/render.test.js",
+      "imports": [
+        "./helpers.js",
+        "../src/render.js",
+        "../src/main.js",
+        "../src/config.js",
+        "../src/grid.js",
+        "../src/debugHud.js",
+        "../src/painting.js",
+        "../src/sound.js"
+      ],
+      "tests": [
+        "  it('GEM_COLORS + derived particle palettes are well-formed', () => {",
+        "  it('wide viewport: HUD strip, board centered, no panel', () => {",
+        "  it('narrow viewport sets isNarrow and a shorter HUD', () => {",
+        "  it('safe-area inset (--sat) is added to the HUD offsets', () => {",
+        "  it('DPR drives the backing-store size; falls back to 1 when 0', () => {",
+        "  it('right-side panel on wide viewport (setPanelWidth)', () => {",
+        "  it('bottom panel on narrow viewport', () => {",
+        "  it('setPanelWidth is a no-op when the requested size is already active', () => {",
+        "  it('registers a visualViewport resize listener when present', () => {",
+        "  it('scheduleResize debounces via rAF and reruns resize+atlas', () => {",
+        "  it('screenToCell maps inside hits and rejects out-of-bounds', () => {",
+        "  it('getViewport / boardCenterX / clearFrame / ctxRef', () => {"
+      ]
     }
   ],
   "license": "MIT; third_party/jeweled-ui-reference/LICENSE",
-  "scope": "消去・連鎖の表示エフェクト参照。config/particlesは既存の別保存先と同一版で、相対import維持のため同一ディレクトリにも保存。追加演出や別ゲーム全体の採用なし。"
+  "scope": "消去・連鎖の表示エフェクト参照。config/particlesは既存の別保存先と同一版で、相対import維持のため同一ディレクトリにも保存。追加演出や別ゲーム全体の採用なし。 i18n/soundはfloatersの参照関係確認のみ、製品の多言語/別音声管理は非採用。"
 }
