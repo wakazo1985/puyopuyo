@@ -1,0 +1,153 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "scope": "Actual Chromium native decodeAudioData on FFmpeg-generated mono sine fixture (440 Hz, 44100 Hz, 0.25 s); not WASM dependency test or product integration.",
+  "environment": {
+    "browser": "Chromium 144.0.7559.96",
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "origin": "null",
+    "indexedDB": "SecurityError",
+    "localhostNavigation": "net::ERR_BLOCKED_BY_ADMINISTRATOR",
+    "connectorV8WebAssembly": "undefined",
+    "containerRawGithub": "curl (6) Could not resolve host: raw.githubusercontent.com"
+  },
+  "fixtureCommand": "ffmpeg -hide_banner -loglevel error -y -f lavfi -i 'sine=frequency=440:sample_rate=44100:duration=0.25' -ac 1 tone.<ext>",
+  "fixtures": {
+    "wav": {
+      "sha256": "482ff37cfcb50281e9771e8945d67cb5171e9c49396d50d2e88a77b11ec17cd5",
+      "bytes": 22128
+    },
+    "mp3": {
+      "sha256": "665eb87a845024e7e6d49fffbeb1bdf5a6f73f9f5dc761030503a92702834ab5",
+      "bytes": 2524
+    },
+    "ogg": {
+      "sha256": "6667827cab02fd43c58316179c0c9cf4966411f8b0089695755508c08e6c6c2e",
+      "bytes": 4044
+    }
+  },
+  "cases": [
+    {
+      "format": "wav",
+      "input": "full",
+      "accepted": true,
+      "samples": 11025,
+      "duration": 0.25,
+      "rms": 0.08837043590865186,
+      "estimatedHz": 436,
+      "rate": 44100,
+      "channels": 1,
+      "expectedAccepted": true,
+      "pass": true
+    },
+    {
+      "format": "wav",
+      "input": "half",
+      "accepted": true,
+      "samples": 5493,
+      "duration": 0.1245578231292517,
+      "rms": 0.08840440561838567,
+      "estimatedHz": 433.53358820316765,
+      "rate": 44100,
+      "channels": 1,
+      "expectedAccepted": false,
+      "pass": false
+    },
+    {
+      "format": "wav",
+      "input": "header16",
+      "accepted": false,
+      "error": "EncodingError",
+      "expectedAccepted": false,
+      "pass": true
+    },
+    {
+      "format": "wav",
+      "input": "zeros",
+      "accepted": false,
+      "error": "EncodingError",
+      "expectedAccepted": false,
+      "pass": true
+    },
+    {
+      "format": "mp3",
+      "input": "full",
+      "accepted": true,
+      "samples": 11025,
+      "duration": 0.25,
+      "rms": 0.08395661504740502,
+      "estimatedHz": 436,
+      "rate": 44100,
+      "channels": 1,
+      "expectedAccepted": true,
+      "pass": true
+    },
+    {
+      "format": "mp3",
+      "input": "half",
+      "accepted": true,
+      "samples": 4655,
+      "duration": 0.10555555555555556,
+      "rms": 0.08399950015737885,
+      "estimatedHz": 435.7894736842105,
+      "rate": 44100,
+      "channels": 1,
+      "expectedAccepted": false,
+      "pass": false
+    },
+    {
+      "format": "mp3",
+      "input": "header16",
+      "accepted": false,
+      "error": "EncodingError",
+      "expectedAccepted": false,
+      "pass": true
+    },
+    {
+      "format": "mp3",
+      "input": "zeros",
+      "accepted": false,
+      "error": "EncodingError",
+      "expectedAccepted": false,
+      "pass": true
+    },
+    {
+      "format": "ogg",
+      "input": "full",
+      "accepted": true,
+      "samples": 11840,
+      "duration": 0.26848072562358277,
+      "rms": 0.0858836185739135,
+      "estimatedHz": 446.9594594594594,
+      "rate": 44100,
+      "channels": 1,
+      "expectedAccepted": true,
+      "pass": true
+    },
+    {
+      "format": "ogg",
+      "input": "half",
+      "accepted": false,
+      "error": "EncodingError",
+      "expectedAccepted": false,
+      "pass": true
+    },
+    {
+      "format": "ogg",
+      "input": "header16",
+      "accepted": false,
+      "error": "EncodingError",
+      "expectedAccepted": false,
+      "pass": true
+    },
+    {
+      "format": "ogg",
+      "input": "zeros",
+      "accepted": false,
+      "error": "EncodingError",
+      "expectedAccepted": false,
+      "pass": true
+    }
+  ],
+  "decision": "Native Chromium decodes all three valid inputs; rejects 7 of 9 malformed cases, but accepts truncated WAV/MP3. Reject decodeAudioData alone as strict validation; retain existing structure checks before native PCM decode. Ogg decoded duration differs by 18.48 ms from source; duration policy not established by this test. Persistent IndexedDB unavailable in current origin. Generated fixtures reproducible using command, bytes not archived in this commit."
+}
