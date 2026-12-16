@@ -1,0 +1,134 @@
+{
+  "scope": "01-B; upstream rotateActive, activeCells, canPlace run with audio/replay/network callbacks stubbed; coordinates bottom-up. Not physical input test.",
+  "sourceCommit": "c9779394bdf607d4c8c32136b8dda4111fd9e4f6",
+  "sourceBlob": "f5bc31531bf6b895b9a89de2a3e460600e6d378f",
+  "sourceFunctions": [
+    "function activeCells(active) {\n    const offsets = [[0, 1], [1, 0], [0, -1], [-1, 0]];\n    const offset = offsets[active.rotation];\n    const baseY = Math.floor(active.y);\n    return [\n        { x: active.x, y: baseY, color: active.colors[0] },\n        { x: active.x + offset[0], y: baseY + offset[1], color: active.colors[1] }\n    ];\n}",
+    "function canPlace(player, active) {\n    return activeCells(active).every((cell) => cell.x >= 0 && cell.x < COLUMNS && cell.y >= 0 && cell.y < ROWS && !player.board[cell.y][cell.x]);\n}",
+    "function rotateActive(player, direction) {\n    // 조작할 뿌요가 없으면 회전 요청을 거절한다.\n    if (!player.active) return false;\n    const candidate = { ...player.active, rotation: (player.active.rotation + direction + 4) % 4 };\n    // 기본 회전 위치가 비어 있으면 그대로 회전한다.\n    if (canPlace(player, candidate)) {\n        player.active = candidate;\n        playSound(commonSoundPool?.puyoRotate, 'effects', '뿌요 회전 효과음');\n        recordReplayInput(player, REPLAY_INPUT.rotate, direction);\n        sendOnlineInput(player, direction < 0 ? 'rotateLeft' : 'rotateRight', direction);\n        return true;\n    }\n    const horizontalKick = candidate.rotation === 1 ? -1 : candidate.rotation === 3 ? 1 : 0;\n    const kicked = { ...candidate, x: candidate.x + horizontalKick };\n    // 벽에 막힌 회전은 수평 밀어넣기로 가능한지 검사한다.\n    if (horizontalKick && canPlace(player, kicked)) {\n        player.active = kicked;\n        playSound(commonSoundPool?.puyoRotate, 'effects', '뿌요 회전 효과음');\n        recordReplayInput(player, REPLAY_INPUT.rotate, direction);\n        sendOnlineInput(player, direction < 0 ? 'rotateLeft' : 'rotateRight', direction);\n        return true;\n    }\n    const flipped = { ...player.active, rotation: (player.active.rotation + direction * 2 + 4) % 4 };\n    // 마지막으로 반대편 회전 위치를 시도한다.\n    if (canPlace(player, flipped)) {\n        player.active = flipped;\n        playSound(commonSoundPool?.puyoRotate, 'effects', '뿌요 회전 효과음');\n        recordReplayInput(player, REPLAY_INPUT.rotate, direction * 2);\n        return true;\n    }\n    return false;\n}",
+    "function moveActive(player, horizontal, vertical) {\n    // 조작할 뿌요가 없으면 이동 요청을 거절한다.\n    if (!player.active) return false;\n    const candidate = {\n        ...player.active,\n        x: player.active.x + horizontal,\n        y: vertical ? player.active.y + vertical : player.active.y\n    };\n    // 이동 목적지가 경계 또는 다른 뿌요와 겹치면 이동하지 않는다.\n    if (!canPlace(player, candidate)) return false;\n    player.active = candidate;\n    recordReplayInput(player, REPLAY_INPUT.move, horizontal);\n    // 온라인 대전에서는 내 조작을 서버로 보내 상대 화면에도 같은 조작이 적용되게 한다.\n    sendOnlineInput(player, horizontal < 0 ? 'left' : 'right', horizontal);\n    return true;\n}",
+    "function findLandingPlacement(player, x, rotation) {\n    // 현재 조작 뿌요가 없으면 착지 위치를 계산할 수 없다.\n    if (!player.active) return null;\n    let placement = { ...player.active, x, rotation };\n    // 시작 위치부터 배치할 수 없는 후보는 무효 처리한다.\n    if (!canPlace(player, placement)) return null;\n    // 한 칸씩 내리며 더 이상 내려갈 수 없는 실제 착지 지점을 찾는다.\n    while (canPlace(player, { ...placement, y: placement.y - 1 })) {\n        placement = { ...placement, y: placement.y - 1 };\n    }\n    return placement;\n}"
+  ],
+  "adapter": "const COLUMNS=6, ROWS=25, commonSoundPool=null, REPLAY_INPUT={rotate:1,move:2}; const playSound=()=>{},recordReplayInput=()=>{},sendOnlineInput=()=>{};\n",
+  "results": [
+    {
+      "id": "open-right",
+      "x": 2,
+      "y": 5,
+      "r": 0,
+      "d": 1,
+      "ob": [],
+      "expected": {
+        "x": 2,
+        "y": 5,
+        "r": 1
+      },
+      "observed": {
+        "x": 2,
+        "y": 5,
+        "r": 1
+      },
+      "match": true
+    },
+    {
+      "id": "right-wall-kick",
+      "x": 5,
+      "y": 5,
+      "r": 0,
+      "d": 1,
+      "ob": [],
+      "expected": {
+        "x": 4,
+        "y": 5,
+        "r": 1
+      },
+      "observed": {
+        "x": 4,
+        "y": 5,
+        "r": 1
+      },
+      "match": true
+    },
+    {
+      "id": "left-wall-kick",
+      "x": 0,
+      "y": 5,
+      "r": 0,
+      "d": -1,
+      "ob": [],
+      "expected": {
+        "x": 1,
+        "y": 5,
+        "r": 3
+      },
+      "observed": {
+        "x": 1,
+        "y": 5,
+        "r": 3
+      },
+      "match": true
+    },
+    {
+      "id": "floor-kick",
+      "x": 2,
+      "y": 0,
+      "r": 1,
+      "d": 1,
+      "ob": [],
+      "expected": {
+        "x": 2,
+        "y": 1,
+        "r": 2
+      },
+      "observed": {
+        "x": 2,
+        "y": 0,
+        "r": 3
+      },
+      "match": false
+    },
+    {
+      "id": "first-blocked-turn-must-not-flip",
+      "x": 2,
+      "y": 5,
+      "r": 0,
+      "d": 1,
+      "ob": [
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "expected": {
+        "x": 2,
+        "y": 5,
+        "r": 0
+      },
+      "observed": {
+        "x": 2,
+        "y": 5,
+        "r": 2
+      },
+      "match": false
+    },
+    {
+      "id": "axis-must-not-use-row14",
+      "x": 2,
+      "y": 13,
+      "r": 0,
+      "d": 1,
+      "ob": [],
+      "expected": {
+        "allowed": false
+      },
+      "observed": {
+        "allowed": true
+      },
+      "match": false
+    }
+  ]
+}
