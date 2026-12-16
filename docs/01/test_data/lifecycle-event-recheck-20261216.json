@@ -1,0 +1,494 @@
+{
+  "scope": "01-A abstract lifecycle and fresh-key transition reference, predetermined settlement stage inputs, not integrated engine or real audio/input tests",
+  "ruleBlob": "36fd1197d02631a3535a938b4dee1c0e611f9f07",
+  "source": "function probe(){\nfunction lifecycle(f){let state='TITLE',tick=0,remaining=0,score=0,chain=0,high=f.high||0,rng=0,events=[],paused=false,index=0,allClearCount=0,resultCount=0;\nconst enter=(s,time=0)=>{state=s;remaining=time;events.push({s,tick});};\nconst start=()=>{enter('READY',60);score=0;chain=0;index=0;};\nconst spawn=initial=>{rng+=initial?4:2;enter('FALLING');};\nconst next=()=>{enter('NEXT');if(chain>0&&f.remaining===0)allClearCount++;if(f.defeat){enter('GAME_OVER');high=Math.max(high,score);resultCount++;enter('RESULT');}else spawn(false);};\nconst find=()=>{enter('FIND_GROUPS');if(index>=f.stages.length){next();return;}const stage=f.stages[index];chain++;score+=stage.score;enter('ERASE',12);};\nstart();while(state==='READY'){tick++;if(--remaining===0)spawn(true);}\nenter('LOCK');if(f.initialGravity)enter('GRAVITY',f.initialGravity*6);else find();\nlet pauseSnapshot=null,freezePass=true;\nfor(let step=0;step<1000&&!['FALLING','RESULT'].includes(state);step++){\nif(f.pauseAt&&state===f.pauseAt&&!pauseSnapshot){pauseSnapshot=JSON.stringify({state,tick,remaining,score,chain,rng});paused=true;for(let i=0;i<300;i++){if(!paused)tick++;}freezePass=pauseSnapshot===JSON.stringify({state,tick,remaining,score,chain,rng});paused=false;}\ntick++;remaining--;if(remaining>0)continue;\nif(state==='ERASE'){const distance=f.stages[index++].gravity;if(distance)enter('GRAVITY',distance*6);else find();}else if(state==='GRAVITY')find();\n}\nreturn {state,tick,score,chain,high,rng,allClearCount,resultCount,freezePass,events:events.map(e=>e.s)};\n}\nconst fixtures=[\n{id:'no-chain',stages:[],remaining:2,defeat:false,expected:{state:'FALLING',tick:60,score:0,chain:0,rng:6,allClearCount:0,resultCount:0}},\n{id:'two-chain-allclear',stages:[{score:100,gravity:2},{score:320,gravity:0}],remaining:0,defeat:false,expected:{state:'FALLING',tick:96,score:420,chain:2,rng:6,allClearCount:1,resultCount:0}},\n{id:'defeat-no-rng',stages:[],remaining:12,defeat:true,expected:{state:'RESULT',tick:60,score:0,chain:0,rng:4,allClearCount:0,resultCount:1}},\n{id:'result-hiscore',stages:[{score:240,gravity:0}],remaining:14,defeat:true,high:100,expected:{state:'RESULT',tick:72,score:240,high:240,chain:1,rng:4,resultCount:1}},\n{id:'preserve-hiscore',stages:[{score:40,gravity:0}],remaining:14,defeat:true,high:100,expected:{state:'RESULT',high:100,rng:4,resultCount:1}},\n{id:'pause-erase',stages:[{score:40,gravity:0}],remaining:0,defeat:false,pauseAt:'ERASE',expected:{state:'FALLING',tick:72,score:40,freezePass:true,allClearCount:1,rng:6}},\n{id:'pause-gravity',initialGravity:12,stages:[],remaining:1,defeat:false,pauseAt:'GRAVITY',expected:{state:'FALLING',tick:132,score:0,freezePass:true,allClearCount:0,rng:6}},\n{id:'discard-empty',stages:[],remaining:0,defeat:false,expected:{state:'FALLING',allClearCount:0,score:0}}\n];\nconst results=fixtures.map(f=>{const actual=lifecycle(f);return {fixture:f,actual,pass:Object.entries(f.expected).every(([k,v])=>actual[k]===v)};});\nfunction acceptKeys(samples){let blocked=new Set(),prev=new Set(),inFalling=false;const output=[];\nfor(let i=0;i<samples.length;i++){const {state,keys}=samples[i],now=new Set(keys);const active=state==='FALLING';if(!active){blocked=new Set(now);inFalling=false;prev=now;continue;}\nif(!inFalling){for(const key of prev)if(now.has(key))blocked.add(key);inFalling=true;}\nfor(const key of [...blocked])if(!now.has(key))blocked.delete(key);\nconst fresh=[...now].filter(k=>!prev.has(k)&&!blocked.has(k));\nconst moves=now.has('L')&&now.has('R')?[]:fresh.filter(k=>k==='L'||k==='R');\nconst rotates=now.has('CW')&&now.has('CCW')?[]:fresh.filter(k=>k==='CW'||k==='CCW');\nif(moves.length||rotates.length)output.push({i,moves,rotates});prev=now;\n}return output;}\nconst sequences=[\n{id:'erase-hold',input:[{state:'ERASE',keys:['CW']},{state:'FALLING',keys:['CW']},{state:'FALLING',keys:[]},{state:'FALLING',keys:['CW']}],expected:[{i:3,moves:[],rotates:['CW']}]},\n{id:'pause-hold',input:[{state:'FALLING',keys:[]},{state:'PAUSE',keys:['L']},{state:'FALLING',keys:['L']},{state:'FALLING',keys:[]},{state:'FALLING',keys:['L']}],expected:[{i:4,moves:['L'],rotates:[]}]},\n{id:'simultaneous-rotation',input:[{state:'FALLING',keys:[]},{state:'FALLING',keys:['CW','CCW']}],expected:[]},\n{id:'move-and-rotation',input:[{state:'FALLING',keys:[]},{state:'FALLING',keys:['L','CW']}],expected:[{i:1,moves:['L'],rotates:['CW']}]}];\nconst keyCases=sequences.map(c=>{const actual=acceptKeys(c.input);return {...c,actual,pass:JSON.stringify(actual)===JSON.stringify(c.expected)};});return {results,keyCases};\n}",
+  "results": [
+    {
+      "fixture": {
+        "id": "no-chain",
+        "stages": [],
+        "remaining": 2,
+        "defeat": false,
+        "expected": {
+          "state": "FALLING",
+          "tick": 60,
+          "score": 0,
+          "chain": 0,
+          "rng": 6,
+          "allClearCount": 0,
+          "resultCount": 0
+        }
+      },
+      "actual": {
+        "state": "FALLING",
+        "tick": 60,
+        "score": 0,
+        "chain": 0,
+        "high": 0,
+        "rng": 6,
+        "allClearCount": 0,
+        "resultCount": 0,
+        "freezePass": true,
+        "events": [
+          "READY",
+          "FALLING",
+          "LOCK",
+          "FIND_GROUPS",
+          "NEXT",
+          "FALLING"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "fixture": {
+        "id": "two-chain-allclear",
+        "stages": [
+          {
+            "score": 100,
+            "gravity": 2
+          },
+          {
+            "score": 320,
+            "gravity": 0
+          }
+        ],
+        "remaining": 0,
+        "defeat": false,
+        "expected": {
+          "state": "FALLING",
+          "tick": 96,
+          "score": 420,
+          "chain": 2,
+          "rng": 6,
+          "allClearCount": 1,
+          "resultCount": 0
+        }
+      },
+      "actual": {
+        "state": "FALLING",
+        "tick": 96,
+        "score": 420,
+        "chain": 2,
+        "high": 0,
+        "rng": 6,
+        "allClearCount": 1,
+        "resultCount": 0,
+        "freezePass": true,
+        "events": [
+          "READY",
+          "FALLING",
+          "LOCK",
+          "FIND_GROUPS",
+          "ERASE",
+          "GRAVITY",
+          "FIND_GROUPS",
+          "ERASE",
+          "FIND_GROUPS",
+          "NEXT",
+          "FALLING"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "fixture": {
+        "id": "defeat-no-rng",
+        "stages": [],
+        "remaining": 12,
+        "defeat": true,
+        "expected": {
+          "state": "RESULT",
+          "tick": 60,
+          "score": 0,
+          "chain": 0,
+          "rng": 4,
+          "allClearCount": 0,
+          "resultCount": 1
+        }
+      },
+      "actual": {
+        "state": "RESULT",
+        "tick": 60,
+        "score": 0,
+        "chain": 0,
+        "high": 0,
+        "rng": 4,
+        "allClearCount": 0,
+        "resultCount": 1,
+        "freezePass": true,
+        "events": [
+          "READY",
+          "FALLING",
+          "LOCK",
+          "FIND_GROUPS",
+          "NEXT",
+          "GAME_OVER",
+          "RESULT"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "fixture": {
+        "id": "result-hiscore",
+        "stages": [
+          {
+            "score": 240,
+            "gravity": 0
+          }
+        ],
+        "remaining": 14,
+        "defeat": true,
+        "high": 100,
+        "expected": {
+          "state": "RESULT",
+          "tick": 72,
+          "score": 240,
+          "high": 240,
+          "chain": 1,
+          "rng": 4,
+          "resultCount": 1
+        }
+      },
+      "actual": {
+        "state": "RESULT",
+        "tick": 72,
+        "score": 240,
+        "chain": 1,
+        "high": 240,
+        "rng": 4,
+        "allClearCount": 0,
+        "resultCount": 1,
+        "freezePass": true,
+        "events": [
+          "READY",
+          "FALLING",
+          "LOCK",
+          "FIND_GROUPS",
+          "ERASE",
+          "FIND_GROUPS",
+          "NEXT",
+          "GAME_OVER",
+          "RESULT"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "fixture": {
+        "id": "preserve-hiscore",
+        "stages": [
+          {
+            "score": 40,
+            "gravity": 0
+          }
+        ],
+        "remaining": 14,
+        "defeat": true,
+        "high": 100,
+        "expected": {
+          "state": "RESULT",
+          "high": 100,
+          "rng": 4,
+          "resultCount": 1
+        }
+      },
+      "actual": {
+        "state": "RESULT",
+        "tick": 72,
+        "score": 40,
+        "chain": 1,
+        "high": 100,
+        "rng": 4,
+        "allClearCount": 0,
+        "resultCount": 1,
+        "freezePass": true,
+        "events": [
+          "READY",
+          "FALLING",
+          "LOCK",
+          "FIND_GROUPS",
+          "ERASE",
+          "FIND_GROUPS",
+          "NEXT",
+          "GAME_OVER",
+          "RESULT"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "fixture": {
+        "id": "pause-erase",
+        "stages": [
+          {
+            "score": 40,
+            "gravity": 0
+          }
+        ],
+        "remaining": 0,
+        "defeat": false,
+        "pauseAt": "ERASE",
+        "expected": {
+          "state": "FALLING",
+          "tick": 72,
+          "score": 40,
+          "freezePass": true,
+          "allClearCount": 1,
+          "rng": 6
+        }
+      },
+      "actual": {
+        "state": "FALLING",
+        "tick": 72,
+        "score": 40,
+        "chain": 1,
+        "high": 0,
+        "rng": 6,
+        "allClearCount": 1,
+        "resultCount": 0,
+        "freezePass": true,
+        "events": [
+          "READY",
+          "FALLING",
+          "LOCK",
+          "FIND_GROUPS",
+          "ERASE",
+          "FIND_GROUPS",
+          "NEXT",
+          "FALLING"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "fixture": {
+        "id": "pause-gravity",
+        "initialGravity": 12,
+        "stages": [],
+        "remaining": 1,
+        "defeat": false,
+        "pauseAt": "GRAVITY",
+        "expected": {
+          "state": "FALLING",
+          "tick": 132,
+          "score": 0,
+          "freezePass": true,
+          "allClearCount": 0,
+          "rng": 6
+        }
+      },
+      "actual": {
+        "state": "FALLING",
+        "tick": 132,
+        "score": 0,
+        "chain": 0,
+        "high": 0,
+        "rng": 6,
+        "allClearCount": 0,
+        "resultCount": 0,
+        "freezePass": true,
+        "events": [
+          "READY",
+          "FALLING",
+          "LOCK",
+          "GRAVITY",
+          "FIND_GROUPS",
+          "NEXT",
+          "FALLING"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "fixture": {
+        "id": "discard-empty",
+        "stages": [],
+        "remaining": 0,
+        "defeat": false,
+        "expected": {
+          "state": "FALLING",
+          "allClearCount": 0,
+          "score": 0
+        }
+      },
+      "actual": {
+        "state": "FALLING",
+        "tick": 60,
+        "score": 0,
+        "chain": 0,
+        "high": 0,
+        "rng": 6,
+        "allClearCount": 0,
+        "resultCount": 0,
+        "freezePass": true,
+        "events": [
+          "READY",
+          "FALLING",
+          "LOCK",
+          "FIND_GROUPS",
+          "NEXT",
+          "FALLING"
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "keyCases": [
+    {
+      "id": "erase-hold",
+      "input": [
+        {
+          "state": "ERASE",
+          "keys": [
+            "CW"
+          ]
+        },
+        {
+          "state": "FALLING",
+          "keys": [
+            "CW"
+          ]
+        },
+        {
+          "state": "FALLING",
+          "keys": []
+        },
+        {
+          "state": "FALLING",
+          "keys": [
+            "CW"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "i": 3,
+          "moves": [],
+          "rotates": [
+            "CW"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "i": 3,
+          "moves": [],
+          "rotates": [
+            "CW"
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "pause-hold",
+      "input": [
+        {
+          "state": "FALLING",
+          "keys": []
+        },
+        {
+          "state": "PAUSE",
+          "keys": [
+            "L"
+          ]
+        },
+        {
+          "state": "FALLING",
+          "keys": [
+            "L"
+          ]
+        },
+        {
+          "state": "FALLING",
+          "keys": []
+        },
+        {
+          "state": "FALLING",
+          "keys": [
+            "L"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "i": 4,
+          "moves": [
+            "L"
+          ],
+          "rotates": []
+        }
+      ],
+      "actual": [
+        {
+          "i": 4,
+          "moves": [
+            "L"
+          ],
+          "rotates": []
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "simultaneous-rotation",
+      "input": [
+        {
+          "state": "FALLING",
+          "keys": []
+        },
+        {
+          "state": "FALLING",
+          "keys": [
+            "CW",
+            "CCW"
+          ]
+        }
+      ],
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "move-and-rotation",
+      "input": [
+        {
+          "state": "FALLING",
+          "keys": []
+        },
+        {
+          "state": "FALLING",
+          "keys": [
+            "L",
+            "CW"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "i": 1,
+          "moves": [
+            "L"
+          ],
+          "rotates": [
+            "CW"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "i": 1,
+          "moves": [
+            "L"
+          ],
+          "rotates": [
+            "CW"
+          ]
+        }
+      ],
+      "pass": true
+    }
+  ]
+}
