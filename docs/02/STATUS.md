@@ -1,6 +1,6 @@
 # 工程02｜制作・検証の進捗
 
-現在の作業位置：**02-I｜ブラウザ設定・カスタム素材の永続保存（着手前）**。
+現在の作業位置：**02-I｜ブラウザ設定・カスタム素材の永続保存（実DB基盤・競合/容量/移行実装、検査中）**。
 
 **02-E合格（2026-12-17 JST）**：commit 203bbb7fe8c92f8ea11cfa3f730c07ea80d97b13、run 49843971760 SUCCESS。266/266 unit、Canvas追加42/42、標準5色、DPR、欠損時代替、描画/非描画960回比較、A〜D回帰合格、errors 0。証拠：[02-E_FINAL_CI_20261217.md](02-E_FINAL_CI_20261217.md)。画像ファイル検証・編集・保存はH/I、実機総合はJ/L。次は02-Fのみ。
 
@@ -94,3 +94,5 @@ TC-R14再検査252/252、旧17不合格解消。[証拠](02-C_R14_RECHECK_202612
 02-H run 49858359022 SUCCESS：274/274、38/38、20/20、UI8/8、errors0。[証拠](02-H_SECOND_CI_20261217.md)。TC-I03/A11/S01/U04/C05のH適用範囲を台帳に照合し、01 boundary_fixture_probe.pyを再利用して12ファイル＋総容量2境界＋置換を実製品で検査する。実DOM全38個別編集画面、実画像/SE/BGMマネージャへ注入commit/abort反映、リセット確認/取消、実フォームキー隔離を追加。テスト注入はテスト専用ページのみ。永続化はI。Pillow 11.3.0は検査専用。参照 https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData 、https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html 。追加CI未確定。
 
 **02-H合格**：commit a77680254990d5751adf147d255906e346dc03d9、run 49861551956 SUCCESS。274/274 unit、38/38実復号、20/20形式・候補、8/8 UI、15/15境界、38/38個別編集画面、7/7追加反映検査、errors0。[証拠](02-H_FINAL_CI_20261217.md)。Hの保存IFはテスト注入のみ、実DBはI。8/13合格。次は02-Iのみ。
+
+02-I 初期実装：単一DB wakazo1985-puyopuyo-v1/records、固定idb-keyval custom store/entries/update、native versionchange/blocked/complete/abort、schema・Blob再検証、revision競合・実Blob台帳・容量、v0移行、未知版書込拒否、最高点max/epoch、個別リセット。実Chromium DBの原子保存・競合・再取得・SHA・abort・max/epoch・初期化試験追加。製品の設定UI/起動復元接続と全38実保存・性能等はI残件。追加CI未確定。根拠 https://www.w3.org/TR/IndexedDB/ 、https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction 、https://github.com/jakearchibald/idb-keyval/blob/main/custom-stores.md 。

@@ -69,3 +69,5 @@ jobs:
           python tests/browser/asset_ui.py
 
           python tests/browser/asset_acceptance.py
+
+          python tests/browser/storage.py
