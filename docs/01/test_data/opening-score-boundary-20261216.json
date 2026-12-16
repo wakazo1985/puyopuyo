@@ -1,0 +1,233 @@
+{
+  "scope": "01-A exact opening model enumeration, deterministic seed sample, safe score arithmetic, relaxed score upper bound (not geometry reachability)",
+  "ruleBlob": "a769e6ae83e165c80d9730bfd5e3c4d9373aff7e",
+  "priorVectorBlob": "431b2c3475c5bdf69fd0b037d2f946392cf39030",
+  "source": "function evaluate(){\nconst colors='ABCDE',counts={};let n=0;\nfunction canonical(s){const seen=[];return [...s].map(c=>{if(!seen.includes(c))seen.push(c);return colors[seen.indexOf(c)]}).join('')}\nconst opens=[];for(let a of colors)for(let b of colors)for(let c of colors)for(let d of colors){const s=a+b+c+d,k=canonical(s);counts[k]=(counts[k]||0)+1;opens.push(s);}\nconst model={iid5:{patterns:625,distinct4:opens.filter(s=>new Set(s).size===4).length,allSame:opens.filter(s=>new Set(s).size===1).length},conditionAtMost3:{patterns:opens.filter(s=>new Set(s).size<=3).length,allSame:5},condition2or3:{patterns:opens.filter(s=>new Set(s).size>=2&&new Set(s).size<=3).length},firstFourFixed3Pool:{patterns:81,distinct4:0,allSame:3}};\nfunction next(s){s^=s<<13;s^=s>>>17;s^=s<<5;return s>>>0;}\nlet sample={seeds:65536,rawFourDistinct:0,rawAllSame:0,rawColorCounts:[0,0,0,0,0],firstRejectedSeed:null,correctedRejected:0,maxBatches:0,fail:0};\nfor(let seed=1;seed<=sample.seeds;seed++){let s=seed,raw='';for(let i=0;i<4;i++){s=next(s);raw+=colors[(s-1)%5];sample.rawColorCounts[(s-1)%5]++;}\nif(new Set(raw).size===4){sample.rawFourDistinct++;if(sample.firstRejectedSeed===null)sample.firstRejectedSeed=seed;}\nif(new Set(raw).size===1)sample.rawAllSame++;\nlet corrected=raw,batches=1;while(new Set(corrected).size===4&&batches<64){corrected='';for(let i=0;i<4;i++){s=next(s);corrected+=colors[(s-1)%5];}batches++;}\nif(batches>1)sample.correctedRejected++;if(new Set(corrected).size>3)sample.fail++;sample.maxBatches=Math.max(sample.maxBatches,batches);}\nconst cap=Number.MAX_SAFE_INTEGER,valid=v=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0;\nfunction add(a,b){if(!valid(a)||!valid(b))throw Error('invalid integer');return b>cap-a?cap:a+b;}\nconst inputs=[0,40,175080,cap,cap+1,-1,1.5,'100',null,{},NaN,Infinity,-Infinity,true];\nconst validation=inputs.map(v=>({value:String(v),type:typeof v,actual:valid(v),expected:typeof v==='number'&&[0,40,175080,cap].includes(v)}));\nconst additions=[[0,40,40],[420,1240,1660],[cap-40,40,cap],[cap-39,40,cap],[cap,1,cap],[2147483647,1,2147483648],[4294967295,1,4294967296]].map(([a,b,expected])=>({a,b,expected,actual:add(a,b),pass:add(a,b)===expected}));\nconst co=[0,8,16,32,64,96,128,160,192,224,256,288,320,352,384,416,448,480,512];\nconst color=[0,3,6,12,24],group=n=>n===4?0:n>=11?10:n-3;\n// Relaxed upper bound: all partitions into groups >=4, up to 72 visible clears per step, no geometry restrictions.\nconst partition=Array.from({length:73},()=>Array(19).fill(-Infinity));partition[0][0]=0;\nfor(let n=4;n<=72;n++)for(let k=1;k<=18;k++)for(let size=4;size<=n;size++)partition[n][k]=Math.max(partition[n][k],partition[n-size][k-1]+group(size));\nconst stageBonus=partition.map((row,n)=>Math.max(...row.slice(1).map((g,k)=>g+color[Math.min(5,k+1)-1])));\nconst dp=Array.from({length:20},()=>Array(79).fill(null));dp[0][0]={score:0,groups:[]};\nfor(let c=1;c<=19;c++)for(let n=4;n<=78;n++)for(let s=4;s<=Math.min(n,72);s++){const prev=dp[c-1][n-s];if(!prev)continue;const v=prev.score+10*s*Math.max(1,Math.min(999,co[c-1]+stageBonus[s]));if(!dp[c][n]||v>dp[c][n].score)dp[c][n]={score:v,groups:[...prev.groups,s]};}\nconst bound=dp.flat().filter(Boolean).reduce((a,b)=>a.score>b.score?a:b);\nreturn {openingPatternCounts:counts,model,sample,validation:validation.map(x=>({...x,pass:x.actual===x.expected})),additions,upperBound:bound};\n}",
+  "openingPatternCounts": {
+    "AAAA": 5,
+    "AAAB": 20,
+    "AABA": 20,
+    "AABB": 20,
+    "AABC": 60,
+    "ABAA": 20,
+    "ABAB": 20,
+    "ABAC": 60,
+    "ABBA": 20,
+    "ABBB": 20,
+    "ABBC": 60,
+    "ABCA": 60,
+    "ABCB": 60,
+    "ABCC": 60,
+    "ABCD": 120
+  },
+  "model": {
+    "iid5": {
+      "patterns": 625,
+      "distinct4": 120,
+      "allSame": 5
+    },
+    "conditionAtMost3": {
+      "patterns": 505,
+      "allSame": 5
+    },
+    "condition2or3": {
+      "patterns": 500
+    },
+    "firstFourFixed3Pool": {
+      "patterns": 81,
+      "distinct4": 0,
+      "allSame": 3
+    }
+  },
+  "sample": {
+    "seeds": 65536,
+    "rawFourDistinct": 12569,
+    "rawAllSame": 518,
+    "rawColorCounts": [
+      52618,
+      52096,
+      52377,
+      52346,
+      52707
+    ],
+    "firstRejectedSeed": 2,
+    "correctedRejected": 12569,
+    "maxBatches": 7,
+    "fail": 0
+  },
+  "validation": [
+    {
+      "value": "0",
+      "type": "number",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "value": "40",
+      "type": "number",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "value": "175080",
+      "type": "number",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "value": "9007199254740991",
+      "type": "number",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "value": "9007199254740992",
+      "type": "number",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "value": "-1",
+      "type": "number",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "value": "1.5",
+      "type": "number",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "value": "100",
+      "type": "string",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "value": "null",
+      "type": "object",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "value": "[object Object]",
+      "type": "object",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "value": "NaN",
+      "type": "number",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "value": "Infinity",
+      "type": "number",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "value": "-Infinity",
+      "type": "number",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "value": "true",
+      "type": "boolean",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    }
+  ],
+  "additions": [
+    {
+      "a": 0,
+      "b": 40,
+      "expected": 40,
+      "actual": 40,
+      "pass": true
+    },
+    {
+      "a": 420,
+      "b": 1240,
+      "expected": 1660,
+      "actual": 1660,
+      "pass": true
+    },
+    {
+      "a": 9007199254740951,
+      "b": 40,
+      "expected": 9007199254740991,
+      "actual": 9007199254740991,
+      "pass": true
+    },
+    {
+      "a": 9007199254740952,
+      "b": 40,
+      "expected": 9007199254740991,
+      "actual": 9007199254740991,
+      "pass": true
+    },
+    {
+      "a": 9007199254740991,
+      "b": 1,
+      "expected": 9007199254740991,
+      "actual": 9007199254740991,
+      "pass": true
+    },
+    {
+      "a": 2147483647,
+      "b": 1,
+      "expected": 2147483648,
+      "actual": 2147483648,
+      "pass": true
+    },
+    {
+      "a": 4294967295,
+      "b": 1,
+      "expected": 4294967296,
+      "actual": 4294967296,
+      "pass": true
+    }
+  ],
+  "upperBound": {
+    "score": 185500,
+    "groups": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      6
+    ]
+  }
+}
