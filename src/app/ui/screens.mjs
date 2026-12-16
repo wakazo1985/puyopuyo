@@ -39,8 +39,8 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
  function sync(s){last=s;const target=ACTIVE.has(s.state)?(s.state==='READY'?'READY':'PLAY'):s.state;
   if(s.state==='RESULT')best=Math.max(best,s.score);
   for(const el of root.querySelectorAll('[data-best]'))el.textContent=String(best);
-  if(ACTIVE.has(s.state)){
-   const input=root.querySelector('#game-input');input.dataset.state=s.state;input.dataset.tick=String(s.tick);input.dataset.pose=s.pair?[s.pair.x,s.pair.y,s.pair.r].join(','):'';
+  const input=root.querySelector('#game-input');input.dataset.state=s.state;input.dataset.tick=String(s.tick);input.dataset.pose=s.pair?[s.pair.x,s.pair.y,s.pair.r].join(','):'';
+  if(ACTIVE.has(s.state)||s.state==='PAUSE'){
    root.querySelector('#score').textContent=String(s.score);root.querySelector('#next').textContent=s.next??'—';root.querySelector('#chain').textContent=String(s.chain);root.querySelector('#ready-message').textContent=s.state==='READY'?'準備中':'';
    const rows=s.rows.slice(1).map(r=>[...r]);if(s.pair)cells(s.pair).forEach(([x,y],i)=>{if(y>=0&&y<12)rows[y][x]=s.pair.colors[i];});rows.flat().forEach((c,i)=>{const el=board.children[i];el.dataset.color=c;el.textContent=c==='.'?'':c;});
   }

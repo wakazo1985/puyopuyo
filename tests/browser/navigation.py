@@ -42,9 +42,9 @@ def run():
         page.keyboard.press("Tab")
         assert page.evaluate("document.activeElement.hasAttribute('data-no')")
         page.keyboard.press("Escape")
-        assert not page.locator("#modal").is_visible()
+        page.locator("#modal").wait_for(state="hidden")
         screen("PAUSE")
-        assert page.evaluate("document.activeElement.dataset.action")=="retry"
+        page.wait_for_function("document.activeElement.dataset.action === 'retry'")
         click("retry");page.locator("#modal [data-yes]").click();screen("READY");screen("PLAY")
         page.keyboard.press("Escape");screen("PAUSE")
         click("title");page.locator("#modal [data-yes]").click();screen("TITLE")
