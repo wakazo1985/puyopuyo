@@ -35,7 +35,8 @@ async function treeFiles(dir) {
 }
 
 if (version('node', ['--version']) !== 'v22.16.0') throw new Error('Node v22.16.0 required');
-if (version('tsc', ['--version']) !== 'Version 5.8.3') throw new Error('TypeScript 5.8.3 required');
+const tsc = source('node_modules/typescript/bin/tsc');
+if (version(process.execPath, [tsc, '--version']) !== 'Version 5.8.3') throw new Error('TypeScript 5.8.3 required');
 const inputs = [];
 for (const pin of pins) {
   const content = await readFile(source(pin.from));
@@ -60,7 +61,7 @@ const args = [
   '--strict', '--skipLibCheck', '--rootDir', upstream,
   '--outDir', output('app/vendor'), join(upstream, 'index.ts'),
 ];
-execFileSync('tsc', args, { cwd: root, stdio: 'pipe' });
+execFileSync(process.execPath, [tsc, ...args], { cwd: root, stdio: 'pipe' });
 const emitted = await readFile(output('app/vendor/index.js'), 'utf8');
 if (!emitted.includes('export function createStore') || !emitted.includes('export function setMany')) {
   throw new Error('Unexpected idb-keyval TypeScript emitted exports');
