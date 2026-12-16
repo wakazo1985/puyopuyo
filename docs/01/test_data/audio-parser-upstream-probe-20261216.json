@@ -1,0 +1,242 @@
+{
+  "scope": "Actual original CommonJS library execution with archive MP3 research inputs and WaveFile-generated PCM fixtures; not production validation or browser playback. MP3 unrestricted sync scan returns Layer I false candidates; reject using this as complete preflight.",
+  "sourceBlobs": [
+    {
+      "path": "mp3-parser/main.js",
+      "blob": "7996667e51095375b913b2103b2c4f7b25a0edc3"
+    },
+    {
+      "path": "mp3-parser/lib/lib.js",
+      "blob": "719843f3d2742401689fb1fcf1b6dec38a4fe2a8"
+    },
+    {
+      "path": "mp3-parser/lib/id3v2.js",
+      "blob": "c8fbee59f130c54a0fa54f943782dfcba29f7d11"
+    },
+    {
+      "path": "mp3-parser/lib/xing.js",
+      "blob": "b127371fb60c1fbb7344e14ef92150457ce93484"
+    },
+    {
+      "path": "wavefile/dist/wavefile.js",
+      "blob": "0199892f5814cb25d40396634062804246c0a4e6"
+    },
+    {
+      "path": "howler-2.2.4/dist/howler.core.min.js",
+      "blob": "3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31"
+    }
+  ],
+  "mp3": [
+    {
+      "blob": "fcd031f312755b435d81468e91446a6117f0b0cf",
+      "length": 2634971,
+      "first": {
+        "_section": {
+          "type": "frame",
+          "offset": 21,
+          "sampleLength": 384,
+          "byteLength": 139,
+          "nextFrameIndex": 160
+        },
+        "header": {
+          "_section": {
+            "type": "frameHeader",
+            "byteLength": 4,
+            "offset": 21
+          },
+          "mpegAudioVersionBits": "11",
+          "mpegAudioVersion": "MPEG Version 1 (ISO/IEC 11172-3)",
+          "layerDescriptionBits": "11",
+          "layerDescription": "Layer I",
+          "isProtected": 0,
+          "protectionBit": "0",
+          "bitrateBits": "0100",
+          "bitrate": 128,
+          "samplingRateBits": "00",
+          "samplingRate": 44100,
+          "frameIsPaddedBit": "0",
+          "frameIsPadded": false,
+          "framePadding": 0,
+          "privateBit": "1",
+          "channelModeBits": "00",
+          "channelMode": "Stereo"
+        }
+      },
+      "last": {
+        "_section": {
+          "type": "frame",
+          "offset": 2634740,
+          "sampleLength": 384,
+          "byteLength": 212,
+          "nextFrameIndex": 2634952
+        },
+        "header": {
+          "_section": {
+            "type": "frameHeader",
+            "byteLength": 4,
+            "offset": 2634740
+          },
+          "mpegAudioVersionBits": "11",
+          "mpegAudioVersion": "MPEG Version 1 (ISO/IEC 11172-3)",
+          "layerDescriptionBits": "11",
+          "layerDescription": "Layer I",
+          "isProtected": 1,
+          "protectionBit": "1",
+          "bitrateBits": "0110",
+          "bitrate": 192,
+          "samplingRateBits": "00",
+          "samplingRate": 44100,
+          "frameIsPaddedBit": "1",
+          "frameIsPadded": true,
+          "framePadding": 1,
+          "privateBit": "1",
+          "channelModeBits": "10",
+          "channelMode": "Dual channel (Stereo)"
+        }
+      },
+      "passForUnrestrictedScan": false
+    },
+    {
+      "blob": "0f5a91ce3174b553538378ce13575f31902d2c1f",
+      "length": 2183627,
+      "first": {
+        "_section": {
+          "type": "frame",
+          "offset": 0,
+          "sampleLength": 1152,
+          "byteLength": 626,
+          "nextFrameIndex": 626
+        },
+        "header": {
+          "_section": {
+            "type": "frameHeader",
+            "byteLength": 4,
+            "offset": 0
+          },
+          "mpegAudioVersionBits": "11",
+          "mpegAudioVersion": "MPEG Version 1 (ISO/IEC 11172-3)",
+          "layerDescriptionBits": "01",
+          "layerDescription": "Layer III",
+          "isProtected": 1,
+          "protectionBit": "1",
+          "bitrateBits": "1011",
+          "bitrate": 192,
+          "samplingRateBits": "00",
+          "samplingRate": 44100,
+          "frameIsPaddedBit": "0",
+          "frameIsPadded": false,
+          "framePadding": 0,
+          "privateBit": "0",
+          "channelModeBits": "00",
+          "channelMode": "Stereo"
+        }
+      },
+      "last": {
+        "_section": {
+          "type": "frame",
+          "offset": 2183301,
+          "sampleLength": 384,
+          "byteLength": 174,
+          "nextFrameIndex": 2183475
+        },
+        "header": {
+          "_section": {
+            "type": "frameHeader",
+            "byteLength": 4,
+            "offset": 2183301
+          },
+          "mpegAudioVersionBits": "11",
+          "mpegAudioVersion": "MPEG Version 1 (ISO/IEC 11172-3)",
+          "layerDescriptionBits": "11",
+          "layerDescription": "Layer I",
+          "isProtected": 1,
+          "protectionBit": "1",
+          "bitrateBits": "0101",
+          "bitrate": 160,
+          "samplingRateBits": "00",
+          "samplingRate": 44100,
+          "frameIsPaddedBit": "0",
+          "frameIsPadded": false,
+          "framePadding": 0,
+          "privateBit": "0",
+          "channelModeBits": "01",
+          "channelMode": "Joint stereo (Stereo)"
+        }
+      },
+      "passForUnrestrictedScan": false
+    }
+  ],
+  "wavChecks": [
+    {
+      "channels": 1,
+      "rate": 44100,
+      "frames": 4410,
+      "actual": {
+        "channels": 1,
+        "rate": 44100,
+        "frames": 4410,
+        "duration": 0.1,
+        "bytes": 8864
+      },
+      "pass": true
+    },
+    {
+      "channels": 2,
+      "rate": 48000,
+      "frames": 4800,
+      "actual": {
+        "channels": 2,
+        "rate": 48000,
+        "frames": 4800,
+        "duration": 0.1,
+        "bytes": 19244
+      },
+      "pass": true
+    },
+    {
+      "channels": 3,
+      "rate": 44100,
+      "frames": 4410,
+      "actual": {
+        "channels": 3,
+        "rate": 44100,
+        "frames": 4410,
+        "duration": 0.1,
+        "bytes": 26528
+      },
+      "pass": true
+    },
+    {
+      "channels": 1,
+      "rate": 44100,
+      "frames": 220500,
+      "actual": {
+        "channels": 1,
+        "rate": 44100,
+        "frames": 220500,
+        "duration": 5,
+        "bytes": 441044
+      },
+      "pass": true
+    },
+    {
+      "channels": 1,
+      "rate": 44100,
+      "frames": 220501,
+      "actual": {
+        "channels": 1,
+        "rate": 44100,
+        "frames": 220501,
+        "duration": 5.000022675736961,
+        "bytes": 441046
+      },
+      "pass": true
+    }
+  ],
+  "howlerCheck": {
+    "Howl": "function",
+    "Howler": "object",
+    "pass": true
+  },
+  "notes": "WaveFile parsing includes PCM sample data in memory; precheck compressed/file-size and bounds separately. MP3 candidates are earlier research-only sources, not adopted standard audio."
+}
