@@ -89,3 +89,13 @@
 | [tween.js](https://github.com/tweenjs/tween.js/tree/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba) | Tween.tsのpause/resume/stop/updateを参照、MIT表示は公開資料で確認。今回原本保存なし。 | 汎用ライブラリ。追加依存採用は現時点で不要。 | 比較のみ、依存追加なし |
 
 既存ゲート・採用基盤は変更しない。原本保存件数は11、試験実行0件。01-Bの選定・収集は継続。
+
+
+## 2026-12-16 PCゲームパッド軸入力の採否補足（01-B）
+
+| URL・版 | 実ファイル・権利 | 機能一致・制約・適合 | 採否 |
+|---|---|---|---|
+| [gamepad-manager](https://github.com/gkjohnson/gamepad-manager/tree/f36a0253c5d3e13403000d2b618752936f05ffc3) | [原本台帳](GAMEPAD_HYSTERESIS_COLLECTION_20261216.json)、MIT、付属CC BYモデル非採用 | Controller._setButtonは押下0.5・解除0.4（等号は保持）、GamepadController.updateはradial deadzone 0.1で再スケールして軸をデジタル化、disconnectで全ボタン/軸解除、非標準mappingは番号付き名称。既存01-Aルール・01-D閾値を上書きしない。ControllerManagerはgetGamepads例外処理なし、再接続同フレームにupdateするため中立待ちなし、同型機識別、短いボタン/軸配列、NaN対策は02-J。上流テストファイルは固定treeに見当たらず未実行。タグv0.0.1とpackage.json 0.0.0に版差あり、コミットを正本とする。coreはローカルimportのみ、threeは任意peer、モデル/振動は非採用。 | 二閾値・軸デジタル化の第一部分候補、Manager一括導入不可 |
+| [m2-md/unified-input-gamepad](https://github.com/m2-md/unified-input-gamepad/tree/3198a91bfe9b148255122ff87a4aa4efa2962a7d) | MIT | radial deadzoneとスナップショット確認、二閾値なし、タッチ統合対象外。比較のみ。 | 比較のみ・流用しない |
+| [hayase-app/interface](https://github.com/hayase-app/interface/tree/58ddd88a11602b347ddf9dc70ca75e5ac5a8bf4d) | BSL-1.1 | 二閾値あり、production利用条件付きのため流用対象外。 | 比較のみ・流用しない |
+| [MoHadiShibli/Control4Free](https://github.com/MoHadiShibli/Control4Free/tree/f18f4a80c05bee31a354a5792b47f4aafe71bfdd) | GPL-3.0 | 押下/解除閾値と設定保存を文書で確認、比較のみ。 | 比較のみ・流用しない |

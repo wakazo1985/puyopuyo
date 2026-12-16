@@ -129,9 +129,13 @@
         "docs/01/third_party/web-gamepad-starter-research/src/input.js",
         "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js",
         "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
-        "docs/01/third_party/bind-manager-research/tests/input/gamepad-latch.test.js"
+        "docs/01/third_party/bind-manager-research/tests/input/gamepad-latch.test.js",
+        "docs/01/third_party/gamepad-manager-research/src/core/Controller.js",
+        "docs/01/third_party/gamepad-manager-research/src/core/GamepadController.js",
+        "docs/01/third_party/gamepad-manager-research/src/core/ControllerManager.js",
+        "docs/01/third_party/gamepad-manager-research/src/core/EventDispatcher.js"
       ],
-      "remaining": "web-gamepad-starterの未知mapping拒否・権限拒否・重複割当ての限定修正14/14、SpaceChakraの再接続中立待ち7/7。軸ヒステリシス、入力時刻・状態統合、機器別設定実保存・実機は未検査。",
+      "remaining": "web-gamepad-starterの未知mapping拒否・権限拒否・重複割当ての限定修正14/14、SpaceChakraの再接続中立待ち7/7。軸ヒステリシス、入力時刻・状態統合、機器別設定実保存・実機は未検査。 Controller._setButtonは押下0.5・解除0.4（等号は保持）、GamepadController.updateはradial deadzone 0.1で再スケールして軸をデジタル化、disconnectで全ボタン/軸解除、非標準mappingは番号付き名称。既存01-Aルール・01-D閾値を上書きしない。ControllerManagerはgetGamepads例外処理なし、再接続同フレームにupdateするため中立待ちなし、同型機識別、短いボタン/軸配列、NaN対策は02-J。上流テストファイルは固定treeに見当たらず未実行。タグv0.0.1とpackage.json 0.0.0に版差あり、コミットを正本とする。coreはローカルimportのみ、threeは任意peer、モデル/振動は非採用。",
       "status": "partial-reuse-only-gamepad"
     },
     {

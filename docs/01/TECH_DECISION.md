@@ -74,3 +74,7 @@ Gridのみでは制作全体のコード収集として不足。回転・連鎖�
 
 
 **2026-12-16 追記：ユーザー指定によりPCコントローラー対応を必須とする。キーボードを維持、スマホ・タブレット専用操作は非採用。旧ゲームパッド非採用判断は履歴であり現行の合格条件ではない。**
+
+
+## 01-B追加選定：ゲームパッド軸入力（2026-12-16）
+[原本・採否台帳](GAMEPAD_HYSTERESIS_COLLECTION_20261216.json) に基づく。02-Jのデジタル軸判定の第一候補。Controller._setButtonとGamepadControllerの軸変換を部品参照、全Manager無変更導入は非採用。既存web-gamepad-starterのキーボード併用、bind-managerの再割当、中立待ち研究を維持。 Controller._setButtonは押下0.5・解除0.4（等号は保持）、GamepadController.updateはradial deadzone 0.1で再スケールして軸をデジタル化、disconnectで全ボタン/軸解除、非標準mappingは番号付き名称。既存01-Aルール・01-D閾値を上書きしない。ControllerManagerはgetGamepads例外処理なし、再接続同フレームにupdateするため中立待ちなし、同型機識別、短いボタン/軸配列、NaN対策は02-J。上流テストファイルは固定treeに見当たらず未実行。タグv0.0.1とpackage.json 0.0.0に版差あり、コミットを正本とする。coreはローカルimportのみ、threeは任意peer、モデル/振動は非採用。 製品検証は02。01-B全体未合格。

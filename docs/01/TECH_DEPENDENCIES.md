@@ -34,3 +34,7 @@
 
 
 **2026-12-16 追記：ユーザー指定によりPCコントローラー対応を必須とする。キーボードを維持、スマホ・タブレット専用操作は非採用。旧ゲームパッド非採用判断は履歴であり現行の合格条件ではない。**
+
+
+### PCゲームパッド追加部品候補（2026-12-16、最終確定前）
+- [gamepad-manager固定版](https://github.com/gkjohnson/gamepad-manager/tree/f36a0253c5d3e13403000d2b618752936f05ffc3)：[MIT LICENSE](third_party/gamepad-manager-research/LICENSE)、[Controller.js](third_party/gamepad-manager-research/src/core/Controller.js)、[GamepadController.js](third_party/gamepad-manager-research/src/core/GamepadController.js)、[EventDispatcher.js](third_party/gamepad-manager-research/src/core/EventDispatcher.js)。Controller._setButtonは押下0.5・解除0.4（等号は保持）、GamepadController.updateはradial deadzone 0.1で再スケールして軸をデジタル化、disconnectで全ボタン/軸解除、非標準mappingは番号付き名称。既存01-Aルール・01-D閾値を上書きしない。ControllerManagerはgetGamepads例外処理なし、再接続同フレームにupdateするため中立待ちなし、同型機識別、短いボタン/軸配列、NaN対策は02-J。上流テストファイルは固定treeに見当たらず未実行。タグv0.0.1とpackage.json 0.0.0に版差あり、コミットを正本とする。coreはローカルimportのみ、threeは任意peer、モデル/振動は非採用。 新規runtimeパッケージ導入なし。既存のゲームパッド研究・採用基盤を維持。
