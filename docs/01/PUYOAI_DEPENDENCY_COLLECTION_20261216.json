@@ -1,0 +1,155 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/key.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/key.h",
+      "sha": "fbb40982bda6fa3070f5712948972721cb18b39c",
+      "bytes": 305
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/key.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/key.cc",
+      "sha": "7aee966e0fed99d3e0d096b34799b09088b3a1cb",
+      "bytes": 877
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/plain_field.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/plain_field.h",
+      "sha": "05cb6565fbad213387be9a465ccbbf39ea0e2cf9",
+      "bytes": 3136
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/plain_field.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/plain_field.cc",
+      "sha": "4675e45b756b7277996b2dd7eeeb71632e42a1cf",
+      "bytes": 9229
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/core_field.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/core_field.h",
+      "sha": "e351fa87412d20ebf60514fcc93811faed6c123d",
+      "bytes": 12153
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/core_field.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/core_field.cc",
+      "sha": "db838a311be697d366e81f2e778e6a6c84ec308c",
+      "bytes": 10317
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/puyo_color.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/puyo_color.h",
+      "sha": "b49ce74412cd14ba8ca77b8a32b5b0877228b832",
+      "bytes": 1171
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/kumipuyo_pos.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_pos.cc",
+      "sha": "919260ac2e3d3f04a1be57ee4b95ceda559bc641",
+      "bytes": 220
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/key_set.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/key_set.cc",
+      "sha": "cfb6fd21eb523a4806168e54b18e2788ed257a13",
+      "bytes": 696
+    }
+  ],
+  "includes": [
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/key.h",
+      "includes": []
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/key.cc",
+      "includes": [
+        "core/key.h"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/plain_field.h",
+      "includes": [
+        "core/field_constant.h",
+        "core/puyo_color.h"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/plain_field.cc",
+      "includes": [
+        "core/plain_field.h",
+        "core/field_checker.h",
+        "core/position.h",
+        "core/score.h"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/core_field.h",
+      "includes": [
+        "base/base.h",
+        "core/bit_field.h",
+        "core/column_puyo_list.h",
+        "core/decision.h",
+        "core/field_checker.h",
+        "core/field_constant.h",
+        "core/frame.h",
+        "core/kumipuyo_pos.h",
+        "core/puyo_color.h",
+        "core/plain_field.h",
+        "core/rensa_result.h",
+        "core/score.h"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/core_field.cc",
+      "includes": [
+        "core/core_field.h",
+        "core/column_puyo.h",
+        "core/column_puyo_list.h",
+        "core/decision.h",
+        "core/field_checker.h",
+        "core/kumipuyo.h",
+        "core/position.h",
+        "core/rensa_result.h"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/puyo_color.h",
+      "includes": []
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_pos.cc",
+      "includes": [
+        "core/kumipuyo_pos.h"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/key_set.cc",
+      "includes": [
+        "core/key_set.h",
+        "base/strings.h"
+      ]
+    }
+  ],
+  "license": "MIT; third_party/puyoai-rule-research/LICENSE",
+  "scope": "回転・接地・盤面検証の既存C++原本の依存参照のみ。製品にC++全体導入せず、02-Bで既定JS移植。原本改変・実行なし。"
+}
