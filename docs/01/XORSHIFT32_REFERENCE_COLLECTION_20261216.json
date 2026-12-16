@@ -1,0 +1,276 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "ImIcterine/seedgoat",
+      "ref": "49c771bfcac71a7d528978031af1b09733cb3f85",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/seedgoat-xorshift-reference/LICENSE",
+      "sha": "160ecb972539b6ad2e48fb060547517c33f3c7a1",
+      "bytes": 1067
+    },
+    {
+      "repository": "ImIcterine/seedgoat",
+      "ref": "49c771bfcac71a7d528978031af1b09733cb3f85",
+      "source": "seedgoat.js",
+      "path": "docs/01/third_party/seedgoat-xorshift-reference/seedgoat.js",
+      "sha": "16440e185c2eb8d290389d0c1aa3ce67c227f632",
+      "bytes": 4379
+    },
+    {
+      "repository": "ImIcterine/seedgoat",
+      "ref": "49c771bfcac71a7d528978031af1b09733cb3f85",
+      "source": "README.md",
+      "path": "docs/01/third_party/seedgoat-xorshift-reference/README.md",
+      "sha": "f9a64cf434093d3250de23781e2454b26cdccd86",
+      "bytes": 708
+    },
+    {
+      "repository": "ChrisAkroyd/random-seedable",
+      "ref": "b23fce2e77cc17c3bf3964688e80a5456045ab95",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/LICENSE",
+      "sha": "d023a4657d320fffe1d7e035dc5310d9e0f7cef0",
+      "bytes": 1069
+    },
+    {
+      "repository": "ChrisAkroyd/random-seedable",
+      "ref": "b23fce2e77cc17c3bf3964688e80a5456045ab95",
+      "source": "src/xorshift.js",
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/src/xorshift.js",
+      "sha": "fa12ca99bab4f36dc987094058efba98b7440aff",
+      "bytes": 2163
+    },
+    {
+      "repository": "ChrisAkroyd/random-seedable",
+      "ref": "b23fce2e77cc17c3bf3964688e80a5456045ab95",
+      "source": "src/PRNG.js",
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/src/PRNG.js",
+      "sha": "4a49a6176627fd5da71cb65249884f1db62e796d",
+      "bytes": 10462
+    },
+    {
+      "repository": "ChrisAkroyd/random-seedable",
+      "ref": "b23fce2e77cc17c3bf3964688e80a5456045ab95",
+      "source": "src/constants.js",
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/src/constants.js",
+      "sha": "cd1e42dcf18c7cad1a007c2ded1002c21ecf4c0b",
+      "bytes": 237
+    },
+    {
+      "repository": "ChrisAkroyd/random-seedable",
+      "ref": "b23fce2e77cc17c3bf3964688e80a5456045ab95",
+      "source": "reference/xorshift.cpp",
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/reference/xorshift.cpp",
+      "sha": "aaa3f7917f3aa384e4667662ced532c4c9bc2ed2",
+      "bytes": 500
+    },
+    {
+      "repository": "ChrisAkroyd/random-seedable",
+      "ref": "b23fce2e77cc17c3bf3964688e80a5456045ab95",
+      "source": "test/xorshift.js",
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/test/xorshift.js",
+      "sha": "32ed256c9d0edc05389a48bfbdf5076ea0acb977",
+      "bytes": 916
+    },
+    {
+      "repository": "ChrisAkroyd/random-seedable",
+      "ref": "b23fce2e77cc17c3bf3964688e80a5456045ab95",
+      "source": "package.json",
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/package.json",
+      "sha": "a8609b7b3cc5205742bef04af64e6711fdfe95ce",
+      "bytes": 1834
+    }
+  ],
+  "findings": [
+    {
+      "path": "docs/01/third_party/seedgoat-xorshift-reference/LICENSE",
+      "imports": [],
+      "lines": []
+    },
+    {
+      "path": "docs/01/third_party/seedgoat-xorshift-reference/seedgoat.js",
+      "imports": [],
+      "lines": [
+        {
+          "n": 54,
+          "x": "class xorshift32 {"
+        },
+        {
+          "n": 62,
+          "x": "x ^= x << 13"
+        },
+        {
+          "n": 63,
+          "x": "x ^= x >>> 17"
+        },
+        {
+          "n": 64,
+          "x": "x ^= x << 5"
+        },
+        {
+          "n": 66,
+          "x": "this._state = x >>> 0"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/seedgoat-xorshift-reference/README.md",
+      "imports": [],
+      "lines": []
+    },
+    {
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/LICENSE",
+      "imports": [],
+      "lines": []
+    },
+    {
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/src/xorshift.js",
+      "imports": [
+        "./PRNG.js",
+        "./constants.js"
+      ],
+      "lines": [
+        {
+          "n": 1,
+          "x": "import PRNG from './PRNG.js';"
+        },
+        {
+          "n": 2,
+          "x": "import { MAX32 } from './constants.js';"
+        },
+        {
+          "n": 27,
+          "x": "super(MAX32, BigInt(seed));"
+        },
+        {
+          "n": 33,
+          "x": "this.a = this.cast(BigInt(a), 32);"
+        },
+        {
+          "n": 38,
+          "x": "this.b = this.cast(BigInt(b), 32);"
+        },
+        {
+          "n": 43,
+          "x": "this.c = this.cast(BigInt(c), 32);"
+        },
+        {
+          "n": 70,
+          "x": "this._seed = this.cast(BigInt(seed), 32);"
+        },
+        {
+          "n": 74,
+          "x": "_int() {"
+        },
+        {
+          "n": 76,
+          "x": "x ^= x << this.a;"
+        },
+        {
+          "n": 79,
+          "x": "x = this.cast(x, 32);"
+        },
+        {
+          "n": 80,
+          "x": "x ^= x >> this.b;"
+        },
+        {
+          "n": 81,
+          "x": "x ^= x << this.c;"
+        },
+        {
+          "n": 82,
+          "x": "x = this.cast(x, 32);"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/src/PRNG.js",
+      "imports": [],
+      "lines": [
+        {
+          "n": 70,
+          "x": "_int() {"
+        },
+        {
+          "n": 124,
+          "x": "return Number(this._int());"
+        },
+        {
+          "n": 140,
+          "x": "return this._int();"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/src/constants.js",
+      "imports": [],
+      "lines": [
+        {
+          "n": 2,
+          "x": "export const MAX32 = 2 ** 32;"
+        },
+        {
+          "n": 10,
+          "x": "MAX32,"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/reference/xorshift.cpp",
+      "imports": [],
+      "lines": [
+        {
+          "n": 9,
+          "x": "uint32_t x;"
+        },
+        {
+          "n": 12,
+          "x": "uint32_t xor_shift_32(xor_state& state) {"
+        },
+        {
+          "n": 13,
+          "x": "uint32_t x = state.x;"
+        },
+        {
+          "n": 14,
+          "x": "x ^= x << 13;"
+        },
+        {
+          "n": 15,
+          "x": "x ^= x >> 17;"
+        },
+        {
+          "n": 16,
+          "x": "x ^= x << 5;"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/test/xorshift.js",
+      "imports": [
+        "../src/xorshift.js",
+        "./common.js"
+      ],
+      "lines": [
+        {
+          "n": 1,
+          "x": "import XORShift from '../src/xorshift.js';"
+        },
+        {
+          "n": 2,
+          "x": "import { testRunner } from './common.js';"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/package.json",
+      "imports": [],
+      "lines": []
+    }
+  ],
+  "scope": "02-B/Cの既定xorshift32 state transitionの公開コード。seedgoatはJSの13/>>>17/5とuint32 state更新を参照、nextの浮動小数返却・文字列seed・ゼロseedはそのまま採用しない。random-seedableはBigInt uint32 castの独立参照・C++正解・上流試験。Prandoは算術右シフトで既定仕様不一致、canvas-arcade rngはMulberry32で不採用。固定ルールの非ゼロseed・crypto取得・初手抽選・出力uを維持。新規ライブラリ依存・実装・テスト実行なし。",
+  "license": "両者MIT原本保存"
+}
