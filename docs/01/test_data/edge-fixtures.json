@@ -1,0 +1,50 @@
+{
+  "schema": "research-edge-fixtures-v1",
+  "scope": "01-A: board groups, gravity, provisional tsu-style score only; no game implementation",
+  "coordinate": "x:0..5 left to right; y:0..11 top to bottom; . is empty",
+  "score_authority": "candidate, not adopted; docs/01/SCORE_RESEARCH.md",
+  "cases": [
+    {
+      "id": "EDGE-01",
+      "description": "L字4連結：直線以外の上下左右連結",
+      "bottom_up": ["AA....", "A.....", "A....."],
+      "expected": {"chain_steps": [{"chain": 1, "colors": {"A": 4}, "removed": 4, "score": 40}], "total_removed": 4, "remaining": 0, "tsu_style_score_candidate": 40, "bottom_after": ["......", "......", "......"]}
+    },
+    {
+      "id": "EDGE-02",
+      "description": "同色4個×2グループの同時消し：色数ボーナスは増えない",
+      "bottom_up": ["AAAA.A", ".....A", ".....A", ".....A"],
+      "expected": {"chain_steps": [{"chain": 1, "colors": {"A": 8}, "removed": 8, "score": 80}], "total_removed": 8, "remaining": 0, "tsu_style_score_candidate": 80, "bottom_after": ["......", "......", "......", "......"]}
+    },
+    {
+      "id": "EDGE-03",
+      "description": "単一6連結の加点（4+2個・連結ボーナス3）",
+      "bottom_up": ["AAAA..", "AA...."],
+      "expected": {"chain_steps": [{"chain": 1, "colors": {"A": 6}, "removed": 6, "score": 180}], "total_removed": 6, "remaining": 0, "tsu_style_score_candidate": 180, "bottom_after": ["......", "......"]}
+    },
+    {
+      "id": "EDGE-04",
+      "description": "消去のあと他色が残る：全消し誤判定対策",
+      "bottom_up": ["AAAA.B"],
+      "expected": {"chain_steps": [{"chain": 1, "colors": {"A": 4}, "removed": 4, "score": 40}], "total_removed": 4, "remaining": 1, "tsu_style_score_candidate": 40, "bottom_after": [".....B"]}
+    },
+    {
+      "id": "EDGE-05",
+      "description": "3個＋2個の非連結色：消えず残る",
+      "bottom_up": ["AAA.BB"],
+      "expected": {"chain_steps": [], "total_removed": 0, "remaining": 5, "tsu_style_score_candidate": 0, "bottom_after": ["AAA.BB"]}
+    },
+    {
+      "id": "EDGE-06",
+      "description": "A4消去後にBが2個だけ落下：次連鎖なし・重力位置を厳密検査",
+      "bottom_up": ["AAAA..", "B..B.."],
+      "expected": {"chain_steps": [{"chain": 1, "colors": {"A": 4}, "removed": 4, "score": 40}], "total_removed": 4, "remaining": 2, "tsu_style_score_candidate": 40, "bottom_after": ["B..B..", "......"]}
+    },
+    {
+      "id": "EDGE-07",
+      "description": "単一11連結で連結ボーナス上限10",
+      "bottom_up": ["AAAAA.", "AAAAA.", "A....."],
+      "expected": {"chain_steps": [{"chain": 1, "colors": {"A": 11}, "removed": 11, "score": 1100}], "total_removed": 11, "remaining": 0, "tsu_style_score_candidate": 1100, "bottom_after": ["......", "......", "......"]}
+    }
+  ]
+}
