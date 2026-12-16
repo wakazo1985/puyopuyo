@@ -1,0 +1,443 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "base": "301b05d80e5dba7b5285237f4b1b267f035dba1c",
+  "groups": [
+    {
+      "id": "02-A",
+      "refs": [
+        {
+          "path": "docs/01/third_party/howler-2.2.4/dist/howler.core.min.js",
+          "line": 1,
+          "symbol": "固定配布core",
+          "sha": "3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31"
+        },
+        {
+          "path": "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
+          "line": 12,
+          "symbol": "createStore",
+          "sha": "229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084"
+        }
+      ],
+      "scope": "自己完結Howlerとidb-keyvalの固定版、TS変換と静的配布。MIT／Apache-2.0。"
+    },
+    {
+      "id": "02-B",
+      "refs": [
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/src/js/puyow.js",
+          "line": 6310,
+          "symbol": "findExplosionGroupsOnBoard; COLUMNS35/VISIBLE_ROWS39/COLORS83/DIRECTIONS138",
+          "sha": "f5bc31531bf6b895b9a89de2a3e460600e6d378f"
+        },
+        {
+          "path": "docs/01/third_party/puyosim-tech-research/resources/scripts/simulator.js",
+          "line": 758,
+          "symbol": "dropPuyo; Field160/map.puyo319/map.set327",
+          "sha": "e999e6d54716a89e5bd00665faae9dcdba96afbe"
+        },
+        {
+          "path": "docs/01/third_party/puyosim-tech-research/resources/scripts/simulator.js",
+          "line": 620,
+          "symbol": "clearBonus; classic係数366–377",
+          "sha": "e999e6d54716a89e5bd00665faae9dcdba96afbe"
+        },
+        {
+          "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc",
+          "line": 143,
+          "symbol": "回転分岐、51/103/295移動・接地・落下",
+          "sha": "f14f1a8a76cad57c47300b097a91d460b72c1ca0"
+        },
+        {
+          "path": "docs/01/third_party/seedgoat-xorshift-reference/seedgoat.js",
+          "line": 54,
+          "symbol": "xorshift32; 62–66の符号なし遷移",
+          "sha": "16440e185c2eb8d290389d0c1aa3ce67c227f632"
+        },
+        {
+          "path": "docs/01/third_party/random-seedable-xorshift-reference/src/xorshift.js",
+          "line": 1,
+          "symbol": "独立乱数参照",
+          "sha": "fa12ca99bab4f36dc987094058efba98b7440aff"
+        }
+      ],
+      "scope": "PuyoWの連結部品は4定数と盤面のみ、JSON5/AI/通信不要。PuyoSim map.setの描画副作用を純粋盤面アクセサへ分離、classic係数を採用済み仕様と照合。puyoaiのC++選択部品をJSに適合、39追加原本のincludeを収録。入力順・座標・接地30tick/再接地8はRULE_SPEC優先、glog/gtest/SIMDや全C++ゲームは導入しない。xorshiftの浮動小数返却/文字列seedは非採用。Apache-2.0/MIT、乱数原典のLICENSE保持。"
+    },
+    {
+      "id": "02-C",
+      "refs": [
+        {
+          "path": "docs/01/third_party/canvas-arcade/src/engine/input.ts",
+          "line": 39,
+          "symbol": "InputBuffer press44/release50/clear58",
+          "sha": "941f50ac15dc1a32e999db5a609fcf6e1cfb6882"
+        },
+        {
+          "path": "docs/01/third_party/canvas-arcade/src/engine/loop.ts",
+          "line": 10,
+          "symbol": "FixedStepper/startLoop39",
+          "sha": "ccfef657ff138137954db41753c4fe4e5facb9a2"
+        }
+      ],
+      "scope": "固定時計の参考と既存整数時計・250ms超停止・短押し・時刻割当てを適合。Mulberry32乱数は非採用。MIT。"
+    },
+    {
+      "id": "02-D",
+      "refs": [
+        {
+          "path": "docs/01/third_party/neon-rush-research/src/ui/Menu.js",
+          "line": 144,
+          "symbol": "show/buildScreens18/bindMouse117",
+          "sha": "7333bdc446b689322c3927062241d01060a6a5c5"
+        },
+        {
+          "path": "docs/01/third_party/focus-trap-research/index.js",
+          "line": 839,
+          "symbol": "checkKeyNav/tryFocus510",
+          "sha": "345429e4369e393431871cb8ec7f4883cc158f26"
+        },
+        {
+          "path": "docs/01/third_party/tabbable-research/src/index.js",
+          "line": 651,
+          "symbol": "tabbable/focusable676",
+          "sha": "42b2052b9172ab68042145908893619dc2e964cd"
+        },
+        {
+          "path": "docs/01/third_party/jeweled-ui-reference/src/scenes/title.js",
+          "line": 297,
+          "symbol": "drawBrandTitle/bakeBrandTitle306/settings overlay382",
+          "sha": "bc348ae2af79ec18f9ce82252203c553948f0558"
+        },
+        {
+          "path": "docs/01/third_party/jeweled-ui-reference/src/scenes/result.js",
+          "line": 214,
+          "symbol": "computeResultLayout",
+          "sha": "31e26db221045f17348cae2cf4943b93a7d7ce62"
+        }
+      ],
+      "scope": "メニュー原本のlevels/GameStateは保存済み、他ゲームの能力/保存は非採用。focus-trap/tabbableはnative dialog焦点参照。Jeweledのタイトル/結果の計算・配置参考、ランキング・多言語・Canvas操作・別画面状態は不採用。DOM・90状態・48px既定を維持。MIT。"
+    },
+    {
+      "id": "02-E",
+      "refs": [
+        {
+          "path": "docs/01/third_party/sergiss-grid/reference/resources/js/game.js",
+          "line": 271,
+          "symbol": "render",
+          "sha": "ddf61b0b349a87bd658890c6a7c9c33c236a57cc"
+        },
+        {
+          "path": "docs/01/third_party/sergiss-grid/reference/resources/js/grid.js",
+          "line": 10,
+          "symbol": "setCell/getCell",
+          "sha": "002bcd3b2206bca21fa71e20d5ca96c12466537f"
+        },
+        {
+          "path": "docs/01/third_party/sergiss-grid/reference/resources/js/pair.js",
+          "line": 13,
+          "symbol": "Pair.render",
+          "sha": "ada21c303dc4e065d01c6741888627f438716870"
+        },
+        {
+          "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js",
+          "line": 1,
+          "symbol": "fitToBounds",
+          "sha": "e6eca4d3f97e50f997c11597cf9746d1f331e075"
+        },
+        {
+          "path": "docs/01/third_party/jeweled-ui-reference/src/render.js",
+          "line": 128,
+          "symbol": "DPR/resize; drawGemWithEffects649/drawFlash672",
+          "sha": "6205efbad1b8630f84308c8cb92ad2ebf5fb9757"
+        },
+        {
+          "path": "docs/01/third_party/jeweled-ui-reference/src/scenes/sceneCommon.js",
+          "line": 27,
+          "symbol": "tickEffects/clearEffects42/wireCascadePresentation54",
+          "sha": "6eb51df2c07c91ef7aa52cad4dedcebb551044b1"
+        },
+        {
+          "path": "docs/01/third_party/jeweled-animation-research/src/animations.js",
+          "line": 27,
+          "symbol": "Tween",
+          "sha": "f6411ad0a7e150d8a4f85b10481b523056bc98a3"
+        },
+        {
+          "path": "docs/01/third_party/jeweled-ui-reference/src/floaters.js",
+          "line": 1,
+          "symbol": "連鎖数字の表示・寿命",
+          "sha": "1bb8eaa5b893ed5aa740d9d6e17ed0407184c35a"
+        },
+        {
+          "path": "docs/01/third_party/jeweled-ui-reference/src/waves.js",
+          "line": 1,
+          "symbol": "波紋の寿命参照",
+          "sha": "5d130130babff78b07b8477aeba79cdd2cdaed10"
+        }
+      ],
+      "scope": "sergiss描画のgrid.cols/rows/getCell・ctx・色・Pair a/bを唯一の盤面へ適合。AI非採用。Jeweledは変換/alpha/寿命/イベント受渡し参考、atlas・特殊駒・achievements・別音声/入力/保存・ヒント等は不要。12/6tick・軽減・PC寸法維持。MIT。"
+    },
+    {
+      "id": "02-F",
+      "refs": [
+        {
+          "path": "docs/01/third_party/howler-2.2.4/src/howler.core.js",
+          "line": 741,
+          "symbol": "play/stop1079/volume1213/on1817/off1835",
+          "sha": "5198bdfcd09ee0cf8ae7135c9e455cc493873fc3"
+        },
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/docs/Sound.en.md",
+          "line": 1,
+          "symbol": "連鎖割当仕様",
+          "sha": "6f8a7f24dd733bd8d3f204b1161a900641a2bb70"
+        }
+      ],
+      "scope": "Howler単一再生責務、19段・11SE、CC0音源、FFmpeg原本と変換手順。上流の権利未提供音源なし。MIT/Apache-2.0。"
+    },
+    {
+      "id": "02-G",
+      "refs": [
+        {
+          "path": "docs/01/third_party/howler-2.2.4/src/howler.core.js",
+          "line": 301,
+          "symbol": "_unlockAudio/pause1009/loop1440/unload1747/once1878",
+          "sha": "5198bdfcd09ee0cf8ae7135c9e455cc493873fc3"
+        },
+        {
+          "path": "docs/01/third_party/howler-2.2.4/tests/js/core.webaudio.js",
+          "line": 1,
+          "symbol": "WebAudio検査",
+          "sha": "f669031015d1adc4566ed8dd9a4dc5744ecb5f44"
+        },
+        {
+          "path": "docs/01/third_party/howler-2.2.4/tests/js/core.html5audio.js",
+          "line": 1,
+          "symbol": "HTML5 fallback検査",
+          "sha": "cd546ef7d358a57503b7171b0f085540132143ce"
+        }
+      ],
+      "scope": "両ハーネスHTML/CSS保存、権利確認済み自素材で02適合。別音声エンジン不要、BGM2原本3独立枠。MIT/CC0。"
+    },
+    {
+      "id": "02-H",
+      "refs": [
+        {
+          "path": "docs/01/third_party/png-tools/src/decode.js",
+          "line": 494,
+          "symbol": "readChunks/reader510/readIHDR473; checkCRC:true",
+          "sha": "f27a2413041c0b6df1fe8ab32315c99dd2e5ca9b"
+        },
+        {
+          "path": "docs/01/third_party/png-tools/src/crc32.js",
+          "line": 1,
+          "symbol": "CRC",
+          "sha": "42a1b0f81da9014ca949abf79fae456f6f820b90"
+        },
+        {
+          "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/decode-wav.js",
+          "line": 46,
+          "symbol": "decoder/PCM decodeRaw134",
+          "sha": "9f375e3bd5e13fad21b2e4899a60d942cb7e4eda"
+        },
+        {
+          "path": "docs/01/third_party/audiobox/src/mp3/frame.ts",
+          "line": 103,
+          "symbol": "parseFrameHeader/findFrame189/id3v2Size216",
+          "sha": "87abb26af59dc0c1c29f17ba6e9aeed2616afb04"
+        },
+        {
+          "path": "docs/01/third_party/audiobox/src/mp3/probe.ts",
+          "line": 48,
+          "symbol": "probeMp3",
+          "sha": "4454cd728cde515635ad52652dcb3eaa8ab25e37"
+        },
+        {
+          "path": "docs/01/third_party/ts-audio/packages/ogg/src/ogg-page.ts",
+          "line": 52,
+          "symbol": "parseOggPage/CRC85/OggPager102",
+          "sha": "14149368f53aeb8e0fd77060455b9d5e01b5e2fa"
+        },
+        {
+          "path": "docs/01/third_party/ts-audio/packages/ogg/src/codec-timing.ts",
+          "line": 130,
+          "symbol": "vorbisTiming/VorbisSampleCounter166",
+          "sha": "06433c0279f6a98573b8676348c076332aed5fd9"
+        },
+        {
+          "path": "docs/01/third_party/filepond-image-preview-research/src/js/view/createImageWrapperView.js",
+          "line": 249,
+          "symbol": "createObjectURL/revokeObjectURL260",
+          "sha": "61beeca2c49262b84328fb64f938b6618d8e916d"
+        },
+        {
+          "path": "docs/01/third_party/wpt-asset-validation-reference/FileAPI/url/url-in-tags-revoke.window.js",
+          "line": 1,
+          "symbol": "URL失効検査",
+          "sha": "476daba6f1b38b6187bde1e052b4757174fd0a82"
+        }
+      ],
+      "scope": "PNG構造・CRCはreadChunks/reader、完全復号はブラウザ。同期inflate必須のdecode全体は採用しない。WAV/MP3/Ogg既存部品で構造・時間・ch、ブラウザ復号で無音/透明/境界検査。Ogg Vorbis限定、別WASM/codec不要。FilePond URL寿命参考のみ、外部アップロードなし。新収録WPT破損圧縮/失効/画像errorを02検査へ。MIT/BSD-3-Clause。"
+    },
+    {
+      "id": "02-I",
+      "refs": [
+        {
+          "path": "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
+          "line": 1,
+          "symbol": "promisifyRequest/createStore12/setMany92/update124",
+          "sha": "229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084"
+        },
+        {
+          "path": "docs/01/third_party/idb-migrate-research/src/migrate.ts",
+          "line": 72,
+          "symbol": "openWithMigrations/applyMigrations36",
+          "sha": "042d35a0f53337c2ac3863365342c9a8cc46f217"
+        },
+        {
+          "path": "docs/01/third_party/idb-migrate-research/src/context.ts",
+          "line": 1,
+          "symbol": "requestToPromise/cursor",
+          "sha": "445e668c2085e24d3bd636535dcb58fa8067001a"
+        },
+        {
+          "path": "docs/01/third_party/idb-transaction-reference/src/wrap-idb-value.ts",
+          "line": 69,
+          "symbol": "cacheDonePromiseForTransaction",
+          "sha": "d977a5f24b0f4f92f6ef237922b964a1a1b07c94"
+        },
+        {
+          "path": "docs/01/third_party/idb-transaction-reference/test/open.ts",
+          "line": 1,
+          "symbol": "blocked/blocking",
+          "sha": "1370c7a97521a7cdc4de0c05252798b8f4adeff2"
+        }
+      ],
+      "scope": "idb-keyval単一DB、idb-migrateのsrc/plan/types/errors/context・lock/tsconfig収録。distは上流ビルド生成物、実行時に別runtime導入しない。idbのcomplete/abort/error参考。fake-indexeddbは上流模擬。Apache-2.0/MIT/ISC。"
+    },
+    {
+      "id": "02-J",
+      "refs": [
+        {
+          "path": "docs/01/third_party/gamepad-manager-research/src/core/Controller.js",
+          "line": 151,
+          "symbol": "_setButton",
+          "sha": "206367fac0dc034f87add3df2508f4b2d6f6b358"
+        },
+        {
+          "path": "docs/01/third_party/gamepad-manager-research/src/core/GamepadController.js",
+          "line": 287,
+          "symbol": "update",
+          "sha": "a4eeaf02ea2ab8aa2c1d3578876a60c033d78c7e"
+        },
+        {
+          "path": "docs/01/third_party/web-gamepad-starter-research/src/input.js",
+          "line": 175,
+          "symbol": "poll/justPressed223",
+          "sha": "e501a1c355ffc3e9bbccbc4a0a04abf41880e575"
+        },
+        {
+          "path": "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
+          "line": 149,
+          "symbol": "set/get72/reset184",
+          "sha": "015017f09b737b77dcd6daba3ccf44ebb63077a9"
+        },
+        {
+          "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+          "line": 204,
+          "symbol": "GamepadRuntime",
+          "sha": "7cbecfa2e35ce5418cf6e66500325bacf8e75d63"
+        },
+        {
+          "path": "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js",
+          "line": 86,
+          "symbol": "suppressUntilNeutral/reset97",
+          "sha": "d0c37ac18d85b42406884b4d7a10d62e3af2ddb7"
+        },
+        {
+          "path": "docs/01/third_party/web-gamepad-starter-research/scripts/screenshot.mjs",
+          "line": 1,
+          "symbol": "addInitScript fake getGamepads",
+          "sha": "97c2938a51e75f514bd7698a69b1e6634e958acd"
+        }
+      ],
+      "scope": "選択imports保存済み。標準/非標準、profile/codes/registry/resolver、0.1/0.5/<0.4・10操作・OR・切断中立。starter既定閾値は不採用。振動/Vite/モデル非採用、模擬は物理試験代替不可。MIT。"
+    },
+    {
+      "id": "02-K",
+      "refs": [],
+      "scope": "非採用監査のみ、追加実装不要。MODE_SCOPE/DECISIONSを維持。"
+    },
+    {
+      "id": "02-L",
+      "refs": [
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test01_combo_render.spec.js",
+          "line": 1,
+          "symbol": "描画順/共通helpers",
+          "sha": "f45bc4e7e7b11ae027a444bc20f748b516f648d8"
+        },
+        {
+          "path": "docs/01/third_party/canvas-arcade/tests/engine/input.test.ts",
+          "line": 1,
+          "symbol": "入力検査",
+          "sha": "324566cb052b3c3099a11aada9db7cb52b7935bb"
+        },
+        {
+          "path": "docs/01/third_party/jeweled-ui-reference/test/render-env.test.js",
+          "line": 1,
+          "symbol": "DPR・軽減・欠損",
+          "sha": "5784c8d04509d5b9c3d9b9439e06993c56ae7088"
+        },
+        {
+          "path": "docs/01/third_party/idb-migrate-research/test/rollback.test.mjs",
+          "line": 1,
+          "symbol": "rollback",
+          "sha": "07c0678ba4a901e702b3162057b7b3e32dae6909"
+        },
+        {
+          "path": "docs/01/third_party/wpt-asset-validation-reference/compression/decompression-corrupt-input.any.js",
+          "line": 1,
+          "symbol": "破損検査",
+          "sha": "46592d634bbd000e69f8a7b7a0d1f7bbba4218d0"
+        }
+      ],
+      "scope": "54製品テスト、既存node:test/Python Playwrightに上流試験の手順・期待を適合。上流全アプリのテスト実行やVitest/gtest/WPTハーネスを製品に導入しない。各原典LICENSE。"
+    },
+    {
+      "id": "02-M",
+      "refs": [
+        {
+          "path": "docs/01/third_party/gh-pages-research/lib/index.js",
+          "line": 66,
+          "symbol": "publishInternal/files76/dotfiles78",
+          "sha": "7b271753256ca9d73d1c36f5b5f11a108682aea2"
+        },
+        {
+          "path": "docs/01/third_party/gh-pages-research/test/integration/include.spec.js",
+          "line": 1,
+          "symbol": "配布選別",
+          "sha": "36aa5edfc2142920ab8d443c50025306a2b2132c"
+        },
+        {
+          "path": "docs/01/third_party/gh-pages-research/test/helper.js",
+          "line": 1,
+          "symbol": "検査補助",
+          "sha": "9964bafe2dd04e15ce5715840eed5c79dfd92734"
+        }
+      ],
+      "scope": "公開ファイル選別参考のみ。gh-pages外部npm依存/Mocha/自動deploy非採用。静的dist・相対URL・.nojekyll、03手動公開を維持。MIT。"
+    }
+  ],
+  "counts": {
+    "work": 13,
+    "anchoredReferences": 58,
+    "selectedRefs": 79,
+    "selectedFiles": 66,
+    "additionalOriginals": 114,
+    "directEdges": 59,
+    "directUnresolved": 0
+  },
+  "audit": "docs/01/dependency_audit/selected-direct-dependencies-final.json",
+  "scope": "選択関数・関連定数の本文・依存参照・利用境界を確認した制作資料。全上流プログラムの完全コールグラフ・実行可能性・製品合格を証明しない。実装/試験は02。"
+}
