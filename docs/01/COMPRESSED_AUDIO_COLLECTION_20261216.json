@@ -1,0 +1,103 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "repository": "audiojs/decode",
+  "ref": "58c36d894fb2f59e0d943d61f1b584d2777db7a2",
+  "originals": [
+    {
+      "source": "LICENSE",
+      "path": "docs/01/third_party/audiojs-decode-compressed/LICENSE",
+      "sha": "7bf91a4410151d2ee80a7c6f286cdf8383ec69b0",
+      "characters": 1105
+    },
+    {
+      "source": "packages/_build/ogg.js",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/_build/ogg.js",
+      "sha": "6718a5fe4c526e37db97dfaef6018517c7901e29",
+      "characters": 1506
+    },
+    {
+      "source": "packages/_build/text-decoder.js",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/_build/text-decoder.js",
+      "sha": "763575e95cdc11f658dab764f647229276c81d38",
+      "characters": 511
+    },
+    {
+      "source": "packages/decode-mp3/LICENSE",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-mp3/LICENSE",
+      "sha": "50ba593a2f2e9178dafc893f87ba6c610cde48e5",
+      "characters": 1153
+    },
+    {
+      "source": "packages/decode-mp3/package.json",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-mp3/package.json",
+      "sha": "c1416f6ce2a71a3e6ce2bfb20dc0c4e841ab2b4e",
+      "characters": 1300
+    },
+    {
+      "source": "packages/decode-mp3/src/decode-mp3.src.js",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-mp3/src/decode-mp3.src.js",
+      "sha": "2d40d8ec85ec845b42e5578171369020655b8a76",
+      "characters": 979
+    },
+    {
+      "source": "packages/decode-mp3/meta.js",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-mp3/meta.js",
+      "sha": "4f38ba27be42c6ca6766d51a047b511e0a3875dc",
+      "characters": 5540
+    },
+    {
+      "source": "packages/decode-mp3/build.sh",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-mp3/build.sh",
+      "sha": "8e7feb25676ff9c377655be4d37e1015a3e824f9",
+      "characters": 349
+    },
+    {
+      "source": "packages/decode-mp3/test.js",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-mp3/test.js",
+      "sha": "7c91b0be2e20f1fdcfbbc30869c91206fc70368d",
+      "characters": 1381
+    },
+    {
+      "source": "packages/decode-vorbis/LICENSE",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-vorbis/LICENSE",
+      "sha": "50ba593a2f2e9178dafc893f87ba6c610cde48e5",
+      "characters": 1153
+    },
+    {
+      "source": "packages/decode-vorbis/package.json",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-vorbis/package.json",
+      "sha": "39695b1f2a6819e167c3d70397574dfba0ec6577",
+      "characters": 1370
+    },
+    {
+      "source": "packages/decode-vorbis/src/decode-vorbis.src.js",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-vorbis/src/decode-vorbis.src.js",
+      "sha": "4f4c5989280535709d0b2c1082b441111622e6a5",
+      "characters": 6459
+    },
+    {
+      "source": "packages/decode-vorbis/meta.js",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-vorbis/meta.js",
+      "sha": "465094af7449d8c0b7aa1b95c43d67c8caf186fe",
+      "characters": 4404
+    },
+    {
+      "source": "packages/decode-vorbis/build.sh",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-vorbis/build.sh",
+      "sha": "c0cf98a1acaf7e33f62ace5118a1a2ea8dd096b5",
+      "characters": 356
+    },
+    {
+      "source": "packages/decode-vorbis/test.js",
+      "path": "docs/01/third_party/audiojs-decode-compressed/packages/decode-vorbis/test.js",
+      "sha": "722419c07c67b2757511fb91f13a2d953812c536",
+      "characters": 6799
+    }
+  ],
+  "previous": 147,
+  "new": 15,
+  "total": 162,
+  "license": "MIT wrapper source and shared helper; package and root LICENSE preserved. Bundled MP3 mpg123 (LGPL) and Ogg Vorbis components not archived; separate rights and dependency source obligations must be verified. No bundled WASM, no PCM verification for compressed formats. External versions in manifest are ranges; not fixed runtime dependencies.",
+  "decision": "MP3/Vorbis decoder wrappers, metadata, helper code, tests, package manifests and build scripts; candidates only; full decoder dependency and runtime tests remain."
+}
