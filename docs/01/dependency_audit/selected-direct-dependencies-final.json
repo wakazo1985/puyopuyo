@@ -1,0 +1,1209 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "base": "b25d1e6f018052117cca499955bb3a8d212eae3a",
+  "method": "保存された66ファイルの全文字句調査7台帳から、最新treeでSHAとimport/includeの直接参照先を再照合。上流全アプリのコールグラフ・コンパイル・製品実行を証明しない。",
+  "counts": {
+    "files": 66,
+    "matched": 66,
+    "edges": 59,
+    "saved": 54,
+    "excludedOrGenerated": 5,
+    "unresolved": 0
+  },
+  "files": [
+    {
+      "path": "docs/01/third_party/howler-2.2.4/dist/howler.core.min.js",
+      "sha": "3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31",
+      "work": [
+        "02-A"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/LICENSE.md",
+      "sha": "29686f511f6fbe01c49365d7cea7469180fe89b3",
+      "work": [
+        "02-A",
+        "02-F",
+        "02-G"
+      ],
+      "license": [
+        "Copyright (c) 2013-2020 James Simpson and GoldFire Studios, Inc.",
+        "Permission is hereby granted, free of charge, to any person obtaining",
+        "The above copyright notice and this permission notice shall be",
+        "NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
+      "sha": "229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084",
+      "work": [
+        "02-A",
+        "02-I"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/idb-keyval-6.3.0/LICENCE",
+      "sha": "e234988309ac5645fdf88a85156381bbb6820dbe",
+      "work": [
+        "02-A",
+        "02-I"
+      ],
+      "license": [
+        "Copyright 2016, Jake Archibald",
+        "Licensed under the Apache License, Version 2.0 (the \"License\");",
+        "    http://www.apache.org/licenses/LICENSE-2.0",
+        "See the License for the specific language governing permissions and"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/src/js/puyow.js",
+      "sha": "f5bc31531bf6b895b9a89de2a3e460600e6d378f",
+      "work": [
+        "02-B"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/LICENSE",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "work": [
+        "02-B",
+        "02-F",
+        "02-L"
+      ],
+      "license": [
+        "                                 Apache License",
+        "                        http://www.apache.org/licenses/",
+        "      \"Licensor\" shall mean the copyright owner or entity authorized by",
+        "      the copyright owner that is granting the License.",
+        "      exercising permissions granted by this License."
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/puyosim-tech-research/resources/scripts/simulator.js",
+      "sha": "e999e6d54716a89e5bd00665faae9dcdba96afbe",
+      "work": [
+        "02-B"
+      ],
+      "license": null,
+      "external": [
+        "jquery",
+        "clipboard",
+        "bootstrap/js/dropdown.js"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyosim-tech-research/LICENSE",
+      "sha": "eeaf22f20477939325b8a516d93f567f79d66dd0",
+      "work": [
+        "02-B"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2017 Nick Woronekin",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc",
+      "sha": "f14f1a8a76cad57c47300b097a91d460b72c1ca0",
+      "work": [
+        "02-B"
+      ],
+      "license": null,
+      "external": [
+        "glog/logging.h",
+        "tuple"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state_test.cc",
+      "sha": "628f4869746268d43a449c708c57b4749ed647e8",
+      "work": [
+        "02-B"
+      ],
+      "license": null,
+      "external": [
+        "gtest/gtest.h"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/LICENSE",
+      "sha": "754e255d5fa206d2be5ed2846643bac50534e6df",
+      "work": [
+        "02-B"
+      ],
+      "license": [
+        "is licensed under MIT license.",
+        "The MIT License (MIT)",
+        "Copyright (c) 2013- mayah, peria, test_lockit, shinh, pascal, and other puyoai contributors.",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/src/engine/input.ts",
+      "sha": "941f50ac15dc1a32e999db5a609fcf6e1cfb6882",
+      "work": [
+        "02-C"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/tests/engine/input.test.ts",
+      "sha": "324566cb052b3c3099a11aada9db7cb52b7935bb",
+      "work": [
+        "02-C"
+      ],
+      "license": null,
+      "external": [
+        "vitest"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/LICENSE",
+      "sha": "d8001093bbe94fe76b9bf839a04a9da3929373a8",
+      "work": [
+        "02-C",
+        "02-L"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Fabiano Arthur",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/src/ui/Menu.js",
+      "sha": "7333bdc446b689322c3927062241d01060a6a5c5",
+      "work": [
+        "02-D"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/src/core/GameState.js",
+      "sha": "0383e9e7472816fcbd039481d3b3b79731783c23",
+      "work": [
+        "02-D"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/LICENSE",
+      "sha": "06f706e74cbf5c9532ac2e47ab1e891e60eae6ec",
+      "work": [
+        "02-D"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 ig7ninja",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/focus-trap-research/index.js",
+      "sha": "345429e4369e393431871cb8ec7f4883cc158f26",
+      "work": [
+        "02-D"
+      ],
+      "license": null,
+      "external": [
+        "tabbable"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/focus-trap-research/LICENSE",
+      "sha": "693c454faf5c8cbb3a74d50e462167827fcc0e71",
+      "work": [
+        "02-D"
+      ],
+      "license": [
+        "The MIT License (MIT)",
+        "Copyright (c) 2015-2016 David Clark",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/tabbable-research/src/index.js",
+      "sha": "42b2052b9172ab68042145908893619dc2e964cd",
+      "work": [
+        "02-D"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/tabbable-research/LICENSE",
+      "sha": "6d347c0662da9206da1e92cc6dc452bf4765c230",
+      "work": [
+        "02-D"
+      ],
+      "license": [
+        "The MIT License (MIT)",
+        "Copyright (c) 2015 David Clark",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/sergiss-grid/reference/resources/js/game.js",
+      "sha": "ddf61b0b349a87bd658890c6a7c9c33c236a57cc",
+      "work": [
+        "02-E"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/sergiss-grid/LICENSE",
+      "sha": "1ce519014e671f40a8340886e3cfc7f2fd8196f2",
+      "work": [
+        "02-E"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2021 Sergio S.",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js",
+      "sha": "e6eca4d3f97e50f997c11597cf9746d1f331e075",
+      "work": [
+        "02-E",
+        "02-H"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/filepond-image-preview-research/LICENSE",
+      "sha": "ac1473d8c383f654bc2740212709625c5643156e",
+      "work": [
+        "02-E",
+        "02-H"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2018-2021 PQINA | Rik Schennink",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/src/animations.js",
+      "sha": "f6411ad0a7e150d8a4f85b10481b523056bc98a3",
+      "work": [
+        "02-E"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/src/particles.js",
+      "sha": "5b7a43651e8b34c4ff691066695485e9485a55e0",
+      "work": [
+        "02-E"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/src/config.js",
+      "sha": "93bc61259f704e45d28cdd9ffe2d852f0e6d914d",
+      "work": [
+        "02-E"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/LICENSE",
+      "sha": "2ad9dc47466b5eb70e0bad762f34aab385d190e4",
+      "work": [
+        "02-E",
+        "02-L"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Lucas Daddiego",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/src/howler.core.js",
+      "sha": "5198bdfcd09ee0cf8ae7135c9e455cc493873fc3",
+      "work": [
+        "02-F",
+        "02-G"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/docs/Sound.en.md",
+      "sha": "6f8a7f24dd733bd8d3f204b1161a900641a2bb70",
+      "work": [
+        "02-F"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/tests/js/core.webaudio.js",
+      "sha": "f669031015d1adc4566ed8dd9a4dc5744ecb5f44",
+      "work": [
+        "02-G"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/tests/js/core.html5audio.js",
+      "sha": "cd546ef7d358a57503b7171b0f085540132143ce",
+      "work": [
+        "02-G"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/png-tools/src/decode.js",
+      "sha": "f27a2413041c0b6df1fe8ab32315c99dd2e5ca9b",
+      "work": [
+        "02-H"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/png-tools/src/crc32.js",
+      "sha": "42a1b0f81da9014ca949abf79fae456f6f820b90",
+      "work": [
+        "02-H"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/png-tools/LICENSE.md",
+      "sha": "8bda602af22ef719d0731d4bff9e83dd8dccc426",
+      "work": [
+        "02-H"
+      ],
+      "license": [
+        "The MIT License (MIT)",
+        "Copyright (c) 2024 Matt DesLauriers",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/decode-wav.js",
+      "sha": "9f375e3bd5e13fad21b2e4899a60d942cb7e4eda",
+      "work": [
+        "02-H"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/LICENSE",
+      "sha": "3d158609af2c6b3ee6849062f669b82e2d347023",
+      "work": [
+        "02-H"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2025 audiojs",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/audiobox/src/mp3/frame.ts",
+      "sha": "87abb26af59dc0c1c29f17ba6e9aeed2616afb04",
+      "work": [
+        "02-H"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/audiobox/LICENSE",
+      "sha": "bc5d45ad4c986a36f1f5dcf72cc564eeb479ce88",
+      "work": [
+        "02-H"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Jose Sanchez",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/ts-audio/packages/ogg/src/ogg-page.ts",
+      "sha": "14149368f53aeb8e0fd77060455b9d5e01b5e2fa",
+      "work": [
+        "02-H"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/ts-audio/LICENSE.md",
+      "sha": "1aef080d1ae7a2ab737dd918ecdab340fffd263c",
+      "work": [
+        "02-H"
+      ],
+      "license": [
+        "# MIT License",
+        "Copyright (c) 2024 Open Web Foundation",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/src/migrate.ts",
+      "sha": "042d35a0f53337c2ac3863365342c9a8cc46f217",
+      "work": [
+        "02-I"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/src/context.ts",
+      "sha": "445e668c2085e24d3bd636535dcb58fa8067001a",
+      "work": [
+        "02-I"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/LICENSE",
+      "sha": "025b51f7f4c8e15c0ef0397d531935aaf66e0957",
+      "work": [
+        "02-I",
+        "02-L"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 browser-storage.com",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/test/rollback.test.mjs",
+      "sha": "07c0678ba4a901e702b3162057b7b3e32dae6909",
+      "work": [
+        "02-I",
+        "02-L"
+      ],
+      "license": null,
+      "external": [
+        "node:test",
+        "node:assert/strict",
+        "fake-indexeddb"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/Controller.js",
+      "sha": "206367fac0dc034f87add3df2508f4b2d6f6b358",
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/GamepadController.js",
+      "sha": "a4eeaf02ea2ab8aa2c1d3578876a60c033d78c7e",
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/EventDispatcher.js",
+      "sha": "b1687e07e2c3b6b96f96862460861752b8d571af",
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/LICENSE",
+      "sha": "1c0020ceeb7a982d14fcbb566a316295ce5fe0ab",
+      "work": [
+        "02-J"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Garrett Johnson",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/web-gamepad-starter-research/src/input.js",
+      "sha": "e501a1c355ffc3e9bbccbc4a0a04abf41880e575",
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/web-gamepad-starter-research/LICENSE",
+      "sha": "cd97dd13b991aaaad712b7851b36c77d31501699",
+      "work": [
+        "02-J"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Hsiehting Lin",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
+      "sha": "015017f09b737b77dcd6daba3ccf44ebb63077a9",
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+      "sha": "7cbecfa2e35ce5418cf6e66500325bacf8e75d63",
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/tests/input/gamepad-latch.test.js",
+      "sha": "1a69a53217f0f826fa9bc476bb821e53a2920944",
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "external": [
+        "vitest"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/LICENSE.md",
+      "sha": "30e4a730cc0182a93acb46d604a2f9eae0ebeb5a",
+      "work": [
+        "02-J"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Bind Manager contributors",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js",
+      "sha": "d0c37ac18d85b42406884b4d7a10d62e3af2ddb7",
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/gamepad-rumble-kit-research/LICENSE",
+      "sha": "20eb7871fcde90ff9028d69db6297978dc121dc5",
+      "work": [
+        "02-J"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 SpaceChakra",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test01_combo_render.spec.js",
+      "sha": "f45bc4e7e7b11ae027a444bc20f748b516f648d8",
+      "work": [
+        "02-L"
+      ],
+      "license": null,
+      "external": [
+        "@playwright/test"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/tests/games/tetris.test.ts",
+      "sha": "07db77d5197c939b00d342757acd15baa8d99d6e",
+      "work": [
+        "02-L"
+      ],
+      "license": null,
+      "external": [
+        "vitest"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/test/animations.test.js",
+      "sha": "8acedd7df2879dfe5edb1e7805f8497a51054e99",
+      "work": [
+        "02-L"
+      ],
+      "license": null,
+      "external": [
+        "vitest"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/test/particles.test.js",
+      "sha": "95ec71326c4f85ee7952567958092fbb98a7a00d",
+      "work": [
+        "02-L"
+      ],
+      "license": null,
+      "external": [
+        "vitest"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/test/backfill.test.mjs",
+      "sha": "58a2cd3e266ca777985f4cb23100c358f9542916",
+      "work": [
+        "02-L"
+      ],
+      "license": null,
+      "external": [
+        "node:test",
+        "node:assert/strict",
+        "fake-indexeddb"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/lib/index.js",
+      "sha": "7b271753256ca9d73d1c36f5b5f11a108682aea2",
+      "work": [
+        "02-M"
+      ],
+      "license": null,
+      "external": [
+        "path",
+        "util",
+        "filenamify",
+        "find-cache-dir",
+        "fs-extra",
+        "tinyglobby"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/test/integration/include.spec.js",
+      "sha": "36aa5edfc2142920ab8d443c50025306a2b2132c",
+      "work": [
+        "02-M"
+      ],
+      "license": null,
+      "external": [
+        "path",
+        "mocha"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/LICENSE",
+      "sha": "44ab00136002ae4657a47562e98316d3c491fd68",
+      "work": [
+        "02-M"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2014 Tim Schaub",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "external": []
+    }
+  ],
+  "edges": [
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/src/js/puyow.js",
+      "specifier": "./json5.js",
+      "resolved": "docs/01/third_party/puyow-tech-research/upstream/src/js/json5.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyosim-tech-research/resources/scripts/simulator.js",
+      "specifier": "./../json/attackpowers.json",
+      "resolved": "docs/01/third_party/puyosim-tech-research/resources/json/attackpowers.json",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyosim-tech-research/resources/scripts/simulator.js",
+      "specifier": "./../json/chains.json",
+      "resolved": null,
+      "disposition": "非採用または生成物",
+      "reason": "非採用のプリセット・DOM。dropPuyo/clearBonusの選択部分は未使用。"
+    },
+    {
+      "path": "docs/01/third_party/puyosim-tech-research/resources/scripts/simulator.js",
+      "specifier": "./../html/content.html",
+      "resolved": null,
+      "disposition": "非採用または生成物",
+      "reason": "非採用のプリセット・DOM。dropPuyo/clearBonusの選択部分は未使用。"
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc",
+      "specifier": "core/kumipuyo_moving_state.h",
+      "resolved": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.h",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc",
+      "specifier": "core/key.h",
+      "resolved": "docs/01/third_party/puyoai-rule-research/src/core/key.h",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc",
+      "specifier": "core/key_set.h",
+      "resolved": "docs/01/third_party/puyoai-rule-research/src/core/key_set.h",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc",
+      "specifier": "core/plain_field.h",
+      "resolved": "docs/01/third_party/puyoai-rule-research/src/core/plain_field.h",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc",
+      "specifier": "core/puyo_color.h",
+      "resolved": "docs/01/third_party/puyoai-rule-research/src/core/puyo_color.h",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state_test.cc",
+      "specifier": "core/kumipuyo_moving_state.h",
+      "resolved": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.h",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state_test.cc",
+      "specifier": "core/core_field.h",
+      "resolved": "docs/01/third_party/puyoai-rule-research/src/core/core_field.h",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state_test.cc",
+      "specifier": "core/frame.h",
+      "resolved": "docs/01/third_party/puyoai-rule-research/src/core/frame.h",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state_test.cc",
+      "specifier": "core/key.h",
+      "resolved": "docs/01/third_party/puyoai-rule-research/src/core/key.h",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state_test.cc",
+      "specifier": "core/key_set.h",
+      "resolved": "docs/01/third_party/puyoai-rule-research/src/core/key_set.h",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/tests/engine/input.test.ts",
+      "specifier": "../../src/engine/input",
+      "resolved": "docs/01/third_party/canvas-arcade/src/engine/input.ts",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/src/ui/Menu.js",
+      "specifier": "../data/levels.js",
+      "resolved": "docs/01/third_party/neon-rush-research/src/data/levels.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/src/ui/Menu.js",
+      "specifier": "../core/GameState.js",
+      "resolved": "docs/01/third_party/neon-rush-research/src/core/GameState.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/sergiss-grid/reference/resources/js/game.js",
+      "specifier": "./pair.js",
+      "resolved": "docs/01/third_party/sergiss-grid/reference/resources/js/pair.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/sergiss-grid/reference/resources/js/game.js",
+      "specifier": "./grid.js",
+      "resolved": "docs/01/third_party/sergiss-grid/reference/resources/js/grid.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/sergiss-grid/reference/resources/js/game.js",
+      "specifier": "./ai.js",
+      "resolved": null,
+      "disposition": "非採用または生成物",
+      "reason": "AI非採用。描画部品のみ参照。"
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/src/particles.js",
+      "specifier": "./config.js",
+      "resolved": "docs/01/third_party/jeweled-animation-research/src/config.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/png-tools/src/decode.js",
+      "specifier": "./crc32.js",
+      "resolved": "docs/01/third_party/png-tools/src/crc32.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/png-tools/src/decode.js",
+      "specifier": "./constants.js",
+      "resolved": "docs/01/third_party/png-tools/src/constants.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/png-tools/src/decode.js",
+      "specifier": "./chunks.js",
+      "resolved": "docs/01/third_party/png-tools/src/chunks.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/png-tools/src/decode.js",
+      "specifier": "./util.js",
+      "resolved": "docs/01/third_party/png-tools/src/util.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/audiobox/src/mp3/frame.ts",
+      "specifier": "../errors.ts",
+      "resolved": "docs/01/third_party/audiobox/src/errors.ts",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/src/migrate.ts",
+      "specifier": "./context.js",
+      "resolved": "docs/01/third_party/idb-migrate-research/src/context.ts",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/src/migrate.ts",
+      "specifier": "./errors.js",
+      "resolved": "docs/01/third_party/idb-migrate-research/src/errors.ts",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/src/migrate.ts",
+      "specifier": "./plan.js",
+      "resolved": "docs/01/third_party/idb-migrate-research/src/plan.ts",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/src/migrate.ts",
+      "specifier": "./types.js",
+      "resolved": "docs/01/third_party/idb-migrate-research/src/types.ts",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/src/context.ts",
+      "specifier": "./types.js",
+      "resolved": "docs/01/third_party/idb-migrate-research/src/types.ts",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/test/rollback.test.mjs",
+      "specifier": "../dist/index.js",
+      "resolved": null,
+      "disposition": "非採用または生成物",
+      "reason": "上流生成物。src/index.ts、tsconfig、package-lockを収録済み。製品はidb-keyval。"
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/Controller.js",
+      "specifier": "./EventDispatcher.js",
+      "resolved": "docs/01/third_party/gamepad-manager-research/src/core/EventDispatcher.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/GamepadController.js",
+      "specifier": "./Controller.js",
+      "resolved": "docs/01/third_party/gamepad-manager-research/src/core/Controller.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
+      "specifier": "../input/key-names.js",
+      "resolved": "docs/01/third_party/bind-manager-research/src/input/key-names.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
+      "specifier": "./action-registry.js",
+      "resolved": "docs/01/third_party/bind-manager-research/src/core/action-registry.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+      "specifier": "./gamepad-codes.js",
+      "resolved": "docs/01/third_party/bind-manager-research/src/input/gamepad-codes.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+      "specifier": "./gamepad-profiles.js",
+      "resolved": "docs/01/third_party/bind-manager-research/src/input/gamepad-profiles.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+      "specifier": "./gamepad-profile-resolver.js",
+      "resolved": "docs/01/third_party/bind-manager-research/src/input/gamepad-profile-resolver.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+      "specifier": "../core/binding-store.js",
+      "resolved": "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+      "specifier": "../core/action-registry.js",
+      "resolved": "docs/01/third_party/bind-manager-research/src/core/action-registry.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/tests/input/gamepad-latch.test.js",
+      "specifier": "../../src/input/gamepad-runtime.js",
+      "resolved": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/tests/input/gamepad-latch.test.js",
+      "specifier": "../../src/core/action-registry.js",
+      "resolved": "docs/01/third_party/bind-manager-research/src/core/action-registry.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/tests/input/gamepad-latch.test.js",
+      "specifier": "../../src/core/binding-store.js",
+      "resolved": "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js",
+      "specifier": "./gamepad.js",
+      "resolved": "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test01_combo_render.spec.js",
+      "specifier": "./common/gamepage.js",
+      "resolved": "docs/01/third_party/puyow-tech-research/upstream/tests/common/gamepage.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test01_combo_render.spec.js",
+      "specifier": "./common/modulesource.js",
+      "resolved": "docs/01/third_party/puyow-tech-research/upstream/tests/common/modulesource.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/tests/games/tetris.test.ts",
+      "specifier": "../../src/engine/rng",
+      "resolved": "docs/01/third_party/canvas-arcade/src/engine/rng.ts",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/tests/games/tetris.test.ts",
+      "specifier": "../../src/games/tetris/logic",
+      "resolved": "docs/01/third_party/canvas-arcade/src/games/tetris/logic.ts",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/tests/games/tetris.test.ts",
+      "specifier": "../helpers",
+      "resolved": "docs/01/third_party/canvas-arcade/tests/helpers.ts",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/test/animations.test.js",
+      "specifier": "../src/animations.js",
+      "resolved": "docs/01/third_party/jeweled-animation-research/src/animations.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/test/particles.test.js",
+      "specifier": "../src/particles.js",
+      "resolved": "docs/01/third_party/jeweled-animation-research/src/particles.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/test/particles.test.js",
+      "specifier": "../src/config.js",
+      "resolved": "docs/01/third_party/jeweled-animation-research/src/config.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/test/particles.test.js",
+      "specifier": "./helpers.js",
+      "resolved": "docs/01/third_party/jeweled-animation-research/test/helpers.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/test/backfill.test.mjs",
+      "specifier": "../dist/index.js",
+      "resolved": null,
+      "disposition": "非採用または生成物",
+      "reason": "上流生成物。src/index.ts、tsconfig、package-lockを収録済み。製品はidb-keyval。"
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/lib/index.js",
+      "specifier": "./git.js",
+      "resolved": "docs/01/third_party/gh-pages-research/lib/git.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/lib/index.js",
+      "specifier": "./util.js",
+      "resolved": "docs/01/third_party/gh-pages-research/lib/util.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/test/integration/include.spec.js",
+      "specifier": "../../lib/index.js",
+      "resolved": "docs/01/third_party/gh-pages-research/lib/index.js",
+      "disposition": "保存済み",
+      "reason": null
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/test/integration/include.spec.js",
+      "specifier": "../helper.js",
+      "resolved": "docs/01/third_party/gh-pages-research/test/helper.js",
+      "disposition": "保存済み",
+      "reason": null
+    }
+  ]
+}
