@@ -1,0 +1,97 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "focus-trap/focus-trap",
+      "ref": "5ee8e85ee800d07865e2a882fb7be04516ac091f",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/focus-trap-research/LICENSE",
+      "sha": "693c454faf5c8cbb3a74d50e462167827fcc0e71"
+    },
+    {
+      "repository": "focus-trap/focus-trap",
+      "ref": "5ee8e85ee800d07865e2a882fb7be04516ac091f",
+      "source": "package.json",
+      "path": "docs/01/third_party/focus-trap-research/package.json",
+      "sha": "b855d6c54cb0ec9a572f6114bbe080424ea5c1c8"
+    },
+    {
+      "repository": "focus-trap/focus-trap",
+      "ref": "5ee8e85ee800d07865e2a882fb7be04516ac091f",
+      "source": "index.js",
+      "path": "docs/01/third_party/focus-trap-research/index.js",
+      "sha": "345429e4369e393431871cb8ec7f4883cc158f26"
+    },
+    {
+      "repository": "focus-trap/focus-trap",
+      "ref": "5ee8e85ee800d07865e2a882fb7be04516ac091f",
+      "source": "index.d.ts",
+      "path": "docs/01/third_party/focus-trap-research/index.d.ts",
+      "sha": "80a87afb2f736941204c80c53de419b6d9289014"
+    },
+    {
+      "repository": "focus-trap/focus-trap",
+      "ref": "5ee8e85ee800d07865e2a882fb7be04516ac091f",
+      "source": "README.md",
+      "path": "docs/01/third_party/focus-trap-research/README.md",
+      "sha": "9daff424ea888cdf94a5d1666b5d2a376ccd2ab3"
+    },
+    {
+      "repository": "focus-trap/tabbable",
+      "ref": "777538ca3626f972bb29fdc0792d6716992873b0",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/tabbable-research/LICENSE",
+      "sha": "6d347c0662da9206da1e92cc6dc452bf4765c230"
+    },
+    {
+      "repository": "focus-trap/tabbable",
+      "ref": "777538ca3626f972bb29fdc0792d6716992873b0",
+      "source": "package.json",
+      "path": "docs/01/third_party/tabbable-research/package.json",
+      "sha": "a52a73be04aa01893142a97fc5ecca289368e548"
+    },
+    {
+      "repository": "focus-trap/tabbable",
+      "ref": "777538ca3626f972bb29fdc0792d6716992873b0",
+      "source": "src/index.js",
+      "path": "docs/01/third_party/tabbable-research/src/index.js",
+      "sha": "42b2052b9172ab68042145908893619dc2e964cd"
+    },
+    {
+      "repository": "focus-trap/tabbable",
+      "ref": "777538ca3626f972bb29fdc0792d6716992873b0",
+      "source": "index.d.ts",
+      "path": "docs/01/third_party/tabbable-research/index.d.ts",
+      "sha": "6083ce86df68430cbca969cefa18bce9943240e0"
+    },
+    {
+      "repository": "focus-trap/tabbable",
+      "ref": "777538ca3626f972bb29fdc0792d6716992873b0",
+      "source": "README.md",
+      "path": "docs/01/third_party/tabbable-research/README.md",
+      "sha": "526a7d5f41e034364845a22171112f809248b95f"
+    }
+  ],
+  "errors": [],
+  "manifests": [
+    {
+      "name": "focus-trap",
+      "version": "8.2.6",
+      "dependencies": {
+        "tabbable": "^6.5.2"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "tabbable",
+      "version": "6.5.3",
+      "dependencies": {},
+      "license": "MIT"
+    }
+  ],
+  "previous": 183,
+  "new": 10,
+  "total": 193,
+  "decision": "MIT reference candidates for 02-D/H/J keyboard focus confinement and restoration. Do not add production dependencies yet: native dialog baseline exists; verify exact version compatibility and accessibility before adoption."
+}

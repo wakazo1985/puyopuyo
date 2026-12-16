@@ -1,0 +1,49 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "scope": "Actual Playwright Chromium 144.0.7559.96 native HTML dialog baseline on page.set_content, not focus-trap library execution; IDs first,last,open,outside. Actual output from container test.",
+  "cases": [
+    {
+      "action": "click open",
+      "activeElement": "first",
+      "pass": true
+    },
+    {
+      "action": "Tab",
+      "activeElement": "last",
+      "pass": true
+    },
+    {
+      "action": "next Tab",
+      "activeElement": "",
+      "pass": false,
+      "reason": "focus leaves in-page controls; document.activeElement ID empty, expected cycle to first"
+    },
+    {
+      "action": "Escape",
+      "open": false,
+      "activeElement": "open",
+      "pass": true
+    },
+    {
+      "action": "click close",
+      "open": false,
+      "activeElement": "open",
+      "pass": true
+    }
+  ],
+  "storageProbe": {
+    "browser": "144.0.7559.96",
+    "attempts": [
+      {
+        "url": "http://127.0.0.1:9876/",
+        "error": "net::ERR_BLOCKED_BY_ADMINISTRATOR"
+      },
+      {
+        "url": "https://puyopuyo.test/",
+        "error": "net::ERR_BLOCKED_BY_ADMINISTRATOR"
+      }
+    ],
+    "note": "Both route fulfillment attempts blocked before origin navigation. No real IndexedDB storage test executed. Node requires fake-indexeddb, idb-keyval, focus-trap, tabbable all MODULE_NOT_FOUND. raw.githubusercontent.com DNS resolution failed."
+  }
+}
