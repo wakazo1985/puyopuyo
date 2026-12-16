@@ -1,0 +1,118 @@
+{
+  "scope": "logical input normalization and frame partition reference; not physical keyboard, browser focus, device latency or production implementation. Focus fence checked separately.",
+  "ruleBlob": "b71c813a1d8a18c784789fc78bdf2d7828c703c1",
+  "source": "function verify(){\nconst A=['L','R','CW','CCW','soft','pause'],sort=a=>[...a].sort(),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nfunction normalized(events,frames){let held=new Set(),pending=[],ticks=[],i=0,next=1;for(const now of frames){while(i<events.length&&events[i].t<=now)pending.push(events[i++]);while(next*1000000<=now*60){const edge=new Set();while(pending.length&&pending[0].t*60<=next*1000000){const e=pending.shift();if(e.type==='up')held.delete(e.key);else if(!e.repeat&&!held.has(e.key)){held.add(e.key);edge.add(e.key);}}ticks.push({tick:next,held:sort(held),edge:sort(edge)});next++;}}return ticks;}\nfunction oracle(events,n){const batches=Array.from({length:n+1},()=>[]);for(const e of events){let t=Math.max(1,Math.ceil(e.t*60/1000000));if(t<=n)batches[t].push(e);}let held={};let out=[];for(let t=1;t<=n;t++){let edge={};for(const e of batches[t]){if(e.type==='up')held[e.key]=false;else if(!e.repeat&&!held[e.key]){held[e.key]=true;edge[e.key]=true;}}out.push({tick:t,held:Object.keys(held).filter(k=>held[k]).sort(),edge:Object.keys(edge).sort()});}return out;}\nconst event=(t,key,type,repeat=false)=>({t,key,type,repeat});\nconst fixed=[event(1000,'CW','down'),event(2000,'CW','up'),event(3000,'CW','down'),event(4000,'CW','up'),event(16667,'L','down'),event(17000,'L','down',true),event(33333,'L','up'),event(50000,'R','down'),event(50000,'L','down'),event(51000,'L','up'),event(90000,'R','up'),event(100000,'soft','down'),event(100001,'soft','up')];\nconst expect=oracle(fixed,60),checks=[];\nfor(const hz of [20,30,60,120,144]){const frames=Array.from({length:hz+1},(_,i)=>Math.round(i*1e6/hz));const actual=normalized(fixed,frames);checks.push({id:'cadence '+hz,pass:eq(expect,actual)});}\nchecks.push({id:'two short taps coalesced',pass:eq(expect[0].edge,['CW'])&&expect[0].held.length===0},{id:'repeat ignored and down-up within tick',pass:eq(expect[1].edge,['L'])&&expect[1].held.length===0},{id:'same tick opposites',pass:eq(expect[2].edge,['L','R'])},{id:'soft short tap',pass:eq(expect[5].edge,['soft'])});\nlet rng=721;const rand=()=>{rng^=rng<<13;rng^=rng>>>17;rng^=rng<<5;return rng>>>0;};let generated=0,failed=0;\nfor(let j=0;j<200;j++){const events=Array.from({length:120},(_,i)=>event(rand()%1000001,A[rand()%A.length],rand()%2?'down':'up',rand()%8===0)).sort((a,b)=>a.t-b.t);let expected=oracle(events,60);for(const hz of [20,30,60,120,144]){const frames=Array.from({length:hz+1},(_,i)=>Math.round(i*1e6/hz));generated++;if(!eq(expected,normalized(events,frames)))failed++;}}\n// Reference focus fence: cancel pending input, stop clock; nonrepeat new input only after explicit resume.\nfunction fence(){let held=new Set(),blocked=new Set(),queued=[],paused=false,last=0,phase=0,ticks=0,edges=[];return {\nevent(e){if(e.type==='up'){held.delete(e.key);blocked.delete(e.key);return;}if(e.repeat||held.has(e.key))return;held.add(e.key);if(!paused&&!blocked.has(e.key))queued.push(e.key);},\nstop(){paused=true;queued=[];blocked=new Set(held);},blur(){this.stop();held.clear();blocked.clear();},resume(t){paused=false;last=t;queued=[];blocked=new Set(held);},\nframe(t){let gap=t-last;last=t;if(paused)return;if(gap<0){queued=[];return;}if(gap>250000){this.stop();return;}phase+=gap*60;while(phase>=1000000){phase-=1000000;ticks++;edges.push(sort(new Set(queued)));queued=[];}},\nsnapshot(){return {paused,phase,ticks,edges:edges.map(e=>[...e])};}};}\nlet f=fence();f.frame(10000);f.event(event(11000,'CW','down'));f.blur();f.frame(1000000);f.resume(1000000);f.event(event(1001000,'CW','down',true));f.frame(1007000);let b=f.snapshot();checks.push({id:'blur clears pending and preserves partial phase',pass:b.ticks===1&&b.phase===20000&&eq(b.edges,[[]])});f.event(event(1008000,'CW','down'));f.frame(1024000);checks.push({id:'fresh down after focus allowed',pass:eq(f.snapshot().edges,[[],['CW']])});\nf=fence();f.frame(10000);f.event(event(12000,'L','down'));f.frame(261001);checks.push({id:'long gap stops before tick',pass:f.snapshot().paused&&f.snapshot().ticks===0&&f.snapshot().phase===600000});f.resume(300000);f.frame(307000);checks.push({id:'long gap clears queued action',pass:eq(f.snapshot().edges,[[]])});\nreturn {checks,generated,failed,example:expect.slice(0,7)};\n}",
+  "result": {
+    "checks": [
+      {
+        "id": "cadence 20",
+        "pass": true
+      },
+      {
+        "id": "cadence 30",
+        "pass": true
+      },
+      {
+        "id": "cadence 60",
+        "pass": true
+      },
+      {
+        "id": "cadence 120",
+        "pass": true
+      },
+      {
+        "id": "cadence 144",
+        "pass": true
+      },
+      {
+        "id": "two short taps coalesced",
+        "pass": true
+      },
+      {
+        "id": "repeat ignored and down-up within tick",
+        "pass": true
+      },
+      {
+        "id": "same tick opposites",
+        "pass": true
+      },
+      {
+        "id": "soft short tap",
+        "pass": true
+      },
+      {
+        "id": "blur clears pending and preserves partial phase",
+        "pass": true
+      },
+      {
+        "id": "fresh down after focus allowed",
+        "pass": true
+      },
+      {
+        "id": "long gap stops before tick",
+        "pass": true
+      },
+      {
+        "id": "long gap clears queued action",
+        "pass": true
+      }
+    ],
+    "generated": 1000,
+    "failed": 0,
+    "example": [
+      {
+        "tick": 1,
+        "held": [],
+        "edge": [
+          "CW"
+        ]
+      },
+      {
+        "tick": 2,
+        "held": [],
+        "edge": [
+          "L"
+        ]
+      },
+      {
+        "tick": 3,
+        "held": [
+          "L",
+          "R"
+        ],
+        "edge": [
+          "L",
+          "R"
+        ]
+      },
+      {
+        "tick": 4,
+        "held": [
+          "R"
+        ],
+        "edge": []
+      },
+      {
+        "tick": 5,
+        "held": [
+          "R"
+        ],
+        "edge": []
+      },
+      {
+        "tick": 6,
+        "held": [
+          "soft"
+        ],
+        "edge": [
+          "soft"
+        ]
+      },
+      {
+        "tick": 7,
+        "held": [],
+        "edge": []
+      }
+    ]
+  }
+}
