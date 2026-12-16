@@ -1,8 +1,8 @@
 # 01-D 操作確定仕様（2026-12-16）
 
-**対象範囲の訂正（2026-12-16 ユーザー明示）：PC向けゲームのみ。既存のPCブラウザ方式を維持し、スマートフォン・タブレット・タッチ専用ゲーム操作は非採用・検証対象外。PCキーボード、マウスによるメニュー/設定、PCの表示・アクセシビリティは維持。ゲームパッドは従来どおり初期非採用。過去のスマホ関連資料・試験は歴史的証拠として保持し、現行必須条件にしない。**
+**対象範囲の訂正（2026-12-16 ユーザー明示）：PC向けゲームのみ。既存のPCブラウザ方式を維持し、スマートフォン・タブレット・タッチ専用ゲーム操作は非採用・検証対象外。PCキーボード、マウスによるメニュー/設定、PCの表示・アクセシビリティは維持。ゲームパッドはユーザー明示によりPC版の必須機能（キーボード操作も維持）。過去のスマホ関連資料・試験は歴史的証拠として保持し、現行必須条件にしない。**
 
-01-A RULE_SPECの論理入力・固定60tick・物理入力制御と01-Cの画面表示を変更しない。PCキーボードとマウスによるメニュー/設定を対象とし、スマホ・タブレット操作とゲームパッドは初期非採用（後述）。
+01-A RULE_SPECの論理入力・固定60tick・物理入力制御と01-Cの画面表示を変更しない。PCキーボードとマウスによるメニュー/設定を対象とし、スマホ・タブレット操作は非採用。PCゲームパッドは必須（後述）。
 
 | ゲーム操作 | 初期物理キー KeyboardEvent.code | 論理入力 |
 |---|---|---|
@@ -33,7 +33,12 @@ Tab/Shift+TabとネイティブボタンのEnter/Spaceを維持。ゲーム入�
 - PCのウィンドウリサイズ時は保持キーを解放し安全停止。マウスはメニュー・設定・ファイル選択等の既存ボタン操作に使用し、仮想タッチパッドは表示しない。
 
 ## 採否と検査
-Gamepad APIは標準マッピング以外の機種差、軸deadzone、複数デバイス・切断復帰、ブラウザ権限等の独立試験が必要。必須PC操作を優先しゲームパッド初期不採用、UI/ポーリングなし。ゲームパッド対応を謳わない。TC-G01は非採用確認。根拠 https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API 。リマップ・入力は https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code 、https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/repeat 、https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture 、https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event 、https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/ 、https://igda-gasig.org/get-involved/sig-initiatives/resources-for-game-developers/sig-guidelines/on-mobility-disabilities/ 。
+## PCゲームパッド（ユーザー指定・必須）
+- 標準Gamepad APIを候補とし、USB/BluetoothでOS・ブラウザが認識する機器を対象に調査。Xbox系、PlayStation系、一般的なPC用コントローラーを検証候補とし、機種ごとの実機確認前に対応保証しない。
+- 十字キー／左スティックで左右移動・ソフト落下、ボタンで左右回転、ポーズ、メニュー移動・決定・戻る。全操作の割当変更・重複検出・初期化・保存・操作説明更新。具体ボタン初期値と軸閾値は01-B/Dで公開コード比較と検証後に確定する。
+- 標準mappingと非標準mappingを区別。接続状態・現在使用機器を表示し、複数接続時の操作対象を明示選択。未対応時に誤マッピングしない。軸deadzone/ヒステリシス、押下・解放の差分、長押しを検証し、既存RULE_SPECの60tick・DAS/ARR・時刻順・同時入力規則を維持。
+- キーボードとコントローラーを併用可能にし、同一論理操作の複数入力元を区別。切断・非表示・フォーカス喪失は保持解除と安全ポーズ、復帰は明示操作。再接続時の押しっぱなしを新規操作にしない。権限拒否・未認識でもキーボード継続可能。
+- TC-G01は必須実機検査。仕様・機器互換・公開コード採否は未確定。根拠 https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API および https://w3c.github.io/gamepad/ 。
 参照検査：初期割当て、重複・予約・コンテキスト別・欠落・余分な操作等9/9。[証拠](test_data/ui-control-storage-design-20261216.json)。実PC TC-C01～C03/C05、TC-C04は非採用確認、TC-R10/R14、TC-G01、TC-P04は02-C/H/I/J/Lで実施。
 
 
@@ -66,7 +71,7 @@ Gamepad APIは標準マッピング以外の機種差、軸deadzone、複数デ�
 - DAS/ARR相当の押し続け開始遅延・連続移動速度は実験で数値化。
 - 左右同時、回転+落下、ポーズ中キー、文字入力中キー、フォーカス喪失、メニューを閉じた直後の押しっぱなしを個別検証。
 - タッチの押しっぱなし、スワイプ採否、ボタン面積、画面回転、スクロール干渉を検証。
-- ゲームパッド採用時は `navigator.getGamepads()` と接続/切断イベントを調査。出典 https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API
+- ゲームパッドは `navigator.getGamepads()` と接続/切断イベントを調査。出典 https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API
 
 ## 完了条件
 仕様上の全アクション、初期キー、リマップ、タッチレイアウト、同時入力の優先順位、実機テストを決め、テストケースと02の作業へ対応付けること。
