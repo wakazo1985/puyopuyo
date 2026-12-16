@@ -1,0 +1,8995 @@
+{
+  "scope": "independent forward replay using original MIT Grid, prescribed 38 pairs, 60Hz logical tick actions; not ordinary seed generation or product execution",
+  "inputs": {
+    "base": "5cfaa24d356daab36ffc4dcc3279a603c81cfacb",
+    "alternate": "667b303cfc48bea69993f77afbad5e54c709a8e5",
+    "reference": "17964d51f02b1e86b695eeca1da0ec61c0678f35",
+    "grid": "002bcd3b2206bca21fa71e20d5ca96c12466537f"
+  },
+  "source": "function replay(Grid,paths,boards){\n const offsets=[[0,-1],[1,0],[0,1],[-1,0]],C='ABCDE',coef=[0,8,16,32,64,96,128,160,192,224,256,288,320,352,384,416,448,480,512],same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\n return paths.map(trace=>{\n const target=boards.find(b=>b.id===trace.id),g=new Grid(6,12),hidden=Array(6).fill(-1),steps=[],errors=[];\n const val=(x,y)=>y===-1?hidden[x]:y===-2?-1:g.getCell(x,y);\n const put=(x,y,v)=>{if(y===-1)hidden[x]=v;else if(y>=0)g.setCell(x,y,v);};\n const cells=p=>[[p.x,p.y],[p.x+offsets[p.o][0],p.y+offsets[p.o][1]]];\n const valid=p=>cells(p).every(([x,y])=>x>=0&&x<6&&y>=-2&&y<=11&&val(x,y)<0);\n const rows=()=>[hidden.map(v=>'.ABCDE'[v+1]).join(''),...Array.from({length:12},(_,y)=>Array.from({length:6},(_,x)=>'.ABCDE'[g.getCell(x,y)+1]).join(''))];\n function rotate(p,d){let o=(p.o+d+4)%4,[dx,dy]=offsets[o];const candidates=[{...p,o}];if(dx)candidates.push({x:p.x-dx,y:p.y,o});if(dy===1)candidates.push({x:p.x,y:p.y-1,o});return candidates.find(valid)||p;}\n function gravity(){let max=0;for(let x=0;x<6;x++){let write=11;for(let y=11;y>=-1;y--){let v=val(x,y);if(v<0)continue;put(x,y,-1);put(x,write,v);max=Math.max(max,write-y);write--;}}return max;}\n function groups(){const seen=new Set(),out=[];for(let y=0;y<12;y++)for(let x=0;x<6;x++){const index=x*12+y;if(seen.has(index)||g.getCell(x,y)<0)continue;g.findNeighbors(x,y,list=>{list.forEach(v=>seen.add(v));if(list.length>=4)out.push({list,color:C[g.getCellIndex(list[0])]});});}return out;}\n let totalTicks=0;\n for(let i=0;i<trace.moves.length;i++){\n const move=trace.moves[i];let p={x:2,y:0,o:0},phase=0,contact=0,recontacts=0,groundBefore=false,ever=false,locked=false,tick=0;\n if(!valid(p)){errors.push({i,why:'spawn blocked'});break;}\n const commands=move.path.flatMap(a=>[a,'none']);\n while(!locked&&tick<700){\n const a=commands[tick]||'none';if(a==='L'||a==='R'){const q={...p,x:p.x+(a==='L'?-1:1)};if(valid(q))p=q;}else if(a==='CW'||a==='CCW')p=rotate(p,a==='CW'?1:-1);\n phase++;if(phase>=36){const q={...p,y:p.y+1};if(valid(q)){p=q;phase-=36;}else phase=0;}\n const ground=!valid({...p,y:p.y+1});if(ground){contact++;if(!groundBefore){if(ever)recontacts++;ever=true;}}groundBefore=ground;tick++;locked=contact>=30||recontacts>=8;\n if(!valid(p)){errors.push({i,tick,why:'invalid pose'});break;}\n }\n if(!locked||!same([p.x,p.y,p.o],move.landing)||tick!==move.ticks){errors.push({i,why:'lock mismatch',actual:[p.x,p.y,p.o,tick],expected:[...move.landing,move.ticks]});break;}\n const pos=cells(p);pos.forEach(([x,y],j)=>{if(y>=-1)put(x,y,C.indexOf(move.pair[j]));});const initialFall=gravity();\n totalTicks+=tick;const board=rows(),clear=groups();\n if(i<trace.moves.length-1&&(clear.length||val(2,0)>=0||val(2,-1)>=0)){errors.push({i,why:'premature clear or defeat'});break;}\n steps.push({turn:i+1,pair:move.pair,commands,lock:[p.x,p.y,p.o],tick,initialFall,board,clearGroups:clear.map(q=>[q.color,q.list.length])});\n }\n const final=rows(),targetMatch=same(final,target.rows),chain=[];let score=0;\n if(targetMatch){for(let i=0;i<19;i++){const gs=groups();if(!gs.length)break;const n=gs.reduce((s,q)=>s+q.list.length,0);const bonus=gs.reduce((s,q)=>s+(q.list.length===4?0:q.list.length>=11?10:q.list.length-3),0);const points=n*10*Math.max(1,Math.min(999,coef[i]+bonus+[0,3,6,12,24][new Set(gs.map(q=>q.color)).size-1]));score+=points;gs.forEach(q=>g.clearList(q.list));const fall=gravity();chain.push({chain:i+1,groups:gs.map(q=>[q.color,q.list.length]),removed:n,score:points,fall,after:rows()});}}\n const chainMatch=same(chain,target.result.stages),remaining=rows().join('').replace(/\\./g,'').length;\n return {id:trace.id,steps,turns:steps.length,totalTicks,errors,targetMatch,chainMatch,score,remaining,pass:errors.length===0&&steps.length===38&&targetMatch&&chainMatch&&score===175080&&remaining===0};\n });\n}",
+  "results": [
+    {
+      "id": "PARARA-1",
+      "steps": [
+        {
+          "turn": 1,
+          "pair": "BA",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            11,
+            1
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...BA."
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 2,
+          "pair": "AC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            5,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            "...BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 3,
+          "pair": "DC",
+          "commands": [
+            "L",
+            "none"
+          ],
+          "lock": [
+            1,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".C...C",
+            ".D.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 4,
+          "pair": "AC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            9,
+            1
+          ],
+          "tick": 353,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            ".C..AC",
+            ".D.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 5,
+          "pair": "BD",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            10,
+            0
+          ],
+          "tick": 389,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...D.C",
+            ".C.BAC",
+            ".D.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 6,
+          "pair": "DA",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            9,
+            3
+          ],
+          "tick": 353,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".D.D.C",
+            ".C.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 7,
+          "pair": "DC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            8,
+            1
+          ],
+          "tick": 317,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            ".D.DDC",
+            ".C.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 8,
+          "pair": "AC",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            8,
+            3
+          ],
+          "tick": 317,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".A...C",
+            ".D.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 9,
+          "pair": "BA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            7,
+            1
+          ],
+          "tick": 281,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".A..BC",
+            ".D.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 10,
+          "pair": "DB",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            8,
+            0
+          ],
+          "tick": 317,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...B.A",
+            ".A.DBC",
+            ".D.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 11,
+          "pair": "AD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            7,
+            3
+          ],
+          "tick": 281,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".A.B.A",
+            ".A.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 12,
+          "pair": "CD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            6,
+            1
+          ],
+          "tick": 245,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            ".A.BCA",
+            ".A.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 13,
+          "pair": "CD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            6,
+            3
+          ],
+          "tick": 245,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".C...D",
+            ".A.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 14,
+          "pair": "BC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            5,
+            1
+          ],
+          "tick": 209,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            ".C..BD",
+            ".A.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 15,
+          "pair": "DB",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...B.C",
+            ".C.DBD",
+            ".A.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 16,
+          "pair": "DA",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            5,
+            3
+          ],
+          "tick": 209,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".D.B.C",
+            ".C.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 17,
+          "pair": "CD",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "DD.B.C",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 18,
+          "pair": "BC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            4,
+            1
+          ],
+          "tick": 173,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 19,
+          "pair": "DC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            "....DC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 20,
+          "pair": "AC",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            4,
+            0
+          ],
+          "tick": 173,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "C....C",
+            "A...DC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 21,
+          "pair": "AA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            ".....A",
+            "C...AC",
+            "A...DC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 22,
+          "pair": "BB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            ".....B",
+            "....BA",
+            "C...AC",
+            "A...DC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 23,
+          "pair": "DB",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            2,
+            0
+          ],
+          "tick": 101,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "B....B",
+            "D...BA",
+            "C...AC",
+            "A...DC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 24,
+          "pair": "AC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            0,
+            1
+          ],
+          "tick": 34,
+          "initialFall": 1,
+          "board": [
+            "......",
+            ".....C",
+            "B...AB",
+            "D...BA",
+            "C...AC",
+            "A...DC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 25,
+          "pair": "BB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            4,
+            -1,
+            1
+          ],
+          "tick": 32,
+          "initialFall": 1,
+          "board": [
+            ".....B",
+            "....BC",
+            "B...AB",
+            "D...BA",
+            "C...AC",
+            "A...DC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 26,
+          "pair": "CA",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none",
+            "CW",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            3,
+            -1,
+            1
+          ],
+          "tick": 38,
+          "initialFall": 5,
+          "board": [
+            "....AB",
+            "....BC",
+            "B...AB",
+            "D...BA",
+            "C...AC",
+            "A..CDC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 27,
+          "pair": "BB",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            0,
+            0
+          ],
+          "tick": 32,
+          "initialFall": 0,
+          "board": [
+            "B...AB",
+            "B...BC",
+            "B...AB",
+            "D...BA",
+            "C...AC",
+            "A..CDC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "AD.BAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 28,
+          "pair": "CA",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            4,
+            3
+          ],
+          "tick": 173,
+          "initialFall": 7,
+          "board": [
+            "B...AB",
+            "B...BC",
+            "B...AB",
+            "D...BA",
+            "C...AC",
+            "AA.CDC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CC.BAC",
+            "ADCBAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 29,
+          "pair": "BA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 7,
+          "board": [
+            "B...AB",
+            "B...BC",
+            "B...AB",
+            "D...BA",
+            "C..AAC",
+            "AA.CDC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DD.DDC",
+            "CCBBAC",
+            "ADCBAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 30,
+          "pair": "CC",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            3
+          ],
+          "tick": 137,
+          "initialFall": 6,
+          "board": [
+            "B...AB",
+            "B...BC",
+            "B...AB",
+            "D...BA",
+            "CC.AAC",
+            "AA.CDC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DA.DBC",
+            "DDCDDC",
+            "CCBBAC",
+            "ADCBAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 31,
+          "pair": "BB",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 6,
+          "board": [
+            "B...AB",
+            "B...BC",
+            "B...AB",
+            "D..BBA",
+            "CC.AAC",
+            "AA.CDC",
+            "DD.BBC",
+            "CC.DBD",
+            "AA.BCA",
+            "DABDBC",
+            "DDCDDC",
+            "CCBBAC",
+            "ADCBAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 32,
+          "pair": "BC",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            3
+          ],
+          "tick": 101,
+          "initialFall": 5,
+          "board": [
+            "B...AB",
+            "B...BC",
+            "B...AB",
+            "DC.BBA",
+            "CC.AAC",
+            "AA.CDC",
+            "DD.BBC",
+            "CC.DBD",
+            "AABBCA",
+            "DABDBC",
+            "DDCDDC",
+            "CCBBAC",
+            "ADCBAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 33,
+          "pair": "DA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 5,
+          "board": [
+            "B...AB",
+            "B...BC",
+            "B..AAB",
+            "DC.BBA",
+            "CC.AAC",
+            "AA.CDC",
+            "DD.BBC",
+            "CCDDBD",
+            "AABBCA",
+            "DABDBC",
+            "DDCDDC",
+            "CCBBAC",
+            "ADCBAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 34,
+          "pair": "CB",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            3
+          ],
+          "tick": 65,
+          "initialFall": 4,
+          "board": [
+            "B...AB",
+            "B...BC",
+            "BB.AAB",
+            "DC.BBA",
+            "CC.AAC",
+            "AA.CDC",
+            "DDCBBC",
+            "CCDDBD",
+            "AABBCA",
+            "DABDBC",
+            "DDCDDC",
+            "CCBBAC",
+            "ADCBAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 35,
+          "pair": "DC",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            3
+          ],
+          "tick": 30,
+          "initialFall": 4,
+          "board": [
+            "B...AB",
+            "BC..BC",
+            "BB.AAB",
+            "DC.BBA",
+            "CC.AAC",
+            "AADCDC",
+            "DDCBBC",
+            "CCDDBD",
+            "AABBCA",
+            "DABDBC",
+            "DDCDDC",
+            "CCBBAC",
+            "ADCBAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 36,
+          "pair": "BA",
+          "commands": [
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            -1,
+            3
+          ],
+          "tick": 32,
+          "initialFall": 4,
+          "board": [
+            "BA..AB",
+            "BC..BC",
+            "BB.AAB",
+            "DC.BBA",
+            "CCBAAC",
+            "AADCDC",
+            "DDCBBC",
+            "CCDDBD",
+            "AABBCA",
+            "DABDBC",
+            "DDCDDC",
+            "CCBBAC",
+            "ADCBAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 37,
+          "pair": "AA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            1
+          ],
+          "tick": 30,
+          "initialFall": 2,
+          "board": [
+            "BA..AB",
+            "BC.ABC",
+            "BB.AAB",
+            "DCABBA",
+            "CCBAAC",
+            "AADCDC",
+            "DDCBBC",
+            "CCDDBD",
+            "AABBCA",
+            "DABDBC",
+            "DDCDDC",
+            "CCBBAC",
+            "ADCBAA"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 38,
+          "pair": "DA",
+          "commands": [],
+          "lock": [
+            2,
+            1,
+            0
+          ],
+          "tick": 65,
+          "initialFall": 0,
+          "board": [
+            "BA..AB",
+            "BCAABC",
+            "BBDAAB",
+            "DCABBA",
+            "CCBAAC",
+            "AADCDC",
+            "DDCBBC",
+            "CCDDBD",
+            "AABBCA",
+            "DABDBC",
+            "DDCDDC",
+            "CCBBAC",
+            "ADCBAA"
+          ],
+          "clearGroups": [
+            [
+              "A",
+              4
+            ]
+          ]
+        }
+      ],
+      "turns": 38,
+      "totalTicks": 7103,
+      "errors": [],
+      "targetMatch": true,
+      "chainMatch": true,
+      "score": 175080,
+      "remaining": 0,
+      "pass": true
+    },
+    {
+      "id": "PARARA-2",
+      "steps": [
+        {
+          "turn": 1,
+          "pair": "BB",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            11,
+            1
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...BB."
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 2,
+          "pair": "DB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            5,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            "...BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 3,
+          "pair": "BD",
+          "commands": [
+            "L",
+            "none"
+          ],
+          "lock": [
+            1,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".D...B",
+            ".B.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 4,
+          "pair": "AD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            9,
+            1
+          ],
+          "tick": 353,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            ".D..AB",
+            ".B.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 5,
+          "pair": "AD",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            10,
+            0
+          ],
+          "tick": 389,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...D.D",
+            ".D.AAB",
+            ".B.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 6,
+          "pair": "BB",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            9,
+            3
+          ],
+          "tick": 353,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".B.D.D",
+            ".D.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 7,
+          "pair": "BA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            8,
+            1
+          ],
+          "tick": 317,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".B.DBD",
+            ".D.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 8,
+          "pair": "CD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            8,
+            3
+          ],
+          "tick": 317,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".C...A",
+            ".B.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 9,
+          "pair": "DA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            7,
+            1
+          ],
+          "tick": 281,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".C..DA",
+            ".B.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 10,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            8,
+            0
+          ],
+          "tick": 317,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...B.A",
+            ".C.ADA",
+            ".B.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 11,
+          "pair": "DD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            7,
+            3
+          ],
+          "tick": 281,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".D.B.A",
+            ".C.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 12,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            6,
+            1
+          ],
+          "tick": 245,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".D.BAA",
+            ".C.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 13,
+          "pair": "AA",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            6,
+            3
+          ],
+          "tick": 245,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".A...B",
+            ".D.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 14,
+          "pair": "BB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            5,
+            1
+          ],
+          "tick": 209,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".A..BB",
+            ".D.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 15,
+          "pair": "CD",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...D.B",
+            ".A.CBB",
+            ".D.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 16,
+          "pair": "DC",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            5,
+            3
+          ],
+          "tick": 209,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".D.D.B",
+            ".A.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 17,
+          "pair": "DA",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "AD.D.B",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 18,
+          "pair": "CC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            4,
+            1
+          ],
+          "tick": 173,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 19,
+          "pair": "DD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            "....DC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 20,
+          "pair": "AD",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            4,
+            0
+          ],
+          "tick": 173,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "D....D",
+            "A...DC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 21,
+          "pair": "AC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            ".....C",
+            "D...AD",
+            "A...DC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 22,
+          "pair": "AC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            ".....C",
+            "....AC",
+            "D...AD",
+            "A...DC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 23,
+          "pair": "CA",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            2,
+            0
+          ],
+          "tick": 101,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "A....C",
+            "C...AC",
+            "D...AD",
+            "A...DC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 24,
+          "pair": "CA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            0,
+            1
+          ],
+          "tick": 34,
+          "initialFall": 1,
+          "board": [
+            "......",
+            ".....A",
+            "A...CC",
+            "C...AC",
+            "D...AD",
+            "A...DC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 25,
+          "pair": "BD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            4,
+            -1,
+            1
+          ],
+          "tick": 32,
+          "initialFall": 1,
+          "board": [
+            ".....D",
+            "....BA",
+            "A...CC",
+            "C...AC",
+            "D...AD",
+            "A...DC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 26,
+          "pair": "BC",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none",
+            "CW",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            3,
+            -1,
+            1
+          ],
+          "tick": 38,
+          "initialFall": 5,
+          "board": [
+            "....CD",
+            "....BA",
+            "A...CC",
+            "C...AC",
+            "D...AD",
+            "A..BDC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 27,
+          "pair": "AC",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            0,
+            0
+          ],
+          "tick": 32,
+          "initialFall": 0,
+          "board": [
+            "C...CD",
+            "A...BA",
+            "A...CC",
+            "C...AC",
+            "D...AD",
+            "A..BDC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BB.BBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 28,
+          "pair": "AC",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            4,
+            3
+          ],
+          "tick": 173,
+          "initialFall": 7,
+          "board": [
+            "C...CD",
+            "A...BA",
+            "A...CC",
+            "C...AC",
+            "D...AD",
+            "AC.BDC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DD.AAB",
+            "BBABBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 29,
+          "pair": "BB",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 7,
+          "board": [
+            "C...CD",
+            "A...BA",
+            "A...CC",
+            "C...AC",
+            "D..BAD",
+            "AC.BDC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DB.DBD",
+            "DDBAAB",
+            "BBABBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 30,
+          "pair": "AA",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            3
+          ],
+          "tick": 137,
+          "initialFall": 6,
+          "board": [
+            "C...CD",
+            "A...BA",
+            "A...CC",
+            "C...AC",
+            "DA.BAD",
+            "AC.BDC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "AC.ADA",
+            "DBADBD",
+            "DDBAAB",
+            "BBABBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 31,
+          "pair": "CA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 6,
+          "board": [
+            "C...CD",
+            "A...BA",
+            "A...CC",
+            "C..AAC",
+            "DA.BAD",
+            "AC.BDC",
+            "AD.DCB",
+            "DA.CBB",
+            "CD.BAA",
+            "ACCADA",
+            "DBADBD",
+            "DDBAAB",
+            "BBABBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 32,
+          "pair": "DC",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            3
+          ],
+          "tick": 101,
+          "initialFall": 5,
+          "board": [
+            "C...CD",
+            "A...BA",
+            "A...CC",
+            "CC.AAC",
+            "DA.BAD",
+            "AC.BDC",
+            "AD.DCB",
+            "DA.CBB",
+            "CDDBAA",
+            "ACCADA",
+            "DBADBD",
+            "DDBAAB",
+            "BBABBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 33,
+          "pair": "AB",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 5,
+          "board": [
+            "C...CD",
+            "A...BA",
+            "A..BCC",
+            "CC.AAC",
+            "DA.BAD",
+            "AC.BDC",
+            "AD.DCB",
+            "DAACBB",
+            "CDDBAA",
+            "ACCADA",
+            "DBADBD",
+            "DDBAAB",
+            "BBABBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 34,
+          "pair": "AC",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            3
+          ],
+          "tick": 65,
+          "initialFall": 4,
+          "board": [
+            "C...CD",
+            "A...BA",
+            "AC.BCC",
+            "CC.AAC",
+            "DA.BAD",
+            "AC.BDC",
+            "ADADCB",
+            "DAACBB",
+            "CDDBAA",
+            "ACCADA",
+            "DBADBD",
+            "DDBAAB",
+            "BBABBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 35,
+          "pair": "BA",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            3
+          ],
+          "tick": 30,
+          "initialFall": 4,
+          "board": [
+            "C...CD",
+            "AA..BA",
+            "AC.BCC",
+            "CC.AAC",
+            "DA.BAD",
+            "ACBBDC",
+            "ADADCB",
+            "DAACBB",
+            "CDDBAA",
+            "ACCADA",
+            "DBADBD",
+            "DDBAAB",
+            "BBABBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 36,
+          "pair": "AB",
+          "commands": [
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            -1,
+            3
+          ],
+          "tick": 32,
+          "initialFall": 4,
+          "board": [
+            "CB..CD",
+            "AA..BA",
+            "AC.BCC",
+            "CC.AAC",
+            "DAABAD",
+            "ACBBDC",
+            "ADADCB",
+            "DAACBB",
+            "CDDBAA",
+            "ACCADA",
+            "DBADBD",
+            "DDBAAB",
+            "BBABBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 37,
+          "pair": "BC",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            1
+          ],
+          "tick": 30,
+          "initialFall": 2,
+          "board": [
+            "CB..CD",
+            "AA.CBA",
+            "AC.BCC",
+            "CCBAAC",
+            "DAABAD",
+            "ACBBDC",
+            "ADADCB",
+            "DAACBB",
+            "CDDBAA",
+            "ACCADA",
+            "DBADBD",
+            "DDBAAB",
+            "BBABBD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 38,
+          "pair": "BA",
+          "commands": [],
+          "lock": [
+            2,
+            1,
+            0
+          ],
+          "tick": 65,
+          "initialFall": 0,
+          "board": [
+            "CB..CD",
+            "AAACBA",
+            "ACBBCC",
+            "CCBAAC",
+            "DAABAD",
+            "ACBBDC",
+            "ADADCB",
+            "DAACBB",
+            "CDDBAA",
+            "ACCADA",
+            "DBADBD",
+            "DDBAAB",
+            "BBABBD"
+          ],
+          "clearGroups": [
+            [
+              "A",
+              4
+            ]
+          ]
+        }
+      ],
+      "turns": 38,
+      "totalTicks": 7103,
+      "errors": [],
+      "targetMatch": true,
+      "chainMatch": true,
+      "score": 175080,
+      "remaining": 0,
+      "pass": true
+    },
+    {
+      "id": "PARARA-3",
+      "steps": [
+        {
+          "turn": 1,
+          "pair": "DD",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            11,
+            1
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...DD."
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 2,
+          "pair": "DB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            5,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            "...DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 3,
+          "pair": "AB",
+          "commands": [
+            "L",
+            "none"
+          ],
+          "lock": [
+            1,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".B...B",
+            ".A.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 4,
+          "pair": "BB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            9,
+            1
+          ],
+          "tick": 353,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".B..BB",
+            ".A.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 5,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            10,
+            0
+          ],
+          "tick": 389,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...B.B",
+            ".B.ABB",
+            ".A.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 6,
+          "pair": "AD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            9,
+            3
+          ],
+          "tick": 353,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".A.B.B",
+            ".B.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 7,
+          "pair": "AD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            8,
+            1
+          ],
+          "tick": 317,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            ".A.BAB",
+            ".B.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 8,
+          "pair": "DD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            8,
+            3
+          ],
+          "tick": 317,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".D...D",
+            ".A.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 9,
+          "pair": "DD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            7,
+            1
+          ],
+          "tick": 281,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            ".D..DD",
+            ".A.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 10,
+          "pair": "AC",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            8,
+            0
+          ],
+          "tick": 317,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...C.D",
+            ".D.ADD",
+            ".A.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 11,
+          "pair": "BB",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            7,
+            3
+          ],
+          "tick": 281,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".B.C.D",
+            ".D.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 12,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            6,
+            1
+          ],
+          "tick": 245,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".B.CAD",
+            ".D.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 13,
+          "pair": "CB",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            6,
+            3
+          ],
+          "tick": 245,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".C...B",
+            ".B.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 14,
+          "pair": "CB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            5,
+            1
+          ],
+          "tick": 209,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".C..CB",
+            ".B.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 15,
+          "pair": "AD",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...D.B",
+            ".C.ACB",
+            ".B.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 16,
+          "pair": "AC",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            5,
+            3
+          ],
+          "tick": 209,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".A.D.B",
+            ".C.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 17,
+          "pair": "CA",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "AA.D.B",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 18,
+          "pair": "DA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            4,
+            1
+          ],
+          "tick": 173,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 19,
+          "pair": "AA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            "....AA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 20,
+          "pair": "AB",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            4,
+            0
+          ],
+          "tick": 173,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "B....A",
+            "A...AA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 21,
+          "pair": "CB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            ".....B",
+            "B...CA",
+            "A...AA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 22,
+          "pair": "CD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            ".....D",
+            "....CB",
+            "B...CA",
+            "A...AA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 23,
+          "pair": "CA",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            2,
+            0
+          ],
+          "tick": 101,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "A....D",
+            "C...CB",
+            "B...CA",
+            "A...AA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 24,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            0,
+            1
+          ],
+          "tick": 34,
+          "initialFall": 1,
+          "board": [
+            "......",
+            ".....B",
+            "A...AD",
+            "C...CB",
+            "B...CA",
+            "A...AA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 25,
+          "pair": "DD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            4,
+            -1,
+            1
+          ],
+          "tick": 32,
+          "initialFall": 1,
+          "board": [
+            ".....D",
+            "....DB",
+            "A...AD",
+            "C...CB",
+            "B...CA",
+            "A...AA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 26,
+          "pair": "DB",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none",
+            "CW",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            3,
+            -1,
+            1
+          ],
+          "tick": 38,
+          "initialFall": 5,
+          "board": [
+            "....BD",
+            "....DB",
+            "A...AD",
+            "C...CB",
+            "B...CA",
+            "A..DAA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 27,
+          "pair": "CC",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            0,
+            0
+          ],
+          "tick": 32,
+          "initialFall": 0,
+          "board": [
+            "C...BD",
+            "C...DB",
+            "A...AD",
+            "C...CB",
+            "B...CA",
+            "A..DAA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DA.DDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 28,
+          "pair": "BB",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            4,
+            3
+          ],
+          "tick": 173,
+          "initialFall": 7,
+          "board": [
+            "C...BD",
+            "C...DB",
+            "A...AD",
+            "C...CB",
+            "B...CA",
+            "AB.DAA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DB.ABB",
+            "DABDDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 29,
+          "pair": "BC",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 7,
+          "board": [
+            "C...BD",
+            "C...DB",
+            "A...AD",
+            "C...CB",
+            "B..CCA",
+            "AB.DAA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BA.BAB",
+            "DBBABB",
+            "DABDDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 30,
+          "pair": "CC",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            3
+          ],
+          "tick": 137,
+          "initialFall": 6,
+          "board": [
+            "C...BD",
+            "C...DB",
+            "A...AD",
+            "C...CB",
+            "BC.CCA",
+            "AB.DAA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BD.ADD",
+            "BACBAB",
+            "DBBABB",
+            "DABDDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 31,
+          "pair": "CD",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 6,
+          "board": [
+            "C...BD",
+            "C...DB",
+            "A...AD",
+            "C..DCB",
+            "BC.CCA",
+            "AB.DAA",
+            "AA.DDB",
+            "CC.ACB",
+            "CB.CAD",
+            "BDCADD",
+            "BACBAB",
+            "DBBABB",
+            "DABDDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 32,
+          "pair": "AB",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            3
+          ],
+          "tick": 101,
+          "initialFall": 5,
+          "board": [
+            "C...BD",
+            "C...DB",
+            "A...AD",
+            "CB.DCB",
+            "BC.CCA",
+            "AB.DAA",
+            "AA.DDB",
+            "CC.ACB",
+            "CBACAD",
+            "BDCADD",
+            "BACBAB",
+            "DBBABB",
+            "DABDDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 33,
+          "pair": "DD",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 5,
+          "board": [
+            "C...BD",
+            "C...DB",
+            "A..DAD",
+            "CB.DCB",
+            "BC.CCA",
+            "AB.DAA",
+            "AA.DDB",
+            "CCDACB",
+            "CBACAD",
+            "BDCADD",
+            "BACBAB",
+            "DBBABB",
+            "DABDDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 34,
+          "pair": "BA",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            3
+          ],
+          "tick": 65,
+          "initialFall": 4,
+          "board": [
+            "C...BD",
+            "C...DB",
+            "AA.DAD",
+            "CB.DCB",
+            "BC.CCA",
+            "AB.DAA",
+            "AABDDB",
+            "CCDACB",
+            "CBACAD",
+            "BDCADD",
+            "BACBAB",
+            "DBBABB",
+            "DABDDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 35,
+          "pair": "CA",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            3
+          ],
+          "tick": 30,
+          "initialFall": 4,
+          "board": [
+            "C...BD",
+            "CA..DB",
+            "AA.DAD",
+            "CB.DCB",
+            "BC.CCA",
+            "ABCDAA",
+            "AABDDB",
+            "CCDACB",
+            "CBACAD",
+            "BDCADD",
+            "BACBAB",
+            "DBBABB",
+            "DABDDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 36,
+          "pair": "AD",
+          "commands": [
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            -1,
+            3
+          ],
+          "tick": 32,
+          "initialFall": 4,
+          "board": [
+            "CD..BD",
+            "CA..DB",
+            "AA.DAD",
+            "CB.DCB",
+            "BCACCA",
+            "ABCDAA",
+            "AABDDB",
+            "CCDACB",
+            "CBACAD",
+            "BDCADD",
+            "BACBAB",
+            "DBBABB",
+            "DABDDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 37,
+          "pair": "BC",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            1
+          ],
+          "tick": 30,
+          "initialFall": 2,
+          "board": [
+            "CD..BD",
+            "CA.CDB",
+            "AA.DAD",
+            "CBBDCB",
+            "BCACCA",
+            "ABCDAA",
+            "AABDDB",
+            "CCDACB",
+            "CBACAD",
+            "BDCADD",
+            "BACBAB",
+            "DBBABB",
+            "DABDDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 38,
+          "pair": "DA",
+          "commands": [],
+          "lock": [
+            2,
+            1,
+            0
+          ],
+          "tick": 65,
+          "initialFall": 0,
+          "board": [
+            "CD..BD",
+            "CAACDB",
+            "AADDAD",
+            "CBBDCB",
+            "BCACCA",
+            "ABCDAA",
+            "AABDDB",
+            "CCDACB",
+            "CBACAD",
+            "BDCADD",
+            "BACBAB",
+            "DBBABB",
+            "DABDDD"
+          ],
+          "clearGroups": [
+            [
+              "A",
+              4
+            ]
+          ]
+        }
+      ],
+      "turns": 38,
+      "totalTicks": 7103,
+      "errors": [],
+      "targetMatch": true,
+      "chainMatch": true,
+      "score": 175080,
+      "remaining": 0,
+      "pass": true
+    },
+    {
+      "id": "PARARA-4",
+      "steps": [
+        {
+          "turn": 1,
+          "pair": "CD",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            11,
+            1
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...CD."
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 2,
+          "pair": "DD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            5,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            "...CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 3,
+          "pair": "AD",
+          "commands": [
+            "L",
+            "none"
+          ],
+          "lock": [
+            1,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".D...D",
+            ".A.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 4,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            9,
+            1
+          ],
+          "tick": 353,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".D..AD",
+            ".A.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 5,
+          "pair": "AC",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            10,
+            0
+          ],
+          "tick": 389,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...C.B",
+            ".D.AAD",
+            ".A.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 6,
+          "pair": "BD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            9,
+            3
+          ],
+          "tick": 353,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".B.C.B",
+            ".D.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 7,
+          "pair": "CB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            8,
+            1
+          ],
+          "tick": 317,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".B.CCB",
+            ".D.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 8,
+          "pair": "AD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            8,
+            3
+          ],
+          "tick": 317,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".A...B",
+            ".B.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 9,
+          "pair": "BD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            7,
+            1
+          ],
+          "tick": 281,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            ".A..BB",
+            ".B.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 10,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            8,
+            0
+          ],
+          "tick": 317,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...B.D",
+            ".A.ABB",
+            ".B.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 11,
+          "pair": "CB",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            7,
+            3
+          ],
+          "tick": 281,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".C.B.D",
+            ".A.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 12,
+          "pair": "CA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            6,
+            1
+          ],
+          "tick": 245,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".C.BCD",
+            ".A.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 13,
+          "pair": "DD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            6,
+            3
+          ],
+          "tick": 245,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".D...A",
+            ".C.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 14,
+          "pair": "BC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            5,
+            1
+          ],
+          "tick": 209,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            ".D..BA",
+            ".C.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 15,
+          "pair": "BA",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...A.C",
+            ".D.BBA",
+            ".C.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 16,
+          "pair": "CD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            5,
+            3
+          ],
+          "tick": 209,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".C.A.C",
+            ".D.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 17,
+          "pair": "AA",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "AC.A.C",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 18,
+          "pair": "CA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            4,
+            1
+          ],
+          "tick": 173,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 19,
+          "pair": "CA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            "....CA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 20,
+          "pair": "CB",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            4,
+            0
+          ],
+          "tick": 173,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "B....A",
+            "C...CA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 21,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            ".....B",
+            "B...AA",
+            "C...CA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 22,
+          "pair": "DD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            ".....D",
+            "....DB",
+            "B...AA",
+            "C...CA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 23,
+          "pair": "AD",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            2,
+            0
+          ],
+          "tick": 101,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "D....D",
+            "A...DB",
+            "B...AA",
+            "C...CA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 24,
+          "pair": "AD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            0,
+            1
+          ],
+          "tick": 34,
+          "initialFall": 1,
+          "board": [
+            "......",
+            ".....D",
+            "D...AD",
+            "A...DB",
+            "B...AA",
+            "C...CA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 25,
+          "pair": "DC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            4,
+            -1,
+            1
+          ],
+          "tick": 32,
+          "initialFall": 1,
+          "board": [
+            ".....C",
+            "....DD",
+            "D...AD",
+            "A...DB",
+            "B...AA",
+            "C...CA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 26,
+          "pair": "BB",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none",
+            "CW",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            3,
+            -1,
+            1
+          ],
+          "tick": 38,
+          "initialFall": 5,
+          "board": [
+            "....BC",
+            "....DD",
+            "D...AD",
+            "A...DB",
+            "B...AA",
+            "C..BCA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 27,
+          "pair": "BC",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            0,
+            0
+          ],
+          "tick": 32,
+          "initialFall": 0,
+          "board": [
+            "C...BC",
+            "B...DD",
+            "D...AD",
+            "A...DB",
+            "B...AA",
+            "C..BCA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DA.CDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 28,
+          "pair": "CB",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            4,
+            3
+          ],
+          "tick": 173,
+          "initialFall": 7,
+          "board": [
+            "C...BC",
+            "B...DD",
+            "D...AD",
+            "A...DB",
+            "B...AA",
+            "CB.BCA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DD.AAD",
+            "DACCDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 29,
+          "pair": "AD",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 7,
+          "board": [
+            "C...BC",
+            "B...DD",
+            "D...AD",
+            "A...DB",
+            "B..DAA",
+            "CB.BCA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BB.CCB",
+            "DDAAAD",
+            "DACCDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 30,
+          "pair": "BB",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            3
+          ],
+          "tick": 137,
+          "initialFall": 6,
+          "board": [
+            "C...BC",
+            "B...DD",
+            "D...AD",
+            "A...DB",
+            "BB.DAA",
+            "CB.BCA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DA.ABB",
+            "BBBCCB",
+            "DDAAAD",
+            "DACCDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 31,
+          "pair": "DB",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 6,
+          "board": [
+            "C...BC",
+            "B...DD",
+            "D...AD",
+            "A..BDB",
+            "BB.DAA",
+            "CB.BCA",
+            "AC.ACC",
+            "AD.BBA",
+            "DC.BCD",
+            "DADABB",
+            "BBBCCB",
+            "DDAAAD",
+            "DACCDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 32,
+          "pair": "CD",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            3
+          ],
+          "tick": 101,
+          "initialFall": 5,
+          "board": [
+            "C...BC",
+            "B...DD",
+            "D...AD",
+            "AD.BDB",
+            "BB.DAA",
+            "CB.BCA",
+            "AC.ACC",
+            "AD.BBA",
+            "DCCBCD",
+            "DADABB",
+            "BBBCCB",
+            "DDAAAD",
+            "DACCDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 33,
+          "pair": "AA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 5,
+          "board": [
+            "C...BC",
+            "B...DD",
+            "D..AAD",
+            "AD.BDB",
+            "BB.DAA",
+            "CB.BCA",
+            "AC.ACC",
+            "ADABBA",
+            "DCCBCD",
+            "DADABB",
+            "BBBCCB",
+            "DDAAAD",
+            "DACCDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 34,
+          "pair": "BB",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            3
+          ],
+          "tick": 65,
+          "initialFall": 4,
+          "board": [
+            "C...BC",
+            "B...DD",
+            "DB.AAD",
+            "AD.BDB",
+            "BB.DAA",
+            "CB.BCA",
+            "ACBACC",
+            "ADABBA",
+            "DCCBCD",
+            "DADABB",
+            "BBBCCB",
+            "DDAAAD",
+            "DACCDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 35,
+          "pair": "CC",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            3
+          ],
+          "tick": 30,
+          "initialFall": 4,
+          "board": [
+            "C...BC",
+            "BC..DD",
+            "DB.AAD",
+            "AD.BDB",
+            "BB.DAA",
+            "CBCBCA",
+            "ACBACC",
+            "ADABBA",
+            "DCCBCD",
+            "DADABB",
+            "BBBCCB",
+            "DDAAAD",
+            "DACCDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 36,
+          "pair": "DA",
+          "commands": [
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            -1,
+            3
+          ],
+          "tick": 32,
+          "initialFall": 4,
+          "board": [
+            "CA..BC",
+            "BC..DD",
+            "DB.AAD",
+            "AD.BDB",
+            "BBDDAA",
+            "CBCBCA",
+            "ACBACC",
+            "ADABBA",
+            "DCCBCD",
+            "DADABB",
+            "BBBCCB",
+            "DDAAAD",
+            "DACCDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 37,
+          "pair": "BA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            1
+          ],
+          "tick": 30,
+          "initialFall": 2,
+          "board": [
+            "CA..BC",
+            "BC.ADD",
+            "DB.AAD",
+            "ADBBDB",
+            "BBDDAA",
+            "CBCBCA",
+            "ACBACC",
+            "ADABBA",
+            "DCCBCD",
+            "DADABB",
+            "BBBCCB",
+            "DDAAAD",
+            "DACCDD"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 38,
+          "pair": "DA",
+          "commands": [],
+          "lock": [
+            2,
+            1,
+            0
+          ],
+          "tick": 65,
+          "initialFall": 0,
+          "board": [
+            "CA..BC",
+            "BCAADD",
+            "DBDAAD",
+            "ADBBDB",
+            "BBDDAA",
+            "CBCBCA",
+            "ACBACC",
+            "ADABBA",
+            "DCCBCD",
+            "DADABB",
+            "BBBCCB",
+            "DDAAAD",
+            "DACCDD"
+          ],
+          "clearGroups": [
+            [
+              "A",
+              4
+            ]
+          ]
+        }
+      ],
+      "turns": 38,
+      "totalTicks": 7103,
+      "errors": [],
+      "targetMatch": true,
+      "chainMatch": true,
+      "score": 175080,
+      "remaining": 0,
+      "pass": true
+    },
+    {
+      "id": "PARARA-5",
+      "steps": [
+        {
+          "turn": 1,
+          "pair": "BB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            5,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".....B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 2,
+          "pair": "AC",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...C.B",
+            "...A.B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 3,
+          "pair": "AC",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "C..C.B",
+            "A..A.B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 4,
+          "pair": "AA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            5,
+            9,
+            0
+          ],
+          "tick": 353,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".....A",
+            "C..C.B",
+            "A..A.B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 5,
+          "pair": "DD",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            9,
+            0
+          ],
+          "tick": 353,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...D.A",
+            "...D.A",
+            "C..C.B",
+            "A..A.B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 6,
+          "pair": "CC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            5,
+            7,
+            0
+          ],
+          "tick": 281,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            ".....C",
+            "...D.A",
+            "...D.A",
+            "C..C.B",
+            "A..A.B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 7,
+          "pair": "AA",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            7,
+            0
+          ],
+          "tick": 281,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...A.C",
+            "...A.C",
+            "...D.A",
+            "...D.A",
+            "C..C.B",
+            "A..A.B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 8,
+          "pair": "AA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            5,
+            5,
+            0
+          ],
+          "tick": 209,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".....A",
+            "...A.C",
+            "...A.C",
+            "...D.A",
+            "...D.A",
+            "C..C.B",
+            "A..A.B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 9,
+          "pair": "AB",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            9,
+            3
+          ],
+          "tick": 353,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".....A",
+            "...A.C",
+            "...A.C",
+            "...D.A",
+            "B..D.A",
+            "C..C.B",
+            "AA.A.B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 10,
+          "pair": "CB",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            8,
+            3
+          ],
+          "tick": 317,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".....A",
+            "...A.C",
+            "...A.C",
+            "B..D.A",
+            "B..D.A",
+            "CC.C.B",
+            "AA.A.B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 11,
+          "pair": "DC",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            7,
+            3
+          ],
+          "tick": 281,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".....A",
+            "...A.C",
+            "C..A.C",
+            "B..D.A",
+            "BD.D.A",
+            "CC.C.B",
+            "AA.A.B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 12,
+          "pair": "DC",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            6,
+            3
+          ],
+          "tick": 245,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".....A",
+            "C..A.C",
+            "C..A.C",
+            "BD.D.A",
+            "BD.D.A",
+            "CC.C.B",
+            "AA.A.B"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 13,
+          "pair": "BA",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            5,
+            1
+          ],
+          "tick": 209,
+          "initialFall": 6,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            "...B.A",
+            "C..A.C",
+            "C..A.C",
+            "BD.D.A",
+            "BD.D.A",
+            "CC.C.B",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 14,
+          "pair": "BA",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            5,
+            3
+          ],
+          "tick": 209,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            "A..B.A",
+            "C..A.C",
+            "CB.A.C",
+            "BD.D.A",
+            "BD.D.A",
+            "CC.C.B",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 15,
+          "pair": "CC",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            4,
+            1
+          ],
+          "tick": 173,
+          "initialFall": 6,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...C.A",
+            "A..B.A",
+            "C..A.C",
+            "CB.A.C",
+            "BD.D.A",
+            "BD.D.A",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 16,
+          "pair": "AD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            4,
+            3
+          ],
+          "tick": 173,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "D..C.A",
+            "A..B.A",
+            "CA.A.C",
+            "CB.A.C",
+            "BD.D.A",
+            "BD.D.A",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 17,
+          "pair": "BD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 6,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            "D..C.A",
+            "A..B.A",
+            "CA.A.C",
+            "CB.A.C",
+            "BD.D.A",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 18,
+          "pair": "AC",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 5,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "...A.D",
+            "D..C.A",
+            "A..B.A",
+            "CA.A.C",
+            "CB.A.C",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 19,
+          "pair": "CA",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            3,
+            3
+          ],
+          "tick": 137,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "A..A.D",
+            "D..C.A",
+            "AC.B.A",
+            "CA.A.C",
+            "CB.A.C",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 20,
+          "pair": "DA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 5,
+          "board": [
+            "......",
+            "......",
+            "......",
+            ".....A",
+            "A..A.D",
+            "D..C.A",
+            "AC.B.A",
+            "CA.A.C",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 21,
+          "pair": "BD",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 4,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "...B.A",
+            "A..A.D",
+            "D..C.A",
+            "AC.B.A",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 22,
+          "pair": "AD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            2,
+            3
+          ],
+          "tick": 101,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "D..B.A",
+            "A..A.D",
+            "DA.C.A",
+            "AC.B.A",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 23,
+          "pair": "BA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 4,
+          "board": [
+            "......",
+            "......",
+            ".....A",
+            "D..B.A",
+            "A..A.D",
+            "DA.C.A",
+            "AC.BBA",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 24,
+          "pair": "AA",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 3,
+          "board": [
+            "......",
+            "......",
+            "...A.A",
+            "D..B.A",
+            "A..A.D",
+            "DA.CAA",
+            "AC.BBA",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 25,
+          "pair": "AD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            1,
+            3
+          ],
+          "tick": 65,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "D..A.A",
+            "D..B.A",
+            "AA.A.D",
+            "DA.CAA",
+            "AC.BBA",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 26,
+          "pair": "DC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            0,
+            1
+          ],
+          "tick": 32,
+          "initialFall": 3,
+          "board": [
+            "......",
+            ".....C",
+            "D..A.A",
+            "D..B.A",
+            "AA.ADD",
+            "DA.CAA",
+            "AC.BBA",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 27,
+          "pair": "CC",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            0,
+            1
+          ],
+          "tick": 30,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "...C.C",
+            "D..A.A",
+            "D..BCA",
+            "AA.ADD",
+            "DA.CAA",
+            "AC.BBA",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 28,
+          "pair": "DD",
+          "commands": [
+            "CW",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            4,
+            -1,
+            1
+          ],
+          "tick": 36,
+          "initialFall": 2,
+          "board": [
+            ".....D",
+            "...C.C",
+            "D..ADA",
+            "D..BCA",
+            "AA.ADD",
+            "DA.CAA",
+            "AC.BBA",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 29,
+          "pair": "DB",
+          "commands": [
+            "CW",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            -1,
+            1
+          ],
+          "tick": 36,
+          "initialFall": 1,
+          "board": [
+            "...D.D",
+            "...CBC",
+            "D..ADA",
+            "D..BCA",
+            "AA.ADD",
+            "DA.CAA",
+            "AC.BBA",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 30,
+          "pair": "DA",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            0,
+            3
+          ],
+          "tick": 32,
+          "initialFall": 2,
+          "board": [
+            "...D.D",
+            "A..CBC",
+            "D..ADA",
+            "DD.BCA",
+            "AA.ADD",
+            "DA.CAA",
+            "AC.BBA",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AA.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 31,
+          "pair": "CD",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            1,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 10,
+          "board": [
+            "...D.D",
+            "A..CBC",
+            "DC.ADA",
+            "DD.BCA",
+            "AA.ADD",
+            "DA.CAA",
+            "AC.BBA",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AADAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 32,
+          "pair": "DA",
+          "commands": [
+            "L",
+            "none"
+          ],
+          "lock": [
+            1,
+            0,
+            0
+          ],
+          "tick": 30,
+          "initialFall": 0,
+          "board": [
+            ".A.D.D",
+            "AD.CBC",
+            "DC.ADA",
+            "DD.BCA",
+            "AA.ADD",
+            "DA.CAA",
+            "AC.BBA",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BD.DBA",
+            "CC.CCB",
+            "AADAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 33,
+          "pair": "DA",
+          "commands": [],
+          "lock": [
+            2,
+            10,
+            0
+          ],
+          "tick": 389,
+          "initialFall": 0,
+          "board": [
+            ".A.D.D",
+            "AD.CBC",
+            "DC.ADA",
+            "DD.BCA",
+            "AA.ADD",
+            "DA.CAA",
+            "AC.BBA",
+            "CA.ADC",
+            "CB.ADC",
+            "BD.DCA",
+            "BDADBA",
+            "CCDCCB",
+            "AADAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 34,
+          "pair": "AB",
+          "commands": [],
+          "lock": [
+            2,
+            8,
+            0
+          ],
+          "tick": 317,
+          "initialFall": 0,
+          "board": [
+            ".A.D.D",
+            "AD.CBC",
+            "DC.ADA",
+            "DD.BCA",
+            "AA.ADD",
+            "DA.CAA",
+            "AC.BBA",
+            "CA.ADC",
+            "CBBADC",
+            "BDADCA",
+            "BDADBA",
+            "CCDCCB",
+            "AADAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 35,
+          "pair": "DA",
+          "commands": [],
+          "lock": [
+            2,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            ".A.D.D",
+            "AD.CBC",
+            "DC.ADA",
+            "DD.BCA",
+            "AA.ADD",
+            "DA.CAA",
+            "ACABBA",
+            "CADADC",
+            "CBBADC",
+            "BDADCA",
+            "BDADBA",
+            "CCDCCB",
+            "AADAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 36,
+          "pair": "CB",
+          "commands": [],
+          "lock": [
+            2,
+            4,
+            0
+          ],
+          "tick": 173,
+          "initialFall": 0,
+          "board": [
+            ".A.D.D",
+            "AD.CBC",
+            "DC.ADA",
+            "DD.BCA",
+            "AABADD",
+            "DACCAA",
+            "ACABBA",
+            "CADADC",
+            "CBBADC",
+            "BDADCA",
+            "BDADBA",
+            "CCDCCB",
+            "AADAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 37,
+          "pair": "AA",
+          "commands": [],
+          "lock": [
+            2,
+            2,
+            0
+          ],
+          "tick": 101,
+          "initialFall": 0,
+          "board": [
+            ".A.D.D",
+            "AD.CBC",
+            "DCAADA",
+            "DDABCA",
+            "AABADD",
+            "DACCAA",
+            "ACABBA",
+            "CADADC",
+            "CBBADC",
+            "BDADCA",
+            "BDADBA",
+            "CCDCCB",
+            "AADAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 38,
+          "pair": "AD",
+          "commands": [],
+          "lock": [
+            2,
+            0,
+            0
+          ],
+          "tick": 30,
+          "initialFall": 0,
+          "board": [
+            ".ADD.D",
+            "ADACBC",
+            "DCAADA",
+            "DDABCA",
+            "AABADD",
+            "DACCAA",
+            "ACABBA",
+            "CADADC",
+            "CBBADC",
+            "BDADCA",
+            "BDADBA",
+            "CCDCCB",
+            "AADAAB"
+          ],
+          "clearGroups": [
+            [
+              "A",
+              4
+            ]
+          ]
+        }
+      ],
+      "turns": 38,
+      "totalTicks": 7137,
+      "errors": [],
+      "targetMatch": true,
+      "chainMatch": true,
+      "score": 175080,
+      "remaining": 0,
+      "pass": true
+    },
+    {
+      "id": "PARARA-6",
+      "steps": [
+        {
+          "turn": 1,
+          "pair": "BC",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            11,
+            1
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...BC."
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 2,
+          "pair": "CC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            5,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            "...BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 3,
+          "pair": "BC",
+          "commands": [
+            "L",
+            "none"
+          ],
+          "lock": [
+            1,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".C...C",
+            ".B.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 4,
+          "pair": "BB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            9,
+            1
+          ],
+          "tick": 353,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".C..BC",
+            ".B.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 5,
+          "pair": "AA",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            10,
+            0
+          ],
+          "tick": 389,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...A.B",
+            ".C.ABC",
+            ".B.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 6,
+          "pair": "CD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            9,
+            3
+          ],
+          "tick": 353,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".C.A.B",
+            ".C.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 7,
+          "pair": "BA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            8,
+            1
+          ],
+          "tick": 317,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".C.ABB",
+            ".C.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 8,
+          "pair": "AC",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            8,
+            3
+          ],
+          "tick": 317,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".A...A",
+            ".C.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 9,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            7,
+            1
+          ],
+          "tick": 281,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".A..AA",
+            ".C.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 10,
+          "pair": "CD",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            8,
+            0
+          ],
+          "tick": 317,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...D.B",
+            ".A.CAA",
+            ".C.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 11,
+          "pair": "CD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            7,
+            3
+          ],
+          "tick": 281,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".C.D.B",
+            ".A.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 12,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            6,
+            1
+          ],
+          "tick": 245,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".C.DAB",
+            ".A.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 13,
+          "pair": "CD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            6,
+            3
+          ],
+          "tick": 245,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".C...B",
+            ".C.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 14,
+          "pair": "BC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            5,
+            1
+          ],
+          "tick": 209,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            ".C..BB",
+            ".C.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 15,
+          "pair": "DA",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...A.C",
+            ".C.DBB",
+            ".C.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 16,
+          "pair": "DD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            5,
+            3
+          ],
+          "tick": 209,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".D.A.C",
+            ".C.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 17,
+          "pair": "BB",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "BD.A.C",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 18,
+          "pair": "AD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            4,
+            1
+          ],
+          "tick": 173,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 19,
+          "pair": "BD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            "....BD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 20,
+          "pair": "BD",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            4,
+            0
+          ],
+          "tick": 173,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "D....D",
+            "B...BD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 21,
+          "pair": "DC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            ".....C",
+            "D...DD",
+            "B...BD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 22,
+          "pair": "AC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            ".....C",
+            "....AC",
+            "D...DD",
+            "B...BD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 23,
+          "pair": "AA",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            2,
+            0
+          ],
+          "tick": 101,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "A....C",
+            "A...AC",
+            "D...DD",
+            "B...BD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 24,
+          "pair": "BC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            0,
+            1
+          ],
+          "tick": 34,
+          "initialFall": 1,
+          "board": [
+            "......",
+            ".....C",
+            "A...BC",
+            "A...AC",
+            "D...DD",
+            "B...BD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 25,
+          "pair": "AA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            4,
+            -1,
+            1
+          ],
+          "tick": 32,
+          "initialFall": 1,
+          "board": [
+            ".....A",
+            "....AC",
+            "A...BC",
+            "A...AC",
+            "D...DD",
+            "B...BD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 26,
+          "pair": "CA",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none",
+            "CW",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            3,
+            -1,
+            1
+          ],
+          "tick": 38,
+          "initialFall": 5,
+          "board": [
+            "....AA",
+            "....AC",
+            "A...BC",
+            "A...AC",
+            "D...DD",
+            "B..CBD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 27,
+          "pair": "AC",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            0,
+            0
+          ],
+          "tick": 32,
+          "initialFall": 0,
+          "board": [
+            "C...AA",
+            "A...AC",
+            "A...BC",
+            "A...AC",
+            "D...DD",
+            "B..CBD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DB.BCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 28,
+          "pair": "CC",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            4,
+            3
+          ],
+          "tick": 173,
+          "initialFall": 7,
+          "board": [
+            "C...AA",
+            "A...AC",
+            "A...BC",
+            "A...AC",
+            "D...DD",
+            "BC.CBD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CC.ABC",
+            "DBCBCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 29,
+          "pair": "AA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 7,
+          "board": [
+            "C...AA",
+            "A...AC",
+            "A...BC",
+            "A...AC",
+            "D..ADD",
+            "BC.CBD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DC.ABB",
+            "CCAABC",
+            "DBCBCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 30,
+          "pair": "BB",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            3
+          ],
+          "tick": 137,
+          "initialFall": 6,
+          "board": [
+            "C...AA",
+            "A...AC",
+            "A...BC",
+            "A...AC",
+            "DB.ADD",
+            "BC.CBD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DA.CAA",
+            "DCBABB",
+            "CCAABC",
+            "DBCBCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 31,
+          "pair": "CD",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 6,
+          "board": [
+            "C...AA",
+            "A...AC",
+            "A...BC",
+            "A..DAC",
+            "DB.ADD",
+            "BC.CBD",
+            "BD.AAC",
+            "BC.DBB",
+            "DC.DAB",
+            "DACCAA",
+            "DCBABB",
+            "CCAABC",
+            "DBCBCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 32,
+          "pair": "BD",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            3
+          ],
+          "tick": 101,
+          "initialFall": 5,
+          "board": [
+            "C...AA",
+            "A...AC",
+            "A...BC",
+            "AD.DAC",
+            "DB.ADD",
+            "BC.CBD",
+            "BD.AAC",
+            "BC.DBB",
+            "DCBDAB",
+            "DACCAA",
+            "DCBABB",
+            "CCAABC",
+            "DBCBCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 33,
+          "pair": "BA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 5,
+          "board": [
+            "C...AA",
+            "A...AC",
+            "A..ABC",
+            "AD.DAC",
+            "DB.ADD",
+            "BC.CBD",
+            "BD.AAC",
+            "BCBDBB",
+            "DCBDAB",
+            "DACCAA",
+            "DCBABB",
+            "CCAABC",
+            "DBCBCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 34,
+          "pair": "DD",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            3
+          ],
+          "tick": 65,
+          "initialFall": 4,
+          "board": [
+            "C...AA",
+            "A...AC",
+            "AD.ABC",
+            "AD.DAC",
+            "DB.ADD",
+            "BC.CBD",
+            "BDDAAC",
+            "BCBDBB",
+            "DCBDAB",
+            "DACCAA",
+            "DCBABB",
+            "CCAABC",
+            "DBCBCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 35,
+          "pair": "CD",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            3
+          ],
+          "tick": 30,
+          "initialFall": 4,
+          "board": [
+            "C...AA",
+            "AD..AC",
+            "AD.ABC",
+            "AD.DAC",
+            "DB.ADD",
+            "BCCCBD",
+            "BDDAAC",
+            "BCBDBB",
+            "DCBDAB",
+            "DACCAA",
+            "DCBABB",
+            "CCAABC",
+            "DBCBCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 36,
+          "pair": "BC",
+          "commands": [
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            -1,
+            3
+          ],
+          "tick": 32,
+          "initialFall": 4,
+          "board": [
+            "CC..AA",
+            "AD..AC",
+            "AD.ABC",
+            "AD.DAC",
+            "DBBADD",
+            "BCCCBD",
+            "BDDAAC",
+            "BCBDBB",
+            "DCBDAB",
+            "DACCAA",
+            "DCBABB",
+            "CCAABC",
+            "DBCBCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 37,
+          "pair": "BA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            1
+          ],
+          "tick": 30,
+          "initialFall": 2,
+          "board": [
+            "CC..AA",
+            "AD.AAC",
+            "AD.ABC",
+            "ADBDAC",
+            "DBBADD",
+            "BCCCBD",
+            "BDDAAC",
+            "BCBDBB",
+            "DCBDAB",
+            "DACCAA",
+            "DCBABB",
+            "CCAABC",
+            "DBCBCC"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 38,
+          "pair": "AB",
+          "commands": [],
+          "lock": [
+            2,
+            1,
+            0
+          ],
+          "tick": 65,
+          "initialFall": 0,
+          "board": [
+            "CC..AA",
+            "ADBAAC",
+            "ADAABC",
+            "ADBDAC",
+            "DBBADD",
+            "BCCCBD",
+            "BDDAAC",
+            "BCBDBB",
+            "DCBDAB",
+            "DACCAA",
+            "DCBABB",
+            "CCAABC",
+            "DBCBCC"
+          ],
+          "clearGroups": [
+            [
+              "A",
+              4
+            ]
+          ]
+        }
+      ],
+      "turns": 38,
+      "totalTicks": 7103,
+      "errors": [],
+      "targetMatch": true,
+      "chainMatch": true,
+      "score": 175080,
+      "remaining": 0,
+      "pass": true
+    },
+    {
+      "id": "PARARA-7",
+      "steps": [
+        {
+          "turn": 1,
+          "pair": "AA",
+          "commands": [
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            3,
+            11,
+            1
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...AA."
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 2,
+          "pair": "BA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none"
+          ],
+          "lock": [
+            5,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            "...AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 3,
+          "pair": "CD",
+          "commands": [
+            "L",
+            "none"
+          ],
+          "lock": [
+            1,
+            11,
+            0
+          ],
+          "tick": 425,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".D...A",
+            ".C.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 4,
+          "pair": "BA",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            9,
+            1
+          ],
+          "tick": 353,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....A",
+            ".D..BA",
+            ".C.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 5,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            10,
+            0
+          ],
+          "tick": 389,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...B.A",
+            ".D.ABA",
+            ".C.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 6,
+          "pair": "CD",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            9,
+            3
+          ],
+          "tick": 353,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".C.B.A",
+            ".D.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 7,
+          "pair": "AC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            8,
+            1
+          ],
+          "tick": 317,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            ".C.BAA",
+            ".D.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 8,
+          "pair": "AC",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            8,
+            3
+          ],
+          "tick": 317,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".A...C",
+            ".C.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 9,
+          "pair": "CC",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            7,
+            1
+          ],
+          "tick": 281,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....C",
+            ".A..CC",
+            ".C.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 10,
+          "pair": "DC",
+          "commands": [
+            "R",
+            "none"
+          ],
+          "lock": [
+            3,
+            8,
+            0
+          ],
+          "tick": 317,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "...C.C",
+            ".A.DCC",
+            ".C.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 11,
+          "pair": "BC",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            7,
+            3
+          ],
+          "tick": 281,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".B.C.C",
+            ".A.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 12,
+          "pair": "DD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            6,
+            1
+          ],
+          "tick": 245,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            ".B.CDC",
+            ".A.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 13,
+          "pair": "AA",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            6,
+            3
+          ],
+          "tick": 245,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".A...D",
+            ".B.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 14,
+          "pair": "CB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            5,
+            1
+          ],
+          "tick": 209,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....B",
+            ".A..CD",
+            ".B.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 15,
+          "pair": "DA",
+          "commands": [
+            "L",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            1,
+            5,
+            3
+          ],
+          "tick": 209,
+          "initialFall": 2,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".D...B",
+            ".A..CD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 16,
+          "pair": "BA",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            6,
+            0
+          ],
+          "tick": 245,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            "AD...B",
+            "BA..CD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 17,
+          "pair": "BD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            4,
+            1
+          ],
+          "tick": 173,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            "AD..BB",
+            "BA..CD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 18,
+          "pair": "CD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            ".....D",
+            "....CD",
+            "AD..BB",
+            "BA..CD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 19,
+          "pair": "AD",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            4,
+            0
+          ],
+          "tick": 173,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "D....D",
+            "A...CD",
+            "AD..BB",
+            "BA..CD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 20,
+          "pair": "DB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            "......",
+            ".....B",
+            "D...DD",
+            "A...CD",
+            "AD..BB",
+            "BA..CD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 21,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 1,
+          "board": [
+            "......",
+            "......",
+            ".....B",
+            "....AB",
+            "D...DD",
+            "A...CD",
+            "AD..BB",
+            "BA..CD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 22,
+          "pair": "CD",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            2,
+            0
+          ],
+          "tick": 101,
+          "initialFall": 0,
+          "board": [
+            "......",
+            "......",
+            "D....B",
+            "C...AB",
+            "D...DD",
+            "A...CD",
+            "AD..BB",
+            "BA..CD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 23,
+          "pair": "AD",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            4,
+            0,
+            1
+          ],
+          "tick": 34,
+          "initialFall": 1,
+          "board": [
+            "......",
+            ".....D",
+            "D...AB",
+            "C...AB",
+            "D...DD",
+            "A...CD",
+            "AD..BB",
+            "BA..CD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 24,
+          "pair": "AB",
+          "commands": [
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            4,
+            -1,
+            1
+          ],
+          "tick": 32,
+          "initialFall": 1,
+          "board": [
+            ".....B",
+            "....AD",
+            "D...AB",
+            "C...AB",
+            "D...DD",
+            "A...CD",
+            "AD..BB",
+            "BA..CD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 25,
+          "pair": "CD",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none",
+            "CW",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "R",
+            "none",
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            3,
+            -1,
+            1
+          ],
+          "tick": 38,
+          "initialFall": 7,
+          "board": [
+            "....DB",
+            "....AD",
+            "D...AB",
+            "C...AB",
+            "D...DD",
+            "A...CD",
+            "AD..BB",
+            "BA.CCD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 26,
+          "pair": "DC",
+          "commands": [
+            "L",
+            "none",
+            "L",
+            "none"
+          ],
+          "lock": [
+            0,
+            0,
+            0
+          ],
+          "tick": 32,
+          "initialFall": 0,
+          "board": [
+            "C...DB",
+            "D...AD",
+            "D...AB",
+            "C...AB",
+            "D...DD",
+            "A...CD",
+            "AD..BB",
+            "BA.CCD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DC.AAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 27,
+          "pair": "CA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            5,
+            1
+          ],
+          "tick": 209,
+          "initialFall": 6,
+          "board": [
+            "C...DB",
+            "D...AD",
+            "D...AB",
+            "C...AB",
+            "D...DD",
+            "A...CD",
+            "AD.ABB",
+            "BA.CCD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CD.ABA",
+            "DCCAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 28,
+          "pair": "CB",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            4,
+            1
+          ],
+          "tick": 173,
+          "initialFall": 6,
+          "board": [
+            "C...DB",
+            "D...AD",
+            "D...AB",
+            "C...AB",
+            "D...DD",
+            "A..BCD",
+            "AD.ABB",
+            "BA.CCD",
+            "AB.CDC",
+            "AA.DCC",
+            "CC.BAA",
+            "CDCABA",
+            "DCCAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 29,
+          "pair": "DB",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            4,
+            3
+          ],
+          "tick": 173,
+          "initialFall": 5,
+          "board": [
+            "C...DB",
+            "D...AD",
+            "D...AB",
+            "C...AB",
+            "D...DD",
+            "AB.BCD",
+            "AD.ABB",
+            "BA.CCD",
+            "AB.CDC",
+            "AA.DCC",
+            "CCDBAA",
+            "CDCABA",
+            "DCCAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 30,
+          "pair": "BA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            1
+          ],
+          "tick": 137,
+          "initialFall": 5,
+          "board": [
+            "C...DB",
+            "D...AD",
+            "D...AB",
+            "C...AB",
+            "D..ADD",
+            "AB.BCD",
+            "AD.ABB",
+            "BA.CCD",
+            "AB.CDC",
+            "AABDCC",
+            "CCDBAA",
+            "CDCABA",
+            "DCCAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 31,
+          "pair": "AB",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            3,
+            3
+          ],
+          "tick": 137,
+          "initialFall": 4,
+          "board": [
+            "C...DB",
+            "D...AD",
+            "D...AB",
+            "C...AB",
+            "DB.ADD",
+            "AB.BCD",
+            "AD.ABB",
+            "BA.CCD",
+            "ABACDC",
+            "AABDCC",
+            "CCDBAA",
+            "CDCABA",
+            "DCCAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 32,
+          "pair": "AC",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            1
+          ],
+          "tick": 101,
+          "initialFall": 4,
+          "board": [
+            "C...DB",
+            "D...AD",
+            "D...AB",
+            "C..CAB",
+            "DB.ADD",
+            "AB.BCD",
+            "AD.ABB",
+            "BAACCD",
+            "ABACDC",
+            "AABDCC",
+            "CCDBAA",
+            "CDCABA",
+            "DCCAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 33,
+          "pair": "BD",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            2,
+            3
+          ],
+          "tick": 101,
+          "initialFall": 3,
+          "board": [
+            "C...DB",
+            "D...AD",
+            "D...AB",
+            "CD.CAB",
+            "DB.ADD",
+            "AB.BCD",
+            "ADBABB",
+            "BAACCD",
+            "ABACDC",
+            "AABDCC",
+            "CCDBAA",
+            "CDCABA",
+            "DCCAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 34,
+          "pair": "AD",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            1
+          ],
+          "tick": 65,
+          "initialFall": 3,
+          "board": [
+            "C...DB",
+            "D...AD",
+            "D..DAB",
+            "CD.CAB",
+            "DB.ADD",
+            "ABABCD",
+            "ADBABB",
+            "BAACCD",
+            "ABACDC",
+            "AABDCC",
+            "CCDBAA",
+            "CDCABA",
+            "DCCAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 35,
+          "pair": "DA",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            1,
+            3
+          ],
+          "tick": 65,
+          "initialFall": 2,
+          "board": [
+            "C...DB",
+            "D...AD",
+            "DA.DAB",
+            "CD.CAB",
+            "DBDADD",
+            "ABABCD",
+            "ADBABB",
+            "BAACCD",
+            "ABACDC",
+            "AABDCC",
+            "CCDBAA",
+            "CDCABA",
+            "DCCAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 36,
+          "pair": "AA",
+          "commands": [
+            "CCW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            3
+          ],
+          "tick": 30,
+          "initialFall": 2,
+          "board": [
+            "C...DB",
+            "DA..AD",
+            "DA.DAB",
+            "CDACAB",
+            "DBDADD",
+            "ABABCD",
+            "ADBABB",
+            "BAACCD",
+            "ABACDC",
+            "AABDCC",
+            "CCDBAA",
+            "CDCABA",
+            "DCCAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 37,
+          "pair": "DD",
+          "commands": [
+            "CCW",
+            "none",
+            "CCW",
+            "none",
+            "L",
+            "none",
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            -1,
+            3
+          ],
+          "tick": 32,
+          "initialFall": 2,
+          "board": [
+            "CD..DB",
+            "DA..AD",
+            "DADDAB",
+            "CDACAB",
+            "DBDADD",
+            "ABABCD",
+            "ADBABB",
+            "BAACCD",
+            "ABACDC",
+            "AABDCC",
+            "CCDBAA",
+            "CDCABA",
+            "DCCAAB"
+          ],
+          "clearGroups": []
+        },
+        {
+          "turn": 38,
+          "pair": "BA",
+          "commands": [
+            "CW",
+            "none"
+          ],
+          "lock": [
+            2,
+            0,
+            1
+          ],
+          "tick": 30,
+          "initialFall": 0,
+          "board": [
+            "CD..DB",
+            "DABAAD",
+            "DADDAB",
+            "CDACAB",
+            "DBDADD",
+            "ABABCD",
+            "ADBABB",
+            "BAACCD",
+            "ABACDC",
+            "AABDCC",
+            "CCDBAA",
+            "CDCABA",
+            "DCCAAB"
+          ],
+          "clearGroups": [
+            [
+              "A",
+              4
+            ]
+          ]
+        }
+      ],
+      "turns": 38,
+      "totalTicks": 7175,
+      "errors": [],
+      "targetMatch": true,
+      "chainMatch": true,
+      "score": 175080,
+      "remaining": 0,
+      "pass": true
+    }
+  ]
+}
