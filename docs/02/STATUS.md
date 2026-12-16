@@ -1,6 +1,8 @@
 # 工程02｜制作・検証の進捗
 
-現在の作業位置：**02-A｜01引継ぎ・技術/素材基盤の固定**。
+現在の作業位置：**02-B｜盤面・組ぷよ・消去・連鎖・得点のロジック（未着手）**。
+
+**02-A合格（2026-12-16）**：固定版tsc呼出修正commit f3233eb4630e0872ed8d129ba9c20dae04586b9b。GitHub Actions run 49820487106 / job 153501210719 成功。固定原本5/5、dist/stage各10/10、unit 3/3、再現性一致、HTTP8/8、Chromium起動PASS、errors 0。実ログを[証拠](02-A_SMOKE_EVIDENCE_20261216.md)に保存・再取得一致。次は02-Bのみ。
 
 開始前提：工程01の16/16設計・依存監査合格を docs/01/STATUS.md と ROADMAP_01.md、最終commit db3124b229e26b73622e770f9d24ca6d9fa4d948 で確認済み。
 
@@ -8,4 +10,4 @@
 
 成果物：固定原本・Apache-2.0全文を含む通知とステージングを用意。src/index.html、src/app/main.mjs、src/app/contracts.mjs、src/app/vendor/README.md、src/THIRD_PARTY_NOTICES.md、scripts/build.mjs、tests/unit/smoke.test.mjs、tests/browser/run.py、README.md。
 
-**暫定判定：未検査（NOT_RUN）**。実環境でのビルド、HTTP、Playwrightの証拠を記録してから更新する。FFmpegの参照n7.1.4に対し確認環境7.1.5、Node 22.16.0、TypeScript 5.8.3。過去の研究記録を02の製品テスト合格として流用しない。
+**最終判定：02-A合格（PASS）**。実環境のビルド、HTTP、Playwrightの証拠を上記に記録。FFmpegの参照n7.1.4に対し確認環境7.1.5、Node 22.16.0、TypeScript 5.8.3。過去の研究記録を02の製品テスト合格として流用しない。
