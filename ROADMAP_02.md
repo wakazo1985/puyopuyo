@@ -3,6 +3,9 @@
 ## 目的・入力・順序
 [AGENTS.md](AGENTS.md)、[ROADMAP_01.md](ROADMAP_01.md)、[01-F引継ぎ](docs/01/HANDOFF_TO_02.md)、[機能台帳](docs/01/FEATURE_MATRIX.md)、[全61行の照合](docs/01/HANDOFF_TRACE_CURRENT_20261216.json)、[採用技術](docs/01/TECH_RESELECTION_FINAL_20261216.json)、[素材正本](docs/01/assets/ASSET_MANIFEST.json)、[54テスト正本](docs/01/test_data/EXECUTION_CASE_CATALOG.json)、[性能](docs/01/QUALITY_CRITERIA.md)、[検証環境](docs/01/COMPATIBILITY_MATRIX.md)を入力とする。既存01確定仕様・採否・合格閾値を変更しない。
 **02-A→02-B→02-C→02-D→02-E→02-F→02-G→02-H→02-I→02-J→02-K→02-L→02-M**。飛び越し・並行着手禁止。各作業は先行全合格、成果保存・再取得確認が前提。後続機能が必要な統合検査は責任工程で必須。前工程ではその責務のIF・単体・部分動作を実検査し、未実装の後続機能を成功と報告しない。後続に先送りできるのは元から後続が担当する機能のみ、当該工程の不具合は残さない。
+## 検査環境の責務訂正（2026-12-17）
+工程01-Gの実行可能性監査の不足を訂正する。製品仕様、13工程の順序、54テストの機能担当、数値・回数・最終品質条件は維持。F/G/Jで製品実装・実ブラウザ/信号・模擬入力の検査を完了し、物理デバイスでしか取得できない証拠の責務を既存の02-L実環境横断検査に限定する。機能の不具合、未実装、実行可能な試験の未実施は中間工程でBLOCKED/FAILのままとし先に進まない。02-Lの物理試験はNOT_RUNのまま記録し、実測合格前にM/03へ進めない。実DBはIで実ブラウザのIndexedDBを用いる（モック不可）。環境ごとの検査判定を混同しない。後続の責務分離を理由に既存テストや実測閾値を削除・緩和しない。
+
 ## 共通実行サイクル（13作業すべてに適用）
 既存成果・main/AGENTS/STATUS/当作業正本と固定原本SHA・LICENSE確認→選択部品の再利用と必要最小差分→実装→対象入力・環境・期待値・実測値の検査→失敗時はログ/入力/処理/出力/権限/依存/時刻の比較で原因を特定→該当範囲の実修正→再検査と既合格作業/影響先回帰→実ログ・変更差分・コミット・合否を保存→再取得で証拠確認→次へ。FAIL/BLOCKEDをPASSに変更しない。実環境が確保できない場合は当作業BLOCKED、追加課金・管理者制限回避は禁止。未実施のテストはNOT_RUN。過去の参照実験は実製品検査ではない。
 全作業の証拠: docs/02/evidence/<commit>/<environment>/<testId>/、TEST_AND_RELEASE_TEMPLATESの必須欄（作業/版/環境/入力/操作/期待/実測/合否/ログ/修正/再検査/回帰）。docs/02/STATUS.md を02-Aで作成し毎回更新。毎回回答の冒頭に現在工程・正式作業ID/名・具体作業、末尾に成果・合否・残件・保存確認。仕様・採否・合格条件・作業順を無断変更しない。
@@ -106,9 +109,9 @@ Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7
 - **使用素材**：連鎖19＋通常11、30原本→30 WAV予定パス、FFmpeg固定参照とCC0通知。
 - **実装内容**：Howler固定版とPuyoW音声仕様参照、30 WAV PCM16/44100変換・全復号/峰値、連鎖ERASE1段1要求、通常11イベント、標準/共通/無音/破損代替、最大4SE優先、前段停止、セッション/イベントID重複拒否。Master/SE係数と音声許可の共通IF、BGMはG、差し替えUIはH。
 - **作成・変更ファイル（予定）**：`src/app/audio/manager.mjs`、`src/app/audio/se.mjs`、`src/assets/audio/se/`、`tests/browser/se.py`。
-- **検証方法・期待結果**：全19段の実音・隣接試聴・同期19×5回以上、30音源復号、TC-A01/A02/A03/A08/A09/A10、A04/A07/A11/S01の音声部分。
+- **検証方法・期待結果**：全19段の実デジタル出力・隣接18組の波形比較・実時間同期19×5回以上、30音源復号。物理出力同期と人間の隣接試聴は02-Lで同一条件を実測、TC-A01/A02/A03/A08/A09/A10、A04/A07/A11/S01の音声部分。
 - **担当テスト**：当作業完了時の最終担当 TC-A01、TC-A02、TC-A03、TC-A08、TC-A10。部分検査 TC-A04、TC-A07、TC-A09、TC-A11、TC-S01。関連機能の横断参照 TC-A01、TC-A02、TC-A08、TC-A04、TC-A10、TC-A09、TC-A07、TC-S02、TC-A11、TC-S01、TC-A05、TC-A03、TC-A06（最終担当は下表。前工程の適用部分は必須）。
-- **合格条件**：各段1要求・全30枠、同期p95<=80ms/max<=150ms、SE<=4、音源破損/無音でも論理時間不変、峰値<=1、聴感・段階識別を記録。音の選定変更は権利・ID維持。
+- **合格条件**：各段1要求・全30枠、同期p95<=80ms/max<=150ms、SE<=4、音源破損/無音でも論理時間不変、峰値<=1、隣接18組のデジタル信号差を記録。物理同期・聴感・段階識別の実測記録は02-Lの必須最終判定。音の選定変更は権利・ID維持。
 - **失敗検知・修正・再検査・回帰**：イベント時刻、Howlロード/停止、優先キュー、変換ログと波形を比較。SE責務内修正、A～Eと音声/ルール回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
 - **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
@@ -122,7 +125,7 @@ Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7
 - **使用素材**：BGM3枠・標準2曲OGG＋2 WAV fallback、title/result標準共有だが保存ID独立。
 - **実装内容**：HowlerのWebAudio/HTML5経路を使用、単一BGM・画面別切替、PAUSE位置保持、GAME_OVER停止、RESULT開始、全体ミュート/3音量、0.35BGM/各0.15SE×Master、4SE+BGM理論0.95。LOCKED/REQUEST/UNLOCKED/SUSPENDED、信頼されたクリック/キー、拒否・遅延・復帰・古いコールバック拒否。パッド許可IFを定義し実物はJ。試聴IFはH。フェード不採用。
 - **作成・変更ファイル（予定）**：`src/app/audio/bgm.mjs`、`src/app/audio/activation.mjs`、`src/app/audio/manager.mjs`、`src/assets/audio/bgm/`、`tests/browser/bgm.py`。
-- **検証方法・期待結果**：TC-A05/A06/A07/A09のBGM/許可/係数部分、2曲各2周の波形/聴感、4SE+BGM実ピーク、WebAudio/HTML5フォールバック。保存と実パッド許可はI/J。
+- **検証方法・期待結果**：TC-A05/A06/A07/A09のBGM/許可/係数部分、2曲各2周の実時間デジタル波形（聴感・物理出力は02-Lで必須）、4SE+BGM実ピーク、WebAudio/HTML5フォールバック。保存と実パッド許可はI/J。
 - **担当テスト**：当作業完了時の最終担当 基盤・当作業範囲の部分検査。部分検査 TC-A05、TC-A06、TC-A07、TC-A09。関連機能の横断参照 TC-A05、TC-A11、TC-S02、TC-A07、TC-A06、TC-G01、TC-A01、TC-A08、TC-A09、TC-A02、TC-A03、TC-A10（最終担当は下表。前工程の適用部分は必須）。
 - **合格条件**：同時BGM<=1・SE<=4、峰値<=1、ループ異常・二重再生0、未許可でもプレイ、現在画面BGMのみ復帰。音量/許可の既存期待値一致。
 - **失敗検知・修正・再検査・回帰**：画面状態、許可Promise/AudioContext、Howlerの停止/再生順・ループ/ゲインを切り分け、F音声とA～E全回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
@@ -157,7 +160,7 @@ Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7
 - **検証方法・期待結果**：許可されたlocalhostの実IndexedDBで再起動・全38枠・音量/キー・記録・初期化・旧版/将来版・破損・競合・容量・拒否。TC-A04/A07/A11/I01/I02/S01/S02/S03/S04/C01/C02/U04のI範囲。 TC-U02の最終検査：記録1回と実保存をIで照合。Dでは画面・新規初期化を検査。 TC-I03の最終検査：異常時に実保存旧データ維持までIで検査。Hで内容検証と候補拒否は必須。
 - **担当テスト**：当作業完了時の最終担当 TC-A04、TC-A07、TC-A11、TC-I01、TC-I02、TC-S01、TC-S04、TC-C02、TC-U02、TC-I03。部分検査 TC-S02、TC-S03、TC-U04、TC-C01。関連機能の横断参照 TC-C01、TC-C02、TC-I02、TC-S02、TC-A04、TC-A07、TC-G01、TC-U04、TC-S01、TC-S03、TC-S04、TC-P01（最終担当は下表。前工程の適用部分は必須）。
 - **合格条件**：実DB成功と再読込一致、原子性・旧値保持・revision/epoch/最高点max一致、確定前成功表示0、容量・時限・性能閾値維持、外部送信0。パッド実機と統合導線はJ/L。
-- **失敗検知・修正・再検査・回帰**：IDB request/transaction complete/abort、DB版・キー・実Blobサイズ・revisionと競合再現を採取。制限回避なし。I修正後A～H回帰、物理実DB未確保はBLOCKED。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **失敗検知・修正・再検査・回帰**：IDB request/transaction complete/abort、DB版・キー・実Blobサイズ・revisionと競合再現を採取。制限回避なし。I修正後A～H回帰、実ブラウザIndexedDB未確保はBLOCKED（モック不可。物理端末上の横断実測は02-L）。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
 - **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-J｜PC表示・アクセシビリティとゲームパッド
@@ -172,7 +175,7 @@ Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7
 - **作成・変更ファイル（予定）**：`src/app/input/gamepad.mjs`、`src/app/input/actions.mjs`、`src/app/ui/gamepad-settings.mjs`、`src/app/ui/help.mjs`、`src/app/style.css`、`tests/browser/gamepad.py`、`tests/browser/accessibility.py`。
 - **検証方法・期待結果**：TC-G01実物（対象4実PC）、C04非採用、U01/U03/U04全導線・9サイズ×3倍率/200%/DPR、A06パッド音声許可、S02/S03パッド復元・P04説明、C03/C05再確認。 TC-I04の最終検査：実画像差替え・軽減設定とPC画面の統合がJで揃う。Eでは描画の実動作を検査。 TC-C01の最終検査：キー初期化とパッドprofileの独立確認がJで揃う。Iは実キーの保存/復元を必須検査。
 - **担当テスト**：当作業完了時の最終担当 TC-G01、TC-C04、TC-U01、TC-U03、TC-U04、TC-A05、TC-A06、TC-S02、TC-S03、TC-I04、TC-C01。部分検査 TC-P04。関連機能の横断参照 TC-C01、TC-P04、TC-G01、TC-U03、TC-U04、TC-C05、TC-C04、TC-A06、TC-S03、TC-C02、TC-C03（最終担当は下表。前工程の適用部分は必須）。
-- **合格条件**：全10操作・設定・再接続、実機誤入力/保持残留/自動再開0、90状態251経路の適用可能な全経路、視認性・入力応答・保存/音声拒否回復の基準合格。実機なし/DBなしはBLOCKED。
+- **合格条件**：全10操作・設定・再接続、ブラウザ上の入力・切断・再接続試験で誤入力/保持残留/自動再開0（物理パッドでの同一検査は02-L）、90状態251経路の適用可能な全経路、視認性・入力応答・保存/音声拒否回復の基準合格。実ブラウザ試験または実DBなしはBLOCKED。物理パッドの実機合格は02-L。
 - **失敗検知・修正・再検査・回帰**：mapping/軸値/配列/選択index/保持入力/許可状態/viewport/焦点を実測で特定し、J責務内修正、A～Iの入力/ルール/音声/保存/UI回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
 - **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
@@ -200,7 +203,7 @@ Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7
 - **01仕様・入力**：[TEST_CASES.md](docs/01/TEST_CASES.md)、[QUALITY_CRITERIA.md](docs/01/QUALITY_CRITERIA.md)、[COMPATIBILITY_MATRIX.md](docs/01/COMPATIBILITY_MATRIX.md)、[EXECUTION_CASE_CATALOG.json](docs/01/test_data/EXECUTION_CASE_CATALOG.json)、[TEST_AND_RELEASE_TEMPLATES.md](docs/01/TEST_AND_RELEASE_TEMPLATES.md)、[QA_PC_CURRENT_20261216.md](docs/01/QA_PC_CURRENT_20261216.md)。
 - **採用コード・版・権利**：既存期待データ・node:test・Playwright + 上流テスト参照／上記固定版。Node 22.16.0 / Playwright 1.57.0／Apache-2.0 / MIT。実行は02。WPTは既存参照、権利通知保持。 原本path・SHAは作業台帳に固定。
 - **使用素材**：全54ケース・全53素材/UI・実測fixture、WPT/上流テスト原本。
-- **実装内容**：Node決定的テストとPlaywright1.57.0、Windows11 Chrome/Edge/Firefox・macOS Safari実機、物理入力/音声、障害注入、全38差し替え・実DB、90画面導線・アクセシビリティ。品質基準の測定条件・回数・閾値をそのまま使用。実装漏れ/不具合は責務ファイルへ戻って限定修正、先行合格を再検査して維持。
+- **実装内容**：Node決定的テストとPlaywright1.57.0、Windows11 Chrome/Edge/Firefox・macOS Safari実機、物理入力/音声（02-Fの19段×5同期p95<=80ms/max<=150ms、隣接18組の人間試聴・段階識別、02-Gの2曲各2周の聴感・ループ、02-Jの全10操作・物理パッド切断/再接続・誤入力/保持残留/自動再開0）、障害注入、全38差し替え・実DB、90画面導線・アクセシビリティ。品質基準の測定条件・回数・閾値をそのまま使用。実装漏れ/不具合は責務ファイルへ戻って限定修正、先行合格を再検査して維持。
 - **作成・変更ファイル（予定）**：`tests/unit/`、`tests/browser/`、`docs/02/test-results/`、`docs/02/regression/`、`docs/02/performance/`。
 - **検証方法・期待結果**：全54 IDのうち02製品/非採用検査を実行、TC-P01ローカル、TC-P02全回帰、P03～P06の準備を検査。公開HTTPS・最終説明/配布物はM/03の条件を区別。
 - **担当テスト**：当作業完了時の最終担当 TC-P02。部分検査 TC-P01、TC-P03、TC-P04、TC-P05、TC-P06。関連機能の横断参照 TC-R01、TC-R02、TC-R04、TC-R05、TC-R11、TC-R03、TC-R06、TC-R07、TC-R08、TC-R09、TC-R12、TC-R13、TC-R14、TC-U01、TC-U02、TC-U03、TC-A01、TC-A05、TC-A08、TC-A09、TC-A02、TC-A03、TC-A06、TC-A07、TC-A10、TC-A11、TC-A04、TC-I01、TC-I02、TC-C01、TC-C04、TC-G01、TC-C02、TC-C03、TC-C05、TC-S01、TC-S02、TC-S03、TC-U04、TC-P01、TC-P02（最終担当は下表。前工程の適用部分は必須）。

@@ -1,0 +1,75 @@
+{
+  "base": "bf08e0019c3f91643b9ce1d222bfe8838dd8854e",
+  "audit": {
+    "phaseOrder": true,
+    "dependencies": true,
+    "owners": true,
+    "fullPartial": true,
+    "requirements": true,
+    "sources": true,
+    "counts": true,
+    "thresholdsPreserved": true,
+    "Lgate": true,
+    "Mgate": true,
+    "allChangesInBoth": true
+  },
+  "changes": [
+    {
+      "phase": "02-F",
+      "field": "test",
+      "before": "全19段の実音・隣接試聴・同期19×5回以上、30音源復号",
+      "after": "全19段の実デジタル出力・隣接18組の波形比較・実時間同期19×5回以上、30音源復号。物理出力同期と人間の隣接試聴は02-Lで同一条件を実測"
+    },
+    {
+      "phase": "02-F",
+      "field": "pass",
+      "before": "聴感・段階識別を記録",
+      "after": "隣接18組のデジタル信号差を記録。物理同期・聴感・段階識別の実測記録は02-Lの必須最終判定"
+    },
+    {
+      "phase": "02-G",
+      "field": "test",
+      "before": "2曲各2周の波形/聴感",
+      "after": "2曲各2周の実時間デジタル波形（聴感・物理出力は02-Lで必須）"
+    },
+    {
+      "phase": "02-I",
+      "field": "fault",
+      "before": "物理実DB未確保はBLOCKED",
+      "after": "実ブラウザIndexedDB未確保はBLOCKED（モック不可。物理端末上の横断実測は02-L）"
+    },
+    {
+      "phase": "02-J",
+      "field": "pass",
+      "before": "実機誤入力/保持残留/自動再開0",
+      "after": "ブラウザ上の入力・切断・再接続試験で誤入力/保持残留/自動再開0（物理パッドでの同一検査は02-L）"
+    },
+    {
+      "phase": "02-J",
+      "field": "pass",
+      "before": "実機なし/DBなしはBLOCKED",
+      "after": "実ブラウザ試験または実DBなしはBLOCKED。物理パッドの実機合格は02-L"
+    },
+    {
+      "phase": "02-L",
+      "field": "impl",
+      "before": "物理入力/音声、障害注入",
+      "after": "物理入力/音声（02-Fの19段×5同期p95<=80ms/max<=150ms、隣接18組の人間試聴・段階識別、02-Gの2曲各2周の聴感・ループ、02-Jの全10操作・物理パッド切断/再接続・誤入力/保持残留/自動再開0）、障害注入"
+    }
+  ],
+  "physicalFinalGate": {
+    "owner": "02-L",
+    "status": "NOT_RUN",
+    "checks": [
+      "F: 19段×5物理同期 p95<=80ms/max<=150ms、隣接18組の聴感・段階識別",
+      "G: 2曲各2周の聴感・ループ、4SE+BGM峰値<=1、物理出力",
+      "J: 全10操作・実パッド切断再接続、誤入力/保持残留/自動再開0",
+      "既存4対象実PC・性能・実機全項目"
+    ]
+  },
+  "references": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/outputLatency",
+    "https://playwright.dev/python/docs/browsers",
+    "https://docs.github.com/en/actions/concepts/runners"
+  ]
+}
