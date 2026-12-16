@@ -9,13 +9,15 @@
   "github_base_commit": "3cff5ab60e1a4d446637d62c60860975d1706480",
   "verification": {
     "source": "GitHub fetch_file base64 of each binary, raw-byte parsing in JS",
-    "attempted": 18,
-    "passed": 18,
+    "attempted": 20,
+    "passed": 20,
     "failed": 0,
     "png": 9,
     "ogg": 9,
-    "mp3_not_tested": 2,
-    "scope": "Container CRC, page CRC/sequence, header metadata; not decoded pictures/audio, browser playback, audio quality or game integration"
+    "mp3_not_tested": 0,
+    "scope": "PNG CRC all chunks and tRNS; Ogg page CRC, sequence, BOS/EOS, Vorbis header; MP3 all frame headers/lengths to file end, nominal duration; not decoded pictures/audio, MP3 payload CRC, browser playback, audio quality or game integration",
+    "mp3": 2,
+    "mp3_method": "MPEG frame header sync/version/layer/bitrate/sample-rate and calculated frame length; 4201 and 3483 consecutive frames, zero non-frame bytes after last frame; duration from samples/frame; encoder padding not discounted"
   },
   "files": [
     {
@@ -269,6 +271,38 @@
       "pageCRCVerified": true,
       "seqVerified": true,
       "bosAndEosVerified": true
+    },
+    {
+      "file": "bgm-menu-source.mp3",
+      "git_blob_sha": "fcd031f312755b435d81468e91446a6117f0b0cf",
+      "bytes": 2634971,
+      "format": "MPEG-1 Layer III",
+      "channels": 2,
+      "sampleRate": 44100,
+      "bitrateKbps": 192,
+      "frames": 4201,
+      "id3v2": true,
+      "firstFrameOffset": 1203,
+      "nominalDurationSeconds": 109.74,
+      "lastFrameEndsAtFileEnd": true,
+      "frameBoundariesVerified": true,
+      "mp3AudioPayloadCRCVerified": false
+    },
+    {
+      "file": "bgm-level-theme.mp3",
+      "git_blob_sha": "0f5a91ce3174b553538378ce13575f31902d2c1f",
+      "bytes": 2183627,
+      "format": "MPEG-1 Layer III",
+      "channels": 2,
+      "sampleRate": 44100,
+      "bitrateKbps": 192,
+      "frames": 3483,
+      "id3v2": false,
+      "firstFrameOffset": 0,
+      "nominalDurationSeconds": 90.984,
+      "lastFrameEndsAtFileEnd": true,
+      "frameBoundariesVerified": true,
+      "mp3AudioPayloadCRCVerified": false
     }
   ]
 }
