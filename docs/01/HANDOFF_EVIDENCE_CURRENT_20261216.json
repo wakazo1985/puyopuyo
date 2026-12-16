@@ -1111,15 +1111,15 @@
     },
     {
       "path": "ROADMAP_02.md",
-      "sha": "bb7058712079a874e9676b304fabfcd0c662f3df"
+      "sha": "5245f0be35d9ad9bdbfa8363f075f0476e967ba9"
     },
     {
       "path": "docs/01/FEATURE_MATRIX.md",
-      "sha": "f86d9763f6b57632424c80f2408d0baca673b6d0"
+      "sha": "831824fcc0f626af6f48feb5e0e91164cec6ae42"
     },
     {
       "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
-      "sha": "4501a796f1f5a08746ce23d70c9983aa9818995f"
+      "sha": "bbcd256090ed8e268b61d8b989fa4311ae3de7e5"
     }
   ],
   "extraLicense": {
@@ -1165,5 +1165,6 @@
     "allAssets": true,
     "allLicenses": true,
     "qaReferenceMatches": 47
-  }
+  },
+  "notes01G": "01-F判定は履歴。01-Gで更新された参照SHAを反映。"
 }

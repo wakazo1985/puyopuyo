@@ -7,6 +7,10 @@
 - [機能対応表](HANDOFF_TRACE_CURRENT_20261216.json)：61行の採否（52必須、2採用、7非採用）、90状態・53素材/UI・54テスト対応。現行PC・パッド仕様、権利/固定版と検証条件を反映。
 - [引継ぎ](HANDOFF_TO_02.md)・[採否](DECISIONS.md)確定。公式Howler/idb-keyval/Kenney/GitHub Pagesの外部根拠再確認。Kenneyページ本文アクセス制限は既存CC0原典・同梱証拠を維持。全ゲーム実装/実機/公開0、01-G独立監査未実施。
 
+## 2026-12-16 01-G独立照合（現行最終判定）
+- [確定ROADMAP_02](../../ROADMAP_02.md)、[実行台帳](ROADMAP_02_EXECUTION_20261216.json)、[独立照合](ROADMAP_02_INDEPENDENT_AUDIT_20261216.json)。保存済みMarkdownとJSON・61機能・54ケース・13技術行・原本SHA・素材・画面を別処理で比較。6件の最終テスト責任工程の依存訂正、初回19/20の02-A回帰具体性不足を修正し全20/20。01-Gの判定は設計検査のみ。工程02は未着手。16ゲートの証拠を保存し再取得で確認する。
+- 確定した01-Gの資料を変更したためQA参照のSHA 3件を更新。実機・実DB・公開・製品試験なし。
+
 ## GitHub本体の開始時点
 - GitHub接続で `wakazo1985/puyopuyo` のルートを読み、開始時点のファイルは **ROADMAP_01.md のみ**と確認。
 - 開始時のmain：`53ac8189c355c5b5c5681ad35fb21976c7e130de`。この時点で `docs/01/FEATURE_MATRIX.md` は未作成。
