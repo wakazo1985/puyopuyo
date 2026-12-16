@@ -1,0 +1,85 @@
+{
+  "scope": "comparison of existing five-color independent stream after first two pairs with research candidate shuffled bags (20/80/260 cells) and repeating 260-cell bag; 260-cell five-color analogue, not authentic 128-pair commercial algorithm. Fixed seed sample, no playability experiment. Candidate bag RNG initialized independently for comparison, not adopted implementation.",
+  "sourceUrls": [
+    "https://puyo-camp.jp/posts/108647",
+    "https://puyo-camp.jp/posts/104263",
+    "https://puyo-camp.jp/posts/108652",
+    "https://puyotsumo.oiu-piponeer.com/",
+    "https://w.atwiki.jp/puyowords/pages/209.html"
+  ],
+  "source": "const pools=['ABC','ABD','ABE','ACD','ACE','ADE','BCD','BCE','BDE','CDE'];\nfunction initOpening(draw){let word=0,count=0;do{word=draw();count++;}while(word>4294967290&&count<64);const pool=pools[(word-1)%10],fallback=word>4294967290;let first='';for(let i=0;i<4;i++)first+=pool[(draw()-1)%3];return {pool,first,words:count+4,fallback};}\nfunction generator(seed){if(!Number.isInteger(seed)||seed<1||seed>4294967295)throw Error('invalid seed');let s=seed;const draw=()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return s>>>0;};const opening=initOpening(draw);return {opening,next:()=>'ABCDE'[(draw()-1)%5]};}\n\nfunction compare(){\nconst methods=['iid','bag20','bag80','bag260','loop260'],seeds=4096,len=1040,colors='ABCDE';\nconst totals=Object.fromEntries(methods.map(n=>[n,{maxGap:[],windowMissing:0,windows:0,maxSpread:[],samePair:0,pairs:0,repeatedBlock:0,blockViolation:0}]));\nfor(let seed=1;seed<=seeds;seed++)for(const method of methods){let gen=generator(seed),stream=gen.opening.first,block=0;let rng=seed;function word(){rng^=rng<<13;rng^=rng>>>17;rng^=rng<<5;return rng>>>0;}\nconst n=method==='bag20'?20:method==='bag80'?80:260;\nlet firstBlock=null;while(stream.length<len+4){if(method==='iid'){stream+=gen.next();continue;}let a;if(method==='loop260'&&firstBlock)a=firstBlock.slice();else{a=Array.from({length:n},(_,i)=>colors[i%5]);for(let i=a.length-1;i>0;i--){let u=word(),limit=4294967295-(4294967295%(i+1));while(u>limit)u=word();let j=(u-1)%(i+1);[a[i],a[j]]=[a[j],a[i]];}if(!firstBlock)firstBlock=a.slice();}let counts=Array(5).fill(0);for(const c of a)counts[colors.indexOf(c)]++;if(counts.some(x=>x!==n/5))totals[method].blockViolation++;stream+=a.join('');block++;}\nconst a=stream.slice(4,4+len),T=totals[method];let max=0;for(const c of colors){let last=-1;for(let i=0;i<a.length;i++)if(a[i]===c){max=Math.max(max,i-last-1);last=i;}max=Math.max(max,a.length-last-1);}T.maxGap.push(max);\nfor(let i=0;i<len;i+=20){let s=a.slice(i,i+20);T.windows++;if(new Set(s).size<5)T.windowMissing++;}\nlet spread=0;for(let i=0;i<len;i+=260){let counts=Array(5).fill(0);for(const c of a.slice(i,i+260))counts[colors.indexOf(c)]++;spread=Math.max(spread,Math.max(...counts)-Math.min(...counts));}T.maxSpread.push(spread);\nfor(let i=0;i<len;i+=2){T.pairs++;if(a[i]===a[i+1])T.samePair++;}if(a.slice(0,260)===a.slice(260,520))T.repeatedBlock++;\n}\nconst summary={};for(const [name,t] of Object.entries(totals)){t.maxGap.sort((a,b)=>a-b);t.maxSpread.sort((a,b)=>a-b);summary[name]={medianGap:t.maxGap[2048],p99Gap:t.maxGap[Math.ceil(.99*seeds)-1],maxGap:t.maxGap.at(-1),p99Spread:t.maxSpread[Math.ceil(.99*seeds)-1],windowMissing:t.windowMissing,windows:t.windows,missingRate:t.windowMissing/t.windows,samePairRate:t.samePair/t.pairs,repeatedBlock:t.repeatedBlock,blockViolation:t.blockViolation};}\nreturn {seeds,len,methods,summary};}",
+  "ruleBlob": "153d93e85a649f183c5df89185b4a05a9ceb8192",
+  "result": {
+    "seeds": 4096,
+    "len": 1040,
+    "methods": [
+      "iid",
+      "bag20",
+      "bag80",
+      "bag260",
+      "loop260"
+    ],
+    "summary": {
+      "iid": {
+        "medianGap": 32,
+        "p99Gap": 51,
+        "maxGap": 67,
+        "p99Spread": 37,
+        "windowMissing": 12174,
+        "windows": 212992,
+        "missingRate": 0.057157076322115384,
+        "samePairRate": 0.19971923828125,
+        "repeatedBlock": 0,
+        "blockViolation": 0
+      },
+      "bag20": {
+        "medianGap": 21,
+        "p99Gap": 27,
+        "maxGap": 31,
+        "p99Spread": 0,
+        "windowMissing": 0,
+        "windows": 212992,
+        "missingRate": 0,
+        "samePairRate": 0.15774160531850961,
+        "repeatedBlock": 0,
+        "blockViolation": 0
+      },
+      "bag80": {
+        "medianGap": 28,
+        "p99Gap": 40,
+        "maxGap": 51,
+        "p99Spread": 13,
+        "windowMissing": 6016,
+        "windows": 212992,
+        "missingRate": 0.028245192307692308,
+        "samePairRate": 0.19010948768028846,
+        "repeatedBlock": 0,
+        "blockViolation": 0
+      },
+      "bag260": {
+        "medianGap": 30,
+        "p99Gap": 47,
+        "maxGap": 61,
+        "p99Spread": 0,
+        "windowMissing": 10012,
+        "windows": 212992,
+        "missingRate": 0.047006460336538464,
+        "samePairRate": 0.19709190955528846,
+        "repeatedBlock": 0,
+        "blockViolation": 0
+      },
+      "loop260": {
+        "medianGap": 25,
+        "p99Gap": 41,
+        "maxGap": 52,
+        "p99Spread": 0,
+        "windowMissing": 10016,
+        "windows": 212992,
+        "missingRate": 0.047025240384615384,
+        "samePairRate": 0.19739708533653846,
+        "repeatedBlock": 4096,
+        "blockViolation": 0
+      }
+    }
+  }
+}
