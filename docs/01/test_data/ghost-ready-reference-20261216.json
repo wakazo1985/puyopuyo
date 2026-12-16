@@ -1,0 +1,595 @@
+{
+  "scope": "01-A supplemental reference audit: ghost projection of lock and initial column gravity only; READY uses archived integrated model, not product",
+  "sourceBlobs": {
+    "integrated": "72295b4f79486516ddb6f70f5f819b846e650adc",
+    "Grid": "002bcd3b2206bca21fa71e20d5ca96c12466537f",
+    "gapAudit": "be966c650baa8c6f89b1a16c8dae6cc87855d31a"
+  },
+  "cases": [
+    {
+      "id": "vertical up",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......"
+      ],
+      "pose": {
+        "x": 2,
+        "y": 0,
+        "r": 0
+      },
+      "expected": {
+        "landing": [
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      "actual": {
+        "landing": [
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "vertical down",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......"
+      ],
+      "pose": {
+        "x": 2,
+        "y": 0,
+        "r": 2
+      },
+      "expected": {
+        "landing": [
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ]
+        ]
+      },
+      "actual": {
+        "landing": [
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "horizontal right split",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C..."
+      ],
+      "pose": {
+        "x": 2,
+        "y": 0,
+        "r": 1
+      },
+      "expected": {
+        "landing": [
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            11
+          ]
+        ]
+      },
+      "actual": {
+        "landing": [
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            11
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "horizontal left split",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C..."
+      ],
+      "pose": {
+        "x": 2,
+        "y": 0,
+        "r": 3
+      },
+      "expected": {
+        "landing": [
+          [
+            2,
+            7
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            7
+          ],
+          [
+            1,
+            11
+          ]
+        ]
+      },
+      "actual": {
+        "landing": [
+          [
+            2,
+            7
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            7
+          ],
+          [
+            1,
+            11
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "other column higher",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "...C..",
+        "...C..",
+        "...C..",
+        "...C..",
+        "...C.."
+      ],
+      "pose": {
+        "x": 2,
+        "y": 0,
+        "r": 1
+      },
+      "expected": {
+        "landing": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      "actual": {
+        "landing": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "axis hidden, child discarded",
+      "rows": [
+        "......",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C..."
+      ],
+      "pose": {
+        "x": 2,
+        "y": -1,
+        "r": 0
+      },
+      "expected": {
+        "landing": [
+          [
+            2,
+            -1
+          ],
+          [
+            2,
+            -2
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            -1
+          ],
+          null
+        ]
+      },
+      "actual": {
+        "landing": [
+          [
+            2,
+            -1
+          ],
+          [
+            2,
+            -2
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            -1
+          ],
+          null
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "hidden child settles on empty column",
+      "rows": [
+        "......",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C...",
+        "..C..."
+      ],
+      "pose": {
+        "x": 2,
+        "y": -1,
+        "r": 1
+      },
+      "expected": {
+        "landing": [
+          [
+            2,
+            -1
+          ],
+          [
+            3,
+            -1
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            -1
+          ],
+          [
+            3,
+            11
+          ]
+        ]
+      },
+      "actual": {
+        "landing": [
+          [
+            2,
+            -1
+          ],
+          [
+            3,
+            -1
+          ]
+        ],
+        "settled": [
+          [
+            2,
+            -1
+          ],
+          [
+            3,
+            11
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "invalid wall",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......"
+      ],
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "r": 3
+      },
+      "expected": {
+        "landing": null,
+        "settled": null
+      },
+      "actual": {
+        "landing": null,
+        "settled": null
+      },
+      "pass": true
+    },
+    {
+      "id": "invalid axis above allowed",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......"
+      ],
+      "pose": {
+        "x": 2,
+        "y": -2,
+        "r": 0
+      },
+      "expected": {
+        "landing": null,
+        "settled": null
+      },
+      "actual": {
+        "landing": null,
+        "settled": null
+      },
+      "pass": true
+    }
+  ],
+  "ready": [
+    {
+      "id": "READY start",
+      "actual": {
+        "state": "READY",
+        "current": null,
+        "next": null,
+        "words": 0,
+        "remaining": 60
+      },
+      "pass": true
+    },
+    {
+      "id": "READY59",
+      "actual": {
+        "state": "READY",
+        "current": null,
+        "next": null,
+        "words": 0,
+        "remaining": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "READY pause 100",
+      "actual": {
+        "state": "PAUSE",
+        "current": null,
+        "next": null,
+        "words": 0,
+        "remaining": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "READY completion",
+      "actual": {
+        "state": "FALLING",
+        "current": "BE",
+        "next": "DD",
+        "words": 5,
+        "remaining": 0
+      },
+      "pass": true
+    }
+  ],
+  "counts": {
+    "pass": 13,
+    "total": 13
+  },
+  "rule": "project final landing after initial gravity without mutating fixed board, no clear simulation, discard transient child y=-2, hide hidden cells, render only FALLING; READY has empty NEXT until tick60"
+}
