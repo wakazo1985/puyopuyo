@@ -1,0 +1,209 @@
+/* Apache-2.0; Copyright 2026 HJOW. See LICENSE.
+ * Research excerpts from https://github.com/HJOW/puyow/blob/c9779394bdf607d4c8c32136b8dda4111fd9e4f6/src/js/puyow.js
+ * Upstream Blob f5bc31531bf6b895b9a89de2a3e460600e6d378f. Selected original function bodies; surrounding module omitted.
+ * Not a standalone module. No assets included. Not a modified game release.
+ */
+const COLUMNS = 6;
+const ROWS = 25;
+const VISIBLE_ROWS = 12;
+const COLORS = ['red', 'green', 'yellow', 'blue', 'purple'];
+const CHAIN_BONUS = [0, 0, 8, 16, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, 480, 512];
+const CONNECTION_BONUS = [0, 0, 0, 0, 0, 2, 3, 4, 5, 6, 7, 10];
+const COLOR_BONUS = [0, 0, 3, 6, 12, 24];
+const DIRECTIONS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const SOUND_DATA_URL_MAX_LENGTH = 200;
+const GAMEPAD_STICK_DEAD_ZONE = 0.5;
+
+// Original lines 6310-6340
+function findExplosionGroupsOnBoard(board, explosionCount = 4) {
+    const visited = new Set();
+    const explosionGroups = [];
+    // 화면에 보이는 셀만 시작점으로 삼는다. 숨김 행은 중력으로 내려온 다음 폭발 단계부터 참여한다.
+    for (let y = 0; y < VISIBLE_ROWS; y += 1) for (let x = 0; x < COLUMNS; x += 1) {
+        const color = board[y][x];
+        const key = `${x},${y}`;
+        // 빈칸, 방해뿌요, 이미 조사한 색 뿌요는 탐색 대상에서 제외한다.
+        if (!COLORS.includes(color) || visited.has(key)) continue;
+        const group = [];
+        const queue = [[x, y]];
+        visited.add(key);
+        // 연결된 같은 색 뿌요를 깊이 우선으로 모두 모은다.
+        while (queue.length) {
+            const [currentX, currentY] = queue.pop();
+            group.push([currentX, currentY]);
+            DIRECTIONS.forEach(([deltaX, deltaY]) => {
+                const nx = currentX + deltaX;
+                const ny = currentY + deltaY;
+                const nextKey = `${nx},${ny}`;
+                if (nx >= 0 && nx < COLUMNS && ny >= 0 && ny < VISIBLE_ROWS && board[ny][nx] === color && !visited.has(nextKey)) {
+                    visited.add(nextKey);
+                    queue.push([nx, ny]);
+                }
+            });
+        }
+        // 지정한 수 이상 연결된 그룹만 폭발 목록에 추가한다. 일반 게임의 기본값은 네 개다.
+        if (group.length >= explosionCount) explosionGroups.push({ color, cells: group });
+    }
+    return explosionGroups;
+}
+
+// Original lines 6259-6287
+function startGravity(player, nextPhase) {
+    const nextBoard = Array.from({ length: ROWS }, () => Array(COLUMNS).fill(null));
+    const falling = [];
+    // 각 열을 독립적으로 아래부터 다시 쌓아 중력 결과를 계산한다.
+    for (let x = 0; x < COLUMNS; x += 1) {
+        const stack = [];
+        // 아래 행부터 기존 뿌요를 수집해 낙하 전 위치를 보관한다.
+        for (let y = 0; y < ROWS; y += 1) {
+            if (player.board[y]?.[x]) stack.push({ color: player.board[y][x], fromY: y });
+        }
+        // 수집한 뿌요를 빈칸 없이 아래쪽부터 다시 배치한다.
+        for (let y = 0; y < ROWS; y += 1) {
+            const puyo = stack[y];
+            if (!puyo) continue;
+            nextBoard[y][x] = puyo.color;
+            if (puyo.fromY !== y) falling.push({ x, fromY: puyo.fromY, toY: y, color: puyo.color });
+        }
+    }
+    player.board = nextBoard;
+    player.gravityNextPhase = nextPhase;
+    player.phase = 'gravity';
+    player.phaseTimer = 0;
+    const gravitySpeedMultiplier = getGravitySpeedMultiplier(player);
+    player.gravityAnimation = falling.length ? {
+        falling,
+        elapsed: 0,
+        duration: Math.max(...falling.map((puyo) => (210 + 790 * Math.sqrt((puyo.fromY - puyo.toY) / VISIBLE_ROWS)) / gravitySpeedMultiplier))
+    } : null;
+}
+
+// Original lines 6343-6346
+function getChainBonus(combo) {
+    if (combo < CHAIN_BONUS.length) return CHAIN_BONUS[Math.max(0, combo)];
+    return CHAIN_BONUS[CHAIN_BONUS.length - 1] * (combo - 18);
+}
+
+// Original lines 6349-6351
+function getConnectionBonus(puyoCount) {
+    return CONNECTION_BONUS[Math.min(Math.max(0, puyoCount), CONNECTION_BONUS.length - 1)];
+}
+
+// Original lines 6354-6357
+function getColorBonus(colorCount) {
+    if (colorCount < COLOR_BONUS.length) return COLOR_BONUS[Math.max(0, colorCount)];
+    return COLOR_BONUS[COLOR_BONUS.length - 1] + colorCount - 5;
+}
+
+// Original lines 6144-6175
+function rotateActive(player, direction) {
+    // 조작할 뿌요가 없으면 회전 요청을 거절한다.
+    if (!player.active) return false;
+    const candidate = { ...player.active, rotation: (player.active.rotation + direction + 4) % 4 };
+    // 기본 회전 위치가 비어 있으면 그대로 회전한다.
+    if (canPlace(player, candidate)) {
+        player.active = candidate;
+        playSound(commonSoundPool?.puyoRotate, 'effects', '뿌요 회전 효과음');
+        recordReplayInput(player, REPLAY_INPUT.rotate, direction);
+        sendOnlineInput(player, direction < 0 ? 'rotateLeft' : 'rotateRight', direction);
+        return true;
+    }
+    const horizontalKick = candidate.rotation === 1 ? -1 : candidate.rotation === 3 ? 1 : 0;
+    const kicked = { ...candidate, x: candidate.x + horizontalKick };
+    // 벽에 막힌 회전은 수평 밀어넣기로 가능한지 검사한다.
+    if (horizontalKick && canPlace(player, kicked)) {
+        player.active = kicked;
+        playSound(commonSoundPool?.puyoRotate, 'effects', '뿌요 회전 효과음');
+        recordReplayInput(player, REPLAY_INPUT.rotate, direction);
+        sendOnlineInput(player, direction < 0 ? 'rotateLeft' : 'rotateRight', direction);
+        return true;
+    }
+    const flipped = { ...player.active, rotation: (player.active.rotation + direction * 2 + 4) % 4 };
+    // 마지막으로 반대편 회전 위치를 시도한다.
+    if (canPlace(player, flipped)) {
+        player.active = flipped;
+        playSound(commonSoundPool?.puyoRotate, 'effects', '뿌요 회전 효과음');
+        recordReplayInput(player, REPLAY_INPUT.rotate, direction * 2);
+        return true;
+    }
+    return false;
+}
+
+// Original lines 6121-6136
+function moveActive(player, horizontal, vertical) {
+    // 조작할 뿌요가 없으면 이동 요청을 거절한다.
+    if (!player.active) return false;
+    const candidate = {
+        ...player.active,
+        x: player.active.x + horizontal,
+        y: vertical ? player.active.y + vertical : player.active.y
+    };
+    // 이동 목적지가 경계 또는 다른 뿌요와 겹치면 이동하지 않는다.
+    if (!canPlace(player, candidate)) return false;
+    player.active = candidate;
+    recordReplayInput(player, REPLAY_INPUT.move, horizontal);
+    // 온라인 대전에서는 내 조작을 서버로 보내 상대 화면에도 같은 조작이 적용되게 한다.
+    sendOnlineInput(player, horizontal < 0 ? 'left' : 'right', horizontal);
+    return true;
+}
+
+// Original lines 4104-4108
+function getAudioVolume(type) {
+    if (store.muted) return 0;
+    const value = type === 'music' ? store.settings.musicVolume : store.settings.effectsVolume;
+    return Math.max(0, Math.min(1, Number(value) / 100));
+}
+
+// Original lines 4111-4124
+function playSound(url, type, label) {
+    if (url === null || url === undefined || url === '') return;
+    // 현재 음량이나 Audio 지원 여부와 무관하게 리플레이에는 재생 요청을 남긴다.
+    recordReplaySound(url);
+    if (typeof Audio === 'undefined' || getAudioVolume(type) <= 0) return;
+    try {
+        const audio = new Audio(convertURL(url));
+        audio.volume = getAudioVolume(type);
+        const result = audio.play();
+        if (result && typeof result.catch === 'function') result.catch((error) => console.error(`${label} 재생에 실패했습니다.`, error));
+    } catch (error) {
+        console.error(`${label} 재생에 실패했습니다.`, error);
+    }
+}
+
+// Original lines 2922-2924
+function normalizeSoundDataURL(value) {
+    return typeof value === 'string' ? Array.from(value).slice(0, SOUND_DATA_URL_MAX_LENGTH).join('') : '';
+}
+
+// Original lines 11433-11436
+function isGamepadButtonPressed(gamepad, index) {
+    const button = gamepad.buttons?.[index];
+    return Boolean(button?.pressed || (typeof button?.value === 'number' && button.value >= GAMEPAD_STICK_DEAD_ZONE));
+}
+
+// Original lines 11444-11454
+function getGamepadDirectionKeys(gamepad) {
+    const axisX = Number(gamepad.axes?.[0]) || 0;
+    const axisY = Number(gamepad.axes?.[1]) || 0;
+    const horizontal = axisX <= -GAMEPAD_STICK_DEAD_ZONE ? 'arrowleft' : axisX >= GAMEPAD_STICK_DEAD_ZONE ? 'arrowright' : null;
+    const vertical = axisY <= -GAMEPAD_STICK_DEAD_ZONE ? 'arrowup' : axisY >= GAMEPAD_STICK_DEAD_ZONE ? 'arrowdown' : null;
+    if (!horizontal || !vertical) return new Set([horizontal || vertical].filter(Boolean));
+    // 실제 게임에서는 하단 대각선을 빠른 하강과 좌우 이동의 동시 입력으로 처리한다.
+    if (vertical === 'arrowdown' && canUseGamepadDownDiagonal()) return new Set([horizontal, vertical]);
+    // 메뉴와 그 밖의 화면에서는 대각선이 한 번에 둘 이상의 메뉴 동작을 일으키지 않게 큰 축 하나만 사용한다.
+    return new Set([Math.abs(axisX) >= Math.abs(axisY) ? horizontal : vertical]);
+}
+
+// Original lines 6101-6112
+function findLandingPlacement(player, x, rotation) {
+    // 현재 조작 뿌요가 없으면 착지 위치를 계산할 수 없다.
+    if (!player.active) return null;
+    let placement = { ...player.active, x, rotation };
+    // 시작 위치부터 배치할 수 없는 후보는 무효 처리한다.
+    if (!canPlace(player, placement)) return null;
+    // 한 칸씩 내리며 더 이상 내려갈 수 없는 실제 착지 지점을 찾는다.
+    while (canPlace(player, { ...placement, y: placement.y - 1 })) {
+        placement = { ...placement, y: placement.y - 1 };
+    }
+    return placement;
+}
