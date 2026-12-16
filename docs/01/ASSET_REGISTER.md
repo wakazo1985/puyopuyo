@@ -1,3 +1,30 @@
+# 01-C 素材調達・権利登録台帳（確定設計・2026-12-16）
+
+本節および[素材正本](assets/ASSET_MANIFEST.json)を優先。旧候補は下部履歴として保存。01-Cの判定は用途・形式・数寸法・入手制作方法・権利・差し替え画面・保存・例外の確定であり、製品実動作合格ではない。
+
+| 対象 | 数 | 用途・取得/制作方法・権利 |
+|---|---:|---|
+| ぷよ本体 | 5 | A赤/B緑/C青/D黄/E紫。同一128×128透過PNG。Kenney Puzzle Pack 2のCC0灰色球のパレット派生。原本・派生SHA・寸法・方法は正本。 |
+| 連鎖SE | 19 | Kenney Interface Soundsの異なる19ファイル。1～19の独立ID。製品用は02でPCM16 WAVへデコード、原音のピーク確認・必要時減衰。 |
+| 通常SE | 11 | 着地、共通消去、全消し、回転、決定、取消、開始、ゲームオーバー、結果、警告、ポーズ。Kenney CC0の11ファイル。 |
+| BGM | 3枠/2曲 | タイトル・結果は同じ標準メニュー曲、プレイは別の標準曲。3枠とも独立変更可。qubodup CC0の作者明示された2ループ原本。02で非対応環境用PCM WAVも用意。 |
+| UIその他 | 15種類 | ロゴ、背景、盤面枠、盤面背景、NEXT、得点数字、ボタン等、設定、ポーズ、結果、演出、影、説明、OSフォント、favicon/OG画像。正本に用途・数量・寸法/レスポンシブ方式・制作方法・権利・例外を個別記載。実制作は02。 |
+
+## 保存証拠
+- 48実ファイル（PNG14、OGG32、MP3 2）。旧20件の構造検査を引継ぎ、今回追加28件を実際に再取得・構造/CRC検査、28/28一致。サンプル全48件の現在のファイル名・Blob SHA・サイズをGitHubディレクトリ一覧と突合し48/48一致。
+- 5色派生は元の画像データ(IDAT)と透過(tRNS)をそのまま維持し、パレットだけ変更。PNG全チャンクCRC一致。19連鎖SEは異なる19 Blob SHA。
+- [追加検査1](assets/ADDITIONAL_INTEGRITY_BATCH1_20261216.json) 14件、[追加検査2](assets/ADDITIONAL_INTEGRITY_BATCH2_20261216.json) 7件、[追加検査3](assets/ADDITIONAL_INTEGRITY_BATCH3_20261216.json) 7件、[旧検査](assets/INTEGRITY_AUDIT_20261216.json)20件。
+- 権利：Kenneyの公式[Puzzle Pack 2](https://kenney.nl/assets/puzzle-pack-2)、[Interface Sounds](https://kenney.nl/assets/interface-sounds)、qubodupの[Two Simple Game Music Loops](https://opengameart.org/content/two-simple-game-music-loops)のCC0表示、配布元・収録ファイル・ミラー固定版を確認。[CC0](https://creativecommons.org/publicdomain/zero/1.0/)の複製・変更・再配布条件を適用。作者Kenney・qubodupの出典をクレジットへ記載。公式ぷよぷよの名称ロゴ・キャラ・音声を使用しない。
+- 旧MP3候補2曲は標準配布素材として不採用。Level Themeは原典を直接取得できず保留、Alex McCulloch曲はCC0表示確認済みだが今回は不要。どちらも研究サンプルとして保持し公開用assetsへの同梱禁止。
+- 外部候補検索：Board Game Packは5色駒を確認したが実画像single00が人型駒なので不採用。Puzzle Pack 1の五角形は差し替え試験用、Puzzle Pack 2のBallsは黒青灰黄のみで不足→CC0灰色球のパレット派生を採用。元灰色球と5色試作を保存済み。
+
+## 仕様書と検査対応
+[AUDIO_AND_CHAIN_SPEC](AUDIO_AND_CHAIN_SPEC.md)／[IMAGE_AND_SKIN_SPEC](IMAGE_AND_SKIN_SPEC.md)／[ASSET_REPLACEMENT_SPEC](ASSET_REPLACEMENT_SPEC.md)／[ASSET_MANIFEST](assets/ASSET_MANIFEST.json)。38差し替えID、15UI制作項目に取得位置または制作方法、権利、テスト参照を設定。UIと音の最終質感・PCM変換・ループ境界・実ブラウザ復号・永続化・実プレイの試験は未実施。02の対応検証を省略しない。
+
+--- 
+
+## 旧調査履歴（下記の未確定記述は上記確定設計より優先しない）
+
 # 01-C 素材調達・権利登録台帳（第1回）
 
 **注意**：下記は一次調査。**ダウンロード・採用・ファイル内容検査は実施していない**。CC0の素材パックが存在することと、ゲームに適したファイルがあることは別。
