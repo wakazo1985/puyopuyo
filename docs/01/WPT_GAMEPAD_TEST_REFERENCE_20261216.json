@@ -1,0 +1,56 @@
+{
+  "stage": "01-E",
+  "originals": [
+    {
+      "source": "LICENSE.md",
+      "sha": "39c46d03ac2988226f949ee7ab3c7347d5481bd8",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "repository": "web-platform-tests/wpt",
+      "path": "docs/01/third_party/wpt-gamepad-reference/LICENSE.md"
+    },
+    {
+      "source": "gamepad/events-manual.html",
+      "sha": "cbade65a8fbd8e51e840981cda9aa0a13c4f9d2e",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "repository": "web-platform-tests/wpt",
+      "path": "docs/01/third_party/wpt-gamepad-reference/gamepad/events-manual.html"
+    },
+    {
+      "source": "gamepad/getgamepads-polling-manual.html",
+      "sha": "4330fec5a59340856ed24d37849f4896c0b584c6",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "repository": "web-platform-tests/wpt",
+      "path": "docs/01/third_party/wpt-gamepad-reference/gamepad/getgamepads-polling-manual.html"
+    },
+    {
+      "source": "gamepad/gamepad-grants-user-activation-manual.tentative.html",
+      "sha": "31432cda3f859880e417d3aeddaee83c9d132b9e",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "repository": "web-platform-tests/wpt",
+      "path": "docs/01/third_party/wpt-gamepad-reference/gamepad/gamepad-grants-user-activation-manual.tentative.html"
+    },
+    {
+      "source": "gamepad/gamepad-default-permissions-policy.https.sub.html",
+      "sha": "9ad3d4d52a1e7600b78ccdb0f3c6f0018d7c4834",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "repository": "web-platform-tests/wpt",
+      "path": "docs/01/third_party/wpt-gamepad-reference/gamepad/gamepad-default-permissions-policy.https.sub.html"
+    },
+    {
+      "source": "gamepad/not-fully-active.html",
+      "sha": "500afef3d2deb29c087de0bb708904ace81798c5",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "repository": "web-platform-tests/wpt",
+      "path": "docs/01/third_party/wpt-gamepad-reference/gamepad/not-fully-active.html"
+    },
+    {
+      "source": "gamepad/timestamp-manual.html",
+      "sha": "a2808dd0e0778b8df8271335beeb8678d7a6ba7a",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "repository": "web-platform-tests/wpt",
+      "path": "docs/01/third_party/wpt-gamepad-reference/gamepad/timestamp-manual.html"
+    }
+  ],
+  "scope": "上流ブラウザAPI検査原本の参照収集のみ。実機・製品・上流テスト実行なし。WPTハーネス・HTTPSサブドメイン依存あり、単独起動可とはしない。tentative activationは保証ではない。",
+  "license": "BSD-3-Clause, LICENSE.md参照"
+}
