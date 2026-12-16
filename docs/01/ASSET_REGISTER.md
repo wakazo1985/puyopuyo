@@ -63,3 +63,11 @@
 - `assets/samples/bgm-level-theme.mp3`（2,183,627 bytes）：tamesu作「Level Theme」の公開CC0二次情報とミラーMANIFESTを確認し、取得元/保存先のGit SHAを一致確認。
 - 原典OpenGameArtの作品ページへアクセスできず**最終的なライセンス確認は保留**。再生・ループ・音圧・ブラウザ互換も未実施。
 - 実保存済みサンプル累計：**20件（PNG9・OGG9・MP3 2）**。ただしBGMは両方未採用で、公開用の音楽が確定したわけではない。
+
+## 2026-12-16｜01-C：取得済みPNG 9件・OGG 9件の完全性検査
+
+- **具体的作業**：GitHubに保存済みの**PNG9件＋OGG9件＝18件**を実ファイルとして再取得し、全PNGチャンクのCRCと全OGGページのCRCを再計算。ファイル境界・終了状態も検査して **18/18 PASS**。
+- PNG9件は**透過属性を持つ8bit indexed-color**。検証用丸型4件は各128×128px、五角形5件は各48×46px。透過パレットはW3C PNGのtRNS形式で確認。
+- OGG9件はOgg Vorbis（44,100Hz、mono8件／stereo1件）。構造上の時間は **約0.100～0.526秒**。保存済みOGG9件すべてのページCRC・順序・BOS/EOSが正常。
+- **測定ログ／元Git Blob SHA**：[`assets/INTEGRITY_AUDIT_20261216.json`](assets/INTEGRITY_AUDIT_20261216.json)。個別表と条件：[`assets/INTEGRITY_AUDIT_20261216.md`](assets/INTEGRITY_AUDIT_20261216.md)。
+- **未完**：実際のPNG描画、OGG/MP3のブラウザデコード・音質、最終利用する5色ぷよ球の同一形状素材、画面別BGM、連鎖段階の音の品質評価・採否。今回MP3 2件は検査対象外。**ファイルが破損していないことは、ゲームへの採用決定や工程01完了を意味しない。**
