@@ -8,7 +8,7 @@
 | キー | 値・初期値 |
 |---|---|
 | meta | {schema:1,revision:0,totalBytes:0,slotBytes:{}}、レコード更新順序と容量の台帳 |
-| settings | {version:1,master:80,bgm:70,se:80,mute:false,keys:CONTROL_SPECのgame/menu初期10枠,symbols:true,reducedMotion:"system",textScale:100} |
+| settings | {version:1,master:80,bgm:70,se:80,mute:false,keys:CONTROL_SPECのgame/menu初期10枠,gamepad:{version:1,profiles:[]},symbols:true,reducedMotion:"system",textScale:100} |
 | asset:<id> | 01-Cの38 ID別 v1 {mode,displayName,mime,blob,bytes,width,height,duration,channels,version}、初期はstandard、Blobなし。未保存キーはstandardと解釈。 |
 | record | {version:1,epoch:0,score:0}。安全整数0～Number.MAX_SAFE_INTEGER。単一ルールの最高点のみ。 |
 
@@ -30,6 +30,10 @@
 
 参照検査は容量境界・置換・一括・abort・revision競合・記録max/epochを10/10一致。実DB操作ではない。[設計検査](test_data/ui-control-storage-design-20261216.json)。01-B環境ではabout:blankでIndexedDB SecurityError、file/HTTP遷移は管理者制限。実保存成功0。02-I/LでTC-S01～S04、TC-I02、TC-A04/A07、TC-C01、TC-U04、TC-P04、TC-P02を実DB・再読込・複数タブ・異常系・実端末で行う。01-Eの実環境/合否基準は未確定。公開設定変更なし。
 
+
+## PCゲームパッド保存の確定仕様
+settings.gamepad = {version:1,profiles:[{signature:{id,mapping,buttonCount,axisCount},game:{left:[token],right:[token],cw:[token],ccw:[token],soft:[token],pause:[token]},menu:{previous:[token],next:[token],confirm:[token],back:[token]}}]}。tokenは {kind:"button",index:整数} または {kind:"axis",index:整数,direction:-1または1}。各操作1～2個、同一コンテキストの重複不可。signatureはブラウザが報告する種類情報の完全一致（個体の永続識別ではない）。標準初期値はCONTROL_SPECから生成し未編集なら保存不要。非標準は全10操作が有効な場合のみ保存・使用可。現在の接続index・保持入力・候補割当て・中立待ち状態は永続化しない。
+保存時はスキーマと選択機器の実配列範囲を検査し既存settings+metaの同一transactionでrevision更新。complete後のみ適用・説明更新。旧v1でgamepad欠落ならprofiles空を補完し他設定を保持。破損プロファイルは使用せず警告、未知versionを無断上書きせず明示初期化へ。プロファイル別初期化は対象signatureのみ除去（標準の既定値へ、非標準は再設定へ）、キー初期化はkeysのみ、全設定初期化は両方を含む。素材・記録は変更なし。競合/abort/容量拒否は旧値維持、外部送信禁止。保存完了の根拠 https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/complete_event （2026-12-16）。TC-G01/S01～S04/C01/U04に対応。
 
 ---
 
@@ -65,4 +69,4 @@
 - 採用する保存方式、DB名とスキーマ、移行版、1ファイル上限、全体上限、エクスポート/インポート方式、整合性回復手順。**今は最終選定・実機確認を行っていない**。
 
 ## PCコントローラー設定（必須追加）
-既存settingsレコードに機器別ボタン/軸割当と選択機器設定を保持する設計候補。具体スキーマ・初期値は01-Dで確定し、既存設定と独立初期化・旧レコード互換・保存失敗時旧状態維持をTC-G01/S01～S04で検証する。接続indexのみで永続識別しない。デバイスID等の外部送信禁止。
+現行の具体仕様は上記確定仕様を優先する。

@@ -1,0 +1,535 @@
+{
+  "stage": "01-D",
+  "date": "2026-12-16",
+  "scope": "設計資料の静的照合のみ。製品・候補コード・実DB・実機試験なし。既存61状態/164辺を継承しPCパッド導線追加。旧タッチ検査は履歴。",
+  "defaults": {
+    "game": {
+      "left": [
+        "b14",
+        "a0-"
+      ],
+      "right": [
+        "b15",
+        "a0+"
+      ],
+      "cw": [
+        "b0"
+      ],
+      "ccw": [
+        "b2"
+      ],
+      "soft": [
+        "b13",
+        "a1+"
+      ],
+      "pause": [
+        "b9"
+      ]
+    },
+    "menu": {
+      "previous": [
+        "b12",
+        "a1-"
+      ],
+      "next": [
+        "b13",
+        "a1+"
+      ],
+      "confirm": [
+        "b0"
+      ],
+      "back": [
+        "b1"
+      ]
+    }
+  },
+  "thresholds": {
+    "radialDeadzone": 0.1,
+    "pressInclusive": 0.5,
+    "releaseExclusive": 0.4
+  },
+  "screens": {
+    "BOOT": {
+      "loaded": "TITLE",
+      "storageFailure": "TITLE"
+    },
+    "TITLE": {
+      "start": "READY",
+      "seedFailure": "ERROR_TITLE",
+      "settings": "SETTINGS",
+      "help": "HELP",
+      "credits": "CREDITS"
+    },
+    "HELP": {
+      "back": "TITLE"
+    },
+    "CREDITS": {
+      "back": "TITLE"
+    },
+    "SETTINGS": {
+      "audio": "AUDIO",
+      "images": "IMAGES",
+      "controls": "CONTROLS",
+      "display": "DISPLAY",
+      "storage": "STORAGE",
+      "back": "TITLE"
+    },
+    "AUDIO": {
+      "chain": "CHAIN",
+      "normal": "NORMAL",
+      "bgm": "BGM",
+      "volume": "VOLUME",
+      "back": "SETTINGS"
+    },
+    "IMAGES": {
+      "select": "EDIT_IMAGE",
+      "batch": "BATCH_IMAGE",
+      "back": "SETTINGS"
+    },
+    "CHAIN": {
+      "select": "EDIT_CHAIN",
+      "batch": "BATCH_CHAIN",
+      "back": "AUDIO"
+    },
+    "NORMAL": {
+      "select": "EDIT_NORMAL",
+      "batch": "BATCH_NORMAL",
+      "back": "AUDIO"
+    },
+    "BGM": {
+      "select": "EDIT_BGM",
+      "batch": "BATCH_BGM",
+      "back": "AUDIO"
+    },
+    "VOLUME": {
+      "apply": "VOLUME",
+      "back": "AUDIO"
+    },
+    "CONTROLS": {
+      "capture": "CAPTURE",
+      "reset": "CONFIRM_KEYS",
+      "back": "SETTINGS",
+      "pad": "PAD_SELECT"
+    },
+    "CAPTURE": {
+      "valid": "CONTROLS",
+      "invalid": "CAPTURE",
+      "cancel": "CONTROLS"
+    },
+    "CONFIRM_KEYS": {
+      "yes": "CONTROLS",
+      "no": "CONTROLS"
+    },
+    "DISPLAY": {
+      "apply": "DISPLAY",
+      "back": "SETTINGS"
+    },
+    "STORAGE": {
+      "resetAssets": "CONFIRM_ASSETS",
+      "resetSettings": "CONFIRM_SETTINGS",
+      "resetRecord": "CONFIRM_RECORD",
+      "back": "SETTINGS"
+    },
+    "CONFIRM_ASSETS": {
+      "yes": "STORAGE",
+      "no": "STORAGE"
+    },
+    "CONFIRM_SETTINGS": {
+      "yes": "STORAGE",
+      "no": "STORAGE"
+    },
+    "CONFIRM_RECORD": {
+      "yes": "STORAGE",
+      "no": "STORAGE"
+    },
+    "READY": {
+      "ready": "PLAY",
+      "pause": "PAUSE",
+      "blur": "PAUSE"
+    },
+    "PLAY": {
+      "pause": "PAUSE",
+      "blur": "PAUSE",
+      "lose": "GAME_OVER"
+    },
+    "GAME_OVER": {
+      "resolved": "RESULT"
+    },
+    "RESULT": {
+      "retry": "READY",
+      "seedFailure": "ERROR_RESULT",
+      "title": "TITLE"
+    },
+    "PAUSE": {
+      "resumeReady": "READY",
+      "resumePlay": "PLAY",
+      "retry": "CONFIRM_RETRY",
+      "title": "CONFIRM_TITLE",
+      "pad": "PAD_PAUSE_SELECT"
+    },
+    "CONFIRM_RETRY": {
+      "yes": "READY",
+      "seedFailure": "ERROR_PAUSE",
+      "no": "PAUSE"
+    },
+    "CONFIRM_TITLE": {
+      "yes": "TITLE",
+      "no": "PAUSE"
+    },
+    "ERROR_TITLE": {
+      "close": "TITLE"
+    },
+    "ERROR_RESULT": {
+      "close": "RESULT"
+    },
+    "ERROR_PAUSE": {
+      "close": "PAUSE"
+    },
+    "EDIT_IMAGE": {
+      "choose": "EDIT_IMAGE",
+      "preview": "EDIT_IMAGE",
+      "apply": "SAVING_EDIT_IMAGE",
+      "reset": "RESET_EDIT_IMAGE",
+      "cancel": "IMAGES",
+      "error": "ERROR_EDIT_IMAGE"
+    },
+    "SAVING_EDIT_IMAGE": {
+      "commit": "IMAGES",
+      "abort": "ERROR_EDIT_IMAGE"
+    },
+    "RESET_EDIT_IMAGE": {
+      "yes": "SAVING_EDIT_IMAGE",
+      "no": "EDIT_IMAGE"
+    },
+    "ERROR_EDIT_IMAGE": {
+      "close": "EDIT_IMAGE"
+    },
+    "BATCH_IMAGE": {
+      "choose": "BATCH_IMAGE",
+      "preview": "BATCH_IMAGE",
+      "apply": "SAVING_BATCH_IMAGE",
+      "reset": "RESET_BATCH_IMAGE",
+      "cancel": "IMAGES",
+      "error": "ERROR_BATCH_IMAGE"
+    },
+    "SAVING_BATCH_IMAGE": {
+      "commit": "IMAGES",
+      "abort": "ERROR_BATCH_IMAGE"
+    },
+    "RESET_BATCH_IMAGE": {
+      "yes": "SAVING_BATCH_IMAGE",
+      "no": "BATCH_IMAGE"
+    },
+    "ERROR_BATCH_IMAGE": {
+      "close": "BATCH_IMAGE"
+    },
+    "EDIT_CHAIN": {
+      "choose": "EDIT_CHAIN",
+      "preview": "EDIT_CHAIN",
+      "apply": "SAVING_EDIT_CHAIN",
+      "reset": "RESET_EDIT_CHAIN",
+      "cancel": "CHAIN",
+      "error": "ERROR_EDIT_CHAIN"
+    },
+    "SAVING_EDIT_CHAIN": {
+      "commit": "CHAIN",
+      "abort": "ERROR_EDIT_CHAIN"
+    },
+    "RESET_EDIT_CHAIN": {
+      "yes": "SAVING_EDIT_CHAIN",
+      "no": "EDIT_CHAIN"
+    },
+    "ERROR_EDIT_CHAIN": {
+      "close": "EDIT_CHAIN"
+    },
+    "BATCH_CHAIN": {
+      "choose": "BATCH_CHAIN",
+      "preview": "BATCH_CHAIN",
+      "apply": "SAVING_BATCH_CHAIN",
+      "reset": "RESET_BATCH_CHAIN",
+      "cancel": "CHAIN",
+      "error": "ERROR_BATCH_CHAIN"
+    },
+    "SAVING_BATCH_CHAIN": {
+      "commit": "CHAIN",
+      "abort": "ERROR_BATCH_CHAIN"
+    },
+    "RESET_BATCH_CHAIN": {
+      "yes": "SAVING_BATCH_CHAIN",
+      "no": "BATCH_CHAIN"
+    },
+    "ERROR_BATCH_CHAIN": {
+      "close": "BATCH_CHAIN"
+    },
+    "EDIT_NORMAL": {
+      "choose": "EDIT_NORMAL",
+      "preview": "EDIT_NORMAL",
+      "apply": "SAVING_EDIT_NORMAL",
+      "reset": "RESET_EDIT_NORMAL",
+      "cancel": "NORMAL",
+      "error": "ERROR_EDIT_NORMAL"
+    },
+    "SAVING_EDIT_NORMAL": {
+      "commit": "NORMAL",
+      "abort": "ERROR_EDIT_NORMAL"
+    },
+    "RESET_EDIT_NORMAL": {
+      "yes": "SAVING_EDIT_NORMAL",
+      "no": "EDIT_NORMAL"
+    },
+    "ERROR_EDIT_NORMAL": {
+      "close": "EDIT_NORMAL"
+    },
+    "BATCH_NORMAL": {
+      "choose": "BATCH_NORMAL",
+      "preview": "BATCH_NORMAL",
+      "apply": "SAVING_BATCH_NORMAL",
+      "reset": "RESET_BATCH_NORMAL",
+      "cancel": "NORMAL",
+      "error": "ERROR_BATCH_NORMAL"
+    },
+    "SAVING_BATCH_NORMAL": {
+      "commit": "NORMAL",
+      "abort": "ERROR_BATCH_NORMAL"
+    },
+    "RESET_BATCH_NORMAL": {
+      "yes": "SAVING_BATCH_NORMAL",
+      "no": "BATCH_NORMAL"
+    },
+    "ERROR_BATCH_NORMAL": {
+      "close": "BATCH_NORMAL"
+    },
+    "EDIT_BGM": {
+      "choose": "EDIT_BGM",
+      "preview": "EDIT_BGM",
+      "apply": "SAVING_EDIT_BGM",
+      "reset": "RESET_EDIT_BGM",
+      "cancel": "BGM",
+      "error": "ERROR_EDIT_BGM"
+    },
+    "SAVING_EDIT_BGM": {
+      "commit": "BGM",
+      "abort": "ERROR_EDIT_BGM"
+    },
+    "RESET_EDIT_BGM": {
+      "yes": "SAVING_EDIT_BGM",
+      "no": "EDIT_BGM"
+    },
+    "ERROR_EDIT_BGM": {
+      "close": "EDIT_BGM"
+    },
+    "BATCH_BGM": {
+      "choose": "BATCH_BGM",
+      "preview": "BATCH_BGM",
+      "apply": "SAVING_BATCH_BGM",
+      "reset": "RESET_BATCH_BGM",
+      "cancel": "BGM",
+      "error": "ERROR_BATCH_BGM"
+    },
+    "SAVING_BATCH_BGM": {
+      "commit": "BGM",
+      "abort": "ERROR_BATCH_BGM"
+    },
+    "RESET_BATCH_BGM": {
+      "yes": "SAVING_BATCH_BGM",
+      "no": "BATCH_BGM"
+    },
+    "ERROR_BATCH_BGM": {
+      "close": "BATCH_BGM"
+    },
+    "PAD_SELECT": {
+      "choose": "PAD_EDIT",
+      "unavailable": "PAD_SELECT",
+      "back": "CONTROLS"
+    },
+    "PAD_EDIT": {
+      "capture": "PAD_CAPTURE",
+      "apply": "PAD_SAVE",
+      "reset": "PAD_RESET",
+      "back": "PAD_DISCARD"
+    },
+    "PAD_CAPTURE": {
+      "neutral": "PAD_CAPTURE",
+      "valid": "PAD_EDIT",
+      "invalid": "PAD_CAPTURE",
+      "cancel": "PAD_EDIT"
+    },
+    "PAD_SAVE": {
+      "commit": "PAD_EDIT",
+      "abort": "PAD_ERROR"
+    },
+    "PAD_ERROR": {
+      "close": "PAD_EDIT",
+      "retry": "PAD_SAVE"
+    },
+    "PAD_RESET": {
+      "confirm": "PAD_SAVE",
+      "cancel": "PAD_EDIT"
+    },
+    "PAD_DISCARD": {
+      "confirm": "PAD_SELECT",
+      "cancel": "PAD_EDIT"
+    },
+    "PAD_PAUSE_SELECT": {
+      "choose": "PAD_PAUSE_NEUTRAL",
+      "unavailable": "PAD_PAUSE_SELECT",
+      "back": "PAUSE"
+    },
+    "PAD_PAUSE_NEUTRAL": {
+      "neutral": "PAUSE",
+      "cancel": "PAUSE",
+      "disconnect": "PAD_PAUSE_SELECT"
+    }
+  },
+  "counts": {
+    "states": 70,
+    "edges": 191,
+    "checks": 15,
+    "pass": 15,
+    "productTests": 0
+  },
+  "checks": [
+    {
+      "id": "全状態到達",
+      "pass": true,
+      "observed": 70
+    },
+    {
+      "id": "遷移先存在",
+      "pass": true,
+      "observed": 191
+    },
+    {
+      "id": "game 全割当て/重複なし/番号有効",
+      "pass": true,
+      "observed": {
+        "left": [
+          "b14",
+          "a0-"
+        ],
+        "right": [
+          "b15",
+          "a0+"
+        ],
+        "cw": [
+          "b0"
+        ],
+        "ccw": [
+          "b2"
+        ],
+        "soft": [
+          "b13",
+          "a1+"
+        ],
+        "pause": [
+          "b9"
+        ]
+      }
+    },
+    {
+      "id": "menu 全割当て/重複なし/番号有効",
+      "pass": true,
+      "observed": {
+        "previous": [
+          "b12",
+          "a1-"
+        ],
+        "next": [
+          "b13",
+          "a1+"
+        ],
+        "confirm": [
+          "b0"
+        ],
+        "back": [
+          "b1"
+        ]
+      }
+    },
+    {
+      "id": "設定到達",
+      "pass": true,
+      "observed": "PAD_EDIT"
+    },
+    {
+      "id": "保存失敗から復帰",
+      "pass": true,
+      "observed": "PAD_EDIT"
+    },
+    {
+      "id": "初期化取消",
+      "pass": true,
+      "observed": "PAD_EDIT"
+    },
+    {
+      "id": "破棄取消",
+      "pass": true,
+      "observed": "PAD_EDIT"
+    },
+    {
+      "id": "設定へ戻る",
+      "pass": true,
+      "observed": "SETTINGS"
+    },
+    {
+      "id": "捕捉取消",
+      "pass": true,
+      "observed": "PAD_EDIT"
+    },
+    {
+      "id": "機器なし戻る",
+      "pass": true,
+      "observed": "CONTROLS"
+    },
+    {
+      "id": "ポーズ機器復旧",
+      "pass": true,
+      "observed": "PAUSE"
+    },
+    {
+      "id": "再切断",
+      "pass": true,
+      "observed": "PAUSE"
+    },
+    {
+      "id": "既存試験ID存在",
+      "pass": true,
+      "observed": [
+        "TC-G01",
+        "TC-C01",
+        "TC-C02",
+        "TC-C03",
+        "TC-C05",
+        "TC-S01",
+        "TC-S02",
+        "TC-S03",
+        "TC-S04",
+        "TC-U01",
+        "TC-U03",
+        "TC-U04",
+        "TC-U05"
+      ]
+    },
+    {
+      "id": "既存UI状態を保持",
+      "pass": true,
+      "observed": 61
+    }
+  ],
+  "sources": [
+    "https://www.w3.org/TR/gamepad/",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API",
+    "https://gkjohnson.github.io/tools/docs/gamepad-manager/Controller/",
+    "https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/",
+    "https://igda-gasig.org/get-involved/sig-initiatives/resources-for-game-developers/sig-guidelines/on-mobility-disabilities/",
+    "https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/complete_event"
+  ],
+  "sourceFiles": [
+    "TECH_RESELECTION_FINAL_20261216.json",
+    "GAMEPAD_HYSTERESIS_COLLECTION_20261216.json",
+    "GAMEPAD_PROFILE_COLLECTION_20261216.json",
+    "third_party/gamepad-manager-research/src/core/Controller.js",
+    "third_party/gamepad-manager-research/src/core/GamepadController.js"
+  ],
+  "deferred": "実機・OS/ブラウザ・保存・音声・画面実動作は02、検証環境/条件は01-E。"
+}

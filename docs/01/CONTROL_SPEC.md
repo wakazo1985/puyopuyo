@@ -34,13 +34,40 @@ Tab/Shift+TabとネイティブボタンのEnter/Spaceを維持。ゲーム入�
 
 ## 採否と検査
 ## PCゲームパッド（ユーザー指定・必須）
-- 標準Gamepad APIを候補とし、USB/BluetoothでOS・ブラウザが認識する機器を対象に調査。Xbox系、PlayStation系、一般的なPC用コントローラーを検証候補とし、機種ごとの実機確認前に対応保証しない。
-- 十字キー／左スティックで左右移動・ソフト落下、ボタンで左右回転、ポーズ、メニュー移動・決定・戻る。全操作の割当変更・重複検出・初期化・保存・操作説明更新。具体ボタン初期値と軸閾値は01-B/Dで公開コード比較と検証後に確定する。
+- 標準Gamepad APIを採用し、USB/BluetoothでOS・ブラウザが認識する機器を対象に調査。Xbox系、PlayStation系、一般的なPC用コントローラーを検証候補とし、機種ごとの実機確認前に対応保証しない。
+- 十字キー／左スティックで左右移動・ソフト落下、ボタンで左右回転、ポーズ、メニュー移動・決定・戻る。全操作の割当変更・重複検出・初期化・保存・操作説明更新。具体ボタン初期値と軸閾値は下記確定仕様に従う。
 - 標準mappingと非標準mappingを区別。接続状態・現在使用機器を表示し、複数接続時の操作対象を明示選択。未対応時に誤マッピングしない。軸deadzone/ヒステリシス、押下・解放の差分、長押しを検証し、既存RULE_SPECの60tick・DAS/ARR・時刻順・同時入力規則を維持。
 - キーボードとコントローラーを併用可能にし、同一論理操作の複数入力元を区別。切断・非表示・フォーカス喪失は保持解除と安全ポーズ、復帰は明示操作。再接続時の押しっぱなしを新規操作にしない。権限拒否・未認識でもキーボード継続可能。
-- TC-G01は必須実機検査。仕様・機器互換・公開コード採否は未確定。根拠 https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API および https://w3c.github.io/gamepad/ 。
+- TC-G01は必須実機検査。設計仕様・公開コード採否は確定、実機互換は02-Jで検査する。根拠 https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API および https://w3c.github.io/gamepad/ 。
 参照検査：初期割当て、重複・予約・コンテキスト別・欠落・余分な操作等9/9。[証拠](test_data/ui-control-storage-design-20261216.json)。実PC TC-C01～C03/C05、TC-C04は非採用確認、TC-R10/R14、TC-G01、TC-P04は02-C/H/I/J/Lで実施。
 
+
+## PCゲームパッドの確定仕様（01-D、2026-12-16）
+既存01-Bの採用方式は維持。標準mappingでの初期割当ては以下。ボタン番号はW3Cの物理位置で、表示名は機種に応じる（Xbox/PS名称を固定しない）。
+
+| 論理操作 | 初期入力（複数はOR） |
+|---|---|
+| game.left | button14 / axis0− |
+| game.right | button15 / axis0＋ |
+| game.cw | button0（右群下） |
+| game.ccw | button2（右群左） |
+| game.soft | button13 / axis1＋ |
+| game.pause | button9（中央右） |
+| menu.previous | button12 / axis1− |
+| menu.next | button13 / axis1＋ |
+| menu.confirm | button0 |
+| menu.back | button1 |
+
+- game/menuは別コンテキストで同じ入力を許容、同一コンテキストで物理トークンの重複は禁止。各操作はボタンまたは符号付き軸の1～2枠を編集可能、最後の1枠の削除は禁止。十字キーとスティックを初期併用。左右や回転の相殺、DAS/ARR、論理順序は既存RULE_SPECを維持。入力元ごとの保持をORし、別入力元が保持中の解放で論理解除しない。
+- 軸の符号付き方向はgamepad-manager固定版のradial deadzone 0.1（標準左/右スティックの組）、再スケール後の方向値を使用。未保持は値>=0.5で押下、保持は値<0.4で解除（0.4は保持）。ボタンvalueも同じヒステリシス。非標準の単独軸は絶対値のdeadzone 0.1。NaN/欠損/範囲外を検知した選択機器の入力は解除し安全停止、無断補正しない。閾値は上流コードの初期値を採用した設計値、実機最適性は02-Jで確認する。
+- navigator.getGamepadsを表示中の描画周期ごとに取得し、スナップショットの差分に観測時刻を付け既存60tick割当てへ渡す。描画間に完結する物理入力は保証できない。配列穴は無視、接続indexはセッション内識別。接続・切断イベントと毎回のスナップショットで状態を照合。
+- 起動時/再接続時/機器変更時は対象機器を明示選択（単一標準機の起動時のみ選択候補を表示、ボタン押下によるブラウザ認識案内）。同型機複数時もindexで現在の個体を選択、同型プロファイルは共有するが勝手に別機器へ移らない。選択後、割当て対象全てのボタン/軸が解除閾値未満の観測を得るまで入力無効。選択機器切断・権限拒否・欠損時は全パッド入力を解除、ゲームはポーズ、キーボード/マウスは復旧操作に利用可能。再接続後も明示再選択→中立→明示再開。フォーカス喪失や画面切替時も保持入力を次画面に持ち越さない。
+- standardはボタン0～15・軸0～3が存在する場合だけ初期プロファイルを適用。非標準mapping/配列不足は自動推測しない。実測番号を一覧表示し、キーボード/マウスで全10操作の割当てを捕捉して保存する。方向と番号を表示し、存在しない番号/空/重複/不正値を拒否。未知mappingを無変更採用しない。保存されるのは機器種類のプロファイルであって接続indexではない。
+- 操作設定→機器選択→接続/認識状態→現在のgame/menu割当て一覧→操作/枠選択→中立待ち→新規押下捕捉→検査→候補一覧→適用（保存成功で反映）/取消。捕捉中はメニュー/ゲーム動作停止、キーボードEscまたはマウスの取消で脱出。複数同時入力は曖昧として再入力。プロファイル初期化は標準機なら初期値へ、非標準機なら未設定に戻し、保存前には確認。キーボードのみの設定初期化と分離。
+- メニューは十字キー上下・左スティック上下で有効項目を移動、決定/戻る。スライダーは増減ボタンをフォーカス列に含める。選択と決定の二重clickを禁止。OSのファイル選択ダイアログはブラウザ/OSのネイティブ操作（キーボード・マウス利用可）。ファイル選択中はゲーム入力停止。
+- 実機検査候補：Windows/macOSの採用ブラウザ、Xbox系、DualShock/DualSense系、一般PCコントローラーのUSB/Bluetooth（機器が対応する接続方式）。TC-G01で実際の機種・OS・ブラウザ・接続を記録するまでは対応保証しない。TC-C01/C02/C03/C05、TC-S02/S03/S04、TC-U01/U04の条件も維持。
+- 原本：gamepad-manager f36a0253c5d3e13403000d2b618752936f05ffc3 の Controller._setButton / GamepadController.update・_deadZoneScale、web-gamepad-starterのOR/edge、bind-managerの割当・profile、gamepad-rumble-kitの中立待ち（TECH_RESELECTION_FINAL_20261216.json）。原本の変更・実行は行わない。
+- 原典：W3C https://www.w3.org/TR/gamepad/ 、MDN https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API 、上流 https://gkjohnson.github.io/tools/docs/gamepad-manager/Controller/ 、https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/ 、https://igda-gasig.org/get-involved/sig-initiatives/resources-for-game-developers/sig-guidelines/on-mobility-disabilities/ （2026-12-16参照）。
 
 ---
 

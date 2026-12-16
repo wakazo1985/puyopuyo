@@ -68,6 +68,9 @@ flowchart TD
 参照設計検査：61状態/164辺、38素材の選択・試聴/プレビュー・適用/保存・エラー・復元導線、4分類の一括、再挑戦・復帰を確認。実ゲームUI未制作。02-D/H/IのTC-U01～U05、TC-A04/A05/A08/A11、TC-I01～I05、TC-P04に対応。根拠 https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ 、https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event 、https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API 。
 
 
+## コントローラー設定導線（現行PC仕様の補足）
+操作設定→機器選択（未認識/権限拒否は説明と戻る、キーボード利用可）→選択機器の割当て一覧→捕捉（中立待ち、1入力検査、再入力/取消）→候補一覧→適用→保存待ち→成功で一覧、失敗で候補一覧とエラー表示。初期化→確認→保存待ち、取消で元の一覧。未保存変更を伴う戻るは破棄確認。設定全体への戻りで操作説明を現行割当てに同期。プレイ中の切断/フォーカス喪失はポーズへ、再選択→中立→明示再開。ポーズから機器選択しても設定画面の別の操作へ遷移せず、ポーズへ戻る（現在のゲーム状態保持）。OSファイル選択はキーボード/マウス利用可。保存中の再操作禁止、エラー時の焦点復帰は既存仕様を維持。追加設計グラフは test_data/ui-pc-design-recheck-20261216.json。
+
 ---
 
 ## 旧調査履歴（上記確定仕様を優先）
