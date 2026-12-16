@@ -1,0 +1,241 @@
+{
+  "scope": "01-E design/fixture availability audit; not product or 01-F/G trace audit",
+  "checked": [
+    {
+      "name": "54既存ID全件・実行項目",
+      "pass": true
+    },
+    {
+      "name": "資料参照の実在",
+      "pass": true,
+      "observed": {
+        "count": 38,
+        "missing": []
+      }
+    },
+    {
+      "name": "盤面確定",
+      "pass": true
+    },
+    {
+      "name": "実Chromiumデコード",
+      "pass": true
+    },
+    {
+      "name": "境界生成",
+      "pass": true
+    },
+    {
+      "name": "静的表示",
+      "pass": true
+    },
+    {
+      "name": "性能・環境・公開・テスト仕様・雛形",
+      "pass": true
+    },
+    {
+      "name": "既存機能61件のテスト参照欠落なし",
+      "pass": true
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+      "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+    },
+    {
+      "path": "docs/01/test_data/high-chain-reference-20261216.json",
+      "sha": "17964d51f02b1e86b695eeca1da0ec61c0678f35"
+    },
+    {
+      "path": "docs/01/test_data/geometry-settlement-recheck-20261216.json",
+      "sha": "e1a640a351fd3eafa49d4ca88e0bbf776aee012b"
+    },
+    {
+      "path": "docs/01/test_data/rotation-contact-input-edge-final-20261216.json",
+      "sha": "8a3f36a664bd99bec16435a24535f5c1d99e0b38"
+    },
+    {
+      "path": "docs/01/RULE_SPEC.md",
+      "sha": "109216aacf2fed89fbccebe2dae033c97c41a5e2"
+    },
+    {
+      "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+      "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+    },
+    {
+      "path": "docs/01/test_data/maximum-score-event-vector-20261216.json",
+      "sha": "15d2e2a16b98e0eafe5d9b168625040abbd517da"
+    },
+    {
+      "path": "docs/01/test_data/upper-row-drop-bonus-research-20261216.json",
+      "sha": "8cd3afe35343b102e3a654da1a785fe8734ef5ac"
+    },
+    {
+      "path": "docs/01/test_data/external-rule-oracle-execution-20261216.json",
+      "sha": "f7d5de8df39aea81fa8df7040d57068eaf6f3f69"
+    },
+    {
+      "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+      "sha": "19a34950bb2492d472d3617f8d3b2db955ef9a05"
+    },
+    {
+      "path": "docs/01/assets/ASSET_MANIFEST.json",
+      "sha": "e5c0a0cbfe91875b2d1f09688f4ad71f01d933d4"
+    },
+    {
+      "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+      "sha": "33b5bb1dbd7102268e081c138ddbeb26e4bd1240"
+    },
+    {
+      "path": "docs/01/test_data/fixture_probe.py",
+      "sha": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14"
+    },
+    {
+      "path": "docs/01/test_data/ui-control-storage-design-20261216.json",
+      "sha": "c2fb5fae3b0e95e0ef513caf43a5a7d6557b275f"
+    },
+    {
+      "path": "docs/01/SCREEN_FLOW.md",
+      "sha": "3d88cc1b1bca249f0c2743b91fc46d43ca404c88"
+    },
+    {
+      "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+      "sha": "9b1c404302c08a701be47de1f7d94b7594fc45aa"
+    },
+    {
+      "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+      "sha": "a9e318c734cd37c93d07938470b7fb4951936d5d"
+    },
+    {
+      "path": "docs/01/test_data/boundary_fixture_probe.py",
+      "sha": "253fb5a8a6079f8fd335fcadc4deee9826634ff8"
+    },
+    {
+      "path": "docs/01/test_data/boundary-fixture-results-20261216.json",
+      "sha": "dc56184ef20be99b27d1d09456e3b70e3bb37bab"
+    },
+    {
+      "path": "docs/01/test_data/fixture-probe-results-20261216.json",
+      "sha": "2a1c6f4682e64d1756d55bbc8459f5aa4f6fcd4f"
+    },
+    {
+      "path": "docs/01/CONTROL_SPEC.md",
+      "sha": "de5c0dbc4376aad41260dcf3c97ff126fb705c34"
+    },
+    {
+      "path": "docs/01/test_data/layout-threshold-results-20261216.json",
+      "sha": "3e65f4855d900eb643236a551c87a6a7d4e99e26"
+    },
+    {
+      "path": "docs/01/COMPATIBILITY_MATRIX.md",
+      "sha": "5fae6d43c93c637b603d6784088ab61749fe4f7f"
+    },
+    {
+      "path": "docs/01/UI_WIREFRAMES.md",
+      "sha": "a73dbeb12525b74a18e7397832446fe2dae69a02"
+    },
+    {
+      "path": "docs/01/DEPLOY_PLAN.md",
+      "sha": "7e2f73392ecb1fcdd3bc98a42e1d6132da38231e"
+    },
+    {
+      "path": "docs/01/QUALITY_CRITERIA.md",
+      "sha": "f43f33b4ab746ec11cc6d626081f802dcd177099"
+    },
+    {
+      "path": "docs/01/test_data/three-color-opening-seeded-replay-20261216.json",
+      "sha": "b94b70e97fd74a37cb738482289e0dcd1ef48949"
+    },
+    {
+      "path": "docs/01/test_data/opening-draw-lifecycle-20261216.json",
+      "sha": "6df122c4176ca82eb1c38053c4d4159bcd8afe12"
+    },
+    {
+      "path": "docs/01/test_data/gravity-clock-recheck-20261216.json",
+      "sha": "cd51c8ae2f733acc30a341fc7b2c32ffec95db5a"
+    },
+    {
+      "path": "docs/01/test_data/simultaneous-action-reference-20261216.json",
+      "sha": "37acf28983cf3cd5740d0814a7a8bbdbee3bee61"
+    },
+    {
+      "path": "docs/01/MODE_SCOPE.md",
+      "sha": "668ba98954dfbebdf582f607957b3b934608dc3d"
+    },
+    {
+      "path": "docs/01/test_data/layout_threshold_probe.py",
+      "sha": "30bd953739e38d1eddc3648846289c4e8045b1a0"
+    },
+    {
+      "path": "docs/01/TECH_DEPENDENCIES.md",
+      "sha": "4f344a8b25e0f30a496a991aa92ddd3197f11570"
+    },
+    {
+      "path": "docs/01/ASSET_REGISTER.md",
+      "sha": "bc5afbb04dd25777b6cfc60564f07b1453120982"
+    },
+    {
+      "path": "docs/01/assets/PROVENANCE.md",
+      "sha": "32f5b60093b5ddc7d437f4f3d6a41e95b6a13503"
+    },
+    {
+      "path": "ROADMAP_02.md",
+      "sha": "1176acc03fbc855c057aac32143b8b11852de8c6"
+    },
+    {
+      "path": "docs/01/FEATURE_MATRIX.md",
+      "sha": "6c4ad7c71bc5dc9ca77534e3f4d22a1aada7e5f3"
+    },
+    {
+      "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
+      "sha": "d5d6c283a76b1aeb97224e68338b46b459f26c2c"
+    }
+  ],
+  "requiredFiles": [
+    {
+      "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+      "blob": "69c112e8ad7508ae26fb91298bebe396fe63b465"
+    },
+    {
+      "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+      "blob": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+    },
+    {
+      "path": "docs/01/test_data/fixture-probe-results-20261216.json",
+      "blob": "2a1c6f4682e64d1756d55bbc8459f5aa4f6fcd4f"
+    },
+    {
+      "path": "docs/01/test_data/boundary-fixture-results-20261216.json",
+      "blob": "dc56184ef20be99b27d1d09456e3b70e3bb37bab"
+    },
+    {
+      "path": "docs/01/test_data/layout-threshold-results-20261216.json",
+      "blob": "3e65f4855d900eb643236a551c87a6a7d4e99e26"
+    },
+    {
+      "path": "docs/01/QUALITY_CRITERIA.md",
+      "blob": "f43f33b4ab746ec11cc6d626081f802dcd177099"
+    },
+    {
+      "path": "docs/01/DEPLOY_PLAN.md",
+      "blob": "7e2f73392ecb1fcdd3bc98a42e1d6132da38231e"
+    },
+    {
+      "path": "docs/01/COMPATIBILITY_MATRIX.md",
+      "blob": "5fae6d43c93c637b603d6784088ab61749fe4f7f"
+    },
+    {
+      "path": "docs/01/TEST_CASES.md",
+      "blob": "cd73781511e0ea58f0639b71dfa679c463312174"
+    },
+    {
+      "path": "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+      "blob": "b7337c8e45b5e031a88c8989bd4eb39d973c5a6d"
+    }
+  ],
+  "result": "all eight design checks satisfied",
+  "productTestsPass": 0,
+  "physicalEnvironmentAccess": "six target platforms specified; access and actual product execution not verified. Local Chromium only; browser-origin IndexedDB blocked in current environment.",
+  "freeHosting": "public repository, gh-pages/(root) in 03; has_pages=false from initial API read; no actual settings modified"
+}
