@@ -1,0 +1,288 @@
+{
+  "scope": "01-E準備資料静的照合。01-F/Gの最終採否・横断監査ではない。製品試験0。",
+  "counts": {
+    "cases": 54,
+    "unique": 54,
+    "testTable": 64,
+    "fixtureRefs": 47,
+    "features": 61,
+    "traceRows": 61,
+    "uiStates": 90,
+    "uiEdges": 251,
+    "productPass": 0
+  },
+  "missing": [],
+  "missingIds": [],
+  "extraIds": [],
+  "invalidFields": [],
+  "noTrace": [],
+  "noTest": [],
+  "priorReferenceChanges": [
+    {
+      "path": "docs/01/RULE_SPEC.md",
+      "old": "109216aacf2fed89fbccebe2dae033c97c41a5e2",
+      "current": "ef00402d23dfb9ab747195c8c4158b888c3cd9ae"
+    },
+    {
+      "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+      "old": "19a34950bb2492d472d3617f8d3b2db955ef9a05",
+      "current": "77c773ce3470d6ea589cc70392f46e0a4501d9de"
+    },
+    {
+      "path": "docs/01/assets/ASSET_MANIFEST.json",
+      "old": "e5c0a0cbfe91875b2d1f09688f4ad71f01d933d4",
+      "current": "5feff7c6c6dc3fb770a0cb1670676d8bf1ce5fa6"
+    },
+    {
+      "path": "docs/01/SCREEN_FLOW.md",
+      "old": "3d88cc1b1bca249f0c2743b91fc46d43ca404c88",
+      "current": "b541b93e7a6399322cc6d3ad1203cb7a840c45ef"
+    },
+    {
+      "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+      "old": "9b1c404302c08a701be47de1f7d94b7594fc45aa",
+      "current": "ea5aa88631372be4f81226b2eae66af95a620a62"
+    },
+    {
+      "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+      "old": "a9e318c734cd37c93d07938470b7fb4951936d5d",
+      "current": "103193b287f8f7ec0f7e9f1d910a96915a65ede9"
+    },
+    {
+      "path": "docs/01/CONTROL_SPEC.md",
+      "old": "de5c0dbc4376aad41260dcf3c97ff126fb705c34",
+      "current": "5fbad2088a0d63fabde4ad4c00a9f8524aa8e9b4"
+    },
+    {
+      "path": "docs/01/COMPATIBILITY_MATRIX.md",
+      "old": "5fae6d43c93c637b603d6784088ab61749fe4f7f",
+      "current": "611d277e55a187c8484d15116aaadca200e56c1e"
+    },
+    {
+      "path": "docs/01/UI_WIREFRAMES.md",
+      "old": "a73dbeb12525b74a18e7397832446fe2dae69a02",
+      "current": "55c8b16a4be4ee79ce63f6aa070ba8dd3f0e11bb"
+    },
+    {
+      "path": "docs/01/DEPLOY_PLAN.md",
+      "old": "7e2f73392ecb1fcdd3bc98a42e1d6132da38231e",
+      "current": "0b0dad38af87786e7489916236cc3200594feb4d"
+    },
+    {
+      "path": "docs/01/QUALITY_CRITERIA.md",
+      "old": "f43f33b4ab746ec11cc6d626081f802dcd177099",
+      "current": "5638a450274e2732c90b42e6e808df173d32d5c4"
+    },
+    {
+      "path": "docs/01/TECH_DEPENDENCIES.md",
+      "old": "4f344a8b25e0f30a496a991aa92ddd3197f11570",
+      "current": "18d243bba62272594d31f1462543661f86d8e805"
+    },
+    {
+      "path": "ROADMAP_02.md",
+      "old": "1176acc03fbc855c057aac32143b8b11852de8c6",
+      "current": "bb7058712079a874e9676b304fabfcd0c662f3df"
+    },
+    {
+      "path": "docs/01/FEATURE_MATRIX.md",
+      "old": "6c4ad7c71bc5dc9ca77534e3f4d22a1aada7e5f3",
+      "current": "764612bf00577dff57fe38e1d7c7c39892ca8bc3"
+    },
+    {
+      "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
+      "old": "d5d6c283a76b1aeb97224e68338b46b459f26c2c",
+      "current": "933c13cf60aacfbd5a585eedb166c8b97650a665"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+      "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+    },
+    {
+      "path": "docs/01/test_data/high-chain-reference-20261216.json",
+      "sha": "17964d51f02b1e86b695eeca1da0ec61c0678f35"
+    },
+    {
+      "path": "docs/01/test_data/geometry-settlement-recheck-20261216.json",
+      "sha": "e1a640a351fd3eafa49d4ca88e0bbf776aee012b"
+    },
+    {
+      "path": "docs/01/test_data/rotation-contact-input-edge-final-20261216.json",
+      "sha": "8a3f36a664bd99bec16435a24535f5c1d99e0b38"
+    },
+    {
+      "path": "docs/01/RULE_SPEC.md",
+      "sha": "ef00402d23dfb9ab747195c8c4158b888c3cd9ae"
+    },
+    {
+      "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+      "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+    },
+    {
+      "path": "docs/01/test_data/maximum-score-event-vector-20261216.json",
+      "sha": "15d2e2a16b98e0eafe5d9b168625040abbd517da"
+    },
+    {
+      "path": "docs/01/test_data/upper-row-drop-bonus-research-20261216.json",
+      "sha": "8cd3afe35343b102e3a654da1a785fe8734ef5ac"
+    },
+    {
+      "path": "docs/01/test_data/external-rule-oracle-execution-20261216.json",
+      "sha": "f7d5de8df39aea81fa8df7040d57068eaf6f3f69"
+    },
+    {
+      "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+      "sha": "77c773ce3470d6ea589cc70392f46e0a4501d9de"
+    },
+    {
+      "path": "docs/01/assets/ASSET_MANIFEST.json",
+      "sha": "5feff7c6c6dc3fb770a0cb1670676d8bf1ce5fa6"
+    },
+    {
+      "path": "docs/01/ASSET_PRODUCTION_REFERENCE_20261216.json",
+      "sha": "4d2dc5f89ae30ac916e3bdd3972d3bb0c55f0968"
+    },
+    {
+      "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+      "sha": "33b5bb1dbd7102268e081c138ddbeb26e4bd1240"
+    },
+    {
+      "path": "docs/01/test_data/fixture_probe.py",
+      "sha": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14"
+    },
+    {
+      "path": "docs/01/test_data/ui-control-storage-design-20261216.json",
+      "sha": "c2fb5fae3b0e95e0ef513caf43a5a7d6557b275f"
+    },
+    {
+      "path": "docs/01/SCREEN_FLOW.md",
+      "sha": "b541b93e7a6399322cc6d3ad1203cb7a840c45ef"
+    },
+    {
+      "path": "docs/01/ASSET_PRODUCTION_REFERENCE_20261216.md",
+      "sha": "14d245c976cd704e9e99516e607a4ac003b23e1a"
+    },
+    {
+      "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+      "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+    },
+    {
+      "path": "docs/01/WPT_GAMEPAD_TEST_REFERENCE_20261216.json",
+      "sha": "89a7fcc220c50e207f03c0484cba6d5a8925d952"
+    },
+    {
+      "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+      "sha": "ea5aa88631372be4f81226b2eae66af95a620a62"
+    },
+    {
+      "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+      "sha": "103193b287f8f7ec0f7e9f1d910a96915a65ede9"
+    },
+    {
+      "path": "docs/01/test_data/boundary_fixture_probe.py",
+      "sha": "253fb5a8a6079f8fd335fcadc4deee9826634ff8"
+    },
+    {
+      "path": "docs/01/test_data/boundary-fixture-results-20261216.json",
+      "sha": "dc56184ef20be99b27d1d09456e3b70e3bb37bab"
+    },
+    {
+      "path": "docs/01/test_data/fixture-probe-results-20261216.json",
+      "sha": "2a1c6f4682e64d1756d55bbc8459f5aa4f6fcd4f"
+    },
+    {
+      "path": "docs/01/test_data/ui-pc-supplement-20261216.json",
+      "sha": "c6efe4008278cfc973047bb4b6fbfc27541fc458"
+    },
+    {
+      "path": "docs/01/CONTROL_SPEC.md",
+      "sha": "5fbad2088a0d63fabde4ad4c00a9f8524aa8e9b4"
+    },
+    {
+      "path": "docs/01/COMPATIBILITY_MATRIX.md",
+      "sha": "611d277e55a187c8484d15116aaadca200e56c1e"
+    },
+    {
+      "path": "docs/01/UI_WIREFRAMES.md",
+      "sha": "55c8b16a4be4ee79ce63f6aa070ba8dd3f0e11bb"
+    },
+    {
+      "path": "docs/01/DEPLOY_PLAN.md",
+      "sha": "0b0dad38af87786e7489916236cc3200594feb4d"
+    },
+    {
+      "path": "docs/01/QUALITY_CRITERIA.md",
+      "sha": "5638a450274e2732c90b42e6e808df173d32d5c4"
+    },
+    {
+      "path": "docs/01/test_data/three-color-opening-seeded-replay-20261216.json",
+      "sha": "b94b70e97fd74a37cb738482289e0dcd1ef48949"
+    },
+    {
+      "path": "docs/01/test_data/opening-draw-lifecycle-20261216.json",
+      "sha": "6df122c4176ca82eb1c38053c4d4159bcd8afe12"
+    },
+    {
+      "path": "docs/01/test_data/gravity-clock-recheck-20261216.json",
+      "sha": "cd51c8ae2f733acc30a341fc7b2c32ffec95db5a"
+    },
+    {
+      "path": "docs/01/test_data/simultaneous-action-reference-20261216.json",
+      "sha": "37acf28983cf3cd5740d0814a7a8bbdbee3bee61"
+    },
+    {
+      "path": "docs/01/MODE_SCOPE.md",
+      "sha": "668ba98954dfbebdf582f607957b3b934608dc3d"
+    },
+    {
+      "path": "docs/01/test_data/layout-threshold-results-20261216.json",
+      "sha": "3e65f4855d900eb643236a551c87a6a7d4e99e26"
+    },
+    {
+      "path": "docs/01/test_data/layout_threshold_probe.py",
+      "sha": "30bd953739e38d1eddc3648846289c4e8045b1a0"
+    },
+    {
+      "path": "docs/01/test_data/ui-pc-design-recheck-20261216.json",
+      "sha": "21fa0a6d307ae9de9c3485a989e055d8d32a93f7"
+    },
+    {
+      "path": "docs/01/GAMEPAD_HYSTERESIS_COLLECTION_20261216.json",
+      "sha": "9a33d9ab857aec476a1fce921fdb95fbab3926bc"
+    },
+    {
+      "path": "docs/01/GAMEPAD_PROFILE_COLLECTION_20261216.json",
+      "sha": "2213e90644794ab91013d4c69f2203fef2555435"
+    },
+    {
+      "path": "docs/01/TECH_DEPENDENCIES.md",
+      "sha": "18d243bba62272594d31f1462543661f86d8e805"
+    },
+    {
+      "path": "docs/01/ASSET_REGISTER.md",
+      "sha": "bc5afbb04dd25777b6cfc60564f07b1453120982"
+    },
+    {
+      "path": "docs/01/assets/PROVENANCE.md",
+      "sha": "32f5b60093b5ddc7d437f4f3d6a41e95b6a13503"
+    },
+    {
+      "path": "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+      "sha": "edcdcf73cc8467bcd3d7ebde29896bda4f251245"
+    },
+    {
+      "path": "ROADMAP_02.md",
+      "sha": "bb7058712079a874e9676b304fabfcd0c662f3df"
+    },
+    {
+      "path": "docs/01/FEATURE_MATRIX.md",
+      "sha": "764612bf00577dff57fe38e1d7c7c39892ca8bc3"
+    },
+    {
+      "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
+      "sha": "933c13cf60aacfbd5a585eedb166c8b97650a665"
+    }
+  ],
+  "notes": "旧監査のSHAは履歴。現行参照のみ再照合。実機/実IDB/公開未実施。"
+}

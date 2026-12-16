@@ -1,5 +1,5 @@
 {
-  "scope": "01-E execution input catalog, all original 54 IDs retained; no product test passed; existing feature trace referenced, final trace audit belongs to 01-F/G PC-only correction; original 54 IDs retained including TC-C04 as non-adoption check; historical sourceBlobs refer to original catalog creation. PC controller support mandatory; TC-G01 physical test required.",
+  "scope": "01-E execution input catalog, all original 54 IDs retained; no product test passed; existing feature trace referenced, final trace audit belongs to 01-F/G PC-only correction; original 54 IDs retained including TC-C04 as non-adoption check; historical sourceBlobs refer to original catalog creation. PC controller support mandatory; TC-G01 physical test required. 01-C/D補強後の01-E現行追補。製品合格なし。",
   "sourceBlobs": {
     "testCases": "76ed1f266fcbb6357f1ca600601b4834d9c469ad",
     "priorTrace": "d5d6c283a76b1aeb97224e68338b46b459f26c2c",
@@ -7,8 +7,8 @@
   },
   "environmentDefinitions": {
     "node": "Node 22.16.0 built-in node:test deterministic tests",
-    "browser": "Playwright 1.57.0 Chromium 144 baseline + Firefox/WebKit per COMPATIBILITY_MATRIX, target actual desktop browsers",
-    "physical": "four target desktop OS/browser combinations per COMPATIBILITY_MATRIX; human inspection and actual hardware measurement",
+    "browser": "Playwright 1.57.0固定 + Chromium/Firefox/WebKit/Chrome/Edge。Windows Chrome/Edge/Firefox、macOS Safariの物理検査と別管理。",
+    "physical": "four target desktop OS/browser combinations per COMPATIBILITY_MATRIX; human inspection and actual hardware measurement TC-G01の実コントローラー必須、権限・機器未確保はBLOCKED。",
     "scope": "source/requirements/config/rights review; no inactive feature execution"
   },
   "plans": [
@@ -304,11 +304,12 @@
       "fixtures": [
         "test_data/final-board-fixtures-20261216.json",
         "AUDIO_AND_CHAIN_SPEC.md",
-        "assets/ASSET_MANIFEST.json"
+        "assets/ASSET_MANIFEST.json",
+        "ASSET_PRODUCTION_REFERENCE_20261216.json"
       ],
       "environment": "browser",
-      "operation": "R02 ERASE",
-      "acceptance": "chain.1の1要求のみ、同期基準Q",
+      "operation": "R02 ERASE\n追加現行仕様：全19段階の対応素材・イベント時刻・発音数を固定盤面で取得、19段各5回の実出力をQ基準で測定。",
+      "acceptance": "chain.1の1要求のみ、同期基準Q\n追加現行仕様：19段すべて個別音1要求、同期p95≤80ms/max≤150ms、論理時間不変。",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -412,11 +413,12 @@
       "fixtures": [
         "AUDIO_AND_CHAIN_SPEC.md",
         "SCREEN_FLOW.md",
-        "assets/ASSET_MANIFEST.json"
+        "assets/ASSET_MANIFEST.json",
+        "ASSET_PRODUCTION_REFERENCE_20261216.md"
       ],
       "environment": "browser+physical",
-      "operation": "TITLE→READY→PLAY→PAUSE→再開→RESULT→TITLE、各標準曲2周",
-      "acceptance": "同時BGM<=1、停止位置復帰、ループ境界無異常、結果/タイトル独立設定",
+      "operation": "TITLE→READY→PLAY→PAUSE→再開→RESULT→TITLE、各標準曲2周\n追加現行仕様：既存画面遷移・標準2曲各2周に加えFFmpeg固定参照版、32出力予定、実際の採用版・復号・峰値・ループを記録。",
+      "acceptance": "同時BGM<=1、停止位置復帰、ループ境界無異常、結果/タイトル独立設定\n追加現行仕様：既存基準維持。32 WAV出力先、全復号成功、各BGM2周、音質・停止・独立割当て確認。",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -438,11 +440,13 @@
       "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
       "fixtures": [
         "AUDIO_AND_CHAIN_SPEC.md",
-        "SCREEN_FLOW.md"
+        "SCREEN_FLOW.md",
+        "UI_PC_SUPPLEMENT_20261216.md",
+        "WPT_GAMEPAD_TEST_REFERENCE_20261216.json"
       ],
       "environment": "browser+physical",
-      "operation": "音声許可前起動・拒否・ユーザー操作・再拒否",
-      "acceptance": "操作前無音、手動解除で現画面BGMのみ、プレイ継続",
+      "operation": "音声許可前起動・拒否・ユーザー操作・再拒否\n追加現行仕様：初回無音→パッド押下で許可試行→成功または拒否→拒否時クリック/キーで再試行。REQUEST timeout、非表示→明示再開、古い非同期要求、mute、試聴拒否も確認。",
+      "acceptance": "操作前無音、手動解除で現画面BGMのみ、プレイ継続\n追加現行仕様：許可を推測せず実再生/Promise/状態で確認。拒否でもゲーム継続、古い音0、現在BGMのみ、意図的mute維持。",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -611,11 +615,13 @@
         "test_data/ui-control-storage-design-20261216.json",
         "test_data/fixture_probe.py",
         "test_data/boundary_fixture_probe.py",
-        "test_data/boundary-fixture-results-20261216.json"
+        "test_data/boundary-fixture-results-20261216.json",
+        "UI_PC_SUPPLEMENT_20261216.md",
+        "test_data/ui-pc-supplement-20261216.json"
       ],
       "environment": "browser+physical",
-      "operation": "IDB拒否/破損、再起動、全設定/素材/記録初期化、2タブ競合",
-      "acceptance": "有効データ維持、標準代替、commit後反映、revision競合拒否、epoch/最高点max一致",
+      "operation": "IDB拒否/破損、再起動、全設定/素材/記録初期化、2タブ競合\n追加現行仕様：保存6分類とパッドを各成功/abort/quota/revision競合/10秒状態不明→completeまたはabort/再読込で検査。変更前後のDB、候補表示・焦点復帰、2タブを採取。",
+      "acceptance": "有効データ維持、標準代替、commit後反映、revision競合拒否、epoch/最高点max一致\n追加現行仕様：確定前成功表示0、旧値維持、状態不明中再試行禁止、確定復元、epoch/最高点・revision一致。",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -638,11 +644,12 @@
       "fixtures": [
         "CONTROL_SPEC.md",
         "SETTINGS_AND_STORAGE_SPEC.md",
-        "test_data/ui-control-storage-design-20261216.json"
+        "test_data/ui-control-storage-design-20261216.json",
+        "UI_PC_SUPPLEMENT_20261216.md"
       ],
       "environment": "browser+physical",
-      "operation": "KeyX→KeyV、保存/再読込、説明、初期化",
-      "acceptance": "新キーのみ動作、説明同期、初期10割当て復元",
+      "operation": "KeyX→KeyV、保存/再読込、説明、初期化\n追加現行仕様：キー捕捉→候補→適用成功/失敗/取消→再起動、パッドprofileとは独立初期化。",
+      "acceptance": "新キーのみ動作、説明同期、初期10割当て復元\n追加現行仕様：確定前に実キー/説明変更なし、保存後のみ同期、初期化対象以外不変。",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -743,11 +750,13 @@
       "fixtures": [
         "SCREEN_FLOW.md",
         "UI_WIREFRAMES.md",
-        "test_data/ui-control-storage-design-20261216.json"
+        "test_data/ui-control-storage-design-20261216.json",
+        "test_data/ui-pc-supplement-20261216.json",
+        "UI_PC_SUPPLEMENT_20261216.md"
       ],
       "environment": "browser+physical",
-      "operation": "BOOT→全メニュー/戻る/START、設定5分類・ヘルプ/クレジット",
-      "acceptance": "61参照状態・条件付き導線、焦点/戻り先/操作可、無限読込なし",
+      "operation": "BOOT→全メニュー/戻る/START、設定5分類・ヘルプ/クレジット\n追加現行仕様：90状態251経路の設計グラフを現行正本として実画面の遷移条件を照合。音声許可独立状態は別途TC-A06。",
+      "acceptance": "61参照状態・条件付き導線、焦点/戻り先/操作可、無限読込なし\n追加現行仕様：全適用可能経路の到達、戻り/焦点/取消/エラー導線欠落0。設計グラフの静的到達だけで合格不可。",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -987,11 +996,13 @@
         "COMPATIBILITY_MATRIX.md",
         "QUALITY_CRITERIA.md",
         "IMAGE_AND_SKIN_SPEC.md",
-        "test_data/layout_threshold_probe.py"
+        "test_data/layout_threshold_probe.py",
+        "UI_PC_SUPPLEMENT_20261216.md",
+        "test_data/ui-pc-supplement-20261216.json"
       ],
       "environment": "browser+physical",
-      "operation": "PCウィンドウ9サイズ×3文字倍率、200%ブラウザ拡大、リサイズ/無音/軽減、性能測定",
-      "acceptance": "盤面120px以上/48px、重なり0、設定320pxリフロー、低寸法安全停止、色識別、Q基準",
+      "operation": "PCウィンドウ9サイズ×3文字倍率、200%ブラウザ拡大、リサイズ/無音/軽減、性能測定\n追加現行仕様：既存9サイズ×3倍率に補足算定7サイズ、PCブラウザ200%拡大・DPR1/2/3、実画面の全テキスト/操作/盤面を測定。",
+      "acceptance": "盤面120px以上/48px、重なり0、設定320pxリフロー、低寸法安全停止、色識別、Q基準\n追加現行仕様：120～240px盤面・48pxボタン、8px間隔、低寸法安全停止、文字切れ/重なり0、4.5:1/3:1、無音/軽減でも情報保持。",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -1016,11 +1027,12 @@
         "test_data/ui-control-storage-design-20261216.json",
         "test_data/fixture_probe.py",
         "ASSET_REPLACEMENT_SPEC.md",
-        "SETTINGS_AND_STORAGE_SPEC.md"
+        "SETTINGS_AND_STORAGE_SPEC.md",
+        "UI_PC_SUPPLEMENT_20261216.md"
       ],
       "environment": "browser",
-      "operation": "不正ファイル/保存拒否、確認取消、38枠の編集/復元",
-      "acceptance": "旧設定維持、理由明示、焦点復帰、全経路到達",
+      "operation": "不正ファイル/保存拒否、確認取消、38枠の編集/復元\n追加現行仕様：保存6分類・パッドの失敗/遅延/取消、素材個別/一括、権限拒否、無効化状態を操作。",
+      "acceptance": "旧設定維持、理由明示、焦点復帰、全経路到達\n追加現行仕様：旧データ維持、理由・復帰・焦点正常、操作不能/重複適用0。",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -1281,11 +1293,15 @@
       "prerequisite": "確定CONTROL_SPEC、対象PCブラウザ、対応コントローラー実機、独立テスト用保存プロファイル",
       "fixtures": [
         "CONTROL_SPEC.md",
-        "COMPATIBILITY_MATRIX.md"
+        "COMPATIBILITY_MATRIX.md",
+        "UI_PC_SUPPLEMENT_20261216.md",
+        "WPT_GAMEPAD_TEST_REFERENCE_20261216.json",
+        "test_data/ui-pc-design-recheck-20261216.json",
+        "GAMEPAD_HYSTERESIS_COLLECTION_20261216.json"
       ],
       "environment": "browser+physical",
-      "operation": "機器名/OS/ブラウザ/USBまたはBluetooth/mappingを記録し各操作、再割当て、切断復帰と異常ケースを試験",
-      "acceptance": "全操作成功、誤入力・保持残留・意図しない自動再開0、既存入力応答基準維持、未認識時キーボード継続。模擬のみで合格不可",
+      "operation": "機器名/OS/ブラウザ/USBまたはBluetooth/mappingを記録し各操作、再割当て、切断復帰と異常ケースを試験\n追加現行仕様：4対象PC環境で標準機実接続。Xbox系・PS系・一般PC機の対応USB/Bluetoothを現物ごと記録、非標準・不足配列/NaN・拒否は模擬も追加。10操作の全初期割当、上下左右・回転・ソフト・ポーズ、2枠OR、同時相殺、0.1 deadzone後0.5押下/0.4保持/0.399解除、連打/保持、捕捉・重複/空/範囲外拒否、保存・再起動・個別初期化、同型2台選択・index変動、保持中切断→解除→再選択→中立→明示再開、フォーカス/画面変更、権限拒否・非標準手動設定、音声許可成立/拒否を確認。各機器の実ボタン・軸値と入力時刻、mapping、profile、期待/実結果を保存。",
+      "acceptance": "全操作成功、誤入力・保持残留・意図しない自動再開0、既存入力応答基準維持、未認識時キーボード継続。模擬のみで合格不可\n追加現行仕様：全10操作成功、誤動作・保持残留・自動再開0。標準と非標準を混同せず、旧設定維持、実機応答Q基準。模擬だけで合格不可。APIの実装差は記録し解消、実機不足はBLOCKED。",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -1307,11 +1323,13 @@
       "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
       "fixtures": [
         "SETTINGS_AND_STORAGE_SPEC.md",
-        "test_data/ui-control-storage-design-20261216.json"
+        "test_data/ui-control-storage-design-20261216.json",
+        "UI_PC_SUPPLEMENT_20261216.md",
+        "GAMEPAD_PROFILE_COLLECTION_20261216.json"
       ],
       "environment": "browser",
-      "operation": "v0既知、v1、未知版、破損/移行abort、blocked/versionchange",
-      "acceptance": "既知のみ原子的移行、未知版書込み禁止、明示復旧、輸出入UIなし",
+      "operation": "v0既知、v1、未知版、破損/移行abort、blocked/versionchange\n追加現行仕様：既存移行にgamepad欠落v1、壊れたprofile、未知version、同型profile、選択index非永続化を追加。",
+      "acceptance": "既知のみ原子的移行、未知版書込み禁止、明示復旧、輸出入UIなし\n追加現行仕様：旧設定保持、未知版を上書きしない、接続indexや保持状態永続化0。",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -1390,11 +1408,13 @@
         "CONTROL_SPEC.md",
         "SETTINGS_AND_STORAGE_SPEC.md",
         "ASSET_REPLACEMENT_SPEC.md",
-        "UI_WIREFRAMES.md"
+        "UI_WIREFRAMES.md",
+        "TEST_AND_RELEASE_TEMPLATES.md",
+        "UI_PC_SUPPLEMENT_20261216.md"
       ],
       "environment": "physical",
-      "operation": "説明書だけで開始/操作/画像・連鎖SE・BGM変更/復元/設定初期化",
-      "acceptance": "各端末で全手順成功、説明と実割当て一致",
+      "operation": "説明書だけで開始/操作/画像・連鎖SE・BGM変更/復元/設定初期化\n追加現行仕様：実説明書だけで10操作・機器選択・再接続・音声許可・設定保存/失敗復旧・全38枠操作。",
+      "acceptance": "各端末で全手順成功、説明と実割当て一致\n追加現行仕様：説明と実割当/動作一致、全必須操作へ到達。",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
