@@ -1,6 +1,6 @@
-# 01-B 技術採用判断の記録（初期段階）
+# 01-B 技術採用判断の記録
 
-**最終採用：未決定**。既存コードを無断複製しない。2026-12-16。
+**採用方式決定（2026-12-16）。末尾の確定採用方式を正本とし、初期候補と未決定表記は調査履歴として扱う。** 既存コードを無断複製しない。
 
 ## 現時点で根拠がある判断
 | 選択肢 | 根拠 | 判断 |
@@ -26,3 +26,27 @@
 - [Phaser AE](https://phaser.io/news/2026/07/no-you-didn-t-miss-a-3d-update) はPhaser 4とは別の **非オープンソース・別APIのエンジン**。
 - Phaser AEの[「Falling-piece puzzles / Faller」拡張](https://phaser.io/packs/faller)は、ぷよ通型のパズルルール・連鎖・回転・正解判定等を網羅するが、公式に「**Pro pack／使用にはPhaser Proへのアップグレードが必要**」と明記（リリース2026-10-14、更新2026-10-20）。
 - **判断：Phaser AE/Fallerを採用しない。** 理由：ユーザーの追加費用・契約変更禁止に抵触し、無料のPhaser 4に同等機能が同梱されているわけでもない。**通常のPhaser 4の採否は未確定のまま**。
+
+
+## 確定採用方式（2026-12-16）
+CODE_AND_TECH_RESEARCH.md の版付き採否表・実行結果に基づく。01-Aで確定したルールと追加費用禁止を維持する。
+
+| 責務 | 採用技術・固定版 | 02の使用範囲 |
+|---|---|---|
+| 盤面・連結消去 | sergiss/puyo-puyo commit 443137de379cb29f46b3c10c69c7d9f4b0a989e8 の resources/js/grid.js、MIT | 保存原本 docs/01/third_party/sergiss-grid/grid.mjs を基に利用。12段表示Gridと独立した隠し段、全アクセスの範囲検査。findNeighborsとclearListを活用。 |
+| 組・ルール・得点 | ES modules、採用Gridと01-Aの正解データ | 既存Pairは片方向回転と補正の不適合があるため無変更移植しない。game.js/AIも不採用。02-B/Cで採用Gridとの接続・必要なルール固有処理を制作し正解データで検証する。 |
+| 描画・画面 | HTML/CSS、CanvasRenderingContext2D.drawImage、DOM | ゲームの論理色IDと画像を分離。画像差し替えはFile/Blob/URLとImage.decodeを使用。 |
+| 音声 | Web Audio API、AudioContext、AudioBufferSourceNode、GainNode | 連鎖SEの段階ID、BGMとSEの音量を論理状態と分離。音源はローカル選択・decodeAudioData。BGMループ・停止・復帰は01-C/Dの確定仕様に従う。 |
+| 設定・素材保存 | IndexedDB（標準API） | JSON設定とBlob素材を同一DBの同一トランザクションで保存。永続化実証は未達、01-D/Eの合格条件を残す。 |
+| 操作 | KeyboardEvent、Pointer Events、requestAnimationFrame（描画） | 01-Aの固定tickロジックと分離。Gamepad APIは技術候補の存在確認済み、機能採否は01-D。 |
+| 配信・開発 | 静的ES modules、HTML/CSS、GitHub Pages、Node.js v22.16.0 の標準テスト機能、Playwright（研究環境・02の検証用） | runtime追加依存0、ビルド不要、CDN不要。相対パス・同一オリジン。サーバ・外部契約なし。01-Eで端末と公開試験条件を確定し、02/03で検査。 |
+
+### 採用コード・依存・権利
+- 取得位置 https://github.com/sergiss/puyo-puyo/blob/443137de379cb29f46b3c10c69c7d9f4b0a989e8/resources/js/grid.js 、原本blob 002bcd3b2206bca21fa71e20d5ca96c12466537f。
+- MIT LICENSE https://github.com/sergiss/puyo-puyo/blob/443137de379cb29f46b3c10c69c7d9f4b0a989e8/LICENSE 、原本blob 1ce519014e671f40a8340886e3cfc7f2fd8196f2。両方をGitHub内でバイト一致確認。著作権表記とライセンス全文を配布時保持する。
+- 付属画像、音声、favicon、原作名、上流のゲームUIを採用しない。01-Cで素材権利を別途確定する。
+- Phaser・howler・idb等は比較のみ。runtime外部依存・ローカルサーバ・追加費用なし。研究・テスト用の環境とゲームの実行依存は区別する。
+- Native Web APIはブラウザ実装に従う（npm版なし）。今回の検証環境Chromium 144.0.7559.96。対象ブラウザ確定と互換性試験は01-E/02に引き継ぐ。未検証を合格としない。
+- 上流Gridの既知問題は隠し段の参加と範囲外別セル参照。採用範囲を12段GridのBFS・消去とし、隠し段を別管理・範囲検査を徹底する。研究用適合プローブ7/7。上流Pairの障害物回転不一致は不採用とし、01-A仕様を02で検証。
+- 実証：14盤面14/14、原コードの不適合3件再現、適合プローブ7/7、Chromiumの基礎動作4/4とAPI存在3/3、原本2/2一致、10000探索の計測。ゲーム本体の実行検査ではない。詳細と証拠は CODE_AND_TECH_RESEARCH.md。
+- 永続化6件、実際の端末操作・音響・対応ブラウザ、性能基準、素材選定、完成品統合は未検証。採用方式の決定と各後続作業の合格を混同しない。
