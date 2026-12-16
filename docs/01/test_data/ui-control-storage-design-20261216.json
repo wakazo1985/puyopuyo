@@ -1,0 +1,1104 @@
+{
+  "scope": "01-D declarative UI routing and reference validation, not game/runtime implementation or real IndexedDB",
+  "sourceBlobs": {
+    "assets": "e5c0a0cbfe91875b2d1f09688f4ad71f01d933d4",
+    "rules": "109216aacf2fed89fbccebe2dae033c97c41a5e2"
+  },
+  "screens": {
+    "BOOT": {
+      "loaded": "TITLE",
+      "storageFailure": "TITLE"
+    },
+    "TITLE": {
+      "start": "READY",
+      "seedFailure": "ERROR_TITLE",
+      "settings": "SETTINGS",
+      "help": "HELP",
+      "credits": "CREDITS"
+    },
+    "HELP": {
+      "back": "TITLE"
+    },
+    "CREDITS": {
+      "back": "TITLE"
+    },
+    "SETTINGS": {
+      "audio": "AUDIO",
+      "images": "IMAGES",
+      "controls": "CONTROLS",
+      "display": "DISPLAY",
+      "storage": "STORAGE",
+      "back": "TITLE"
+    },
+    "AUDIO": {
+      "chain": "CHAIN",
+      "normal": "NORMAL",
+      "bgm": "BGM",
+      "volume": "VOLUME",
+      "back": "SETTINGS"
+    },
+    "IMAGES": {
+      "select": "EDIT_IMAGE",
+      "batch": "BATCH_IMAGE",
+      "back": "SETTINGS"
+    },
+    "CHAIN": {
+      "select": "EDIT_CHAIN",
+      "batch": "BATCH_CHAIN",
+      "back": "AUDIO"
+    },
+    "NORMAL": {
+      "select": "EDIT_NORMAL",
+      "batch": "BATCH_NORMAL",
+      "back": "AUDIO"
+    },
+    "BGM": {
+      "select": "EDIT_BGM",
+      "batch": "BATCH_BGM",
+      "back": "AUDIO"
+    },
+    "VOLUME": {
+      "apply": "VOLUME",
+      "back": "AUDIO"
+    },
+    "CONTROLS": {
+      "capture": "CAPTURE",
+      "reset": "CONFIRM_KEYS",
+      "back": "SETTINGS"
+    },
+    "CAPTURE": {
+      "valid": "CONTROLS",
+      "invalid": "CAPTURE",
+      "cancel": "CONTROLS"
+    },
+    "CONFIRM_KEYS": {
+      "yes": "CONTROLS",
+      "no": "CONTROLS"
+    },
+    "DISPLAY": {
+      "apply": "DISPLAY",
+      "back": "SETTINGS"
+    },
+    "STORAGE": {
+      "resetAssets": "CONFIRM_ASSETS",
+      "resetSettings": "CONFIRM_SETTINGS",
+      "resetRecord": "CONFIRM_RECORD",
+      "back": "SETTINGS"
+    },
+    "CONFIRM_ASSETS": {
+      "yes": "STORAGE",
+      "no": "STORAGE"
+    },
+    "CONFIRM_SETTINGS": {
+      "yes": "STORAGE",
+      "no": "STORAGE"
+    },
+    "CONFIRM_RECORD": {
+      "yes": "STORAGE",
+      "no": "STORAGE"
+    },
+    "READY": {
+      "ready": "PLAY",
+      "pause": "PAUSE",
+      "blur": "PAUSE"
+    },
+    "PLAY": {
+      "pause": "PAUSE",
+      "blur": "PAUSE",
+      "lose": "GAME_OVER"
+    },
+    "GAME_OVER": {
+      "resolved": "RESULT"
+    },
+    "RESULT": {
+      "retry": "READY",
+      "seedFailure": "ERROR_RESULT",
+      "title": "TITLE"
+    },
+    "PAUSE": {
+      "resumeReady": "READY",
+      "resumePlay": "PLAY",
+      "retry": "CONFIRM_RETRY",
+      "title": "CONFIRM_TITLE"
+    },
+    "CONFIRM_RETRY": {
+      "yes": "READY",
+      "seedFailure": "ERROR_PAUSE",
+      "no": "PAUSE"
+    },
+    "CONFIRM_TITLE": {
+      "yes": "TITLE",
+      "no": "PAUSE"
+    },
+    "ERROR_TITLE": {
+      "close": "TITLE"
+    },
+    "ERROR_RESULT": {
+      "close": "RESULT"
+    },
+    "ERROR_PAUSE": {
+      "close": "PAUSE"
+    },
+    "EDIT_IMAGE": {
+      "choose": "EDIT_IMAGE",
+      "preview": "EDIT_IMAGE",
+      "apply": "SAVING_EDIT_IMAGE",
+      "reset": "RESET_EDIT_IMAGE",
+      "cancel": "IMAGES",
+      "error": "ERROR_EDIT_IMAGE"
+    },
+    "SAVING_EDIT_IMAGE": {
+      "commit": "IMAGES",
+      "abort": "ERROR_EDIT_IMAGE"
+    },
+    "RESET_EDIT_IMAGE": {
+      "yes": "SAVING_EDIT_IMAGE",
+      "no": "EDIT_IMAGE"
+    },
+    "ERROR_EDIT_IMAGE": {
+      "close": "EDIT_IMAGE"
+    },
+    "BATCH_IMAGE": {
+      "choose": "BATCH_IMAGE",
+      "preview": "BATCH_IMAGE",
+      "apply": "SAVING_BATCH_IMAGE",
+      "reset": "RESET_BATCH_IMAGE",
+      "cancel": "IMAGES",
+      "error": "ERROR_BATCH_IMAGE"
+    },
+    "SAVING_BATCH_IMAGE": {
+      "commit": "IMAGES",
+      "abort": "ERROR_BATCH_IMAGE"
+    },
+    "RESET_BATCH_IMAGE": {
+      "yes": "SAVING_BATCH_IMAGE",
+      "no": "BATCH_IMAGE"
+    },
+    "ERROR_BATCH_IMAGE": {
+      "close": "BATCH_IMAGE"
+    },
+    "EDIT_CHAIN": {
+      "choose": "EDIT_CHAIN",
+      "preview": "EDIT_CHAIN",
+      "apply": "SAVING_EDIT_CHAIN",
+      "reset": "RESET_EDIT_CHAIN",
+      "cancel": "CHAIN",
+      "error": "ERROR_EDIT_CHAIN"
+    },
+    "SAVING_EDIT_CHAIN": {
+      "commit": "CHAIN",
+      "abort": "ERROR_EDIT_CHAIN"
+    },
+    "RESET_EDIT_CHAIN": {
+      "yes": "SAVING_EDIT_CHAIN",
+      "no": "EDIT_CHAIN"
+    },
+    "ERROR_EDIT_CHAIN": {
+      "close": "EDIT_CHAIN"
+    },
+    "BATCH_CHAIN": {
+      "choose": "BATCH_CHAIN",
+      "preview": "BATCH_CHAIN",
+      "apply": "SAVING_BATCH_CHAIN",
+      "reset": "RESET_BATCH_CHAIN",
+      "cancel": "CHAIN",
+      "error": "ERROR_BATCH_CHAIN"
+    },
+    "SAVING_BATCH_CHAIN": {
+      "commit": "CHAIN",
+      "abort": "ERROR_BATCH_CHAIN"
+    },
+    "RESET_BATCH_CHAIN": {
+      "yes": "SAVING_BATCH_CHAIN",
+      "no": "BATCH_CHAIN"
+    },
+    "ERROR_BATCH_CHAIN": {
+      "close": "BATCH_CHAIN"
+    },
+    "EDIT_NORMAL": {
+      "choose": "EDIT_NORMAL",
+      "preview": "EDIT_NORMAL",
+      "apply": "SAVING_EDIT_NORMAL",
+      "reset": "RESET_EDIT_NORMAL",
+      "cancel": "NORMAL",
+      "error": "ERROR_EDIT_NORMAL"
+    },
+    "SAVING_EDIT_NORMAL": {
+      "commit": "NORMAL",
+      "abort": "ERROR_EDIT_NORMAL"
+    },
+    "RESET_EDIT_NORMAL": {
+      "yes": "SAVING_EDIT_NORMAL",
+      "no": "EDIT_NORMAL"
+    },
+    "ERROR_EDIT_NORMAL": {
+      "close": "EDIT_NORMAL"
+    },
+    "BATCH_NORMAL": {
+      "choose": "BATCH_NORMAL",
+      "preview": "BATCH_NORMAL",
+      "apply": "SAVING_BATCH_NORMAL",
+      "reset": "RESET_BATCH_NORMAL",
+      "cancel": "NORMAL",
+      "error": "ERROR_BATCH_NORMAL"
+    },
+    "SAVING_BATCH_NORMAL": {
+      "commit": "NORMAL",
+      "abort": "ERROR_BATCH_NORMAL"
+    },
+    "RESET_BATCH_NORMAL": {
+      "yes": "SAVING_BATCH_NORMAL",
+      "no": "BATCH_NORMAL"
+    },
+    "ERROR_BATCH_NORMAL": {
+      "close": "BATCH_NORMAL"
+    },
+    "EDIT_BGM": {
+      "choose": "EDIT_BGM",
+      "preview": "EDIT_BGM",
+      "apply": "SAVING_EDIT_BGM",
+      "reset": "RESET_EDIT_BGM",
+      "cancel": "BGM",
+      "error": "ERROR_EDIT_BGM"
+    },
+    "SAVING_EDIT_BGM": {
+      "commit": "BGM",
+      "abort": "ERROR_EDIT_BGM"
+    },
+    "RESET_EDIT_BGM": {
+      "yes": "SAVING_EDIT_BGM",
+      "no": "EDIT_BGM"
+    },
+    "ERROR_EDIT_BGM": {
+      "close": "EDIT_BGM"
+    },
+    "BATCH_BGM": {
+      "choose": "BATCH_BGM",
+      "preview": "BATCH_BGM",
+      "apply": "SAVING_BATCH_BGM",
+      "reset": "RESET_BATCH_BGM",
+      "cancel": "BGM",
+      "error": "ERROR_BATCH_BGM"
+    },
+    "SAVING_BATCH_BGM": {
+      "commit": "BGM",
+      "abort": "ERROR_BATCH_BGM"
+    },
+    "RESET_BATCH_BGM": {
+      "yes": "SAVING_BATCH_BGM",
+      "no": "BATCH_BGM"
+    },
+    "ERROR_BATCH_BGM": {
+      "close": "BATCH_BGM"
+    }
+  },
+  "defaults": {
+    "game": {
+      "left": "ArrowLeft",
+      "right": "ArrowRight",
+      "cw": "KeyX",
+      "ccw": "KeyZ",
+      "soft": "ArrowDown",
+      "pause": "Escape"
+    },
+    "menu": {
+      "previous": "ArrowUp",
+      "next": "ArrowDown",
+      "confirm": "Enter",
+      "back": "Escape"
+    }
+  },
+  "checks": [
+    {
+      "id": "all transition destinations defined",
+      "pass": true,
+      "observed": 61
+    },
+    {
+      "id": "path loaded/settings/images/select/choose/preview/apply/commit",
+      "pass": true,
+      "observed": "IMAGES"
+    },
+    {
+      "id": "path storageFailure/help/back",
+      "pass": true,
+      "observed": "TITLE"
+    },
+    {
+      "id": "path start/ready/pause/retry/no/resumePlay",
+      "pass": true,
+      "observed": "PLAY"
+    },
+    {
+      "id": "path start/pause/resumeReady/ready/lose/resolved/retry",
+      "pass": true,
+      "observed": "READY"
+    },
+    {
+      "id": "path start/ready/blur/title/yes",
+      "pass": true,
+      "observed": "TITLE"
+    },
+    {
+      "id": "path start/ready/pause/retry/seedFailure/close",
+      "pass": true,
+      "observed": "PAUSE"
+    },
+    {
+      "id": "path settings/controls/capture/invalid/cancel/back/back",
+      "pass": true,
+      "observed": "TITLE"
+    },
+    {
+      "id": "path settings/storage/resetRecord/no/back/back",
+      "pass": true,
+      "observed": "TITLE"
+    },
+    {
+      "id": "path start/ready/lose/resolved/seedFailure/close",
+      "pass": true,
+      "observed": "RESULT"
+    },
+    {
+      "id": "puyo.color.1",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "images",
+          "select"
+        ],
+        "target": "EDIT_IMAGE",
+        "saveKey": "asset:puyo.color.1"
+      }
+    },
+    {
+      "id": "puyo.color.2",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "images",
+          "select"
+        ],
+        "target": "EDIT_IMAGE",
+        "saveKey": "asset:puyo.color.2"
+      }
+    },
+    {
+      "id": "puyo.color.3",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "images",
+          "select"
+        ],
+        "target": "EDIT_IMAGE",
+        "saveKey": "asset:puyo.color.3"
+      }
+    },
+    {
+      "id": "puyo.color.4",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "images",
+          "select"
+        ],
+        "target": "EDIT_IMAGE",
+        "saveKey": "asset:puyo.color.4"
+      }
+    },
+    {
+      "id": "puyo.color.5",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "images",
+          "select"
+        ],
+        "target": "EDIT_IMAGE",
+        "saveKey": "asset:puyo.color.5"
+      }
+    },
+    {
+      "id": "chain.1",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.1"
+      }
+    },
+    {
+      "id": "chain.2",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.2"
+      }
+    },
+    {
+      "id": "chain.3",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.3"
+      }
+    },
+    {
+      "id": "chain.4",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.4"
+      }
+    },
+    {
+      "id": "chain.5",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.5"
+      }
+    },
+    {
+      "id": "chain.6",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.6"
+      }
+    },
+    {
+      "id": "chain.7",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.7"
+      }
+    },
+    {
+      "id": "chain.8",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.8"
+      }
+    },
+    {
+      "id": "chain.9",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.9"
+      }
+    },
+    {
+      "id": "chain.10",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.10"
+      }
+    },
+    {
+      "id": "chain.11",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.11"
+      }
+    },
+    {
+      "id": "chain.12",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.12"
+      }
+    },
+    {
+      "id": "chain.13",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.13"
+      }
+    },
+    {
+      "id": "chain.14",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.14"
+      }
+    },
+    {
+      "id": "chain.15",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.15"
+      }
+    },
+    {
+      "id": "chain.16",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.16"
+      }
+    },
+    {
+      "id": "chain.17",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.17"
+      }
+    },
+    {
+      "id": "chain.18",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.18"
+      }
+    },
+    {
+      "id": "chain.19",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "chain",
+          "select"
+        ],
+        "target": "EDIT_CHAIN",
+        "saveKey": "asset:chain.19"
+      }
+    },
+    {
+      "id": "se.land",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "normal",
+          "select"
+        ],
+        "target": "EDIT_NORMAL",
+        "saveKey": "asset:se.land"
+      }
+    },
+    {
+      "id": "se.clear",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "normal",
+          "select"
+        ],
+        "target": "EDIT_NORMAL",
+        "saveKey": "asset:se.clear"
+      }
+    },
+    {
+      "id": "se.allclear",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "normal",
+          "select"
+        ],
+        "target": "EDIT_NORMAL",
+        "saveKey": "asset:se.allclear"
+      }
+    },
+    {
+      "id": "se.rotate",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "normal",
+          "select"
+        ],
+        "target": "EDIT_NORMAL",
+        "saveKey": "asset:se.rotate"
+      }
+    },
+    {
+      "id": "se.menu.select",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "normal",
+          "select"
+        ],
+        "target": "EDIT_NORMAL",
+        "saveKey": "asset:se.menu.select"
+      }
+    },
+    {
+      "id": "se.menu.cancel",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "normal",
+          "select"
+        ],
+        "target": "EDIT_NORMAL",
+        "saveKey": "asset:se.menu.cancel"
+      }
+    },
+    {
+      "id": "se.game.start",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "normal",
+          "select"
+        ],
+        "target": "EDIT_NORMAL",
+        "saveKey": "asset:se.game.start"
+      }
+    },
+    {
+      "id": "se.game.over",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "normal",
+          "select"
+        ],
+        "target": "EDIT_NORMAL",
+        "saveKey": "asset:se.game.over"
+      }
+    },
+    {
+      "id": "se.game.result",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "normal",
+          "select"
+        ],
+        "target": "EDIT_NORMAL",
+        "saveKey": "asset:se.game.result"
+      }
+    },
+    {
+      "id": "se.warning",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "normal",
+          "select"
+        ],
+        "target": "EDIT_NORMAL",
+        "saveKey": "asset:se.warning"
+      }
+    },
+    {
+      "id": "se.pause",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "normal",
+          "select"
+        ],
+        "target": "EDIT_NORMAL",
+        "saveKey": "asset:se.pause"
+      }
+    },
+    {
+      "id": "bgm.title",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "bgm",
+          "select"
+        ],
+        "target": "EDIT_BGM",
+        "saveKey": "asset:bgm.title"
+      }
+    },
+    {
+      "id": "bgm.play",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "bgm",
+          "select"
+        ],
+        "target": "EDIT_BGM",
+        "saveKey": "asset:bgm.play"
+      }
+    },
+    {
+      "id": "bgm.result",
+      "pass": true,
+      "observed": {
+        "route": [
+          "settings",
+          "audio",
+          "bgm",
+          "select"
+        ],
+        "target": "EDIT_BGM",
+        "saveKey": "asset:bgm.result"
+      }
+    },
+    {
+      "id": "batch IMAGE",
+      "pass": true,
+      "observed": [
+        "settings",
+        "images",
+        "batch"
+      ]
+    },
+    {
+      "id": "batch CHAIN",
+      "pass": true,
+      "observed": [
+        "settings",
+        "audio",
+        "chain",
+        "batch"
+      ]
+    },
+    {
+      "id": "batch NORMAL",
+      "pass": true,
+      "observed": [
+        "settings",
+        "audio",
+        "normal",
+        "batch"
+      ]
+    },
+    {
+      "id": "batch BGM",
+      "pass": true,
+      "observed": [
+        "settings",
+        "audio",
+        "bgm",
+        "batch"
+      ]
+    },
+    {
+      "id": "key default",
+      "pass": true,
+      "observed": {
+        "valid": true,
+        "expected": true
+      }
+    },
+    {
+      "id": "key duplicate",
+      "pass": true,
+      "observed": {
+        "valid": false,
+        "expected": false
+      }
+    },
+    {
+      "id": "key cross-context",
+      "pass": true,
+      "observed": {
+        "valid": true,
+        "expected": true
+      }
+    },
+    {
+      "id": "key reserved-tab",
+      "pass": true,
+      "observed": {
+        "valid": false,
+        "expected": false
+      }
+    },
+    {
+      "id": "key function-key",
+      "pass": true,
+      "observed": {
+        "valid": false,
+        "expected": false
+      }
+    },
+    {
+      "id": "key escape-other",
+      "pass": true,
+      "observed": {
+        "valid": false,
+        "expected": false
+      }
+    },
+    {
+      "id": "key numpad",
+      "pass": true,
+      "observed": {
+        "valid": true,
+        "expected": true
+      }
+    },
+    {
+      "id": "key missing-action",
+      "pass": true,
+      "observed": {
+        "valid": false,
+        "expected": false
+      }
+    },
+    {
+      "id": "key extra-action",
+      "pass": true,
+      "observed": {
+        "valid": false,
+        "expected": false
+      }
+    },
+    {
+      "id": "storage exact-replace",
+      "pass": true,
+      "observed": {
+        "rev": 6,
+        "total": 67108864,
+        "expectedRev": 6,
+        "expectedTotal": 67108864
+      }
+    },
+    {
+      "id": "storage overflow",
+      "pass": true,
+      "observed": {
+        "rev": 5,
+        "total": 67108864,
+        "expectedRev": 5,
+        "expectedTotal": 67108864
+      }
+    },
+    {
+      "id": "storage reset-release",
+      "pass": true,
+      "observed": {
+        "rev": 6,
+        "total": 65011712,
+        "expectedRev": 6,
+        "expectedTotal": 65011712
+      }
+    },
+    {
+      "id": "storage batch-replace",
+      "pass": true,
+      "observed": {
+        "rev": 6,
+        "total": 67108864,
+        "expectedRev": 6,
+        "expectedTotal": 67108864
+      }
+    },
+    {
+      "id": "storage stale",
+      "pass": true,
+      "observed": {
+        "rev": 5,
+        "total": 67108864,
+        "expectedRev": 5,
+        "expectedTotal": 67108864
+      }
+    },
+    {
+      "id": "storage abort",
+      "pass": true,
+      "observed": {
+        "rev": 5,
+        "total": 67108864,
+        "expectedRev": 5,
+        "expectedTotal": 67108864
+      }
+    },
+    {
+      "id": "storage duplicate",
+      "pass": true,
+      "observed": {
+        "rev": 5,
+        "total": 67108864,
+        "expectedRev": 5,
+        "expectedTotal": 67108864
+      }
+    },
+    {
+      "id": "record max stale",
+      "pass": true,
+      "observed": {
+        "epoch": 2,
+        "score": 1000
+      }
+    },
+    {
+      "id": "record new high",
+      "pass": true,
+      "observed": {
+        "epoch": 2,
+        "score": 1500
+      }
+    },
+    {
+      "id": "record reset epoch",
+      "pass": true,
+      "observed": {
+        "epoch": 3,
+        "score": 0
+      }
+    }
+  ],
+  "counts": {
+    "screenStates": 61,
+    "transitionEdges": 164,
+    "pass": 71,
+    "total": 71
+  },
+  "storageReferenceSource": "function change(state,changes,expectedRev,fail=false){if(fail||expectedRev!==state.rev||changes.some(c=>!Number.isSafeInteger(c.bytes)||c.bytes<0)||new Set(changes.map(c=>c.id)).size!==changes.length)return state;let entries={...state.entries};for(let c of changes)entries[c.id]=c.bytes;const total=Object.values(entries).reduce((x,y)=>x+y,0);return total>64*MiB?state:{rev:state.rev+1,entries,total}}\n(old,candidate,epoch)=>epoch!==old.epoch?old:{epoch:old.epoch,score:Math.max(old.score,candidate)}",
+  "keyReferenceSource": "function valid(map){return Object.entries(map).every(([context,actions])=>Object.keys(actions).length===Object.keys(defaults[context]).length&&Object.keys(defaults[context]).every(k=>k in actions)&&new Set(Object.values(actions)).size===Object.values(actions).length&&Object.entries(actions).every(([k,v])=>/^(Key[A-Z]|Digit[0-9]|Arrow(Left|Right|Up|Down)|Space|Enter|Escape|Numpad[0-9])$/.test(v)&&(v!==\"Escape\"||[\"pause\",\"back\"].includes(k))))}",
+  "routingReferenceSource": "(from,target)=>{let q=[[from,[]]],seen=new Set();while(q.length){let [n,p]=q.shift();if(n===target)return p;if(seen.has(n))continue;seen.add(n);for(const [act,d] of Object.entries(screens[n]||{}))q.push([d,[...p,act]])}return null}\n(s,p)=>p.reduce((x,act)=>screens[x]?.[act]??\"INVALID\",s)"
+}
