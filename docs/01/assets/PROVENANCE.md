@@ -66,3 +66,9 @@
 - 元出典リンク（ミラーMANIFESTより）：https://opengameart.org/sites/default/files/level_theme_0.mp3 。作者 tamesu、[GetAssetPack掲載](https://getassetpack.com/asset/oga-level-theme) でCC0の二次情報を確認。**OpenGameArt作品ページ本文を直接取得できていないため、原典ライセンスの最終確定は保留**。
 - ミラー [MANIFEST.tsv](https://github.com/zuujis-cc0/opengameart-music-19/blob/main/MANIFEST.tsv) に原典URL・サイズ・SHA256が掲載。今回の検査は**取得元と保存先のGit Blob SHA一致**のみ。MANIFESTにあるSHA256との別検証や音声試聴・ループ・音量評価は未実施。
 - 本ファイルはゲームプレイ用BGMの**検証候補**であり、完成用の採用曲ではない。二次情報と原典・実再生の再確認後に採否決定する。
+
+## 01-C追加素材（2026-12-16）
+- 5色試作PNG：元 `samples/puyo-grey.png` Blob 2ecc6e96c1a609377a957c89018b040fe36f109b、Kenney CC0 Puzzle Pack 2。元パレットの平均灰値÷最大灰値を指定RGBへ乗算しPLTEを更新、CRC再計算。IDAT・tRNS不変。元図形・輪郭不変。試作色・派生SHAはASSET_MANIFEST。source原本と派生を区別。
+- 追加OGG SE21件：hipdiscovery/Free-Sound-Effects 固定693e717dfe5cb752810c3412391b26a18a2c817e の audio/kenney-interface/ にある同名ファイル。公式 https://kenney.nl/assets/interface-sounds CC0。ミラー https://github.com/hipdiscovery/Free-Sound-Effects/blob/693e717dfe5cb752810c3412391b26a18a2c817e/docs/SOURCES.md およびcatalog.jsonの出典・元ZIPの同梱ライセンス確認記録に基づく。保存・再取得・CRC28件のうちSE21件すべて原Blob一致。
+- 追加OGG BGM2件：qubodup公式投稿 https://opengameart.org/content/two-simple-game-music-loops （CC0、作者本人がメニュー・レベルループと説明、credit任意）。ミラー固定1028a3b739ef54efdcbe5a2ef0ad1714fe569c47 の public/assets/audio/open/music/menu-loop.ogg → bgm-qubodup-menu.ogg、battle-loop.ogg → bgm-qubodup-play.ogg。元名 menumusicloop-tiggo.ogg/levelmusicloop-tigrun.ogg、ミラーLICENSES.mdに名称変更のみ・再圧縮なしと記載。Git Blob一致、OggページCRC・境界一致。作者原配布URLからの直接バイト比較・実聴取は未実施。標準2曲として採用、作者クレジット表示。
+- 全ファイル48件はASSET_MANIFEST.jsonのsourceAuditに保存SHA・サイズ・検査区別を収録。新規バイナリ28件と旧20件の構造検査結果を統合。02用の標準候補・制作仕様を確保。旧MP3は不採用（研究保持）。
