@@ -71,3 +71,6 @@
 - 追加実行依存0、Grid原本はimport/外部通信/HTML注入なし、2021年著作権表記の小規模コードを固定。取得元の更新を自動追従しない。公開の脆弱性がないとは断定しない。採用版のコード範囲を限定し、画像/音の不正データ検査やブラウザ更新は後続で扱う。
 - コンテナからのraw.githubusercontent.com直接取得はDNS失敗。GitHub接続経由で固定版の原本を取得・実行・保存する代替経路に成功した。ローカルHTTP遷移の管理者制限は既存の保存試験ログどおり、回避しない。
 - 原典： https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage 、https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData 、https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB 、https://phaser.io/oss/docs/phaser/getting-started/what-is-phaser 、https://github.com/goldfire/howler.js/tree/v2.2.4 、https://github.com/jakearchibald/idb/tree/v8.0.3 、https://github.com/goldfire/howler.js/issues/1730 。確認日2026-12-16。
+
+## 2026-12-16｜01-B再選定の実行
+[追加の比較・取得・検査結果](TECH_RESELECTION_20261216.md) を参照。PuyoSimの重力・得点、PuyoWの連結検出、Howler 2.2.4とidb-keyval 6.3.0の実ソース・ライセンスを収集。12原本＋選択抽出1件を再取得。既存18盤面で連結・消去後重力・得点が18/18一致、係数32/32一致。PuyoW回転の床蹴り・初回即反転・上端の軸制限は3件不一致、無変更移植不可。音声・保存ライブラリの採否は未確定。ローカルHTTP遷移はERR_BLOCKED_BY_ADMINISTRATORで実保存に到達せず。01-B未合格、01ゲート1/16。ゲーム本体は未制作。
