@@ -11,7 +11,7 @@ export class AudioManager{
  note(data){this.trace.push(data);if(this.trace.length>2048)this.trace.shift();}
  warn(message){this.note({type:'warning',message});this.onWarning(message);}
  setState(s){if(this.state!==s){this.state=s;this.onState(s);}}
- setVolume({master=this.master,se=this.se,bgm=this.bgm,muted=this.muted}={}){this.master=Math.max(0,Math.min(1,master));this.se=Math.max(0,Math.min(1,se));this.bgm=Math.max(0,Math.min(1,bgm));this.muted=Boolean(muted);this.Howler.volume(this.master);this.Howler.mute(this.muted);for(const v of [...this.stock.values(),...this.custom.values()])v.volume(.15*this.se);this.music?.volume();}
+ setVolume({master=this.master,se=this.se,bgm=this.bgm,muted=this.muted}={}){this.master=Math.max(0,Math.min(1,master));this.se=Math.max(0,Math.min(1,se));this.bgm=Math.max(0,Math.min(1,bgm));this.muted=Boolean(muted);this.Howler.volume(this.master);this.Howler.mute(this.muted);for(const v of [...this.stock.values(),...this.custom.values()])v.volume(.15*this.se*(v.assetGain??1));this.music?.volume();}
  async load(){
   await Promise.all(Object.entries(SE).map(([id,path])=>new Promise(resolve=>{
    let h;try{h=new this.Howl({src:[new URL('../../'+path,import.meta.url).href],format:['wav'],html5:this.html5,preload:true,volume:.15*this.se,

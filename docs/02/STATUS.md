@@ -1,6 +1,6 @@
 # 工程02｜制作・検証の進捗
 
-現在の作業位置：**02-H｜画像・連鎖SE・BGMの差し替え設定UI（素材検証・候補管理の初期実装、UI未接続）**。
+現在の作業位置：**02-H｜画像・連鎖SE・BGMの差し替え設定UI（38枠UI・試聴・候補確定IF実装、検査中）**。
 
 **02-E合格（2026-12-17 JST）**：commit 203bbb7fe8c92f8ea11cfa3f730c07ea80d97b13、run 49843971760 SUCCESS。266/266 unit、Canvas追加42/42、標準5色、DPR、欠損時代替、描画/非描画960回比較、A〜D回帰合格、errors 0。証拠：[02-E_FINAL_CI_20261217.md](02-E_FINAL_CI_20261217.md)。画像ファイル検証・編集・保存はH/I、実機総合はJ/L。次は02-Fのみ。
 
@@ -86,3 +86,5 @@ TC-R14再検査252/252、旧17不合格解消。[証拠](02-C_R14_RECHECK_202612
 **02-G合格**：commit 1adda82ad64a39b175af613ab6435abb436fcb92、run 49853815336 SUCCESS。274/274 unit、19/19 BGM、各2周、連続波形一致、余分無音なし、WAV両経路、混音peak0.22217476、mute0、errors0。[証拠](02-G_FINAL_CI_20261217.md)。物理最終判定は02-L。7/13合格。次は02-Hのみ。
 
 02-H 初期実装：01固定PNG CRC、MP3 frame、Ogg page/CRCの選択関数をビルドで再利用。WAV header制約、ブラウザ完全復号、PNG透明/音声無音、サイズ/ch/時間、候補世代、38枠明示割当て/容量/注入commit・abort。製品実DBはI、UI/試聴/反映はH残件。実ブラウザ38標準素材・破損/容量/取消/注入検査を追加。CI未確定。
+
+02-H 全38枠の個別/分類一括編集画面、ファイル選択/ドロップ、明示割当て、候補プレビュー/音声試聴、停止/取消、標準復帰確認、保存前準備→commit成功後のみ稼働反映、Blob URL解放、旧音停止、正規化ゲインを接続。製品は実DB未接続のため保存成功を表示せず、Iで接続。UI実ブラウザ検査を追加。初回CI未確定。参照 https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications 、https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static 、固定Howler2.2.4。

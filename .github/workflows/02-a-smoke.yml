@@ -65,3 +65,5 @@ jobs:
           python tests/browser/bgm_fallback.py
 
           python tests/browser/assets.py
+
+          python tests/browser/asset_ui.py
