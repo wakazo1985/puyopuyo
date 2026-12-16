@@ -3,4 +3,6 @@ test('logical animation duration and clamped progress',()=>{assert.deepEqual(era
 import {ghostProjection,contained} from '../../src/app/render/board.mjs';
 const ref=JSON.parse(readFileSync(new URL('../../docs/01/test_data/ghost-ready-reference-20261216.json',import.meta.url),'utf8'));
 for(const c of ref.cases)test('01 ghost '+c.id,()=>{const before=JSON.stringify(c.rows);const g=ghostProjection(c.rows,{...c.pose,colors:'AB'});assert.deepEqual(g.landing,c.expected.landing);assert.deepEqual(g.settled,c.expected.settled);assert.equal(JSON.stringify(c.rows),before);assert.ok(g.visible.every(v=>v.y>=0&&v.y<12));});
-test('contain never cuts rectangular images',()=>{for(const [w,h] of [[128,128],[1,1024],[1024,1],[30,90]]){const r=contained(w,h,40);assert.ok(r.width<=36&&r.height<=36);assert.equal(Math.max(r.width,r.height),36);}});
+test('contain never cuts rectangular images',()=>{for(const [w,h] of [[128,128],[1,1024],[1024,1],[30,90]]){const r=contained(w,h,40);assert.ok(r.width>0&&r.height>0&&r.width<=36&&r.height<=36);assert.ok(Math.abs(Math.max(r.width,r.height)-36)<1e-9);assert.ok(Math.abs(r.width/r.height-w/h)<1e-9);}});
+
+test('fit subpixel aspect ratio at every supported cell size',()=>{for(const size of [20,20.5,32,40])for(const [w,h] of [[1,1024],[1024,1],[7,19],[1024,1024]]){const r=contained(w,h,size);assert.ok(r.width>0&&r.height>0);assert.ok(Math.abs(r.width*h-r.height*w)<1e-8);assert.ok(Math.abs(Math.max(r.width,r.height)-size*.9)<1e-9);}});

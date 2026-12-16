@@ -1,6 +1,6 @@
 # 工程02｜制作・検証の進捗
 
-現在の作業位置：**02-E｜ぷよ画像・スキン表示と連鎖・消去演出（初期実装・検査中）**。
+現在の作業位置：**02-E｜ぷよ画像・スキン表示と連鎖・消去演出（初回CI合格・追加検査中）**。
 
 **02-D合格（2026-12-17 JST）**：commit 5d03b8524b0b8a2c3104fbbb2db028307754fa89、run 49841653983 成功。254/254 unit、PC入力8/8、HTTP8/8、画面遷移・結果・再挑戦・縮小復帰 PASS、errors 0。証拠：[02-D_FINAL_CI_20261217.md](02-D_FINAL_CI_20261217.md)。90状態251辺は構造照合、後続の実サービス結合は各担当で検証。次は02-Eのみ。
 
@@ -51,3 +51,5 @@ TC-R14再検査252/252、旧17不合格解消。[証拠](02-C_R14_RECHECK_202612
 
 ## 02-E 初期実装
 01固定PNG5枚をSHA検査後distへコピー、FilePond原本を利用。Canvas DPR・90% contain、色マーカー、影、NEXT、12/6tick消去重力、全消し表示、欠損丸代替、後続用画像IF。テスト追加。CI未確定。画像編集・保存は後続。原典 https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage 、https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio 。
+
+02-E 初回265/265、描画PASS。[実ログ](02-E_INITIAL_CI_20261217.md)。FilePondの整数丸めで1:1024画像の短辺が0になる問題を、同原本のresizeFactorを維持し小数寸法に変更。原本SHA検査は維持。追加の実Canvas検査42項目、960tick描画対非描画の論理比較を追加。未実行。MDN drawImage / WHATWG Canvas仕様を確認。後続の選択・保存機能には未着手。

@@ -13,7 +13,7 @@ const pins = Object.freeze([
   {"from":"docs/01/assets/samples/round-blue-prototype.png","sha":"b2259e7e37dedc67c40c15c67a3b27858e146811","to":"assets/puyo/C.png"},
   {"from":"docs/01/assets/samples/round-yellow-prototype.png","sha":"b420f88621ffa7be169d5b602caf6379cd76063e","to":"assets/puyo/D.png"},
   {"from":"docs/01/assets/samples/round-purple-prototype.png","sha":"aa0cdb918d2a7bf8169d1047121489a600c228a1","to":"assets/puyo/E.png"},
-  {"from":"docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js","sha":"e6eca4d3f97e50f997c11597cf9746d1f331e075","to":"app/render/fitToBounds.mjs"},
+  {"from":"docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js","sha":"e6eca4d3f97e50f997c11597cf9746d1f331e075","to":null},
   {"from":"docs/01/third_party/filepond-image-preview-research/LICENSE","sha":"ac1473d8c383f654bc2740212709625c5643156e","to":"licenses/filepond-image-preview-LICENSE.txt"},
   {"from":"docs/01/third_party/sergiss-grid/LICENSE","sha":"1ce519014e671f40a8340886e3cfc7f2fd8196f2","to":"licenses/sergiss-LICENSE.txt"},
 
@@ -123,6 +123,7 @@ for (const [from, to] of [
   ['src/app/assets/resolve.mjs', 'app/assets/resolve.mjs'],
   ['src/app/render/effects.mjs', 'app/render/effects.mjs'],
   ['src/app/render/board.mjs', 'app/render/board.mjs'],
+  ['src/app/render/fitToBounds.mjs', 'app/render/fitToBounds.mjs'],
   ...pins.filter((pin) => pin.to).map((pin) => [pin.from, pin.to]),
 ]) {
   await mkdir(dirname(output(to)), { recursive: true });
