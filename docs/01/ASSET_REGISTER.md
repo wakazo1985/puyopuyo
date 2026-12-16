@@ -39,3 +39,8 @@
 - 取得元とGit Blob SHA-1が**8件すべて一致**。資料・原典・権利・ファイル名・SHAは `assets/PROVENANCE.md`。
 - **採用確定ではない**。PNG4色は青・黄・灰・黒であり、赤・緑等を含むゲーム本体の色別最終素材ではない。OGG4件はボタン等の短音であり、連鎖数ごとの十分なSEやBGMは未確保。
 - BGM追加候補： [OpenGameArt「Two Simple Game Music Loops」](https://opengameart.org/content/two-simple-game-music-loops)、[Zuujis CC0音楽ミラー](https://github.com/zuujis-cc0/opengameart-music-19) の `main-menu-music-loop`（後者の配布物は約2.6MB）。これらは**候補確認のみ**でダウンロード・試聴・最終採用は未実施。
+
+## 第3回：メニューBGMの原典付き実ファイル取得（2026-12-16）
+- `docs/01/assets/samples/bgm-menu-source.mp3` へ、OpenGameArt原典 [Main Menu Music (Loop)](https://opengameart.org/content/main-menu-music-loop)（Pro Sensory/Alex McCulloch、CC0表示）に対応するMP3を公開ミラー `zuujis-cc0/opengameart-music-19` から取得。Git Blob SHA `fcd031f312755b435d81468e91446a6117f0b0cf` の一致を確認。
+- 作者のクレジット希望「Alex McCulloch」を記録。**タイトルBGMとしての正式採用・ループの継ぎ目・音量・音質・実機再生は未確認**。設定画面のBGM差し替え機能で検証するための候補として保持する。
+- サンプル取得の累計は**PNG4・OGG4・MP3 1＝9件**。連鎖別の十分な専用SE、各画面別BGM、完成用画像が揃ったわけではない。

@@ -49,3 +49,7 @@
 - 得点計算の候補をコミュニティ資料2件（`puyo-euphonic.com`、`puyo-camp.jp`）で照合。TC-R02=40、R04=240、R05=420の候補値。
 - `HJOW/puyow` のLICENSE/README.en.md/package.jsonからApache-2.0、6×12の仕様、タッチ、ゲームパッド、Playwrightテストコマンドの存在を確認。実行試験は未実施。
 - **01ゲート16/16未達、02実装未着手、03未着手。**
+
+## 2026-12-16 メニューBGM取得記録
+- OpenGameArt `https://opengameart.org/content/main-menu-music-loop` の作者・CC0表示を検索原典で確認。作者表記希望：Alex McCulloch。
+- ミラー `zuujis-cc0/opengameart-music-19` の `main-menu-music-loop/main_menu_music_mastered_0.mp3`（基準main `389cbc8ea7cba70b262c654936942c38392425e9`）をbase64で取得し、自リポジトリへGit Blob `fcd031f312755b435d81468e91446a6117f0b0cf` としてコピー。取得元SHAと一致。**未試聴・未採用**。

@@ -19,10 +19,11 @@
 | `docs/01/assets/samples/drop_001.ogg` | [hipdiscovery/Free-Sound-Effects/audio/kenney-interface/drop_001.ogg](https://github.com/hipdiscovery/Free-Sound-Effects/blob/HEAD/audio/kenney-interface/drop_001.ogg) | OGG | `091750a730dafb33f7aefd781af78ea9633b08d9` | **取得・SHA一致**／再生・見た目の品質・対応端末は未検証 |
 | `docs/01/assets/samples/bong_001.ogg` | [hipdiscovery/Free-Sound-Effects/audio/kenney-interface/bong_001.ogg](https://github.com/hipdiscovery/Free-Sound-Effects/blob/HEAD/audio/kenney-interface/bong_001.ogg) | OGG | `562ddb329e06f5913232c866909eecf6ece87f7d` | **取得・SHA一致**／再生・見た目の品質・対応端末は未検証 |
 
-- **一致8/8件はGitの内容バイト同一性の検査**。PNGの描画確認、OGGの実際の音・長さ・音量・著作権の最終判断、ブラウザ互換性確認とは異なる。
+- **一致8/8件（PNG4件+OGG4件）はGitの内容バイト同一性の検査**。PNGの描画確認、OGGの実際の音・長さ・音量・著作権の最終判断、ブラウザ互換性確認とは異なる。
 - Blue/Yellow/Grey/Black の球画像は**色別ファイル差し替え試験の素材**として利用する。要求されている赤・緑などの最終色構成が使えるとは限らない。視認性も未検査。
 - OGGはクリック・決定・着地等の試聴/読込テスト候補であり、**1～高連鎖を区別する専用SEをそろえたわけではない**。採用音を最終決定する前に実際に音を聞いて検証する。
-- BGMはまだ実ファイルを取得していない。KenneyのMusic Jinglesは短いジングルであり、長時間ループBGMとは区別。
+- **BGM候補MP3を追加収集（1件）**：`docs/01/assets/samples/bgm-menu-source.mp3`。原典：[OpenGameArt Main Menu Music (Loop)](https://opengameart.org/content/main-menu-music-loop)（作者：Pro Sensory、クレジット表記名 Alex McCulloch、公開ライセンス欄はCC0）。[CC0ミラー保存元](https://github.com/zuujis-cc0/opengameart-music-19/blob/main/main-menu-music-loop/main_menu_music_mastered_0.mp3)から取得し、Git Blob SHA `fcd031f312755b435d81468e91446a6117f0b0cf` の一致を確認。**音の実試聴・ループ継ぎ目・適合判断は未実施**。作者の希望するクレジット「Alex McCulloch」を表示候補にする。
+- 上記BGM込みでバイナリ取込は**合計9件、ソースSHA一致9/9**。KenneyのMusic Jinglesは短いジングルであり、長時間ループBGMとは区別。
 - サイズ・音量・コーデック対応・再生拒否の実機試験は02開始前の技術比較および02検証で管理する。
 
 **注意：素材取得と制作実装は別工程。** 本ファイルは01素材収集実績だけを示す。

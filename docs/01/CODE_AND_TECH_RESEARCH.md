@@ -25,3 +25,9 @@
 5. GitHub Pages：公式 https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site 。branch / root、docs、GitHub Actions公開を選択可能。**公開設定は未変更**。
 
 **次に行うこと**：候補コードの動作テスト、ゲームパッド・タッチ差分、音声差し替え時の責務分離、依存とライセンスの再確認。採用方式はそれから `TECH_DECISION.md` で確定する。
+## 2026-12-16 新たな比較候補：HJOW/puyow
+- 取得元： https://github.com/HJOW/puyow 、main基準コミット `c9779394bdf607d4c8c32136b8dda4111fd9e4f6`（2026-12-06）。
+- 実際にLICENSE（Apache License 2.0）、README.en.md、package.json（version 0.4.137）、AGENTS.mdを取得して確認。
+- READMEには6×12盤、左右回転、ポーズ、タッチ仮想コントローラー、ゲームパッド、2人対戦、AI、GitHub Pagesデモの案内が存在。これはREADMEの記述であり機能の実機証明ではない。
+- package.jsonにPlaywrightテストコマンド、ESLint、webpack5等、nodeサーバー、onnxruntime-node/bcryptの依存を確認。静的Pagesでも動作する部分がある一方、全体をそのまま移植すると目的外のサーバー・対戦・ビルド依存が入る懸念がある。
+- 結論：**比較候補に追加したが、採用未確定**。必要範囲の実コード・ライセンス通知・静的実行条件をさらに検証して選定。
