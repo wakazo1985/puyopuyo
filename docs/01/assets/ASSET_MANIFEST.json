@@ -31,7 +31,13 @@
       },
       "rgb": "#E85C58",
       "derivativeBaseBlob": "2ecc6e96c1a609377a957c89018b040fe36f109b",
-      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS"
+      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS",
+      "replacementScreen": "設定 > 画像 > 色別画像",
+      "storageKey": "asset:puyo.color.1",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock; missing stock: Canvas primitive",
+      "provenance": "assets/PROVENANCE.md, CC0 Puzzle Pack 2 palette derivative"
     },
     {
       "id": "puyo.color.2",
@@ -58,7 +64,13 @@
       },
       "rgb": "#48B875",
       "derivativeBaseBlob": "2ecc6e96c1a609377a957c89018b040fe36f109b",
-      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS"
+      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS",
+      "replacementScreen": "設定 > 画像 > 色別画像",
+      "storageKey": "asset:puyo.color.2",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock; missing stock: Canvas primitive",
+      "provenance": "assets/PROVENANCE.md, CC0 Puzzle Pack 2 palette derivative"
     },
     {
       "id": "puyo.color.3",
@@ -85,7 +97,13 @@
       },
       "rgb": "#4F9CEB",
       "derivativeBaseBlob": "2ecc6e96c1a609377a957c89018b040fe36f109b",
-      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS"
+      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS",
+      "replacementScreen": "設定 > 画像 > 色別画像",
+      "storageKey": "asset:puyo.color.3",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock; missing stock: Canvas primitive",
+      "provenance": "assets/PROVENANCE.md, CC0 Puzzle Pack 2 palette derivative"
     },
     {
       "id": "puyo.color.4",
@@ -112,7 +130,13 @@
       },
       "rgb": "#F6CC49",
       "derivativeBaseBlob": "2ecc6e96c1a609377a957c89018b040fe36f109b",
-      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS"
+      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS",
+      "replacementScreen": "設定 > 画像 > 色別画像",
+      "storageKey": "asset:puyo.color.4",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock; missing stock: Canvas primitive",
+      "provenance": "assets/PROVENANCE.md, CC0 Puzzle Pack 2 palette derivative"
     },
     {
       "id": "puyo.color.5",
@@ -139,7 +163,13 @@
       },
       "rgb": "#A878D8",
       "derivativeBaseBlob": "2ecc6e96c1a609377a957c89018b040fe36f109b",
-      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS"
+      "derivation": "palette RGB multiplied by original mean gray / max palette gray; replace PLTE CRC; preserve IDAT/tRNS",
+      "replacementScreen": "設定 > 画像 > 色別画像",
+      "storageKey": "asset:puyo.color.5",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock; missing stock: Canvas primitive",
+      "provenance": "assets/PROVENANCE.md, CC0 Puzzle Pack 2 palette derivative"
     },
     {
       "id": "chain.1",
@@ -166,7 +196,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.25839
+      "durationSeconds": 0.25839,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.1",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.2",
@@ -193,7 +229,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.258277
+      "durationSeconds": 0.258277,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.2",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.3",
@@ -220,7 +262,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.211859
+      "durationSeconds": 0.211859,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.3",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.4",
@@ -247,7 +295,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.417959
+      "durationSeconds": 0.417959,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.4",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.5",
@@ -274,7 +328,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.526372
+      "durationSeconds": 0.526372,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.5",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.6",
@@ -301,7 +361,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.3799546485260771
+      "durationSeconds": 0.3799546485260771,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.6",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.7",
@@ -328,7 +394,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.18575963718820862
+      "durationSeconds": 0.18575963718820862,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.7",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.8",
@@ -355,7 +427,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.2253514739229025
+      "durationSeconds": 0.2253514739229025,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.8",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.9",
@@ -382,7 +460,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.2247845804988662
+      "durationSeconds": 0.2247845804988662,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.9",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.10",
@@ -409,7 +493,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.5390022675736962
+      "durationSeconds": 0.5390022675736962,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.10",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.11",
@@ -436,7 +526,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.3220181405895692
+      "durationSeconds": 0.3220181405895692,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.11",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.12",
@@ -463,7 +559,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.4904081632653061
+      "durationSeconds": 0.4904081632653061,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.12",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.13",
@@ -490,7 +592,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.10242630385487528
+      "durationSeconds": 0.10242630385487528,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.13",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.14",
@@ -517,7 +625,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.1645578231292517
+      "durationSeconds": 0.1645578231292517,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.14",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.15",
@@ -544,7 +658,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.27843537414965985
+      "durationSeconds": 0.27843537414965985,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.15",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.16",
@@ -571,7 +691,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.1253061224489796
+      "durationSeconds": 0.1253061224489796,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.16",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.17",
@@ -598,7 +724,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.1236734693877551
+      "durationSeconds": 0.1236734693877551,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.17",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.18",
@@ -625,7 +757,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.11079365079365079
+      "durationSeconds": 0.11079365079365079,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.18",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "chain.19",
@@ -652,7 +790,13 @@
         "format": "WAV PCM16 mono/stereo 44100 Hz",
         "method": "02 lossless PCM decode from Ogg; apply peak guard if needed"
       },
-      "durationSeconds": 0.11079365079365079
+      "durationSeconds": 0.11079365079365079,
+      "replacementScreen": "設定 > 音声 > 連鎖SE",
+      "storageKey": "asset:chain.19",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then se.clear, then silence; explicit mute: silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "se.land",
@@ -675,7 +819,13 @@
         "format": "WAV PCM16 44100 Hz",
         "method": "02 decode and peak guard"
       },
-      "durationSeconds": 0.109819
+      "durationSeconds": 0.109819,
+      "replacementScreen": "設定 > 音声 > 通常SE",
+      "storageKey": "asset:se.land",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "se.clear",
@@ -698,7 +848,13 @@
         "format": "WAV PCM16 44100 Hz",
         "method": "02 decode and peak guard"
       },
-      "durationSeconds": 0.122834
+      "durationSeconds": 0.122834,
+      "replacementScreen": "設定 > 音声 > 通常SE",
+      "storageKey": "asset:se.clear",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "se.allclear",
@@ -721,7 +877,13 @@
         "format": "WAV PCM16 44100 Hz",
         "method": "02 decode and peak guard"
       },
-      "durationSeconds": 0.289841
+      "durationSeconds": 0.289841,
+      "replacementScreen": "設定 > 音声 > 通常SE",
+      "storageKey": "asset:se.allclear",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "se.rotate",
@@ -744,7 +906,13 @@
         "format": "WAV PCM16 44100 Hz",
         "method": "02 decode and peak guard"
       },
-      "durationSeconds": 0.06616780045351474
+      "durationSeconds": 0.06616780045351474,
+      "replacementScreen": "設定 > 音声 > 通常SE",
+      "storageKey": "asset:se.rotate",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "se.menu.select",
@@ -767,7 +935,13 @@
         "format": "WAV PCM16 44100 Hz",
         "method": "02 decode and peak guard"
       },
-      "durationSeconds": 0.100023
+      "durationSeconds": 0.100023,
+      "replacementScreen": "設定 > 音声 > 通常SE",
+      "storageKey": "asset:se.menu.select",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "se.menu.cancel",
@@ -790,7 +964,13 @@
         "format": "WAV PCM16 44100 Hz",
         "method": "02 decode and peak guard"
       },
-      "durationSeconds": 0.06984126984126984
+      "durationSeconds": 0.06984126984126984,
+      "replacementScreen": "設定 > 音声 > 通常SE",
+      "storageKey": "asset:se.menu.cancel",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "se.game.start",
@@ -813,7 +993,13 @@
         "format": "WAV PCM16 44100 Hz",
         "method": "02 decode and peak guard"
       },
-      "durationSeconds": 0.14777777777777779
+      "durationSeconds": 0.14777777777777779,
+      "replacementScreen": "設定 > 音声 > 通常SE",
+      "storageKey": "asset:se.game.start",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "se.game.over",
@@ -836,7 +1022,13 @@
         "format": "WAV PCM16 44100 Hz",
         "method": "02 decode and peak guard"
       },
-      "durationSeconds": 0.533469387755102
+      "durationSeconds": 0.533469387755102,
+      "replacementScreen": "設定 > 音声 > 通常SE",
+      "storageKey": "asset:se.game.over",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "se.game.result",
@@ -859,7 +1051,13 @@
         "format": "WAV PCM16 44100 Hz",
         "method": "02 decode and peak guard"
       },
-      "durationSeconds": 0.04328798185941043
+      "durationSeconds": 0.04328798185941043,
+      "replacementScreen": "設定 > 音声 > 通常SE",
+      "storageKey": "asset:se.game.result",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "se.warning",
@@ -882,7 +1080,13 @@
         "format": "WAV PCM16 44100 Hz",
         "method": "02 decode and peak guard"
       },
-      "durationSeconds": 0.4906802721088435
+      "durationSeconds": 0.4906802721088435,
+      "replacementScreen": "設定 > 音声 > 通常SE",
+      "storageKey": "asset:se.warning",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "se.pause",
@@ -905,7 +1109,13 @@
         "format": "WAV PCM16 44100 Hz",
         "method": "02 decode and peak guard"
       },
-      "durationSeconds": 0.14777777777777779
+      "durationSeconds": 0.14777777777777779,
+      "replacementScreen": "設定 > 音声 > 通常SE",
+      "storageKey": "asset:se.pause",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, Kenney Interface Sounds CC0 source files"
     },
     {
       "id": "bgm.title",
@@ -931,7 +1141,13 @@
         "method": "02 copy Ogg bytes and decode WAV preserving samples; check loop boundary"
       },
       "durationSeconds": 51.612925170068024,
-      "sourceRef": "1028a3b739ef54efdcbe5a2ef0ad1714fe569c47"
+      "sourceRef": "1028a3b739ef54efdcbe5a2ef0ad1714fe569c47",
+      "replacementScreen": "設定 > 音声 > BGM",
+      "storageKey": "asset:bgm.title",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, fixed mirror 1028a3b739ef54efdcbe5a2ef0ad1714fe569c47"
     },
     {
       "id": "bgm.play",
@@ -957,7 +1173,13 @@
         "method": "02 copy Ogg bytes and decode WAV preserving samples; check loop boundary"
       },
       "durationSeconds": 41.290340136054425,
-      "sourceRef": "1028a3b739ef54efdcbe5a2ef0ad1714fe569c47"
+      "sourceRef": "1028a3b739ef54efdcbe5a2ef0ad1714fe569c47",
+      "replacementScreen": "設定 > 音声 > BGM",
+      "storageKey": "asset:bgm.play",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, fixed mirror 1028a3b739ef54efdcbe5a2ef0ad1714fe569c47"
     },
     {
       "id": "bgm.result",
@@ -983,7 +1205,13 @@
         "method": "02 copy Ogg bytes and decode WAV preserving samples; check loop boundary"
       },
       "durationSeconds": 51.612925170068024,
-      "sourceRef": "1028a3b739ef54efdcbe5a2ef0ad1714fe569c47"
+      "sourceRef": "1028a3b739ef54efdcbe5a2ef0ad1714fe569c47",
+      "replacementScreen": "設定 > 音声 > BGM",
+      "storageKey": "asset:bgm.result",
+      "defaultStorage": "bundled asset, no user Blob",
+      "customStorage": "local IndexedDB idb-keyval 6.3.0 record v1, validate then atomic apply",
+      "exception": "invalid apply: keep previous; invalid restored custom: stock, then silence",
+      "provenance": "assets/PROVENANCE.md, fixed mirror 1028a3b739ef54efdcbe5a2ef0ad1714fe569c47"
     }
   ],
   "uiProduction": [
@@ -1600,5 +1828,18 @@
     "ADDITIONAL_INTEGRITY_BATCH2_20261216.json",
     "ADDITIONAL_INTEGRITY_BATCH3_20261216.json"
   ],
-  "decisions": "2 different stock BGM files shared title/result, 3 independently editable slots. 19 independently editable stock SE IDs, 19 distinct blobs. UI drawings specified for 02; actual stock audio listening, quality, loop, game playback and persistence not passed."
+  "decisions": "2 different stock BGM files shared title/result, 3 independently editable slots. 19 independently editable stock SE IDs, 19 distinct blobs. UI drawings specified for 02; actual stock audio listening, quality, loop, game playback and persistence not passed.",
+  "designCrossCheck": {
+    "samples": 48,
+    "uniqueIds": 38,
+    "chain": 19,
+    "chainBlobCount": 19,
+    "normal": 11,
+    "images": 5,
+    "bgm": 3,
+    "bgmSources": 2,
+    "ui": 15,
+    "metadataInLimits": 38,
+    "missingTestIds": []
+  }
 }
