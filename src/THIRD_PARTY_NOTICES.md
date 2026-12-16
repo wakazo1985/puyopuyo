@@ -4,3 +4,9 @@
 - **idb-keyval 6.3.0** — Jake Archibald, Copyright 2016. Apache License 2.0. The upstream TypeScript source is compiled to ES2022 JavaScript without logic modifications. Full upstream license notice: licenses/idb-keyval-LICENCE. Apache License 2.0 full legal text included locally: licenses/Apache-2.0.txt (canonical license text retained from the fixed Apache-2.0 research source).
 
 The retained originals and Git blob hashes are recorded in docs/01/ROADMAP_02_EXECUTION_20261216.json and checked at build time. Source files and reference tests that are not shipped here remain under docs/01 and are not runtime dependencies.
+
+## 02-B adapted source
+- PuyoW (HJOW, Apache-2.0), findExplosionGroupsOnBoard: coordinate and color adaptation; Apache-2.0.txt.
+- PuyoSim (Nick Woronekin, MIT), dropPuyo and clearBonus: pure board and fixed coefficients; puyosim-LICENSE.txt.
+- puyoai (MIT), KumipuyoMovingState: JS port with RULE_SPEC timing and coordinates; puyoai-LICENSE.txt.
+- SeedGoat (ImIcterine, MIT), xorshift32: integer output and strict seed; seedgoat-LICENSE.txt.

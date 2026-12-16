@@ -15,6 +15,15 @@ const pins = Object.freeze([
   { from: 'docs/01/third_party/puyow-tech-research/LICENSE', sha: '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64', to: 'licenses/Apache-2.0.txt' },
 ]);
 const expected = Object.freeze([
+  'app/core/board.mjs',
+  'app/core/score.mjs',
+  'app/core/random.mjs',
+  'app/core/pair.mjs',
+  'app/core/rules.mjs',
+  'licenses/puyosim-LICENSE.txt',
+  'licenses/puyoai-LICENSE.txt',
+  'licenses/seedgoat-LICENSE.txt',
+
   'THIRD_PARTY_NOTICES.md', 'app/contracts.mjs', 'app/main.mjs',
   'app/vendor/howler.core.min.js', 'app/vendor/index.js', 'build-provenance.json',
   'index.html', 'licenses/Apache-2.0.txt', 'licenses/howler-LICENSE.md', 'licenses/idb-keyval-LICENCE',
@@ -50,6 +59,14 @@ for (const [from, to] of [
   ['src/app/main.mjs', 'app/main.mjs'],
   ['src/app/contracts.mjs', 'app/contracts.mjs'],
   ['src/THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md'],
+  ['src/app/core/board.mjs', 'app/core/board.mjs'],
+  ['src/app/core/score.mjs', 'app/core/score.mjs'],
+  ['src/app/core/random.mjs', 'app/core/random.mjs'],
+  ['src/app/core/pair.mjs', 'app/core/pair.mjs'],
+  ['src/app/core/rules.mjs', 'app/core/rules.mjs'],
+  ['src/licenses/puyosim-LICENSE.txt', 'licenses/puyosim-LICENSE.txt'],
+  ['src/licenses/puyoai-LICENSE.txt', 'licenses/puyoai-LICENSE.txt'],
+  ['src/licenses/seedgoat-LICENSE.txt', 'licenses/seedgoat-LICENSE.txt'],
   ...pins.filter((pin) => pin.to).map((pin) => [pin.from, pin.to]),
 ]) {
   await mkdir(dirname(output(to)), { recursive: true });
