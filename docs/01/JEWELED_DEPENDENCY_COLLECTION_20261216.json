@@ -1,0 +1,126 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/floaters.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/floaters.js",
+      "sha": "1bb8eaa5b893ed5aa740d9d6e17ed0407184c35a",
+      "bytes": 10242
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/waves.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/waves.js",
+      "sha": "5d130130babff78b07b8477aeba79cdd2cdaed10",
+      "bytes": 1714
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/bolts.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/bolts.js",
+      "sha": "f5148b4aca1da40489f7a4f735208cfb3de67511",
+      "bytes": 3485
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/particles.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/particles.js",
+      "sha": "5b7a43651e8b34c4ff691066695485e9485a55e0",
+      "bytes": 3059
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/config.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/config.js",
+      "sha": "93bc61259f704e45d28cdd9ffe2d852f0e6d914d",
+      "bytes": 4892
+    }
+  ],
+  "imports": [
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/floaters.js",
+      "imports": [
+        "./config.js",
+        "./i18n.js",
+        "./sound.js"
+      ],
+      "symbols": [
+        "export function handleMatchCleared(cells, depth, deps) {",
+        "export function handleSpecialActivated(act, deps) {",
+        "export function spawnText(x, y, text, color = '#ffffff', fontSize = 20) {",
+        "export function spawnScore(x, y, amount, targetX = null, targetY = null) {",
+        "export function update(dt) {",
+        "export function draw(ctx) {",
+        "export function clear() {"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/waves.js",
+      "imports": [],
+      "symbols": [
+        "export function spawn(x, y, color = 'rgba(255,255,255,0.6)', endR = 80, duration = 420) {",
+        "export function update(dt) {",
+        "export function draw(ctx) {",
+        "export function clear() {"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/bolts.js",
+      "imports": [],
+      "symbols": [
+        "export function spawnLightning(x1, y1, x2, y2) {",
+        "export function spawnStarTrail(x1, y1, x2, y2) {",
+        "export function update(dt) {",
+        "export function draw(ctx) {",
+        "export function clear() {"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/particles.js",
+      "imports": [
+        "./config.js"
+      ],
+      "symbols": [
+        "export function spawnBurst(x, y, color, count = 12, opts = {}) {",
+        "export function update(dt) {",
+        "export function draw(ctx) {",
+        "export function clear() {"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/config.js",
+      "imports": [],
+      "symbols": [
+        "export const GRID = 8;          // 8x8 board",
+        "export const TYPES = 7;         // 7 gem colors",
+        "export const DEFAULT_EMOJI = ['🟥', '🟦', '🟩', '🟨', '🟪', '⬜', '⬛'];",
+        "export const SHAPES_EMOJI = ['🔴', '🔷', '🍀', '⭐', '💜', '⬜', '🌙'];",
+        "export const SPECIAL = {",
+        "export const SPAWN_RATES = {",
+        "export const BIG_WAVE_AREA_BOMB = 6;     // 6+ cells in one wave → AREA_BOMB",
+        "export const BIG_WAVE_COLOR_BOMB = 7;    // 7+ cells in one wave → COLOR_BOMB",
+        "export const COIN_MULTIPLIER = 5;",
+        "export const STAR_CASCADE_TRIGGER = 3;       // 5→3 so players see STARs naturally (~every 10 moves)",
+        "export const LIGHTNING_TARGETS = 3;          // how many same-color gems lightning hits",
+        "export const POWERUP_MILESTONE = 1500;       // score points per +1 charge",
+        "export const POWERUP_MAX_CHARGES = 3;        // stack cap per slot",
+        "export const POWERUP_SLOTS = ['shuffle', 'colorBlast', 'bombDrop', 'recolor', 'undo'];",
+        "export const POWERUP_META = {",
+        "export const TIME_BOMB_START = 7;",
+        "export const TIMING = {",
+        "export const SLOWMO_FACTOR = 0.4;        // dt scale during slowmo",
+        "export const SCORE = {",
+        "export const PARTICLE_POOL = 512;"
+      ]
+    }
+  ],
+  "license": "MIT; third_party/jeweled-ui-reference/LICENSE",
+  "scope": "消去・連鎖の表示エフェクト参照。config/particlesは既存の別保存先と同一版で、相対import維持のため同一ディレクトリにも保存。追加演出や別ゲーム全体の採用なし。"
+}
