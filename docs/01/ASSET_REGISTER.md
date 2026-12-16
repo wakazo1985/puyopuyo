@@ -44,3 +44,9 @@
 - `docs/01/assets/samples/bgm-menu-source.mp3` へ、OpenGameArt原典 [Main Menu Music (Loop)](https://opengameart.org/content/main-menu-music-loop)（Pro Sensory/Alex McCulloch、CC0表示）に対応するMP3を公開ミラー `zuujis-cc0/opengameart-music-19` から取得。Git Blob SHA `fcd031f312755b435d81468e91446a6117f0b0cf` の一致を確認。
 - 作者のクレジット希望「Alex McCulloch」を記録。**タイトルBGMとしての正式採用・ループの継ぎ目・音量・音質・実機再生は未確認**。設定画面のBGM差し替え機能で検証するための候補として保持する。
 - サンプル取得の累計は**PNG4・OGG4・MP3 1＝9件**。連鎖別の十分な専用SE、各画面別BGM、完成用画像が揃ったわけではない。
+
+## 取得サンプルの実フォーマット確認（2026-12-16）
+- **PNG4件**：復号した実バイナリのPNGシグネチャを確認し、IHDRの寸法が **128×128px**、各 **878 bytes** と判定。色：青・黄・灰・黒。標準の色構成を確定したわけではない。
+- **OGG4件**：実バイナリの `OggS`、Vorbis識別子、サンプルレート **44,100Hz** を確認。実サイズ：click 4,876 bytes／confirmation 8,968／drop 5,859／bong 4,848。
+- **MP3 BGM1件**：取得元Git blobとのSHA一致を確認済み（約2.6MB）。**実デコード・再生・ループ評価は未実施**。音量・収録尺・ブラウザ対応を未検証と明記。
+- このデータ検査は **画像・音声の形式のヘッダー確認であり、視覚品質・聴覚品質・ゲーム上での動作実証ではない**。

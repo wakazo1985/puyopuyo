@@ -21,3 +21,8 @@
 - 依存・バンドル・GitHub Pages配信・性能・ライセンスの影響
 
 **採用確定は上記比較の実結果が出た後。**
+## 2026-12-16 有料Pro拡張の採否
+- [Phaser 4](https://phaser.io/download/license) は公式ライセンスMITの **オープンソース2Dエンジン**であり、無料利用候補として比較を継続。
+- [Phaser AE](https://phaser.io/news/2026/07/no-you-didn-t-miss-a-3d-update) はPhaser 4とは別の **非オープンソース・別APIのエンジン**。
+- Phaser AEの[「Falling-piece puzzles / Faller」拡張](https://phaser.io/packs/faller)は、ぷよ通型のパズルルール・連鎖・回転・正解判定等を網羅するが、公式に「**Pro pack／使用にはPhaser Proへのアップグレードが必要**」と明記（リリース2026-10-14、更新2026-10-20）。
+- **判断：Phaser AE/Fallerを採用しない。** 理由：ユーザーの追加費用・契約変更禁止に抵触し、無料のPhaser 4に同等機能が同梱されているわけでもない。**通常のPhaser 4の採否は未確定のまま**。

@@ -53,3 +53,9 @@
 ## 2026-12-16 メニューBGM取得記録
 - OpenGameArt `https://opengameart.org/content/main-menu-music-loop` の作者・CC0表示を検索原典で確認。作者表記希望：Alex McCulloch。
 - ミラー `zuujis-cc0/opengameart-music-19` の `main-menu-music-loop/main_menu_music_mastered_0.mp3`（基準main `389cbc8ea7cba70b262c654936942c38392425e9`）をbase64で取得し、自リポジトリへGit Blob `fcd031f312755b435d81468e91446a6117f0b0cf` としてコピー。取得元SHAと一致。**未試聴・未採用**。
+
+## 2026-12-16 第3回の実証
+- GitHub `docs/01/test_data/verify-fixtures.mjs` を再取得してソースハッシュを照合。独立Node検証を**6ケース実行して6/6 PASS**：TC-R01(0個)、TC-R02(4個)、TC-R03(斜め非連結)、TC-R04(同時8個)、TC-R05(5+4の2連鎖)、TC-R06(4個)。得点候補の期待値も一致。
+- 取得サンプルPNG4件について、Base64復号してPNG署名・128×128・各878バイトを確認。OGG4件についてOggS/Vorbis/44.1kHzと正確なサイズを検査。ゲーム実機での試験とは区別。
+- 新資料：Phaser 4 MITとPhaser AE（非OSS）の別製品であること、およびAE Faller拡張が**Pro有料パック**であることを公式サイトで確認したため、追加課金禁止ルールに従い **Faller不採用**。
+- 隠し13段/14段および敗北位置にはルール差があることを利用者研究資料・公式に照合。最終採用ルール・境界試験は未確定。

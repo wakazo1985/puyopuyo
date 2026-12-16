@@ -31,3 +31,11 @@
 - READMEには6×12盤、左右回転、ポーズ、タッチ仮想コントローラー、ゲームパッド、2人対戦、AI、GitHub Pagesデモの案内が存在。これはREADMEの記述であり機能の実機証明ではない。
 - package.jsonにPlaywrightテストコマンド、ESLint、webpack5等、nodeサーバー、onnxruntime-node/bcryptの依存を確認。静的Pagesでも動作する部分がある一方、全体をそのまま移植すると目的外のサーバー・対戦・ビルド依存が入る懸念がある。
 - 結論：**比較候補に追加したが、採用未確定**。必要範囲の実コード・ライセンス通知・静的実行条件をさらに検証して選定。
+
+## 追加技術候補の原典検証（2026-12-16）
+| 技術 | 実際に確認した原典 | 使用許可・実装条件 | 判断 |
+|---|---|---|---|
+| Phaser 4通常版 | [公式Phaserライセンス](https://phaser.io/download/license)、[公式比較](https://phaser.io/news/2026/07/no-you-didn-t-miss-a-3d-update) | MIT・一般Web向け2Dエンジン。Fallerとは別 | 無料の比較候補を継続 |
+| Phaser AE + Faller v3.0.0-4 | [公式パック案内](https://phaser.io/packs/faller)と[API](https://phaser.io/packs/faller/api) | **Pro契約必須**。Phaser 4とは別エンジン/別API。2026-10-14公開、10-20更新 | **不採用（追加課金禁止のため）** |
+| HJOW/puyow | [Apache-2.0公開コード](https://github.com/HJOW/puyow) | README・package・LICENSE取得。タッチ、パッド、テスト導線がある。依存が大きいため必要部分の実検査前 | 再利用の採否未確定 |
+- **重要な切り分け**：有料Pro拡張の存在をもって「無料のPhaser本体にぷよぷよ通のルール実装がある」と報告しない。コード取得・実機評価なしに最適技術を確定しない。
