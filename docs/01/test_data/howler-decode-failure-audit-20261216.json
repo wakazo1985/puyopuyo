@@ -1,0 +1,26 @@
+{
+  "scope": "01-B supplemental audit; actual archived Howler decoder function executed with rejecting mock AudioContext, not actual media playback",
+  "sourceBlob": "5198bdfcd09ee0cf8ae7135c9e455cc493873fc3",
+  "source": "var decodeAudioData = function(arraybuffer, self) {\n    // Fire a load error if something broke.\n    var error = function() {\n      self._emit('loaderror', null, 'Decoding audio data failed.');\n    };\n\n    // Load the sound on success.\n    var success = function(buffer) {\n      if (buffer && self._sounds.length > 0) {\n        cache[self._src] = buffer;\n        loadSound(self, buffer);\n      } else {\n        error();\n      }\n    };\n\n    // Decode the buffer into an audio source.\n    if (typeof Promise !== 'undefined' && Howler.ctx.decodeAudioData.length === 1) {\n      Howler.ctx.decodeAudioData(arraybuffer).then(success).catch(error);\n    } else {\n      Howler.ctx.decodeAudioData(arraybuffer, success, error);\n    }\n  }\n",
+  "result": {
+    "emit": [
+      [
+        "loaderror",
+        null,
+        "Decoding audio data failed."
+      ]
+    ],
+    "webAudio": true,
+    "html5": false,
+    "loads": 0,
+    "cacheKeys": []
+  },
+  "observedGap": true,
+  "solutionCandidate": "application-level loaderror handler unloads old instance, releases URL after stop, checks generation token, retries standard WAV once or validated alternate path, no repeated autoplay/unlock or stale callback; HTML5 volume support independently verified before claiming full support. Native Web Audio GainNode route compare; no assumption Howler automatic fallback covers decoder errors.",
+  "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volume",
+    "https://github.com/goldfire/howler.js/issues/1603",
+    "https://github.com/goldfire/howler.js/issues/1223",
+    "https://github.com/goldfire/howler.js/issues/1767"
+  ]
+}
