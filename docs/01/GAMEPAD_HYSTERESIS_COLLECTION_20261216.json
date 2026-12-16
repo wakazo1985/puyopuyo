@@ -1,0 +1,119 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "previous": 267,
+  "new": 10,
+  "total": 277,
+  "upstream": {
+    "repository": "gkjohnson/gamepad-manager",
+    "ref": "f36a0253c5d3e13403000d2b618752936f05ffc3",
+    "tag": "v0.0.1",
+    "packageVersion": "0.0.0",
+    "license": "MIT"
+  },
+  "originals": [
+    {
+      "repository": "gkjohnson/gamepad-manager",
+      "ref": "f36a0253c5d3e13403000d2b618752936f05ffc3",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/gamepad-manager-research/LICENSE",
+      "sha": "1c0020ceeb7a982d14fcbb566a316295ce5fe0ab"
+    },
+    {
+      "repository": "gkjohnson/gamepad-manager",
+      "ref": "f36a0253c5d3e13403000d2b618752936f05ffc3",
+      "source": "README.md",
+      "path": "docs/01/third_party/gamepad-manager-research/README.md",
+      "sha": "0b0cb9f0a9d45c52d59d43de54e28fe59bab43ff"
+    },
+    {
+      "repository": "gkjohnson/gamepad-manager",
+      "ref": "f36a0253c5d3e13403000d2b618752936f05ffc3",
+      "source": "package.json",
+      "path": "docs/01/third_party/gamepad-manager-research/package.json",
+      "sha": "0200857d41b2c21c04690bb5396dfaf8517ba3a8"
+    },
+    {
+      "repository": "gkjohnson/gamepad-manager",
+      "ref": "f36a0253c5d3e13403000d2b618752936f05ffc3",
+      "source": "src/core/Controller.js",
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/Controller.js",
+      "sha": "206367fac0dc034f87add3df2508f4b2d6f6b358"
+    },
+    {
+      "repository": "gkjohnson/gamepad-manager",
+      "ref": "f36a0253c5d3e13403000d2b618752936f05ffc3",
+      "source": "src/core/EventDispatcher.js",
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/EventDispatcher.js",
+      "sha": "b1687e07e2c3b6b96f96862460861752b8d571af"
+    },
+    {
+      "repository": "gkjohnson/gamepad-manager",
+      "ref": "f36a0253c5d3e13403000d2b618752936f05ffc3",
+      "source": "src/core/GamepadController.js",
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/GamepadController.js",
+      "sha": "a4eeaf02ea2ab8aa2c1d3578876a60c033d78c7e"
+    },
+    {
+      "repository": "gkjohnson/gamepad-manager",
+      "ref": "f36a0253c5d3e13403000d2b618752936f05ffc3",
+      "source": "src/core/ControllerManager.js",
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/ControllerManager.js",
+      "sha": "56b2cdd5d1b34ef7b0d22ca4830a6e061de8298c"
+    },
+    {
+      "repository": "gkjohnson/gamepad-manager",
+      "ref": "f36a0253c5d3e13403000d2b618752936f05ffc3",
+      "source": "src/core/KeyboardController.js",
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/KeyboardController.js",
+      "sha": "572bfd593c2aabe13d09bd36c827a8efb586968c"
+    },
+    {
+      "repository": "gkjohnson/gamepad-manager",
+      "ref": "f36a0253c5d3e13403000d2b618752936f05ffc3",
+      "source": "src/core/MouseController.js",
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/MouseController.js",
+      "sha": "fefacfa989502df8b3d9362a3a1b25511cd3c7cb"
+    },
+    {
+      "repository": "gkjohnson/gamepad-manager",
+      "ref": "f36a0253c5d3e13403000d2b618752936f05ffc3",
+      "source": "src/core/index.js",
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/index.js",
+      "sha": "3dd93aeacc72b0c01f574c09d512e66a2dc08826"
+    }
+  ],
+  "selection": {
+    "use": "02-Jのデジタル軸判定の第一候補。Controller._setButtonとGamepadControllerの軸変換を部品参照、全Manager無変更導入は非採用。既存web-gamepad-starterのキーボード併用、bind-managerの再割当、中立待ち研究を維持。",
+    "limitations": "Controller._setButtonは押下0.5・解除0.4（等号は保持）、GamepadController.updateはradial deadzone 0.1で再スケールして軸をデジタル化、disconnectで全ボタン/軸解除、非標準mappingは番号付き名称。既存01-Aルール・01-D閾値を上書きしない。ControllerManagerはgetGamepads例外処理なし、再接続同フレームにupdateするため中立待ちなし、同型機識別、短いボタン/軸配列、NaN対策は02-J。上流テストファイルは固定treeに見当たらず未実行。タグv0.0.1とpackage.json 0.0.0に版差あり、コミットを正本とする。coreはローカルimportのみ、threeは任意peer、モデル/振動は非採用。"
+  },
+  "comparison": [
+    {
+      "repository": "m2-md/unified-input-gamepad",
+      "ref": "3198a91bfe9b148255122ff87a4aa4efa2962a7d",
+      "license": "MIT",
+      "reason": "radial deadzoneとスナップショット確認、二閾値なし、タッチ統合対象外。比較のみ。"
+    },
+    {
+      "repository": "hayase-app/interface",
+      "ref": "58ddd88a11602b347ddf9dc70ca75e5ac5a8bf4d",
+      "license": "BSL-1.1",
+      "reason": "二閾値あり、production利用条件付きのため流用対象外。"
+    },
+    {
+      "repository": "MoHadiShibli/Control4Free",
+      "ref": "f18f4a80c05bee31a354a5792b47f4aafe71bfdd",
+      "license": "GPL-3.0",
+      "reason": "押下/解除閾値と設定保存を文書で確認、比較のみ。"
+    }
+  ],
+  "sources": [
+    "https://gkjohnson.github.io/tools/docs/gamepad-manager/Controller/",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API"
+  ],
+  "tests": "No upstream test files found in fixed tree; no product or original execution. Existing TC-G01 retained.",
+  "mapping": [
+    "02-J",
+    "02-C"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+	"name": "gamepad-manager",
+	"version": "0.0.0",
+	"description": "Gamepad, keyboard and mouse input for the browser.",
+	"type": "module",
+	"sideEffects": false,
+	"main": "src/core/index.js",
+	"module": "src/core/index.js",
+	"exports": {
+		".": "./src/core/index.js",
+		"./three": "./src/three/index.js"
+	},
+	"files": [
+		"src/*"
+	],
+	"scripts": {
+		"start": "vite --config ./vite.config.js",
+		"build-examples": "vite build --config ./vite.config.js",
+		"lint": "eslint ."
+	},
+	"keywords": [
+		"gamepad",
+		"controller",
+		"input",
+		"keyboard",
+		"mouse",
+		"game",
+		"gamedev",
+		"xbox",
+		"playstation",
+		"dualshock",
+		"rumble",
+		"threejs",
+		"three-js"
+	],
+	"author": "Garrett Johnson <garrett.kjohnson@gmail.com>",
+	"license": "MIT",
+	"devDependencies": {
+		"@eslint/js": "^9.39.5",
+		"eslint": "^9.39.5",
+		"eslint-config-mdcs": "^5.0.0",
+		"eslint-plugin-jsdoc": "^65.0.1",
+		"globals": "^17.13.0",
+		"jsdoc": "^4.0.5",
+		"three": "^0.186.1",
+		"vite": "^8.3.2"
+	},
+	"peerDependencies": {
+		"three": ">=0.150.0"
+	},
+	"peerDependenciesMeta": {
+		"three": {
+			"optional": true
+		}
+	}
+}
