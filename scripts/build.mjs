@@ -1,0 +1,79 @@
+import { readFile, writeFile, copyFile, mkdir, rm, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const source = (...p) => join(root, ...p);
+const output = (...p) => join(root, 'dist', ...p);
+const pins = Object.freeze([
+  { from: 'docs/01/third_party/howler-2.2.4/dist/howler.core.min.js', sha: '3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31', to: 'app/vendor/howler.core.min.js' },
+  { from: 'docs/01/third_party/howler-2.2.4/LICENSE.md', sha: '29686f511f6fbe01c49365d7cea7469180fe89b3', to: 'licenses/howler-LICENSE.md' },
+  { from: 'docs/01/third_party/idb-keyval-6.3.0/src/index.ts', sha: '229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084', to: null },
+  { from: 'docs/01/third_party/idb-keyval-6.3.0/LICENCE', sha: 'e234988309ac5645fdf88a85156381bbb6820dbe', to: 'licenses/idb-keyval-LICENCE' },
+]);
+const expected = Object.freeze([
+  'THIRD_PARTY_NOTICES.md', 'app/contracts.mjs', 'app/main.mjs',
+  'app/vendor/howler.core.min.js', 'app/vendor/index.js', 'build-provenance.json',
+  'index.html', 'licenses/howler-LICENSE.md', 'licenses/idb-keyval-LICENCE',
+]);
+const blobSha = (buffer) => createHash('sha1').update('blob ' + buffer.length + '\0').update(buffer).digest('hex');
+const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
+const version = (binary, args) => execFileSync(binary, args, { encoding: 'utf8', cwd: root }).trim();
+
+async function treeFiles(dir) {
+  const found = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...await treeFiles(path));
+    else if (entry.isFile()) found.push(relative(output(), path).replaceAll('\\', '/'));
+    else throw new Error('Unexpected non-regular build entry: ' + path);
+  }
+  return found.sort();
+}
+
+if (version('node', ['--version']) !== 'v22.16.0') throw new Error('Node v22.16.0 required');
+if (version('tsc', ['--version']) !== 'Version 5.8.3') throw new Error('TypeScript 5.8.3 required');
+const inputs = [];
+for (const pin of pins) {
+  const content = await readFile(source(pin.from));
+  const actual = blobSha(content);
+  if (actual !== pin.sha) throw new Error('Fixed upstream SHA mismatch: ' + pin.from + ': ' + actual);
+  inputs.push({ path: pin.from, gitBlobSha: actual, bytes: content.length });
+}
+await rm(output(), { force: true, recursive: true });
+for (const [from, to] of [
+  ['src/index.html', 'index.html'],
+  ['src/app/main.mjs', 'app/main.mjs'],
+  ['src/app/contracts.mjs', 'app/contracts.mjs'],
+  ['src/THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md'],
+  ...pins.filter((pin) => pin.to).map((pin) => [pin.from, pin.to]),
+]) {
+  await mkdir(dirname(output(to)), { recursive: true });
+  await copyFile(source(from), output(to));
+}
+const upstream = source('docs/01/third_party/idb-keyval-6.3.0/src');
+const args = [
+  '--target', 'ES2022', '--module', 'ES2022', '--lib', 'ES2022,DOM',
+  '--strict', '--skipLibCheck', '--rootDir', upstream,
+  '--outDir', output('app/vendor'), join(upstream, 'index.ts'),
+];
+execFileSync('tsc', args, { cwd: root, stdio: 'pipe' });
+const emitted = await readFile(output('app/vendor/index.js'), 'utf8');
+if (!emitted.includes('export function createStore') || !emitted.includes('export function setMany')) {
+  throw new Error('Unexpected idb-keyval TypeScript emitted exports');
+}
+const outputs = {};
+for (const item of expected.filter((item) => item !== 'build-provenance.json')) {
+  outputs[item] = sha256(await readFile(output(item)));
+}
+await writeFile(output('build-provenance.json'), JSON.stringify({
+  stage: '02-A', node: '22.16.0', typescript: '5.8.3',
+  runtime: ['howler@2.2.4', 'idb-keyval@6.3.0'], inputs, outputs,
+}, null, 2) + '\n');
+const actualFiles = await treeFiles(output());
+if (JSON.stringify(actualFiles) !== JSON.stringify([...expected].sort())) {
+  throw new Error('Build allowlist mismatch: ' + actualFiles.join(', '));
+}
+process.stdout.write(JSON.stringify({ stage: '02-A', built: actualFiles.length, inputs: inputs.length, outputSha256: outputs }) + '\n');
