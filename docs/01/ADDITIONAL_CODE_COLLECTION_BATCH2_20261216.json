@@ -1,0 +1,315 @@
+{
+  "scope": "01-B actual source collection continuation. Source acquisition and preliminary upstream execution, not production implementation or final adoption.",
+  "date": "2026-12-16",
+  "newCount": 39,
+  "priorCount": 44,
+  "totalAdditionalCount": 83,
+  "sources": [
+    {
+      "repo": "mattdesl/png-tools",
+      "ref": "65f34255f7a0ad6afa9be1b5e66394ea9aea0cbd",
+      "license": "MIT",
+      "use": "全runtimeソース7本、依存なし。readIHDR/readChunks(checkCRC:true,copy:false)でPNG事前検査候補、8/8上流実行。実PNGデコードは既存ブラウザAPI。IEND以降等の追加厳格検査は要確認。",
+      "files": [
+        {
+          "path": "docs/01/third_party/png-tools/LICENSE.md",
+          "sourcePath": "LICENSE.md",
+          "sha": "8bda602af22ef719d0731d4bff9e83dd8dccc426",
+          "bytes": 1083
+        },
+        {
+          "path": "docs/01/third_party/png-tools/package.json",
+          "sourcePath": "package.json",
+          "sha": "ea2e5a243433f02efbe407dd4e037f537d5155b2",
+          "bytes": 1539
+        },
+        {
+          "path": "docs/01/third_party/png-tools/index.js",
+          "sourcePath": "index.js",
+          "sha": "881dfc6101b613d495477ab8d576962646d1ea4e",
+          "bytes": 1429
+        },
+        {
+          "path": "docs/01/third_party/png-tools/src/chunks.js",
+          "sourcePath": "src/chunks.js",
+          "sha": "7310e07d43ffc1a72c029e4ca2103d47df621027",
+          "bytes": 16321
+        },
+        {
+          "path": "docs/01/third_party/png-tools/src/constants.js",
+          "sourcePath": "src/constants.js",
+          "sha": "56ffab84e4f1001be6640428028512e62f47cdad",
+          "bytes": 2199
+        },
+        {
+          "path": "docs/01/third_party/png-tools/src/crc32.js",
+          "sourcePath": "src/crc32.js",
+          "sha": "42a1b0f81da9014ca949abf79fae456f6f820b90",
+          "bytes": 2646
+        },
+        {
+          "path": "docs/01/third_party/png-tools/src/decode.js",
+          "sourcePath": "src/decode.js",
+          "sha": "f27a2413041c0b6df1fe8ab32315c99dd2e5ca9b",
+          "bytes": 19233
+        },
+        {
+          "path": "docs/01/third_party/png-tools/src/encode.js",
+          "sourcePath": "src/encode.js",
+          "sha": "34847e8f2e65934154e9df4d5422826429265ed7",
+          "bytes": 11287
+        },
+        {
+          "path": "docs/01/third_party/png-tools/src/util.js",
+          "sourcePath": "src/util.js",
+          "sha": "5bac32c126f6cee2e72c32e17fa8d7c7ab602390",
+          "bytes": 8333
+        },
+        {
+          "path": "docs/01/third_party/png-tools/test/test.js",
+          "sourcePath": "test/test.js",
+          "sha": "e6e32d86c544174d91e226a517f8d8bc84602831",
+          "bytes": 27410
+        }
+      ]
+    },
+    {
+      "repo": "goldfire/howler.js",
+      "ref": "v2.2.4",
+      "license": "MIT（保存済みLICENSE.md）",
+      "use": "配布版がそのまま読み込める。CommonJSエクスポート確認。実音声・自動復旧は未検査。",
+      "files": [
+        {
+          "path": "docs/01/third_party/howler-2.2.4/dist/howler.core.min.js",
+          "sourcePath": "dist/howler.core.min.js",
+          "sha": "3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31",
+          "bytes": 26924
+        },
+        {
+          "path": "docs/01/third_party/howler-2.2.4/tests/js/core.html5audio.js",
+          "sourcePath": "tests/js/core.html5audio.js",
+          "sha": "cd546ef7d358a57503b7171b0f085540132143ce",
+          "bytes": 4909
+        },
+        {
+          "path": "docs/01/third_party/howler-2.2.4/tests/js/core.webaudio.js",
+          "sourcePath": "tests/js/core.webaudio.js",
+          "sha": "f669031015d1adc4566ed8dd9a4dc5744ecb5f44",
+          "bytes": 5028
+        }
+      ]
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "ref": "v6.3.0",
+      "license": "Apache-2.0（保存済みLICENCE）",
+      "use": "既存runtime原本と上流の保存テストを併用。実IndexedDB環境未確保。",
+      "files": [
+        {
+          "path": "docs/01/third_party/idb-keyval-6.3.0/test/index.ts",
+          "sourcePath": "test/index.ts",
+          "sha": "b5b45469fe0263eb64b0e51f0c25c47074692f07",
+          "bytes": 13004
+        }
+      ]
+    },
+    {
+      "repo": "biril/mp3-parser",
+      "ref": "b63125202a38ac03dcbd041652379e6eee459d48",
+      "license": "MIT",
+      "use": "0.3.0全runtime 4本、依存なし。上流関数を実ファイル2件で実行しLayer Iの誤同期候補を検出。単独の無条件フレーム走査は不採用。",
+      "files": [
+        {
+          "path": "docs/01/third_party/mp3-parser/LICENSE.txt",
+          "sourcePath": "LICENSE.txt",
+          "sha": "bd41694cb5effbf1be25c481a82ee54bc980609d",
+          "bytes": 1062
+        },
+        {
+          "path": "docs/01/third_party/mp3-parser/package.json",
+          "sourcePath": "package.json",
+          "sha": "9892d4e6c5d0c205e385686d63f77555f1fb2b37",
+          "bytes": 1119
+        },
+        {
+          "path": "docs/01/third_party/mp3-parser/main.js",
+          "sourcePath": "main.js",
+          "sha": "7996667e51095375b913b2103b2c4f7b25a0edc3",
+          "bytes": 7776
+        },
+        {
+          "path": "docs/01/third_party/mp3-parser/lib/lib.js",
+          "sourcePath": "lib/lib.js",
+          "sha": "719843f3d2742401689fb1fcf1b6dec38a4fe2a8",
+          "bytes": 19880
+        },
+        {
+          "path": "docs/01/third_party/mp3-parser/lib/id3v2.js",
+          "sourcePath": "lib/id3v2.js",
+          "sha": "c8fbee59f130c54a0fa54f943782dfcba29f7d11",
+          "bytes": 29785
+        },
+        {
+          "path": "docs/01/third_party/mp3-parser/lib/xing.js",
+          "sourcePath": "lib/xing.js",
+          "sha": "b127371fb60c1fbb7344e14ef92150457ce93484",
+          "bytes": 2772
+        },
+        {
+          "path": "docs/01/third_party/mp3-parser/test/spec/lib.spec.js",
+          "sourcePath": "test/spec/lib.spec.js",
+          "sha": "c22af627b43fcd13f2d1b041a7f7b4e427aa675c",
+          "bytes": 4581
+        }
+      ]
+    },
+    {
+      "repo": "rochars/wavefile",
+      "ref": "550a7b7f88a28ac4244ec736aa8adb489d3c6fa2",
+      "license": "MIT",
+      "use": "11.0.0公式配布版。PCMヘッダ・時間・チャンネル5/5取得。入力の事前容量検査は必要。",
+      "files": [
+        {
+          "path": "docs/01/third_party/wavefile/LICENSE",
+          "sourcePath": "LICENSE",
+          "sha": "f3837f6c88c537e95e1a6906978feb0eb61c526c",
+          "bytes": 1071
+        },
+        {
+          "path": "docs/01/third_party/wavefile/dist/wavefile.js",
+          "sourcePath": "dist/wavefile.js",
+          "sha": "0199892f5814cb25d40396634062804246c0a4e6",
+          "bytes": 41276
+        },
+        {
+          "path": "docs/01/third_party/wavefile/package.json",
+          "sourcePath": "package.json",
+          "sha": "409e3f52166e4c622a2303d7f0e52df6e8b011fc",
+          "bytes": 3398
+        }
+      ]
+    },
+    {
+      "repo": "stacksjs/ts-audio",
+      "ref": "cc4e670c6e92cda56ab2df078d1e304781f6f59d",
+      "license": "MIT",
+      "use": "Oggページ境界・CRC・Vorbisサンプル計数の独立ソース2本。package全体でなくモジュール選択。原本実行・連鎖ストリーム検査未実施。",
+      "files": [
+        {
+          "path": "docs/01/third_party/ts-audio/LICENSE.md",
+          "sourcePath": "LICENSE.md",
+          "sha": "1aef080d1ae7a2ab737dd918ecdab340fffd263c",
+          "bytes": 1078
+        },
+        {
+          "path": "docs/01/third_party/ts-audio/packages/ogg/src/ogg-page.ts",
+          "sourcePath": "packages/ogg/src/ogg-page.ts",
+          "sha": "14149368f53aeb8e0fd77060455b9d5e01b5e2fa",
+          "bytes": 7462
+        },
+        {
+          "path": "docs/01/third_party/ts-audio/packages/ogg/src/codec-timing.ts",
+          "sourcePath": "packages/ogg/src/codec-timing.ts",
+          "sha": "06433c0279f6a98573b8676348c076332aed5fd9",
+          "bytes": 8738
+        },
+        {
+          "path": "docs/01/third_party/ts-audio/packages/ogg/package.json",
+          "sourcePath": "packages/ogg/package.json",
+          "sha": "359b1a3318bfd6a354021129aa98055da466e1a0",
+          "bytes": 1115
+        }
+      ]
+    },
+    {
+      "repo": "jmsansan/audiobox",
+      "ref": "6f89fca7eefb7367738454d64b329c96f4fd81bc",
+      "license": "MIT",
+      "use": "1.1.0 MP3 probe、frame、errorsと型依存・制限。実行未実施。Xing/VBRIの自己申告値のみで安全保証不可。",
+      "files": [
+        {
+          "path": "docs/01/third_party/audiobox/LICENSE",
+          "sourcePath": "LICENSE",
+          "sha": "bc5d45ad4c986a36f1f5dcf72cc564eeb479ce88",
+          "bytes": 1069
+        },
+        {
+          "path": "docs/01/third_party/audiobox/package.json",
+          "sourcePath": "package.json",
+          "sha": "888c23e880bc7a0c65e96d1ded1c7a698d2d13e4",
+          "bytes": 5384
+        },
+        {
+          "path": "docs/01/third_party/audiobox/src/mp3/probe.ts",
+          "sourcePath": "src/mp3/probe.ts",
+          "sha": "4454cd728cde515635ad52652dcb3eaa8ab25e37",
+          "bytes": 4344
+        },
+        {
+          "path": "docs/01/third_party/audiobox/src/mp3/frame.ts",
+          "sourcePath": "src/mp3/frame.ts",
+          "sha": "87abb26af59dc0c1c29f17ba6e9aeed2616afb04",
+          "bytes": 12588
+        },
+        {
+          "path": "docs/01/third_party/audiobox/src/errors.ts",
+          "sourcePath": "src/errors.ts",
+          "sha": "68cd67a624f3cf53ea51b568a7921abaf956e961",
+          "bytes": 4407
+        },
+        {
+          "path": "docs/01/third_party/audiobox/src/types.ts",
+          "sourcePath": "src/types.ts",
+          "sha": "8592ba02830e30894ca610c0654b4a3e475c5aae",
+          "bytes": 3952
+        },
+        {
+          "path": "docs/01/third_party/audiobox/src/limits.ts",
+          "sourcePath": "src/limits.ts",
+          "sha": "9609f6f7ecca077ce81b80f7cb07460ca05887c8",
+          "bytes": 4329
+        }
+      ]
+    },
+    {
+      "repo": "HJOW/puyow",
+      "ref": "c9779394bdf607d4c8c32136b8dda4111fd9e4f6",
+      "license": "Apache-2.0（保存済みLICENSE）",
+      "use": "追加の盤面編集ツール・上流テスト・連鎖音カスタマイズ解説・入口HTML。ゲーム固有処理のみ利用候補、画像/音声/外部サービスを同梱しない。",
+      "files": [
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/src/js/puyow_tools.js",
+          "sourcePath": "src/js/puyow_tools.js",
+          "sha": "cfaa0c1cd878f05fe759f4163b33d31d2b1e03cf",
+          "bytes": 199014
+        },
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test02_tools.spec.js",
+          "sourcePath": "tests/test02_tools.spec.js",
+          "sha": "3413d211c8f0357c50af9dbb1ae130c14abe7607",
+          "bytes": 62213
+        },
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/docs/Sound.en.md",
+          "sourcePath": "docs/Sound.en.md",
+          "sha": "6f8a7f24dd733bd8d3f204b1161a900641a2bb70",
+          "bytes": 11547
+        },
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/src/index.html",
+          "sourcePath": "src/index.html",
+          "sha": "9e2e6e2cf077ef443d03054652c39e1b69fbee36",
+          "bytes": 2213
+        }
+      ]
+    }
+  ],
+  "sourceBlobMatches": 39,
+  "destinationTreeVerification": 39,
+  "proof": [
+    "test_data/png-tools-upstream-probe-20261216.json",
+    "test_data/audio-parser-upstream-probe-20261216.json"
+  ],
+  "remaining": "音声の事前解析は取得候補の適合性比較・全フレーム検証・Ogg実行が未完。music-metadata全依存取得はnpm DNS EAI_AGAINにより未達。完全な代替実装候補は保存済みだが採用確定はまだ。実IndexedDB環境と固有素材・設定画面コードの再選定を継続。",
+  "npmError": "npm view music-metadata@13.6.0 version --fetch-retries=0 --fetch-timeout=5000: EAI_AGAIN registry.npmjs.org. GitHub fixed sources acquired instead."
+}
