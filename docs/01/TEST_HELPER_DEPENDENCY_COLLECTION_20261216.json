@@ -1,0 +1,79 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "FabianoArthur/canvas-arcade",
+      "ref": "40f3707ba4d6fda420d27ee58cf76a0f6977327f",
+      "source": "src/engine/rng.ts",
+      "path": "docs/01/third_party/canvas-arcade/src/engine/rng.ts",
+      "sha": "44f50dfbf25aa68828d73f0927d2ef2020371163",
+      "bytes": 1031
+    },
+    {
+      "repository": "FabianoArthur/canvas-arcade",
+      "ref": "40f3707ba4d6fda420d27ee58cf76a0f6977327f",
+      "source": "tests/helpers.ts",
+      "path": "docs/01/third_party/canvas-arcade/tests/helpers.ts",
+      "sha": "23da4e938a059730a0cbfdf149595f9dac94672e",
+      "bytes": 323
+    },
+    {
+      "repository": "FabianoArthur/canvas-arcade",
+      "ref": "40f3707ba4d6fda420d27ee58cf76a0f6977327f",
+      "source": "package.json",
+      "path": "docs/01/third_party/canvas-arcade/package.json",
+      "sha": "1a614ebcc159a0ab904e819e07f21e5fc8d288d8",
+      "bytes": 893
+    },
+    {
+      "repository": "tschaub/gh-pages",
+      "ref": "48f62a750216e72c5e89058bb61dffdb8450949d",
+      "source": "test/helper.js",
+      "path": "docs/01/third_party/gh-pages-research/test/helper.js",
+      "sha": "9964bafe2dd04e15ce5715840eed5c79dfd92734",
+      "bytes": 3523
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/dragInput.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/dragInput.js",
+      "sha": "ae35af69a05929194d3a2b795a5c70b590e8497a",
+      "bytes": 4902
+    }
+  ],
+  "imports": [
+    {
+      "path": "docs/01/third_party/canvas-arcade/src/engine/rng.ts",
+      "imports": []
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/tests/helpers.ts",
+      "imports": [
+        "../src/engine/input"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/package.json",
+      "imports": []
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/test/helper.js",
+      "imports": [
+        "../lib/git.js"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/dragInput.js",
+      "imports": [
+        "./render.js",
+        "./sound.js",
+        "./cascade.js",
+        "./config.js"
+      ]
+    }
+  ],
+  "scope": "02-C/L決定的操作検査・02-M配布ファイル検査・02-D UIの参照。元ゲームのルール、追加ランタイム、タッチ専用操作は不採用。",
+  "license": "各既存MIT LICENSE"
+}
