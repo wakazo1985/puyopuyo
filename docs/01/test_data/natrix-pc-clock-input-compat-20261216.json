@@ -1,0 +1,245 @@
+{
+  "stage": "01-B",
+  "scope": "Original Natrix fixed loop, input buffer and keyboard input evaluated in isolated V8 with original bodies and ES module imports/exports removed; deterministic scheduler and mock event target. Default snake mapper stubbed for singleton initialization; tested instance receives explicit mapper. Adapted loop is research-only, not production.",
+  "sourceBlobs": [
+    {
+      "path": "docs/01/third_party/natrix/src/js/runtime/fixed-timestep-loop.js",
+      "sha": "e29483309b94c9b97c509ec1eecfe35b1c16f623"
+    },
+    {
+      "path": "docs/01/third_party/natrix/src/js/input/input-buffer.js",
+      "sha": "1828418d16911cd713c4cd7201564e3f584b924b"
+    },
+    {
+      "path": "docs/01/third_party/natrix/src/js/input/keyboard-input.js",
+      "sha": "482c994f0941486e1f3d73dd78fe95b1df2914a8"
+    },
+    {
+      "path": "docs/01/third_party/natrix/src/js/telemetry/clock.js",
+      "sha": "1cee9f5c60dcb61e7e6b0f3aef566200f215d217"
+    }
+  ],
+  "originalCases": [
+    {
+      "name": "16666us",
+      "expected": {
+        "ticks": 0,
+        "running": true
+      },
+      "actual": {
+        "ticks": 0,
+        "running": true
+      },
+      "pass": true
+    },
+    {
+      "name": "16667us",
+      "expected": {
+        "ticks": 1,
+        "running": true
+      },
+      "actual": {
+        "ticks": 1,
+        "running": true
+      },
+      "pass": true
+    },
+    {
+      "name": "250ms",
+      "expected": {
+        "ticks": 15,
+        "running": true
+      },
+      "actual": {
+        "ticks": 15,
+        "running": true
+      },
+      "pass": true
+    },
+    {
+      "name": "250001us",
+      "expected": {
+        "ticks": 0,
+        "running": false
+      },
+      "actual": {
+        "ticks": 15,
+        "running": true
+      },
+      "pass": false
+    },
+    {
+      "name": "5000ms",
+      "expected": {
+        "ticks": 0,
+        "running": false
+      },
+      "actual": {
+        "ticks": 15,
+        "running": true
+      },
+      "pass": false
+    },
+    {
+      "name": "1000ms split 60 frames",
+      "expected": {
+        "ticks": 60,
+        "running": true
+      },
+      "actual": {
+        "ticks": 59,
+        "running": true
+      },
+      "pass": false
+    },
+    {
+      "name": "1000ms split 144 frames",
+      "expected": {
+        "ticks": 60,
+        "running": true
+      },
+      "actual": {
+        "ticks": 59,
+        "running": true
+      },
+      "pass": false
+    },
+    {
+      "name": "1000ms split 10 frames",
+      "expected": {
+        "ticks": 60,
+        "running": true
+      },
+      "actual": {
+        "ticks": 59,
+        "running": true
+      },
+      "pass": false
+    },
+    {
+      "name": "retain all accepted events without silent loss",
+      "expected": [
+        "A",
+        "B",
+        "C"
+      ],
+      "actual": [
+        "B",
+        "C"
+      ],
+      "pass": false
+    },
+    {
+      "name": "OS-repeat not a second press",
+      "expected": 1,
+      "actual": 2,
+      "pass": false
+    },
+    {
+      "name": "keydown and keyup both captured",
+      "expected": true,
+      "actual": false,
+      "pass": false
+    }
+  ],
+  "adaptedCases": [
+    {
+      "name": "16666us",
+      "expected": {
+        "ticks": 0,
+        "running": true
+      },
+      "actual": {
+        "ticks": 0,
+        "running": true
+      },
+      "pass": true
+    },
+    {
+      "name": "16667us",
+      "expected": {
+        "ticks": 1,
+        "running": true
+      },
+      "actual": {
+        "ticks": 1,
+        "running": true
+      },
+      "pass": true
+    },
+    {
+      "name": "250ms",
+      "expected": {
+        "ticks": 15,
+        "running": true
+      },
+      "actual": {
+        "ticks": 15,
+        "running": true
+      },
+      "pass": true
+    },
+    {
+      "name": "250001us",
+      "expected": {
+        "ticks": 0,
+        "running": false
+      },
+      "actual": {
+        "ticks": 0,
+        "running": false
+      },
+      "pass": true
+    },
+    {
+      "name": "5000ms",
+      "expected": {
+        "ticks": 0,
+        "running": false
+      },
+      "actual": {
+        "ticks": 0,
+        "running": false
+      },
+      "pass": true
+    },
+    {
+      "name": "1000ms split 60 frames",
+      "expected": {
+        "ticks": 60,
+        "running": true
+      },
+      "actual": {
+        "ticks": 60,
+        "running": true
+      },
+      "pass": true
+    },
+    {
+      "name": "1000ms split 144 frames",
+      "expected": {
+        "ticks": 60,
+        "running": true
+      },
+      "actual": {
+        "ticks": 60,
+        "running": true
+      },
+      "pass": true
+    },
+    {
+      "name": "1000ms split 10 frames",
+      "expected": {
+        "ticks": 60,
+        "running": true
+      },
+      "actual": {
+        "ticks": 60,
+        "running": true
+      },
+      "pass": true
+    }
+  ],
+  "decision": "Natrix fixed loop/input/keyboard not suitable for unchanged use. Retain as source for scheduler and lifecycle only; integer-phase/pause adaptation tested on bounded cases, but pause/resume phase, clock reversal, per-tick event assignment, pause event inside catch-up and input mapping remain to validate. Natrix queue silently drops oldest and keyboard lacks keyup/repeat filtering; do not use unchanged.",
+  "runner": "V8 Function isolated source evaluation; no native browser or Jest execution"
+}
