@@ -1,0 +1,230 @@
+{
+  "scope": "actual 2026-12-16 local run of fixture_probe.py, headless about:blank. Synthetic fixtures generated from solid RGBA and 440Hz sine; no third-party artwork/audio. Not game validation.",
+  "scriptBlob": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14",
+  "environment": {
+    "browser": "144.0.7559.96",
+    "platform": "Linux headless Chromium Debian 13",
+    "viewport": [
+      390,
+      844
+    ],
+    "python": "3.13.5",
+    "pillow": "12.3.0",
+    "playwright": "1.57.0",
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "node": "22.16.0",
+    "tsc": "5.8.3",
+    "cpu": "AMD EPYC 9V74, 5 visible CPUs",
+    "ramMiB": 5947
+  },
+  "files": [
+    {
+      "file": "valid.png",
+      "bytes": 395,
+      "sha256": "202e4aec729d6604aae11bab2adbf375d75ae61910da5fe6dc64843394973727"
+    },
+    {
+      "file": "transparent.png",
+      "bytes": 393,
+      "sha256": "438a657dc527d0c21e27e2a8cb4fec968344fb8c96bdf5579cef4281f27fac2a"
+    },
+    {
+      "file": "max-dimension.png",
+      "bytes": 6492,
+      "sha256": "be5f84d4cb0c528f04b18e64214b0e1776a7fc54edd16aefcc985ed80565aef4"
+    },
+    {
+      "file": "too-wide.png",
+      "bytes": 89,
+      "sha256": "0e8fc345acca6a17fb66daea927f241efe7e7c03ea48d2613d711d5ed30891e9"
+    },
+    {
+      "file": "broken.png",
+      "bytes": 8,
+      "sha256": "4c4b6a3be1314ab86138bef4314dde022e600960d8689a2c8f8631802d20dab6"
+    },
+    {
+      "file": "tone.wav",
+      "bytes": 13274,
+      "sha256": "5cf0f375d323892019861e42f037b366f1ecf890329ab7d30d04e0f08ef53827"
+    },
+    {
+      "file": "tone.mp3",
+      "bytes": 1506,
+      "sha256": "8422d7fd63d55c46e8a6606bc202d221f14d02f1ca2e30e0b095ccda8ca6d7f7"
+    },
+    {
+      "file": "tone.ogg",
+      "bytes": 3778,
+      "sha256": "806c3e64e18f0933b99946769efcf9016c300d78301d2035df187acb94705ba0"
+    },
+    {
+      "file": "silent.wav",
+      "bytes": 13274,
+      "sha256": "88eb73d317a7b8edac37149069e55d3be2c90ae612325a40c9d4b402746e8195"
+    },
+    {
+      "file": "six-seconds.wav",
+      "bytes": 529244,
+      "sha256": "dfcbde0758320ecdb68bcf0845ab2586e73eb31f346e4fb86d8c945e70041cb1"
+    },
+    {
+      "file": "broken.mp3",
+      "bytes": 10,
+      "sha256": "364c131c17af7ed4512160a1a04b955300d50d1da18aab0e343b3b2f0192e379"
+    }
+  ],
+  "results": [
+    {
+      "name": "valid.png",
+      "actual": {
+        "decoded": true,
+        "w": 128,
+        "h": 128,
+        "alpha": 255
+      },
+      "expectedDecode": true,
+      "referenceAccept": true,
+      "expectedAccept": true,
+      "pass": true
+    },
+    {
+      "name": "transparent.png",
+      "actual": {
+        "decoded": true,
+        "w": 128,
+        "h": 128,
+        "alpha": 0
+      },
+      "expectedDecode": true,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    },
+    {
+      "name": "max-dimension.png",
+      "actual": {
+        "decoded": true,
+        "w": 1024,
+        "h": 1024,
+        "alpha": 255
+      },
+      "expectedDecode": true,
+      "referenceAccept": true,
+      "expectedAccept": true,
+      "pass": true
+    },
+    {
+      "name": "too-wide.png",
+      "actual": {
+        "decoded": true,
+        "w": 1025,
+        "h": 1,
+        "alpha": 255
+      },
+      "expectedDecode": true,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    },
+    {
+      "name": "broken.png",
+      "actual": {
+        "decoded": false,
+        "error": "InvalidStateError"
+      },
+      "expectedDecode": false,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    },
+    {
+      "name": "tone.wav",
+      "actual": {
+        "decoded": true,
+        "seconds": 0.15,
+        "channels": 1,
+        "peak": 0.24414807558059692
+      },
+      "expectedDecode": true,
+      "referenceAccept": true,
+      "expectedAccept": true,
+      "pass": true
+    },
+    {
+      "name": "tone.mp3",
+      "actual": {
+        "decoded": true,
+        "seconds": 0.18285714285714286,
+        "channels": 1,
+        "peak": 0.234588623046875
+      },
+      "expectedDecode": true,
+      "referenceAccept": true,
+      "expectedAccept": true,
+      "pass": true
+    },
+    {
+      "name": "tone.ogg",
+      "actual": {
+        "decoded": true,
+        "seconds": 0.1523809523809524,
+        "channels": 1,
+        "peak": 0.2511501610279083
+      },
+      "expectedDecode": true,
+      "referenceAccept": true,
+      "expectedAccept": true,
+      "pass": true
+    },
+    {
+      "name": "silent.wav",
+      "actual": {
+        "decoded": true,
+        "seconds": 0.15,
+        "channels": 1,
+        "peak": 0
+      },
+      "expectedDecode": true,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    },
+    {
+      "name": "six-seconds.wav",
+      "actual": {
+        "decoded": true,
+        "seconds": 6,
+        "channels": 1,
+        "peak": 0.24414807558059692
+      },
+      "expectedDecode": true,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    },
+    {
+      "name": "broken.mp3",
+      "actual": {
+        "decoded": false,
+        "error": "EncodingError"
+      },
+      "expectedDecode": false,
+      "referenceAccept": false,
+      "expectedAccept": false,
+      "pass": true
+    }
+  ],
+  "performance": {
+    "frames": 180,
+    "meanFps": 60.00400026668444,
+    "frameP95ms": 16.700000000000273,
+    "drawP95ms": 0.10000000055879354,
+    "scope": "headless synthetic 72 circles, not production graphics or physical input/audio"
+  },
+  "counts": {
+    "pass": 11,
+    "total": 11
+  },
+  "fixtureNotes": "Generator stores actual files locally; regenerate in 02 using saved source. MP3 encoder padding, Ogg serial and codec versions can change bytes; compare metadata/acceptance, not a guaranteed reproducible SHA of compressed output. SHA here describes this specific run. Production file validation must also pre-check size and header."
+}
