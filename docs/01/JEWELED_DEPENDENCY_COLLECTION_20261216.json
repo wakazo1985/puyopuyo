@@ -97,6 +97,22 @@
       "path": "docs/01/third_party/jeweled-ui-reference/test/render.test.js",
       "sha": "daca471f0e392b3ac4989c111edd5c8361e0f04d",
       "bytes": 28324
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/storage.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/storage.js",
+      "sha": "cb09a5a2dc3114cea93cf65c6f205ebf3b00076b",
+      "bytes": 15714
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/helpers.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/helpers.js",
+      "sha": "19894b1844ab966843e392658407cc38335a1bee",
+      "bytes": 4667
     }
   ],
   "imports": [
@@ -292,6 +308,27 @@
         "  it('scheduleResize debounces via rAF and reruns resize+atlas', () => {",
         "  it('screenToCell maps inside hits and rejects out-of-bounds', () => {",
         "  it('getViewport / boardCenterX / clearFrame / ctxRef', () => {"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/storage.js",
+      "imports": [
+        "./config.js",
+        "./rng.js"
+      ],
+      "relevant": [
+        "import { STORAGE_KEY, STORAGE_VERSION } from './config.js';",
+        "import { todayISO } from './rng.js';",
+        "    // cover it like every other subtree. Without a default, an import code or",
+        "// === Save export / import ===",
+        "  // (Telegram cuts at 4096 chars) and the import then failed with 'parse'."
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/test/helpers.js",
+      "imports": [],
+      "relevant": [
+        "// (array of [name, args]) so tests can assert *what was drawn*, not merely that"
       ]
     }
   ],

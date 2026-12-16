@@ -1,0 +1,73 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "htlin222/web-gamepad-starter",
+      "ref": "9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4",
+      "source": "scripts/screenshot.mjs",
+      "path": "docs/01/third_party/web-gamepad-starter-research/scripts/screenshot.mjs",
+      "sha": "97c2938a51e75f514bd7698a69b1e6634e958acd",
+      "bytes": 2805
+    },
+    {
+      "repository": "htlin222/web-gamepad-starter",
+      "ref": "9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4",
+      "source": "package.json",
+      "path": "docs/01/third_party/web-gamepad-starter-research/package.json",
+      "sha": "489e01b507b6fb2ef6291ca08c89a7cc5ac41c4a",
+      "bytes": 569
+    },
+    {
+      "repository": "htlin222/web-gamepad-starter",
+      "ref": "9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4",
+      "source": "README.md",
+      "path": "docs/01/third_party/web-gamepad-starter-research/README.md",
+      "sha": "231aebf04b734a0de415a8cb290d80cf98331240",
+      "bytes": 15263
+    }
+  ],
+  "imports": [
+    {
+      "path": "docs/01/third_party/web-gamepad-starter-research/scripts/screenshot.mjs",
+      "imports": [],
+      "relevant": [
+        " * 所以這裡用 addInitScript 覆寫 navigator.getGamepads()，餵一個合成的",
+        "import { createServer } from 'vite'",
+        "import { chromium } from 'playwright'",
+        "import { mkdir } from 'node:fs/promises'",
+        "import { dirname, resolve } from 'node:path'",
+        "import { fileURLToPath } from 'node:url'",
+        "  navigator.getGamepads = () => [pad, null, null, null]",
+        "const browser = await chromium.launch()",
+        "await page.addInitScript(installFakeGamepad, { id: PAD_ID, pose: POSE })"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/web-gamepad-starter-research/package.json",
+      "imports": [],
+      "relevant": []
+    },
+    {
+      "path": "docs/01/third_party/web-gamepad-starter-research/README.md",
+      "imports": [
+        "./input.js",
+        "./input.js"
+      ],
+      "relevant": [
+        "Open it in **Chrome** (Safari's gamepad support is weak and it has no rumble), then **press any button on the controller** — until you do, `navigator.getGamepads()` returns nothing. That's an anti-fingerprinting requirement, not a bug.",
+        "import { InputManager } from './input.js'",
+        "There are no button events in the Gamepad API. You must poll, and `getGamepads()` returns a **snapshot** — call it fresh every frame, never cache it. `input.poll()` handles this.",
+        "import { useEffect, useRef } from 'react'",
+        "import { InputManager } from './input.js'",
+        "| **Snapshot semantics** | `getGamepads()` returns a frozen snapshot. Cache it and your inputs freeze. |",
+        "**Playwright cannot see a real controller.** There is no CDP domain for injecting HID devices, and headless Chromium has no gamepad access at all — so a naive screenshot would just capture the \"press any button\" empty state. The script works around this by overriding `navigator.getGamepads()` before page scripts run:",
+        "await page.addInitScript(installFakeGamepad, { id: PAD_ID, pose: POSE })",
+        "`addInitScript` is the important part — it executes on every new document *before* your app's code, so `input.js` sees the fake pad on its very first `poll()`. The fake object mirrors what real Chrome returns: `mapping: 'standard'`, 17 buttons, 4 axes, a `vibrationActuator`, and the actual `id` string a Pro 2 reports over USB. Edit `POSE` to stage a different pressed-button/stick combination.",
+        "The same trick is how you'd write **automated tests** for gamepad-driven UI — mock the snapshot, advance frames, assert on your game state. It's the only practical option, since no browser automation tool can synthesize gamepad input."
+      ]
+    }
+  ],
+  "scope": "02-J/Lでnavigator.getGamepadsをPlaywright addInitScriptで模擬する上流実例。物理パッド試験の代替不可。Vite等の追加依存は採用せず既存Python Playwrightに適合する参照。",
+  "license": "既存web-gamepad-starter-research/LICENSE"
+}
