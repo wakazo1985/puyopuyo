@@ -49,12 +49,27 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
   if(current!==target)show(target,{focus:!preserveFocus&&!(current==='READY'&&target==='PLAY')});
  }
  function error(){modal(dialog,{title:'開始できません',message:'乱数シードの取得に失敗しました。現在の状態を維持します。',onlyClose:true});}
- function start(){if(!rt.start())error();}
+ function layoutOK(){
+ const play=root.querySelector('#screen-PLAY'),wasHidden=play.hidden;
+ if(wasHidden){Object.assign(play.style,{visibility:'hidden',position:'fixed',top:'0',left:'0',right:'0'});play.hidden=false;}
+ const hud=play.querySelector('.hud'),input=play.querySelector('#game-input'),brd=play.querySelector('#board'),keys=play.querySelector('[data-keys]');
+ const compact=window.innerWidth<568;
+ const availableWidth=input.clientWidth-8-(compact?0:hud.getBoundingClientRect().width+16);
+ const top=input.getBoundingClientRect().top;
+ const statusHeight=document.querySelector('#status').getBoundingClientRect().height;
+ const remaining=window.innerHeight-(wasHidden?statusHeight+48:top)-keys.getBoundingClientRect().height-96-(compact?hud.getBoundingClientRect().height+8:0);
+ const width=Math.floor(Math.min(240,availableWidth,remaining/2));
+ brd.style.width=Math.max(120,width)+'px';
+ if(wasHidden){play.hidden=true;Object.assign(play.style,{visibility:'',position:'',top:'',left:'',right:''});}
+ return width>=120;
+ }
+ function layoutError(){modal(dialog,{title:'ウィンドウを広げてください',message:'盤面と操作情報を表示できる大きさに調整してから開始・再開してください。',onlyClose:true});}
+ function start(){if(!layoutOK()){layoutError();return;}if(!rt.start())error();}
  function action(a){
   if(dialog.open)return;
   if(a==='pause'&&['READY','PLAY'].includes(current)){rt.pause();return;}
   if(current==='PAUSE'){
-   if(a==='resume'){rt.resume();return;}
+   if(a==='resume'){if(!layoutOK()){layoutError();return;}rt.resume();return;}
    if(a==='retry'||a==='title'){modal(dialog,{title:a==='retry'?'再挑戦しますか？':'タイトルへ戻りますか？',message:'現在のプレイ内容は破棄されます。',confirm:a==='retry'?'再挑戦':'タイトルへ',onConfirm:()=>a==='retry'?start():rt.title()});return;}
   }
   if(current==='RESULT'&&a==='retry'){start();return;}if(current==='RESULT'&&a==='title'){rt.title();return;}
@@ -63,5 +78,6 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
  }
  root.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(el&&!el.disabled)action(el.dataset.action);});
  bindMenu(root,rt.mapping,()=>!dialog.open&&!ACTIVE.has(rt.session.state),()=>{if(current==='PAUSE')action('resume');else action('back');});
+ window.addEventListener('resize',()=>{if(ACTIVE.has(rt.session.state)&&!layoutOK())rt.pause(true);});
  updateKeys();show('TITLE');return {sync,action,show,get current(){return current;},updateKeys};
 }

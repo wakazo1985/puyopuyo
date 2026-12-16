@@ -7,6 +7,8 @@ def run():
         page=b.new_page(viewport={"width":1280,"height":720})
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
+        page.add_init_script("Object.defineProperty(crypto, 'getRandomValues', {value: a => {a.fill(1); return a;}})")
+        page.clock.install()
         page.goto("http://127.0.0.1:8000/puyopuyo/")
         def screen(s):
             page.wait_for_function("(s)=>document.querySelector('#screens').dataset.screen===s",arg=s)
@@ -51,6 +53,37 @@ def run():
         click("start");screen("READY")
         assert page.locator("#score").inner_text()=="0"
         assert page.locator("#next").inner_text()=="—"
+        page.clock.run_for(1100)
+        screen("PLAY")
+        # Real game rules and DOM keyboard events, virtual time only.
+        page.keyboard.down("ArrowDown")
+        for _ in range(180):
+            page.clock.run_for(1000)
+            if page.locator("#screen-RESULT").is_visible(): break
+            page.keyboard.up("ArrowDown")
+            page.clock.run_for(34)
+            page.keyboard.down("ArrowDown")
+        page.keyboard.up("ArrowDown")
+        screen("RESULT")
+        score=int(page.locator("#result-score").inner_text())
+        assert score>=0
+        assert int(page.locator("#screen-RESULT [data-best]").inner_text())>=score
+        click("retry");screen("READY")
+        assert page.locator("#score").inner_text()=="0"
+        assert page.locator("#next").inner_text()=="—"
+        page.clock.run_for(1100)
+        screen("PLAY")
+        page.set_viewport_size({"width":320,"height":240})
+        page.clock.run_for(100)
+        screen("PAUSE")
+        click("resume")
+        assert "ウィンドウ" in page.locator("#dialog-title").inner_text()
+        page.locator("#modal [data-no]").click()
+        page.locator("#modal").wait_for(state="hidden")
+        page.set_viewport_size({"width":1280,"height":720})
+        page.clock.run_for(100)
+        screen("PAUSE")
+        click("resume");screen("PLAY")
         assert not errors,errors
         b.close()
     print(json.dumps({"stage":"02-D","navigation":"PASS","errors":errors}))

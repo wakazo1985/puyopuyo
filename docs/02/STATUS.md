@@ -40,3 +40,5 @@ TC-R14再検査252/252、旧17不合格解消。[証拠](02-C_R14_RECHECK_202612
 02-D追加：旧Cのブラウザ回帰検査が参照するプレイ状態をPAUSE/RESULT/TITLEでも現在値に同期。ダイアログ閉じる/焦点復帰の検査は非同期closeに対応し待機条件で確認。初回CIのunit/build成功、ブラウザ最終結果は別途取得。
 
 02-D 初回run 49838304443: 254/254 unit、PAUSE状態表示の更新不足で旧Cブラウザ回帰失敗。修正run 49838645134: 254/254 unit、PAUSE状態検査通過、外部テキスト入力欄へフォーカスした際にPAUSEの初期焦点が奪うため入力検査失敗。focusout.relatedTargetにより外部焦点を維持しつつ停止・入力破棄するよう修正。プレイ画面全体からの離脱も監視。関連仕様 https://developer.mozilla.org/ja/docs/Web/API/FocusEvent/relatedTarget 、https://www.w3.org/TR/2026/WD-uievents-20260221/ 。再検査未確定。
+
+02-D追加：盤面最小120px/HUD領域の開始・再開ガード、縮小時の案内、固定seedの実ブラウザゲームオーバー→結果→再挑戦、縮小復帰の試験を追加。Playwright仮想時計は試験でのみ使用。実行結果未確定。
