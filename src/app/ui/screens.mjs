@@ -90,8 +90,8 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio}=
   if(dialog.open)return;
   if(a==='pause'&&['READY','PLAY'].includes(current)){rt.pause();return;}
   if(current==='PAUSE'){
-   if(a==='resume'){if(!layoutOK()){layoutError();return;}rt.resume();return;}
-   if(a==='retry'||a==='title'){modal(dialog,{title:a==='retry'?'再挑戦しますか？':'タイトルへ戻りますか？',message:'現在のプレイ内容は破棄されます。',confirm:a==='retry'?'再挑戦':'タイトルへ',onConfirm:()=>a==='retry'?start():rt.title()});return;}
+   if(a==='resume'){if(!layoutOK()){layoutError();return;}rt.resume();audio?.playSE('se.menu.select');return;}
+   if(a==='retry'||a==='title'){modal(dialog,{title:a==='retry'?'再挑戦しますか？':'タイトルへ戻りますか？',message:'現在のプレイ内容は破棄されます。',confirm:a==='retry'?'再挑戦':'タイトルへ',onConfirm:()=>a==='retry'?start():rt.title(),onCancel:()=>audio?.playSE('se.menu.cancel')});return;}
   }
   if(current==='RESULT'&&a==='retry'){start();return;}if(current==='RESULT'&&a==='title'){rt.title();return;}
   if(current==='TITLE'&&a==='start'){start();return;}

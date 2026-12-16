@@ -53,3 +53,5 @@ jobs:
           python tests/browser/render.py
 
           python tests/browser/se.py
+
+          python tests/browser/se_integration.py

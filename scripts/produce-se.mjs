@@ -18,7 +18,7 @@ export async function produceSE(root,dist){
   const meta=JSON.parse(call('ffprobe',['-v','error','-select_streams','a:0','-show_entries','stream=codec_name,sample_rate,channels,duration','-of','json',to])).streams[0];
   const wav=await readFile(to);let pos=12,peak=0,energy=0,count=0;while(pos+8<=wav.length){const size=wav.readUInt32LE(pos+4);if(wav.toString('ascii',pos,pos+4)==='data'){for(let i=pos+8;i+1<pos+8+size;i+=2){const sample=wav.readInt16LE(i)/32768;peak=Math.max(peak,Math.abs(sample));energy+=sample*sample;count++;}break;}pos+=8+size+(size%2);}
   if(meta.codec_name!=='pcm_s16le'||meta.sample_rate!=='44100'||![1,2].includes(meta.channels)||!(Number(meta.duration)>0&&Number(meta.duration)<=5)||wav.length>2097152||peak<=.0001||peak>1||!count)throw Error('SE quality '+x.id);
-  report.push({id:x.id,path:x.production.path,original:x.sourceBlob,format:meta.codec_name,rate:Number(meta.sample_rate),channels:meta.channels,duration:Number(meta.duration),bytes:wav.length,peak,rms:Math.sqrt(energy/count)});
+  report.push({id:x.id,path:x.production.path,original:x.sourceBlob,format:meta.codec_name,rate:Number(meta.sample_rate),channels:meta.channels,duration:Number(meta.duration),bytes:wav.length,peak,rms:Math.sqrt(energy/count),sha256:createHash('sha256').update(wav).digest('hex')});
  }
  if(report.length!==30)throw Error('SE count');
  await writeFile(join(dist,'se-production.json'),JSON.stringify({ffmpeg,ffprobe,configuration,tools,reference:'n7.1.4',distribution:'Ubuntu package; actual version recorded separately',files:report},null,2)+'\n');

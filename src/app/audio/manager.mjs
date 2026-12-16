@@ -30,19 +30,20 @@ export class AudioManager{
  candidates(id){const mode=this.modes.get(id)||'standard';if(mode==='silent')return [];if(mode==='common')return [this.stock.get('se.clear')];const list=[];if(mode==='custom')list.push(this.custom.get(id));list.push(this.stock.get(id));if(id.startsWith('chain.'))list.push(this.stock.get('se.clear'));return list;}
  playSE(id,{at=this.now(),chain=id.startsWith('chain.'),preview=false}={}){
   if(!Object.hasOwn(SE,id))return false;
-  this.note({type:'request',id,at});if(this.state!=='UNLOCKED'||this.muted||!this.se||!this.master)return false;
   if(preview){this.stopAll();}
   if(chain||id==='se.rotate'||id.startsWith('se.menu.'))for(const v of [...this.active.values()])if(chain?v.chain:v.slot===id)this.stopVoice(v);
   const list=this.candidates(id);if(!list.length)return false;
-  const token=this.epoch,key=++this.serial,p=priority(id);
+  this.note({type:'request',id,at});if(this.state!=='UNLOCKED'||this.muted||!this.se||!this.master)return false;
+  const token=this.epoch,key=++this.serial,p=chain?3:priority(id);
   const tryNext=(index)=>{
    if(token!==this.epoch)return false;
    const h=list[index];if(!h||h.state()!=='loaded'){if(index+1<list.length){this.warn(id+' 代替音を使用');return tryNext(index+1);}this.warn(id+' 再生可能な音源なし');return false;}
    if(this.active.size>=4){const old=[...this.active.values()].sort((a,b)=>a.priority-b.priority||a.key-b.key)[0];if(old.priority>p)return false;this.stopVoice(old);}
    try{
+    const ctx=this.Howler.ctx;const stamp=ctx?.getOutputTimestamp?.();const contextTime=ctx?.currentTime;const estimate=stamp&&stamp.performanceTime>0&&Number.isFinite(contextTime)?stamp.performanceTime+(contextTime-stamp.contextTime)*1000:null;
     const sound=h.play();if(typeof sound!=='number')throw Error('no sound ID');
     const v={key,h,id:sound,slot:id,chain,priority:p};
-    v.onplay=()=>{if(this.active.get(key)!==v||token!==this.epoch){h.stop(sound);return;}this.note({type:'play',id,at:this.now(),latency:this.now()-at,voices:this.active.size});};
+    v.onplay=()=>{if(this.active.get(key)!==v||token!==this.epoch){h.stop(sound);return;}this.note({type:'play',id,at:this.now(),latency:this.now()-at,voices:this.active.size,outputEstimate:estimate,source:[...this.stock.entries()].find(([,value])=>value===h)?.[0]??'custom'});};
     v.end=()=>{if(this.active.get(key)===v){this.active.delete(key);h.off('play',v.onplay,sound);h.off('playerror',v.error,sound);h.off('end',v.end,sound);}};
     v.error=()=>{if(this.active.get(key)!==v)return;this.stopVoice(v);this.warn(id+' 再生失敗');if(index+1<list.length)tryNext(index+1);};
     this.active.set(key,v);h.on('play',v.onplay,sound);h.on('end',v.end,sound);h.on('playerror',v.error,sound);return true;
@@ -51,10 +52,10 @@ export class AudioManager{
   return tryNext(0);
  }
  event(e){
-  if(e.type==='START'){if(this.session===e.session&&e.id<=this.lastEvent)return;this.stopAll();this.session=e.session;this.lastEvent=-1;}
+  if(e.type==='START'){if(this.session!==null&&e.session<=this.session)return;this.stopAll();this.session=e.session;this.lastEvent=-1;}
   if(e.session!==this.session||e.id<=this.lastEvent)return;
   this.lastEvent=e.id;
-  if(e.type==='TITLE'){this.stopAll();return;}
+  if(e.type==='TITLE'){this.stopAll();this.playSE('se.menu.select');return;}
   if(e.type==='PAUSE'){this.stopAll();if(e.silent)return;}
   if(e.type==='OVER')this.stopAll();
   const id=e.type==='ERASE'?chainId(e.chain):EVENT_SE[e.type];
