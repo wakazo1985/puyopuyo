@@ -1,0 +1,110 @@
+{
+  "scope": "score event vector only, not geometric board or normal seed trace",
+  "source": "https://w.atwiki.jp/puyowords/pages/373.html",
+  "formula": "https://w.atwiki.jp/puyowords/pages/122.html",
+  "stages": [
+    {
+      "chain": 1,
+      "group": 4,
+      "score": 40
+    },
+    {
+      "chain": 2,
+      "group": 4,
+      "score": 320
+    },
+    {
+      "chain": 3,
+      "group": 4,
+      "score": 640
+    },
+    {
+      "chain": 4,
+      "group": 4,
+      "score": 1280
+    },
+    {
+      "chain": 5,
+      "group": 4,
+      "score": 2560
+    },
+    {
+      "chain": 6,
+      "group": 4,
+      "score": 3840
+    },
+    {
+      "chain": 7,
+      "group": 4,
+      "score": 5120
+    },
+    {
+      "chain": 8,
+      "group": 4,
+      "score": 6400
+    },
+    {
+      "chain": 9,
+      "group": 4,
+      "score": 7680
+    },
+    {
+      "chain": 10,
+      "group": 4,
+      "score": 8960
+    },
+    {
+      "chain": 11,
+      "group": 4,
+      "score": 10240
+    },
+    {
+      "chain": 12,
+      "group": 4,
+      "score": 11520
+    },
+    {
+      "chain": 13,
+      "group": 4,
+      "score": 12800
+    },
+    {
+      "chain": 14,
+      "group": 4,
+      "score": 14080
+    },
+    {
+      "chain": 15,
+      "group": 4,
+      "score": 15360
+    },
+    {
+      "chain": 16,
+      "group": 4,
+      "score": 16640
+    },
+    {
+      "chain": 17,
+      "group": 4,
+      "score": 17920
+    },
+    {
+      "chain": 18,
+      "group": 4,
+      "score": 19200
+    },
+    {
+      "chain": 19,
+      "group": 6,
+      "score": 30900
+    }
+  ],
+  "total": 185500,
+  "cells": 78,
+  "observedBoardMaximum": 184560,
+  "extraInsertionSearch": {
+    "tested": 1183,
+    "found": 0,
+    "best": 182320
+  }
+}
