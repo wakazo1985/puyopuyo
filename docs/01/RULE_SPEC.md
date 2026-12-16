@@ -126,3 +126,14 @@
 - test_data/integrated-rule-audit-20261216.json（旧35件、後続修正前）と integrated-rule-audit-final-20261216.json（修正後64件）を区別。研究用の固定Gridと参照コードの検査であり、製品コードの実行、全可能盤面の形式証明、実保存、音声、描画、実端末の検査ではない。
 - 19連鎖の最大得点は19段目6連結の場合185500点という公開資料（https://w.atwiki.jp/puyowords/pages/373.html）と、得点表 https://w.atwiki.jp/puyowords/pages/122.html を照合。78セルの消去イベント列の計算正解を maximum-score-event-vector-20261216.json に保存。追加1183配置条件の探索では実現盤面未発見（maximum-score-insertion-search-20261216.json）。既存7件の19連鎖実盤面、通常シードでの7連鎖の成立、得点上限の算術正解は別々に確認。最高得点実現盤面や通常シードからの19連鎖の探索は追加研究であって、ROADMAP_01の基本ルールの仕様確定条件に含まれない。仕様の未決定や失敗した必須テストと混同しない。製品では固定盤面・乱数・状態遷移の回帰検査を行う。
 - 状態遷移検査は有効・無効な状態と入力の組合せを定義して試す方法を使用。参考 https://github.com/Unicus-International/ISTQB-CTFL-rewrite/blob/master/1/4/2/1.Black_Box_Testing.md 。今回の範囲は仕様と参照モデルの観測可能状態・コマンドに限定する。
+
+## 12. 入力イベント・回転時間境界の追加監査（2026-12-16）
+従来の64件だけではポーズ要求の新規押下、回転の時間境界、再接地回数、tick未満の押下を十分に検査していなかった。01-Aの完了判定を保留し、次の仕様を正本に追加する。物理キー割当て・端末固有入力は01-Dを維持。
+- 論理入力は現在の保持集合、当該tickの新規押下集合、解放集合の3種類を区別する。同一操作の複数押下は1tickにつき1要求に集約し、短い押下・解放がtick間に完結してもそのtickの新規押下を失わない。回転とポーズは新規押下のみ。横移動とソフトは保持または新規押下が有効。同一tickの左右・回転両方向は相殺。横方向の新規押下はDASの起点を更新する。
+- 入力イベントは単調な時刻の整数μsと受付順を持つ。各tickの終了境界までに受理したイベントを時刻・受付順で一度だけ取り出し、押下・解放を適用する。フレームごとの現在キー状態を過去の複数tickへ一律適用しない。既に処理済みの境界への遅着イベントは過去へ戻さず次の未処理tickへ割り当てる。OS自動反復や重複downは新規押下として扱わない。
+- ポーズは新規要求のみ優先。ポーズキーを押し続けたままUIで復帰・再挑戦しても再停止しない。通常復帰・新規組・新セッションでは以前から保持した操作を解放まで無効にする。解放→再押下が同じtickにある場合も新規押下として扱う。READYや演出で受けた操作要求を次のFALLINGへ転送しない。
+- 非表示・フォーカス喪失、250ms超のフレーム空白はその時点でポーズし、未処理操作要求を破棄。フォーカス喪失で物理保持の観測が途絶えた場合は保持をクリアし、復帰後の自動反復を無視して新規非反復入力から再開する。通常停止では保持操作を解放まで無効とする。時計の端数位相は保持、停止中の経過時間は加算しない。実装・実ブラウザのイベント配送・フォーカス挙動は後続検査の対象。
+- クイックターンの15tick期限、保持時不成立、逆方向の失敗、両回転相殺、下降・ポーズ時解除を検査。接地累計30または再接地8の両条件同時成立でも固定は一度。固定時点の接地累計と再接地数を記録して次組初期化後の値と区別する。
+- 根拠：MDN KeyboardEvent.repeat https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/repeat 、Unity固定tickのイベント時刻処理 https://docs.unity.cn/Packages/com.unity.inputsystem@1.13/manual/timing-optimize-fixed-update.html 、GameDev.netの固定tick入力イベント方式 https://gamedev.net/tutorials/programming/general-and-gameplay-programming/asynchronous-keyboard-input-for-fixed-time-step-games-r3959 、Bevyの入力消失/重複の報告 https://github.com/bevyengine/bevy/issues/6183 、DS/通のクイックターン差 https://www.ne.jp/asahi/root/inoue/p11_109.htm 、接地回数 https://www.ne.jp/asahi/root/inoue/p11_103.htm 。本文・資料を2026-12-16確認。15tick期限、再接地8回、押下集約の仕様は原作完全再現ではなく本作の判断。
+- 証拠：rotation-contact-input-edge-recheck-20261216.json（旧155件、失敗3：保持ポーズ2・固定後カウンタ参照1。保持ポーズ修正後154/155）、rotation-contact-input-edge-final-20261216.json（固定イベント観測へ修正、155/155）、input-event-cadence-reference-20261216.json（イベント時刻割当て個別13/13、200イベント列×5描画周期1000/1000、フォーカス停止の独立参照モデル）、integrated-input-pulse-reference-20261216.json（166/166、105591tick呼出し、24状態遷移維持）。ゲーム本体・実入力検査ではない。
+- 残る監査：時刻付きイベントを実際に統合参照モデルへ供給し、フレーム分割・停止・復帰を含む同一プレイの結果を比較する。イベント配送モデルと統合プレイの個別検査を、統合済みと扱わない。01-B以降は保留。
