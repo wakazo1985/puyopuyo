@@ -1,0 +1,114 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "FThompson/Gamepads.js",
+      "ref": "e48cd320f121cb90cf4144715dd35c2cdd79375b",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/gamepads-js-research/LICENSE",
+      "sha": "d905d9c67b855e2f014235434b343d9e211a3991"
+    },
+    {
+      "repository": "FThompson/Gamepads.js",
+      "ref": "e48cd320f121cb90cf4144715dd35c2cdd79375b",
+      "source": "package.json",
+      "path": "docs/01/third_party/gamepads-js-research/package.json",
+      "sha": "bcb80b3bdd707fe65807fe69734d601ef6094388"
+    },
+    {
+      "repository": "FThompson/Gamepads.js",
+      "ref": "e48cd320f121cb90cf4144715dd35c2cdd79375b",
+      "source": "gamepads.js",
+      "path": "docs/01/third_party/gamepads-js-research/gamepads.js",
+      "sha": "2ef9faa1d3005f9d91ca36c77d954613afb93a87"
+    },
+    {
+      "repository": "piecioshka/gamepad-api",
+      "ref": "2de1436913643d98dab32c5f10110e19aff8382b",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/gamepad-api-research/LICENSE",
+      "sha": "fb5d7a72b49ce9012c8b204df533309a09bf1fcd"
+    },
+    {
+      "repository": "piecioshka/gamepad-api",
+      "ref": "2de1436913643d98dab32c5f10110e19aff8382b",
+      "source": "package.json",
+      "path": "docs/01/third_party/gamepad-api-research/package.json",
+      "sha": "c3592ff41058b992d35c33a7d40a7f040bfbdb0c"
+    },
+    {
+      "repository": "piecioshka/gamepad-api",
+      "ref": "2de1436913643d98dab32c5f10110e19aff8382b",
+      "source": "src/gamepad-api.js",
+      "path": "docs/01/third_party/gamepad-api-research/src/gamepad-api.js",
+      "sha": "f8241df0b7197d5e61baf326cc543253d7a570fa"
+    },
+    {
+      "repository": "piecioshka/gamepad-api",
+      "ref": "2de1436913643d98dab32c5f10110e19aff8382b",
+      "source": "test/gamepad-api.test.js",
+      "path": "docs/01/third_party/gamepad-api-research/test/gamepad-api.test.js",
+      "sha": "e00abbb976d1165ec40548e012eeb12f50671a02"
+    },
+    {
+      "repository": "piecioshka/gamepad-api",
+      "ref": "2de1436913643d98dab32c5f10110e19aff8382b",
+      "source": "index.js",
+      "path": "docs/01/third_party/gamepad-api-research/index.js",
+      "sha": "87fb4b5d48cf24440410492932ea0ab5d6c31e6c"
+    },
+    {
+      "repository": "neogeek/gamepad.js",
+      "ref": "25787c3cab4d5ea6f9b1dc330df22ab8e64e16db",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/neogeek-gamepad-research/LICENSE",
+      "sha": "b3faa0885a9df9ee2f0420b45d4eb4972b2911ef"
+    },
+    {
+      "repository": "neogeek/gamepad.js",
+      "ref": "25787c3cab4d5ea6f9b1dc330df22ab8e64e16db",
+      "source": "package.json",
+      "path": "docs/01/third_party/neogeek-gamepad-research/package.json",
+      "sha": "6290c29c2a039e68764542f8b14b2e90296631b5"
+    },
+    {
+      "repository": "neogeek/gamepad.js",
+      "ref": "25787c3cab4d5ea6f9b1dc330df22ab8e64e16db",
+      "source": "index.js",
+      "path": "docs/01/third_party/neogeek-gamepad-research/index.js",
+      "sha": "4e6f2d344b29ab084846ca081d52636fe6720d3d"
+    }
+  ],
+  "packages": [
+    {
+      "repository": "FThompson/Gamepads.js",
+      "name": "gamepads",
+      "version": "1.2.2",
+      "license": "MIT",
+      "dependencies": {}
+    },
+    {
+      "repository": "piecioshka/gamepad-api",
+      "name": "gamepad-api",
+      "version": "2.0.0",
+      "license": "MIT",
+      "dependencies": {
+        "super-event-emitter": "^5.0.4"
+      }
+    },
+    {
+      "repository": "neogeek/gamepad.js",
+      "name": "gamepad.js",
+      "version": "1.0.0",
+      "license": "MIT",
+      "dependencies": {
+        "bowser": "2.10.0"
+      }
+    }
+  ],
+  "previous": 201,
+  "new": 11,
+  "total": 212,
+  "decision": "Gamepads.js edge comparison and standard mapping candidate only; disconnect release/permission handling external guard required. gamepad-api repeat/180ms polling not suitable unchanged; neogeek source archive comparison pending. No new production dependency adopted."
+}

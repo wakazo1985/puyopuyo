@@ -105,9 +105,12 @@
       "title": "PC表示・アクセシビリティ・ゲームパッド",
       "paths": [
         "docs/01/third_party/natrix/src/js/input/input-buffer.js",
-        "docs/01/third_party/focus-trap-research/index.js"
+        "docs/01/third_party/focus-trap-research/index.js",
+        "docs/01/third_party/gamepads-js-research/gamepads.js",
+        "docs/01/third_party/gamepad-api-research/src/gamepad-api.js",
+        "docs/01/third_party/gamepad-api-research/test/gamepad-api.test.js"
       ],
-      "remaining": "PCコントローラー必須追加。Gamepad APIの公開実コード・対応機種・軸処理・再割当て・切断復帰を追加収集/比較。既存PC表示・フォーカス候補は維持。",
+      "remaining": "コントローラー原本3候補を収集。Gamepads.jsの押下/解放差分・標準mapping候補。切断時解除・権限拒否、非標準mapping、軸ヒステリシス、キーボード併用、設定再割当・実機検査は未解決。",
       "status": "reference-candidate-gamepad-gap"
     },
     {

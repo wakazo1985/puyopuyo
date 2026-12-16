@@ -1,0 +1,46 @@
+{
+    "name": "gamepad-api",
+    "version": "2.0.0",
+    "description": "🔨 Used Gamepad API to setup wrapper for nicer usage.",
+    "license": "MIT",
+    "author": {
+        "name": "Piotr Kowalski",
+        "email": "piecioshka@gmail.com",
+        "url": "https://piecioshka.pl"
+    },
+    "scripts": {
+        "build": "npm run build:dev && npm run build:min",
+        "build:dev": "esbuild index.js --bundle --format=iife --global-name=GamepadAPI --footer:js=\"window['gamepad-api'] = GamepadAPI;\" --platform=browser --target=es2017 --outfile=dist/gamepad-api.js",
+        "build:min": "esbuild index.js --bundle --format=iife --global-name=GamepadAPI --footer:js=\"window['gamepad-api'] = GamepadAPI;\" --platform=browser --target=es2017 --minify --outfile=dist/gamepad-api.min.js",
+        "test": "vitest run",
+        "prepack": "npm run build"
+    },
+    "dependencies": {
+        "super-event-emitter": "^5.0.4"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+ssh://git@github.com/piecioshka/gamepad-api.git"
+    },
+    "files": [
+        "index.js",
+        "src",
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "keywords": [
+        "gamepad",
+        "api",
+        "events",
+        "playstation"
+    ],
+    "main": "./index.js",
+    "devDependencies": {
+        "esbuild": "^0.28.2",
+        "happy-dom": "^21.0.4",
+        "vitest": "^5.1.2"
+    },
+    "unpkg": "./dist/gamepad-api.min.js",
+    "jsdelivr": "./dist/gamepad-api.min.js"
+}

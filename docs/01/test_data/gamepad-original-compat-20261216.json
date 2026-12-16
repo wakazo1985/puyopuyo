@@ -1,0 +1,122 @@
+{
+  "stage": "01-B",
+  "scope": "Original JS evaluation in V8; injected synthetic Gamepad snapshots, requestAnimationFrame stub, CommonJS shim. piecioshka emitter replaced by event recording stub. No physical controller, OS or browser support verified.",
+  "gamepads": [
+    {
+      "name": "connection",
+      "expected": [
+        "connect:0"
+      ],
+      "actual": [
+        "connect:0"
+      ],
+      "pass": true
+    },
+    {
+      "name": "press edge",
+      "expected": [
+        "down:0"
+      ],
+      "actual": [
+        "down:0"
+      ],
+      "pass": true
+    },
+    {
+      "name": "held no repeat",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "release edge",
+      "expected": [
+        "up:0"
+      ],
+      "actual": [
+        "up:0"
+      ],
+      "pass": true
+    },
+    {
+      "name": "disconnect while held emits release and disconnect",
+      "expected": [
+        "up:14",
+        "disconnect:0"
+      ],
+      "actual": [
+        "disconnect:0"
+      ],
+      "pass": false
+    },
+    {
+      "name": "reconnect held does not generate down",
+      "expected": [
+        "connect:0"
+      ],
+      "actual": [
+        "connect:0"
+      ],
+      "pass": true
+    },
+    {
+      "name": "second controller recognized",
+      "expected": [
+        "connect:1"
+      ],
+      "actual": [
+        "connect:1"
+      ],
+      "pass": true
+    },
+    {
+      "name": "standard mapping D-pad left",
+      "expected": 14,
+      "actual": 14,
+      "pass": true
+    },
+    {
+      "name": "permission error handled internally",
+      "expected": false,
+      "actual": true,
+      "pass": false
+    }
+  ],
+  "gamepadApi": [
+    {
+      "name": "one press only across two polls",
+      "expected": 1,
+      "actual": 2,
+      "pass": false
+    },
+    {
+      "name": "release event emitted",
+      "expected": true,
+      "actual": false,
+      "pass": false
+    },
+    {
+      "name": "small drift ignored",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "poll interval no more than 16.7ms",
+      "expected": true,
+      "actual": false,
+      "pass": false
+    }
+  ],
+  "decision": "Gamepads.js edge comparison and standard mapping candidate only; disconnect release/permission handling external guard required. gamepad-api repeat/180ms polling not suitable unchanged; neogeek source archive comparison pending. No new production dependency adopted.",
+  "sourceBlobs": [
+    {
+      "path": "docs/01/third_party/gamepads-js-research/gamepads.js",
+      "sha": "2ef9faa1d3005f9d91ca36c77d954613afb93a87"
+    },
+    {
+      "path": "docs/01/third_party/gamepad-api-research/src/gamepad-api.js",
+      "sha": "f8241df0b7197d5e61baf326cc543253d7a570fa"
+    }
+  ]
+}
