@@ -1,0 +1,184 @@
+{
+  "phase": "01",
+  "tasks": [
+    "01-D 画面・操作・ユーザー設定の全調査",
+    "01-E 検証資料・公開環境・非機能要件を集める"
+  ],
+  "date_utc": "2026-12-16T02:03:04.796350+00:00",
+  "scope": "Input Web API research only; not game implementation or device certification",
+  "browser": {
+    "engine": "Chromium",
+    "version": "144.0.7559.96",
+    "headless": true,
+    "executable": "/usr/bin/chromium",
+    "viewport": "390x844 emulated touch"
+  },
+  "navigation": "page.set_content on about:blank (opaque origin)",
+  "case_count": 13,
+  "passed": 13,
+  "failed": [],
+  "cases": {
+    "K01_left_keydown": {
+      "pass": true,
+      "observed": {
+        "type": "keydown",
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "action": "left",
+        "repeat": false,
+        "prevented": true
+      },
+      "note": ""
+    },
+    "K02_left_keyup": {
+      "pass": true,
+      "observed": {
+        "type": "keyup",
+        "code": "ArrowLeft",
+        "action": "left"
+      },
+      "note": ""
+    },
+    "K03_rotate_ccw": {
+      "pass": true,
+      "observed": {
+        "type": "keydown",
+        "code": "KeyZ",
+        "key": "z",
+        "action": "rotate_ccw",
+        "repeat": false,
+        "prevented": true
+      },
+      "note": ""
+    },
+    "K04_rotate_cw": {
+      "pass": true,
+      "observed": {
+        "type": "keydown",
+        "code": "KeyX",
+        "key": "x",
+        "action": "rotate_cw",
+        "repeat": false,
+        "prevented": true
+      },
+      "note": ""
+    },
+    "K05_simultaneous": {
+      "pass": true,
+      "observed": [
+        "right",
+        "down"
+      ],
+      "note": ""
+    },
+    "K06_independent_release": {
+      "pass": true,
+      "observed": [
+        "down"
+      ],
+      "note": ""
+    },
+    "K07_repeat_flag": {
+      "pass": true,
+      "observed": [
+        {
+          "type": "keydown",
+          "code": "ArrowLeft",
+          "key": "ArrowLeft",
+          "action": "left",
+          "repeat": false,
+          "prevented": true
+        },
+        {
+          "type": "keydown",
+          "code": "ArrowLeft",
+          "key": "ArrowLeft",
+          "action": "left",
+          "repeat": true,
+          "prevented": true
+        }
+      ],
+      "note": "Playwright二度目のkeyDown。OS物理長押し間隔は未測定。"
+    },
+    "K08_pause_escape": {
+      "pass": true,
+      "observed": [
+        {
+          "type": "keydown",
+          "code": "Escape",
+          "key": "Escape",
+          "action": "pause",
+          "repeat": false,
+          "prevented": true
+        },
+        {
+          "type": "keyup",
+          "code": "Escape",
+          "action": "pause"
+        }
+      ],
+      "note": ""
+    },
+    "K09_editor_exclusion": {
+      "pass": true,
+      "observed": {
+        "events": [],
+        "text": "zx"
+      },
+      "note": ""
+    },
+    "K10_blur_cleanup": {
+      "pass": true,
+      "observed": {
+        "type": "reset"
+      },
+      "note": "blur はJavaScriptで合成。実タブ切替試験ではない。"
+    },
+    "T01_touch_tap": {
+      "pass": true,
+      "observed": [
+        {
+          "type": "pointerdown",
+          "pointerId": 2,
+          "pointerType": "touch"
+        },
+        {
+          "type": "pointerup",
+          "pointerId": 2,
+          "pointerType": "touch"
+        }
+      ],
+      "note": "Playwrightのタッチ画面エミュレーション。実スマートフォンではない。"
+    },
+    "T02_pointercancel_cleanup": {
+      "pass": true,
+      "observed": [
+        {
+          "type": "pointerdown",
+          "pointerId": 97,
+          "pointerType": "touch"
+        },
+        {
+          "type": "pointercancel",
+          "pointerId": 97,
+          "pointerType": "touch"
+        }
+      ],
+      "note": "pointercancel はJavaScript合成。端末の自発的取消は未測定。"
+    },
+    "G01_api_exposed": {
+      "pass": true,
+      "observed": {
+        "api_exists": true,
+        "connected_gamepads": 0
+      },
+      "note": "ゲームパッド実機接続・ボタン動作は未検証。"
+    }
+  },
+  "page_errors": [],
+  "limitations": [
+    "No physical smartphone or gamepad used",
+    "Browser storage and origin persistence NOT tested",
+    "OS-level key repeat timing and browser cross-compatibility NOT measured"
+  ]
+}
