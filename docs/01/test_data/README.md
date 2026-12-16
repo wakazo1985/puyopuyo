@@ -25,3 +25,15 @@ node docs/01/test_data/verify-fixtures.mjs docs/01/test_data
 ## 追加検証記録（2026-12-16）
 - GitHubの7 JSONを再取得して、別実装のJavaScript独立検証器で消去数・連鎖・仮得点の**7/7一致**を確認。Nodeの`verify-fixtures.mjs`は今回の独立検証とは別であり、拡張版のNode実行はまだ証拠なし。
 - 詳細：`docs/01/test_data/VERIFICATION_20261216.md`。この検証はゲームエンジンの試験ではない。
+
+## 工程01-A 追加境界盤面7件（2026-12-16）
+
+**作業位置：01-A｜ルール・モード・ゲーム進行の仕様収集。**
+既存のTC-R01～R06、TC-R11は変更せず、研究用境界ケース7件を別に追加。ID `EDGE-01`～`EDGE-07` は**既存の54件の02用テストIDではなく、01の追加正解データID**である。
+
+- 入力と期待値：[`edge-fixtures.json`](edge-fixtures.json)。各ケースの `bottom_up` は下段から上段へ並べた6文字行。残りは空行。出力 `bottom_after` は消去・重力処理後の下段からの行。
+- Node.js検証：`node docs/01/test_data/verify-edge-fixtures.mjs docs/01/test_data`。今回のローカル実行は7/7 PASS。
+- 別のPython検証：`python docs/01/test_data/verify-edge-independent.py`（GitHubにも再現コードを保存）。今回7/7で独立検算したのは、同一方式のローカル版 `verify_independent.py`。GitHub登録版のPythonファイル実行は別途必要。
+- 検査・境界条件・変異テストの記録：[`EDGE_VERIFICATION_20261216.md`](EDGE_VERIFICATION_20261216.md)。
+
+**注意**：得点は `SCORE_RESEARCH.md` の**候補式**。実装本体の合否、色数や隠し段の正式ルール確定、02ゲート合格ではない。
