@@ -1,0 +1,3834 @@
+{
+  "scope": "01-A public board research; not a game run or proof of reachable gameplay path; no original images copied",
+  "sourceUrl": "https://puyo-camp.jp/posts/56043",
+  "author": "パララ",
+  "date": "2018-06-23",
+  "encoding": "a empty, b-e colors, decimal repeat of preceding letter; top-to-bottom rows of 6",
+  "sourceCode": "function verify(Grid,seqs){\nconst co=[0,8,16,32,64,96,128,160,192,224,256,288,320,352,384,416,448,480,512];\nfunction direct(rows){let a=rows.map(r=>[...r]);const stages=[];let score=0;function gravity(){let m=0;for(let x=0;x<6;x++){let w=12;for(let y=12;y>=0;y--){if(a[y][x]==='.')continue;const c=a[y][x];a[y][x]='.';a[w][x]=c;m=Math.max(m,w-y);w--;}}return m;}gravity();\nfor(let i=0;i<19;i++){let seen=new Set(),groups=[];for(let y=1;y<13;y++)for(let x=0;x<6;x++){let c=a[y][x],k=y*6+x;if(c==='.'||seen.has(k))continue;let q=[[y,x]];seen.add(k);for(let j=0;j<q.length;j++){let [r,t]=q[j];for(let [dy,dx] of [[1,0],[-1,0],[0,1],[0,-1]]){let h=r+dy,v=t+dx,k=h*6+v;if(h>=1&&h<13&&v>=0&&v<6&&!seen.has(k)&&a[h][v]===c){q.push([h,v]);seen.add(k)}}}if(q.length>=4)groups.push({color:c,q});}if(!groups.length)break;for(let g of groups)for(let [y,x] of g.q)a[y][x]='.';const removed=groups.reduce((s,g)=>s+g.q.length,0),gain=10*removed*Math.max(1,Math.min(999,co[i]+groups.reduce((s,g)=>s+(g.q.length===4?0:g.q.length>=11?10:g.q.length-3),0)+[0,3,6,12,24][new Set(groups.map(g=>g.color)).size-1]));score+=gain;stages.push({chain:i+1,groups:groups.map(g=>[g.color,g.q.length]),removed,score:gain,fall:gravity(),after:a.map(r=>r.join(''))});}\nreturn {stages,score,remaining:a.flat().filter(v=>v!=='.').length};}\nfunction upstream(rows){const g=new Grid(6,12),hidden=[...rows[0]].map(c=>'.ABCDE'.indexOf(c)-1);for(let y=0;y<12;y++)for(let x=0;x<6;x++)g.setCell(x,y,'.ABCDE'.indexOf(rows[y+1][x])-1);const stages=[];let score=0;function gravity(){let m=0;for(let x=0;x<6;x++){let w=11;for(let y=11;y>=-1;y--){let c=y===-1?hidden[x]:g.getCell(x,y);if(c<0)continue;if(y===-1)hidden[x]=-1;else g.setCell(x,y,-1);if(w===-1)hidden[x]=c;else g.setCell(x,w,c);m=Math.max(m,w-y);w--;}}return m;}\ngravity();for(let i=0;i<19;i++){let seen=new Set(),groups=[];for(let y=0;y<12;y++)for(let x=0;x<6;x++){const k=x*12+y;if(seen.has(k))continue;g.findNeighbors(x,y,list=>{for(const n of list)seen.add(n);if(list.length>=4)groups.push({color:'ABCDE'[g.getCellIndex(list[0])],list});});}if(!groups.length)break;let removed=groups.reduce((s,g)=>s+g.list.length,0),gain=removed*10*Math.max(1,Math.min(999,co[i]+groups.reduce((s,g)=>s+(g.list.length===4?0:g.list.length>=11?10:g.list.length-3),0)+[0,3,6,12,24][new Set(groups.map(g=>g.color)).size-1]));score+=gain;for(const v of groups)g.clearList(v.list);const fall=gravity();const after=[hidden.map(c=>'.ABCDE'[c+1]).join(''),...Array.from({length:12},(_,y)=>Array.from({length:6},(_,x)=>'.ABCDE'[g.getCell(x,y)+1]).join(''))];stages.push({chain:i+1,groups:groups.map(g=>[g.color,g.list.length]),removed,score:gain,fall,after});}return {stages,score,remaining:hidden.filter(c=>c>=0).length+g.data.filter(c=>c>=0).length};}\nreturn seqs.map((s,i)=>{const rows=s.replace(/([a-e])(\\d)/g,(_,c,n)=>c.repeat(+n)).replace(/[a-e]/g,c=>'.ABCD'[c.charCodeAt(0)-97]).match(/.{6}/g);if(rows.length!==13)throw Error('bad rows');const a=direct(rows),b=upstream(rows),expectedScore=co.reduce((n,v)=>n+40*Math.max(1,v),0);return {id:'PARARA-'+(i+1),encoded:s,rows,expected:{chain:19,removed:76,remaining:0,score:expectedScore},result:a,upstreamAgrees:JSON.stringify(a)===JSON.stringify(b),pass:a.stages.length===19&&a.stages.every(t=>t.removed===4)&&a.score===expectedScore&&a.remaining===0&&JSON.stringify(a)===JSON.stringify(b)};});}",
+  "gridBlob": "002bcd3b2206bca21fa71e20d5ca96c12466537f",
+  "ruleBlob": "3cbf150cd28ada200c9f685d9cdd9102c3c3e2cc",
+  "results": [
+    {
+      "id": "PARARA-1",
+      "encoded": "cba2bc2db2cdc2eb2cedbc2bd2cb2db2edede2dc2d3e2ceb2c2dbebcecde2de2d3c2bdbedcb2",
+      "rows": [
+        "BA..AB",
+        "BCAABC",
+        "BBDAAB",
+        "DCABBA",
+        "CCBAAC",
+        "AADCDC",
+        "DDCBBC",
+        "CCDDBD",
+        "AABBCA",
+        "DABDBC",
+        "DDCDDC",
+        "CCBBAC",
+        "ADCBAA"
+      ],
+      "expected": {
+        "chain": 19,
+        "removed": 76,
+        "remaining": 0,
+        "score": 175080
+      },
+      "result": {
+        "stages": [
+          {
+            "chain": 1,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 40,
+            "fall": 1,
+            "after": [
+              "BA...B",
+              "BC..AC",
+              "BBD.BB",
+              "DCABBA",
+              "CCBAAC",
+              "AADCDC",
+              "DDCBBC",
+              "CCDDBD",
+              "AABBCA",
+              "DABDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 2,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 320,
+            "fall": 2,
+            "after": [
+              "BA....",
+              "BC...B",
+              "BBD..C",
+              "DCA.AA",
+              "CCBAAC",
+              "AADCDC",
+              "DDCBBC",
+              "CCDDBD",
+              "AABBCA",
+              "DABDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 3,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 640,
+            "fall": 1,
+            "after": [
+              "BA....",
+              "BC....",
+              "BBD..B",
+              "DCA..C",
+              "CCB..C",
+              "AADCDC",
+              "DDCBBC",
+              "CCDDBD",
+              "AABBCA",
+              "DABDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 4,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 1280,
+            "fall": 4,
+            "after": [
+              "BA....",
+              "BC....",
+              "BBD...",
+              "DCA...",
+              "CCB...",
+              "AADCD.",
+              "DDCBBB",
+              "CCDDBD",
+              "AABBCA",
+              "DABDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 5,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 2560,
+            "fall": 2,
+            "after": [
+              "BA....",
+              "BC....",
+              "BBD...",
+              "DCA...",
+              "CCB...",
+              "AAD...",
+              "DDCC..",
+              "CCDDDD",
+              "AABBCA",
+              "DABDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 6,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 3840,
+            "fall": 1,
+            "after": [
+              "BA....",
+              "BC....",
+              "BB....",
+              "DCD...",
+              "CCA...",
+              "AAB...",
+              "DDD...",
+              "CCCC..",
+              "AABBCA",
+              "DABDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 7,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 5120,
+            "fall": 1,
+            "after": [
+              "......",
+              "BA....",
+              "BC....",
+              "BB....",
+              "DCD...",
+              "CCA...",
+              "AAB...",
+              "DDD...",
+              "AABBCA",
+              "DABDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 8,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 6400,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              ".A....",
+              ".C....",
+              "DCD...",
+              "CCA...",
+              "AAB...",
+              "DDD...",
+              "AABBCA",
+              "DABDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 9,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 7680,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "..D...",
+              "DAA...",
+              "AAB...",
+              "DDD...",
+              "AABBCA",
+              "DABDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 10,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 8960,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "..D...",
+              "D.B...",
+              "DDD...",
+              "AABBCA",
+              "DABDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 11,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 10240,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "..D...",
+              "..B...",
+              "AABBCA",
+              "DABDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 12,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 11520,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "AA..CA",
+              "DADDBC",
+              "DDCDDC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 13,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 12800,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "AA...A",
+              "DA..CC",
+              "DDC.BC",
+              "CCBBAC",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 14,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 14080,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "AA....",
+              "DA....",
+              "DDC.B.",
+              "CCBBAA",
+              "ADCBAA"
+            ]
+          },
+          {
+            "chain": 15,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 15360,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "AA....",
+              "DA....",
+              "DDC...",
+              "CCBB..",
+              "ADCBB."
+            ]
+          },
+          {
+            "chain": 16,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 16640,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "AA....",
+              "DA....",
+              "DD....",
+              "CCC...",
+              "ADC..."
+            ]
+          },
+          {
+            "chain": 17,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 17920,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "AA....",
+              "DA....",
+              "DD....",
+              "AD...."
+            ]
+          },
+          {
+            "chain": 18,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 19200,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "AA....",
+              "AA...."
+            ]
+          },
+          {
+            "chain": 19,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 20480,
+            "fall": 0,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......"
+            ]
+          }
+        ],
+        "score": 175080,
+        "remaining": 0
+      },
+      "upstreamAgrees": true,
+      "pass": true
+    },
+    {
+      "id": "PARARA-2",
+      "encoded": "dca2deb3dcb2dc2d4cb2deb2cbebdc2edbebedceb2dc2de2cb3d2bebecbece3cb2c3bc2e",
+      "rows": [
+        "CB..CD",
+        "AAACBA",
+        "ACBBCC",
+        "CCBAAC",
+        "DAABAD",
+        "ACBBDC",
+        "ADADCB",
+        "DAACBB",
+        "CDDBAA",
+        "ACCADA",
+        "DBADBD",
+        "DDBAAB",
+        "BBABBD"
+      ],
+      "expected": {
+        "chain": 19,
+        "removed": 76,
+        "remaining": 0,
+        "score": 175080
+      },
+      "result": {
+        "stages": [
+          {
+            "chain": 1,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 40,
+            "fall": 2,
+            "after": [
+              "....CD",
+              ".B.CBA",
+              "CCBBCC",
+              "CCBAAC",
+              "DAABAD",
+              "ACBBDC",
+              "ADADCB",
+              "DAACBB",
+              "CDDBAA",
+              "ACCADA",
+              "DBADBD",
+              "DDBAAB",
+              "BBABBD"
+            ]
+          },
+          {
+            "chain": 2,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 320,
+            "fall": 2,
+            "after": [
+              "....CD",
+              "...CBA",
+              "..BBCC",
+              ".BBAAC",
+              "DAABAD",
+              "ACBBDC",
+              "ADADCB",
+              "DAACBB",
+              "CDDBAA",
+              "ACCADA",
+              "DBADBD",
+              "DDBAAB",
+              "BBABBD"
+            ]
+          },
+          {
+            "chain": 3,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 640,
+            "fall": 1,
+            "after": [
+              "....CD",
+              "....BA",
+              "...CCC",
+              "...AAC",
+              "DAABAD",
+              "ACBBDC",
+              "ADADCB",
+              "DAACBB",
+              "CDDBAA",
+              "ACCADA",
+              "DBADBD",
+              "DDBAAB",
+              "BBABBD"
+            ]
+          },
+          {
+            "chain": 4,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 1280,
+            "fall": 2,
+            "after": [
+              "......",
+              "....C.",
+              "....BD",
+              "...AAA",
+              "DAABAD",
+              "ACBBDC",
+              "ADADCB",
+              "DAACBB",
+              "CDDBAA",
+              "ACCADA",
+              "DBADBD",
+              "DDBAAB",
+              "BBABBD"
+            ]
+          },
+          {
+            "chain": 5,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 2560,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "....CD",
+              "DAABBD",
+              "ACBBDC",
+              "ADADCB",
+              "DAACBB",
+              "CDDBAA",
+              "ACCADA",
+              "DBADBD",
+              "DDBAAB",
+              "BBABBD"
+            ]
+          },
+          {
+            "chain": 6,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 3840,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....D",
+              "DA..CD",
+              "ACA.DC",
+              "ADADCB",
+              "DAACBB",
+              "CDDBAA",
+              "ACCADA",
+              "DBADBD",
+              "DDBAAB",
+              "BBABBD"
+            ]
+          },
+          {
+            "chain": 7,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 5120,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....D",
+              "D...CD",
+              "AA..DC",
+              "AC.DCB",
+              "DD.CBB",
+              "CDDBAA",
+              "ACCADA",
+              "DBADBD",
+              "DDBAAB",
+              "BBABBD"
+            ]
+          },
+          {
+            "chain": 8,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 6400,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....D",
+              "....CD",
+              "D...DC",
+              "A..DCB",
+              "AA.CBB",
+              "CC.BAA",
+              "ACCADA",
+              "DBADBD",
+              "DDBAAB",
+              "BBABBD"
+            ]
+          },
+          {
+            "chain": 9,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 7680,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....D",
+              "....CD",
+              "....DC",
+              "D..DCB",
+              "A..CBB",
+              "A..BAA",
+              "AA.ADA",
+              "DBADBD",
+              "DDBAAB",
+              "BBABBD"
+            ]
+          },
+          {
+            "chain": 10,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 8960,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....D",
+              "....CD",
+              "....DC",
+              "...DCB",
+              "...CBB",
+              "...BAA",
+              "D..ADA",
+              "DBADBD",
+              "DDBAAB",
+              "BBABBD"
+            ]
+          },
+          {
+            "chain": 11,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 10240,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....D",
+              "....CD",
+              "....DC",
+              "...DCB",
+              "...CBB",
+              "...BAA",
+              "...ADA",
+              "..ADBD",
+              ".BBAAB",
+              "BBABBD"
+            ]
+          },
+          {
+            "chain": 12,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 11520,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....D",
+              "....CD",
+              "....DC",
+              "...DCB",
+              "...CBB",
+              "...BAA",
+              "...ADA",
+              "...DBD",
+              "..AAAB",
+              "..ABBD"
+            ]
+          },
+          {
+            "chain": 13,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 12800,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....D",
+              ".....D",
+              "....CC",
+              "....DB",
+              "...DCB",
+              "...CBA",
+              "...BAA",
+              "...ADD",
+              "...DBB",
+              "...BBD"
+            ]
+          },
+          {
+            "chain": 14,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 14080,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....D",
+              ".....D",
+              ".....C",
+              "....CB",
+              "...DDB",
+              "...CCA",
+              "...BBA",
+              "...AAD",
+              "...DDD"
+            ]
+          },
+          {
+            "chain": 15,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 15360,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....D",
+              ".....D",
+              "....CC",
+              "...DDB",
+              "...CCB",
+              "...BBA",
+              "...AAA"
+            ]
+          },
+          {
+            "chain": 16,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 16640,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....D",
+              "....CD",
+              "...DDC",
+              "...CCB",
+              "...BBB"
+            ]
+          },
+          {
+            "chain": 17,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 17920,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "....CD",
+              "...DDD",
+              "...CCC"
+            ]
+          },
+          {
+            "chain": 18,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 19200,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "....C.",
+              "...CCC"
+            ]
+          },
+          {
+            "chain": 19,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 20480,
+            "fall": 0,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......"
+            ]
+          }
+        ],
+        "score": 175080,
+        "remaining": 0
+      },
+      "upstreamAgrees": true,
+      "pass": true
+    },
+    {
+      "id": "PARARA-3",
+      "encoded": "dea2cedb2decb2e2bedc2edc2dbd2b2cdeb4ce2cd2ebdcdcbdbecedbe2cbdcbcec2bc2ebce3",
+      "rows": [
+        "CD..BD",
+        "CAACDB",
+        "AADDAD",
+        "CBBDCB",
+        "BCACCA",
+        "ABCDAA",
+        "AABDDB",
+        "CCDACB",
+        "CBACAD",
+        "BDCADD",
+        "BACBAB",
+        "DBBABB",
+        "DABDDD"
+      ],
+      "expected": {
+        "chain": 19,
+        "removed": 76,
+        "remaining": 0,
+        "score": 175080
+      },
+      "result": {
+        "stages": [
+          {
+            "chain": 1,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 40,
+            "fall": 2,
+            "after": [
+              "....BD",
+              "C..CDB",
+              "CDDDAD",
+              "CBBDCB",
+              "BCACCA",
+              "ABCDAA",
+              "AABDDB",
+              "CCDACB",
+              "CBACAD",
+              "BDCADD",
+              "BACBAB",
+              "DBBABB",
+              "DABDDD"
+            ]
+          },
+          {
+            "chain": 2,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 320,
+            "fall": 2,
+            "after": [
+              "....BD",
+              "C...DB",
+              "C...AD",
+              "CBBCCB",
+              "BCACCA",
+              "ABCDAA",
+              "AABDDB",
+              "CCDACB",
+              "CBACAD",
+              "BDCADD",
+              "BACBAB",
+              "DBBABB",
+              "DABDDD"
+            ]
+          },
+          {
+            "chain": 3,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 640,
+            "fall": 2,
+            "after": [
+              ".....D",
+              "C....B",
+              "C...BD",
+              "CBB.DB",
+              "BCA.AA",
+              "ABCDAA",
+              "AABDDB",
+              "CCDACB",
+              "CBACAD",
+              "BDCADD",
+              "BACBAB",
+              "DBBABB",
+              "DABDDD"
+            ]
+          },
+          {
+            "chain": 4,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 1280,
+            "fall": 2,
+            "after": [
+              "......",
+              "C.....",
+              "C....D",
+              "CBB..B",
+              "BCA.BD",
+              "ABCDDB",
+              "AABDDB",
+              "CCDACB",
+              "CBACAD",
+              "BDCADD",
+              "BACBAB",
+              "DBBABB",
+              "DABDDD"
+            ]
+          },
+          {
+            "chain": 5,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 2560,
+            "fall": 2,
+            "after": [
+              "......",
+              "C.....",
+              "C....D",
+              "CBB..B",
+              "BCA..D",
+              "ABC..B",
+              "AAB.BB",
+              "CCDACB",
+              "CBACAD",
+              "BDCADD",
+              "BACBAB",
+              "DBBABB",
+              "DABDDD"
+            ]
+          },
+          {
+            "chain": 6,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 3840,
+            "fall": 3,
+            "after": [
+              "......",
+              "C.....",
+              "C.....",
+              "CBB...",
+              "BCA...",
+              "ABC..D",
+              "AAB..B",
+              "CCDACD",
+              "CBACAD",
+              "BDCADD",
+              "BACBAB",
+              "DBBABB",
+              "DABDDD"
+            ]
+          },
+          {
+            "chain": 7,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 5120,
+            "fall": 3,
+            "after": [
+              "......",
+              "C.....",
+              "C.....",
+              "CBB...",
+              "BCA...",
+              "ABC...",
+              "AAB...",
+              "CCDA..",
+              "CBACCD",
+              "BDCAAB",
+              "BACBAB",
+              "DBBABB",
+              "DABDDD"
+            ]
+          },
+          {
+            "chain": 8,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 6400,
+            "fall": 3,
+            "after": [
+              "......",
+              "C.....",
+              "C.....",
+              "CBB...",
+              "BCA...",
+              "ABC...",
+              "AAB...",
+              "CCDA..",
+              "CBAC..",
+              "BDCAC.",
+              "BACBA.",
+              "DBBAAD",
+              "DABDDD"
+            ]
+          },
+          {
+            "chain": 9,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 7680,
+            "fall": 1,
+            "after": [
+              "......",
+              "C.....",
+              "C.....",
+              "CBB...",
+              "BCA...",
+              "ABC...",
+              "AAB...",
+              "CCD...",
+              "CBAA..",
+              "BDCC..",
+              "BACAC.",
+              "DBBBA.",
+              "DABAA."
+            ]
+          },
+          {
+            "chain": 10,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 8960,
+            "fall": 2,
+            "after": [
+              "......",
+              "C.....",
+              "C.....",
+              "C.....",
+              "BB....",
+              "ACB...",
+              "ABA...",
+              "CAC...",
+              "CCB...",
+              "BBDA..",
+              "BDACC.",
+              "DACAA.",
+              "DACAA."
+            ]
+          },
+          {
+            "chain": 11,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 10240,
+            "fall": 2,
+            "after": [
+              "......",
+              "C.....",
+              "C.....",
+              "C.....",
+              "BB....",
+              "ACB...",
+              "ABA...",
+              "CAC...",
+              "CCB...",
+              "BBD...",
+              "BDA...",
+              "DACA..",
+              "DACCC."
+            ]
+          },
+          {
+            "chain": 12,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 11520,
+            "fall": 2,
+            "after": [
+              "......",
+              "C.....",
+              "C.....",
+              "C.....",
+              "BB....",
+              "AC....",
+              "AB....",
+              "CAB...",
+              "CCA...",
+              "BBC...",
+              "BDB...",
+              "DAD...",
+              "DAAA.."
+            ]
+          },
+          {
+            "chain": 13,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 12800,
+            "fall": 2,
+            "after": [
+              "......",
+              "C.....",
+              "C.....",
+              "C.....",
+              "B.....",
+              "A.....",
+              "AB....",
+              "CC....",
+              "CBB...",
+              "BAA...",
+              "BCC...",
+              "DBB...",
+              "DDD..."
+            ]
+          },
+          {
+            "chain": 14,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 14080,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "C.....",
+              "C.....",
+              "C.....",
+              "B.....",
+              "AB....",
+              "AC....",
+              "CBB...",
+              "CAA...",
+              "BCC...",
+              "BBB..."
+            ]
+          },
+          {
+            "chain": 15,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 15360,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "C.....",
+              "C.....",
+              "C.....",
+              "BB....",
+              "AC....",
+              "ABB...",
+              "CAA...",
+              "CCC..."
+            ]
+          },
+          {
+            "chain": 16,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 16640,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "C.....",
+              "C.....",
+              "CB....",
+              "BC....",
+              "ABB...",
+              "AAA..."
+            ]
+          },
+          {
+            "chain": 17,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 17920,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "C.....",
+              "CB....",
+              "CC....",
+              "BBB..."
+            ]
+          },
+          {
+            "chain": 18,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 19200,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".B....",
+              "BBB..."
+            ]
+          },
+          {
+            "chain": 19,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 20480,
+            "fall": 0,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......"
+            ]
+          }
+        ],
+        "score": 175080,
+        "remaining": 0
+      },
+      "upstreamAgrees": true,
+      "pass": true
+    },
+    {
+      "id": "PARARA-4",
+      "encoded": "dba2cdcdb2e3ceb2ebec2ec3e2b2dcdcdb2dcbd2bebc2bed2cde2bebc5d2ce2b3e2bd2e2",
+      "rows": [
+        "CA..BC",
+        "BCAADD",
+        "DBDAAD",
+        "ADBBDB",
+        "BBDDAA",
+        "CBCBCA",
+        "ACBACC",
+        "ADABBA",
+        "DCCBCD",
+        "DADABB",
+        "BBBCCB",
+        "DDAAAD",
+        "DACCDD"
+      ],
+      "expected": {
+        "chain": 19,
+        "removed": 76,
+        "remaining": 0,
+        "score": 175080
+      },
+      "result": {
+        "stages": [
+          {
+            "chain": 1,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 40,
+            "fall": 1,
+            "after": [
+              "CA...C",
+              "BC..BD",
+              "DBD.DD",
+              "ADBBDB",
+              "BBDDAA",
+              "CBCBCA",
+              "ACBACC",
+              "ADABBA",
+              "DCCBCD",
+              "DADABB",
+              "BBBCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 2,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 320,
+            "fall": 2,
+            "after": [
+              "CA....",
+              "BC....",
+              "DBD..C",
+              "ADBBBB",
+              "BBDDAA",
+              "CBCBCA",
+              "ACBACC",
+              "ADABBA",
+              "DCCBCD",
+              "DADABB",
+              "BBBCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 3,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 640,
+            "fall": 1,
+            "after": [
+              "CA....",
+              "BC....",
+              "DB....",
+              "ADD..C",
+              "BBDDAA",
+              "CBCBCA",
+              "ACBACC",
+              "ADABBA",
+              "DCCBCD",
+              "DADABB",
+              "BBBCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 4,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 1280,
+            "fall": 1,
+            "after": [
+              "C.....",
+              "BA....",
+              "DC....",
+              "AB...C",
+              "BB..AA",
+              "CBCBCA",
+              "ACBACC",
+              "ADABBA",
+              "DCCBCD",
+              "DADABB",
+              "BBBCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 5,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 2560,
+            "fall": 3,
+            "after": [
+              "......",
+              "C.....",
+              "B.....",
+              "D....C",
+              "AA..AA",
+              "CCCBCA",
+              "ACBACC",
+              "ADABBA",
+              "DCCBCD",
+              "DADABB",
+              "BBBCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 6,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 3840,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "C.....",
+              "B....C",
+              "D...AA",
+              "A..BCA",
+              "AABACC",
+              "ADABBA",
+              "DCCBCD",
+              "DADABB",
+              "BBBCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 7,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 5120,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....C",
+              "....AA",
+              "C..BCA",
+              "B.BACC",
+              "DDABBA",
+              "DCCBCD",
+              "DADABB",
+              "BBBCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 8,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 6400,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....C",
+              "....AA",
+              "...BCA",
+              "..BACC",
+              "..ABBA",
+              "CCCBCD",
+              "BADABB",
+              "BBBCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 9,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 7680,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....C",
+              "....AA",
+              "...BCA",
+              "...ACC",
+              "..BBBA",
+              "..ABCD",
+              ".CCABB",
+              "CADCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 10,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 8960,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....C",
+              ".....A",
+              "....AA",
+              "....CC",
+              "...BCA",
+              "..AACD",
+              ".CCABB",
+              "CADCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 11,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 10240,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....C",
+              ".....A",
+              ".....A",
+              "...B.A",
+              "..AAAD",
+              ".CCABB",
+              "CADCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 12,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 11520,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....C",
+              ".....A",
+              ".....A",
+              ".....A",
+              ".....D",
+              ".CCBBB",
+              "CADCCB",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 13,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 12800,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....C",
+              ".....A",
+              ".....A",
+              ".CC..A",
+              "CADCCD",
+              "DDAAAD",
+              "DACCDD"
+            ]
+          },
+          {
+            "chain": 14,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 14080,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".CC..C",
+              "CADC.A",
+              "DDAACA",
+              "DACCAA"
+            ]
+          },
+          {
+            "chain": 15,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 15360,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".CC...",
+              "CADC..",
+              "DDAA..",
+              "DACCCC"
+            ]
+          },
+          {
+            "chain": 16,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 16640,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".C....",
+              "CAC...",
+              "DDDC..",
+              "DAAA.."
+            ]
+          },
+          {
+            "chain": 17,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 17920,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".C....",
+              ".ACC..",
+              "CAAA.."
+            ]
+          },
+          {
+            "chain": 18,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 19200,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "CCCC.."
+            ]
+          },
+          {
+            "chain": 19,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 20480,
+            "fall": 0,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......"
+            ]
+          }
+        ],
+        "score": 175080,
+        "remaining": 0
+      },
+      "upstreamAgrees": true,
+      "pass": true
+    },
+    {
+      "id": "PARARA-5",
+      "encoded": "abe2aebebdcdedb2ebe2bcdb3cbe3bd2b3dbc2bdbebed2c2bedcebedbcebecbd2ed2cb2eb2c",
+      "rows": [
+        ".ADD.D",
+        "ADACBC",
+        "DCAADA",
+        "DDABCA",
+        "AABADD",
+        "DACCAA",
+        "ACABBA",
+        "CADADC",
+        "CBBADC",
+        "BDADCA",
+        "BDADBA",
+        "CCDCCB",
+        "AADAAB"
+      ],
+      "expected": {
+        "chain": 19,
+        "removed": 76,
+        "remaining": 0,
+        "score": 175080
+      },
+      "result": {
+        "stages": [
+          {
+            "chain": 1,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 40,
+            "fall": 3,
+            "after": [
+              ".A...D",
+              "AD.DBC",
+              "DC.CDA",
+              "DDDBCA",
+              "AABADD",
+              "DACCAA",
+              "ACABBA",
+              "CADADC",
+              "CBBADC",
+              "BDADCA",
+              "BDADBA",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 2,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 320,
+            "fall": 2,
+            "after": [
+              ".....D",
+              ".A.DBC",
+              ".D.CDA",
+              "AC.BCA",
+              "AABADD",
+              "DACCAA",
+              "ACABBA",
+              "CADADC",
+              "CBBADC",
+              "BDADCA",
+              "BDADBA",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 3,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 640,
+            "fall": 2,
+            "after": [
+              ".....D",
+              "...DBC",
+              "...CDA",
+              ".A.BCA",
+              ".DBADD",
+              "DCCCAA",
+              "ACABBA",
+              "CADADC",
+              "CBBADC",
+              "BDADCA",
+              "BDADBA",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 4,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 1280,
+            "fall": 2,
+            "after": [
+              ".....D",
+              "....BC",
+              "...DDA",
+              "...CCA",
+              "...BDD",
+              "DABAAA",
+              "ADABBA",
+              "CADADC",
+              "CBBADC",
+              "BDADCA",
+              "BDADBA",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 5,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 2560,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "....BD",
+              "...DDC",
+              "...CCA",
+              "DABBDA",
+              "ADABBD",
+              "CADADC",
+              "CBBADC",
+              "BDADCA",
+              "BDADBA",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 6,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 3840,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              ".....D",
+              "....BC",
+              "....DA",
+              "DA.DCA",
+              "ADACDD",
+              "CADADC",
+              "CBBADC",
+              "BDADCA",
+              "BDADBA",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 7,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 5120,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              ".....D",
+              ".....C",
+              "DA.D.A",
+              "ADACBA",
+              "CADADC",
+              "CBBACC",
+              "BDADCA",
+              "BDADBA",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 8,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 6400,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "DA.D.D",
+              "ADAC.C",
+              "CADA.A",
+              "CBBABA",
+              "BDADDA",
+              "BDADBA",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 9,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 7680,
+            "fall": 4,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "DA.D..",
+              "ADAC..",
+              "CADA..",
+              "CBBAB.",
+              "BDADDD",
+              "BDADBC",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 10,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 8960,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "DA....",
+              "ADA...",
+              "CADD..",
+              "CBBC..",
+              "BDAAB.",
+              "BDAABC",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 11,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 10240,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "DA....",
+              "AD....",
+              "CA....",
+              "CBA...",
+              "BDDDB.",
+              "BDBCBC",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 12,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 11520,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "D.....",
+              "A.....",
+              "CA....",
+              "CD....",
+              "BAA.B.",
+              "BBBCBC",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 13,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 12800,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "D.....",
+              "AA....",
+              "CD..B.",
+              "CAACBC",
+              "CCDCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 14,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 14080,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".A..B.",
+              "DDACBC",
+              "AADCCB",
+              "AADAAB"
+            ]
+          },
+          {
+            "chain": 15,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 15360,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "....B.",
+              "..ACBC",
+              ".ADCCB",
+              "DDDAAB"
+            ]
+          },
+          {
+            "chain": 16,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 16640,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "....B.",
+              "...CBC",
+              "...CCB",
+              ".AAAAB"
+            ]
+          },
+          {
+            "chain": 17,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 17920,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "....BC",
+              "...CBB",
+              "...CCB"
+            ]
+          },
+          {
+            "chain": 18,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 19200,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "...C..",
+              "...CCC"
+            ]
+          },
+          {
+            "chain": 19,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 20480,
+            "fall": 0,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......"
+            ]
+          }
+        ],
+        "score": 175080,
+        "remaining": 0
+      },
+      "upstreamAgrees": true,
+      "pass": true
+    },
+    {
+      "id": "PARARA-6",
+      "encoded": "d2a2b3ecb2dbeb2cdbecebdec2be2cd3cece2b2dcdcec2edcebcebd2b2edcbc2d2b2cdecdcd2",
+      "rows": [
+        "CC..AA",
+        "ADBAAC",
+        "ADAABC",
+        "ADBDAC",
+        "DBBADD",
+        "BCCCBD",
+        "BDDAAC",
+        "BCBDBB",
+        "DCBDAB",
+        "DACCAA",
+        "DCBABB",
+        "CCAABC",
+        "DBCBCC"
+      ],
+      "expected": {
+        "chain": 19,
+        "removed": 76,
+        "remaining": 0,
+        "score": 175080
+      },
+      "result": {
+        "stages": [
+          {
+            "chain": 1,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 40,
+            "fall": 1,
+            "after": [
+              "CC...A",
+              "AD..AC",
+              "ADB.BC",
+              "ADBDAC",
+              "DBBADD",
+              "BCCCBD",
+              "BDDAAC",
+              "BCBDBB",
+              "DCBDAB",
+              "DACCAA",
+              "DCBABB",
+              "CCAABC",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 2,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 320,
+            "fall": 1,
+            "after": [
+              "C....A",
+              "AC..AC",
+              "AD..BC",
+              "AD.DAC",
+              "DD.ADD",
+              "BCCCBD",
+              "BDDAAC",
+              "BCBDBB",
+              "DCBDAB",
+              "DACCAA",
+              "DCBABB",
+              "CCAABC",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 3,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 640,
+            "fall": 3,
+            "after": [
+              ".....A",
+              "C...AC",
+              "A...BC",
+              "A..DAC",
+              "AC.ADD",
+              "BCCCBD",
+              "BDDAAC",
+              "BCBDBB",
+              "DCBDAB",
+              "DACCAA",
+              "DCBABB",
+              "CCAABC",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 4,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 1280,
+            "fall": 1,
+            "after": [
+              ".....A",
+              "C...AC",
+              "A...BC",
+              "A...AC",
+              "A..DDD",
+              "B..ABD",
+              "BDDAAC",
+              "BCBDBB",
+              "DCBDAB",
+              "DACCAA",
+              "DCBABB",
+              "CCAABC",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 5,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 2560,
+            "fall": 2,
+            "after": [
+              "......",
+              "C.....",
+              "A...AA",
+              "A...BC",
+              "A...AC",
+              "B..ABC",
+              "BDDAAC",
+              "BCBDBB",
+              "DCBDAB",
+              "DACCAA",
+              "DCBABB",
+              "CCAABC",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 6,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 3840,
+            "fall": 4,
+            "after": [
+              "......",
+              "C.....",
+              "A...A.",
+              "A...B.",
+              "A...A.",
+              "B..AB.",
+              "BDDAAA",
+              "BCBDBB",
+              "DCBDAB",
+              "DACCAA",
+              "DCBABB",
+              "CCAABC",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 7,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 5120,
+            "fall": 1,
+            "after": [
+              "......",
+              "C.....",
+              "A.....",
+              "A...A.",
+              "A...B.",
+              "B...A.",
+              "BDD.B.",
+              "BCBDBB",
+              "DCBDAB",
+              "DACCAA",
+              "DCBABB",
+              "CCAABC",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 8,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 6400,
+            "fall": 2,
+            "after": [
+              "......",
+              "C.....",
+              "A.....",
+              "A.....",
+              "A.....",
+              "B...A.",
+              "BDD.B.",
+              "BCBDA.",
+              "DCBDA.",
+              "DACCAA",
+              "DCBABB",
+              "CCAABC",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 9,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 7680,
+            "fall": 3,
+            "after": [
+              "......",
+              "C.....",
+              "A.....",
+              "A.....",
+              "A.....",
+              "B.....",
+              "BDD...",
+              "BCBD..",
+              "DCBDA.",
+              "DACCB.",
+              "DCBABB",
+              "CCAABC",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 10,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 8960,
+            "fall": 3,
+            "after": [
+              "......",
+              "C.....",
+              "A.....",
+              "A.....",
+              "A.....",
+              "B.....",
+              "BDD...",
+              "BCBD..",
+              "DCBD..",
+              "DACC..",
+              "DCBA..",
+              "CCAAAC",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 11,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 10240,
+            "fall": 2,
+            "after": [
+              "......",
+              "C.....",
+              "A.....",
+              "A.....",
+              "A.....",
+              "B.....",
+              "BD....",
+              "BCD...",
+              "DCB...",
+              "DABD..",
+              "DCCD..",
+              "CCBC.C",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 12,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 11520,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "C.....",
+              "A.....",
+              "A.....",
+              "A.....",
+              "B.....",
+              "B.....",
+              "BDD...",
+              "DCBD..",
+              "DCBD..",
+              "DABC.C",
+              "DBCBCC"
+            ]
+          },
+          {
+            "chain": 13,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 12800,
+            "fall": 4,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "C.....",
+              "A.....",
+              "ADD...",
+              "ACBD..",
+              "BCBD..",
+              "BABC.C",
+              "BBCBCC"
+            ]
+          },
+          {
+            "chain": 14,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 14080,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "..D...",
+              "CDBD..",
+              "ACBD..",
+              "ACBC.C",
+              "AACBCC"
+            ]
+          },
+          {
+            "chain": 15,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 15360,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "..D...",
+              "..BD..",
+              ".DBD..",
+              ".CBC.C",
+              "CCCBCC"
+            ]
+          },
+          {
+            "chain": 16,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 16640,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "..DD..",
+              "..BD..",
+              "..BC.C",
+              ".DBBCC"
+            ]
+          },
+          {
+            "chain": 17,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 17920,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "...D..",
+              "...D.C",
+              ".DDCCC"
+            ]
+          },
+          {
+            "chain": 18,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 19200,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "...D..",
+              ".DDD.."
+            ]
+          },
+          {
+            "chain": 19,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 20480,
+            "fall": 0,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......"
+            ]
+          }
+        ],
+        "score": 175080,
+        "remaining": 0
+      },
+      "upstreamAgrees": true,
+      "pass": true
+    },
+    {
+      "id": "PARARA-7",
+      "encoded": "dea2ecebcb2e2be2bcdebdbcecebe2bcbcdebecbc3b2d2ebcbdedb2ced4ecb2dedbcbed2b2c",
+      "rows": [
+        "CD..DB",
+        "DABAAD",
+        "DADDAB",
+        "CDACAB",
+        "DBDADD",
+        "ABABCD",
+        "ADBABB",
+        "BAACCD",
+        "ABACDC",
+        "AABDCC",
+        "CCDBAA",
+        "CDCABA",
+        "DCCAAB"
+      ],
+      "expected": {
+        "chain": 19,
+        "removed": 76,
+        "remaining": 0,
+        "score": 175080
+      },
+      "result": {
+        "stages": [
+          {
+            "chain": 1,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 40,
+            "fall": 3,
+            "after": [
+              "CD...B",
+              "DAB..D",
+              "DADD.B",
+              "CDACDB",
+              "DBDADD",
+              "ABABCD",
+              "ADBABB",
+              "BAACCD",
+              "ABACDC",
+              "AABDCC",
+              "CCDBAA",
+              "CDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 2,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 320,
+            "fall": 2,
+            "after": [
+              "CD....",
+              "DAB...",
+              "DADD.B",
+              "CDAC.D",
+              "DBDA.B",
+              "ABABCB",
+              "ADBABB",
+              "BAACCD",
+              "ABACDC",
+              "AABDCC",
+              "CCDBAA",
+              "CDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 3,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 640,
+            "fall": 3,
+            "after": [
+              "CD....",
+              "DAB...",
+              "DADD..",
+              "CDAC..",
+              "DBDA..",
+              "ABAB.B",
+              "ADBACD",
+              "BAACCD",
+              "ABACDC",
+              "AABDCC",
+              "CCDBAA",
+              "CDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 4,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 1280,
+            "fall": 2,
+            "after": [
+              "CD....",
+              "DAB...",
+              "DAD...",
+              "CDA...",
+              "DBDD..",
+              "ABAC.B",
+              "ADBA.D",
+              "BAAB.D",
+              "ABAADC",
+              "AABDCC",
+              "CCDBAA",
+              "CDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 5,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 2560,
+            "fall": 2,
+            "after": [
+              "C.....",
+              "DD....",
+              "DA....",
+              "CAB...",
+              "DDD...",
+              "ABAD.B",
+              "ABDC.D",
+              "BDAA.D",
+              "ABBBDC",
+              "AABDCC",
+              "CCDBAA",
+              "CDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 6,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 3840,
+            "fall": 2,
+            "after": [
+              "C.....",
+              "D.....",
+              "DD....",
+              "CA....",
+              "DA....",
+              "ADB..B",
+              "ABDD.D",
+              "BBAC.D",
+              "ADDADC",
+              "AAADCC",
+              "CCDBAA",
+              "CDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 7,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 5120,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "C.....",
+              "DD....",
+              "DA....",
+              "CA...B",
+              "DDBD.D",
+              "ABDC.D",
+              "ABAADC",
+              "BDDDCC",
+              "CCDBAA",
+              "CDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 8,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 6400,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "C.....",
+              "D.....",
+              "DD....",
+              "CA...B",
+              "DA...D",
+              "AD.D.D",
+              "ABBCDC",
+              "BBDACC",
+              "CCABAA",
+              "CDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 9,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 7680,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "C.....",
+              "D.....",
+              "D....B",
+              "CD...D",
+              "DA.D.D",
+              "AA.CDC",
+              "ADDACC",
+              "CCABAA",
+              "CDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 10,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 8960,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "C....B",
+              "D....D",
+              "D..D.D",
+              "CD.CDC",
+              "DDDACC",
+              "CCABAA",
+              "CDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 11,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 10240,
+            "fall": 1,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....B",
+              "C....D",
+              "D..D.D",
+              "D..CDC",
+              "C..ACC",
+              "CCABAA",
+              "CDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 12,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 11520,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....B",
+              ".....D",
+              "...D.D",
+              "...CDC",
+              "C..ACC",
+              "D.ABAA",
+              "DDCABA",
+              "DCCAAB"
+            ]
+          },
+          {
+            "chain": 13,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 12800,
+            "fall": 3,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....B",
+              ".....D",
+              "...D.D",
+              "...CDC",
+              "...ACC",
+              "..ABAA",
+              "..CABA",
+              "CCCAAB"
+            ]
+          },
+          {
+            "chain": 14,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 14080,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....B",
+              ".....D",
+              "...D.D",
+              "...CDC",
+              "...ACC",
+              "...BAA",
+              "...ABA",
+              "..AAAB"
+            ]
+          },
+          {
+            "chain": 15,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 15360,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....B",
+              ".....D",
+              ".....D",
+              ".....C",
+              "...DDC",
+              "...CCA",
+              "...AAA",
+              "...BBB"
+            ]
+          },
+          {
+            "chain": 16,
+            "groups": [
+              [
+                "A",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 16640,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....B",
+              ".....D",
+              ".....D",
+              "...DDC",
+              "...CCC",
+              "...BBB"
+            ]
+          },
+          {
+            "chain": 17,
+            "groups": [
+              [
+                "C",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 17920,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....B",
+              ".....D",
+              "...DDD",
+              "...BBB"
+            ]
+          },
+          {
+            "chain": 18,
+            "groups": [
+              [
+                "D",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 19200,
+            "fall": 2,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              ".....B",
+              "...BBB"
+            ]
+          },
+          {
+            "chain": 19,
+            "groups": [
+              [
+                "B",
+                4
+              ]
+            ],
+            "removed": 4,
+            "score": 20480,
+            "fall": 0,
+            "after": [
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......"
+            ]
+          }
+        ],
+        "score": 175080,
+        "remaining": 0
+      },
+      "upstreamAgrees": true,
+      "pass": true
+    }
+  ]
+}
