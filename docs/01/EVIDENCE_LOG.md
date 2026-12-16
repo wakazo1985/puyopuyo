@@ -41,3 +41,11 @@
 - 2連鎖TC-R05用の6列×12段の盤面について、Pythonで上下左右の4連結探索→消去→重力→再探索の独立検査を1ケース実行：**1段目A×5消去、2段目B×4消去、残り0**を確認。これは**参考検証盤面の整合性確認のみ**であり、ゲーム本体のテスト結果ではない。
 - 素材追加調査： https://kenney.nl/assets/interface-sounds (公式CC0、100件)、 https://kenney.nl/assets/music-jingles (公式CC0)、 https://opengameart.org/content/music-loop-variations (作品ページCC0)、https://opengameart.org/content/music-loops-0 (作品ページCC0)。**実音声ダウンロード・試聴なし**。
 - 進捗：ROADMAP_01の16ゲート合格証拠はまだ揃っておらず、**01完了宣言をしない**。
+
+## 第2回実調査：バイナリ収集と正解データ（2026-12-16）
+- `shorepine/kenney` の Puzzle Pack 2 ボール PNG 4件および `hipdiscovery/Free-Sound-Effects` の Kenney Interface Sounds OGG 4件を`fetch_file(encoding=base64)`で取得。利用可能なGitHub Blobに格納後、**取込先SHA＝取得元SHA**を8/8件確認。
+- これらは01のテスト用バイナリであり、権利確認にはKenney公式ページ・再配布先の由来資料・ライセンス本文を使用。見た目・音・対応ブラウザは未テスト。
+- TC-R01～R06の盤面をPythonの独立グループ探索・重力シミュレーションで検査し**6/6期待一致**。TC-R04二色同時、TC-R05二段階連鎖を含む。ゲーム本体での試験ではない。
+- 得点計算の候補をコミュニティ資料2件（`puyo-euphonic.com`、`puyo-camp.jp`）で照合。TC-R02=40、R04=240、R05=420の候補値。
+- `HJOW/puyow` のLICENSE/README.en.md/package.jsonからApache-2.0、6×12の仕様、タッチ、ゲームパッド、Playwrightテストコマンドの存在を確認。実行試験は未実施。
+- **01ゲート16/16未達、02実装未着手、03未着手。**

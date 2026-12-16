@@ -1,0 +1,47 @@
+{
+  "schema": "research-fixture-v2",
+  "id": "TC-R05",
+  "description": "01の検証用。02実機試験ではない",
+  "width": 6,
+  "height": 12,
+  "coordinate": "左上(0,0)、右下(5,11)",
+  "rows": [
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "...B..",
+    "BBBA..",
+    "AAAA.."
+  ],
+  "mode": "resolve",
+  "expected": {
+    "chain_steps": [
+      {
+        "chain": 1,
+        "colors": {
+          "A": 5
+        },
+        "removed": 5,
+        "score": 100
+      },
+      {
+        "chain": 2,
+        "colors": {
+          "B": 4
+        },
+        "removed": 4,
+        "score": 320
+      }
+    ],
+    "total_removed": 9,
+    "remaining": 0,
+    "tsu_style_score_candidate": 420
+  },
+  "score_authority": "community-derived Puyo Puyo Tsu model; not final unless adopted; see SCORE_RESEARCH.md"
+}

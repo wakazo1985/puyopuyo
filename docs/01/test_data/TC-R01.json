@@ -1,0 +1,30 @@
+{
+  "schema": "research-fixture-v2",
+  "id": "TC-R01",
+  "description": "01の検証用。02実機試験ではない",
+  "width": 6,
+  "height": 12,
+  "coordinate": "左上(0,0)、右下(5,11)",
+  "rows": [
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "AAA..."
+  ],
+  "mode": "resolve",
+  "expected": {
+    "chain_steps": [],
+    "total_removed": 0,
+    "remaining": 3,
+    "tsu_style_score_candidate": 0
+  },
+  "score_authority": "community-derived Puyo Puyo Tsu model; not final unless adopted; see SCORE_RESEARCH.md"
+}

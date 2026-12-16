@@ -33,3 +33,9 @@
 - OpenGameArt music loop variations https://opengameart.org/content/music-loop-variations : CC0、6ループ掲載。個別データ取得・再生確認は未実施。
 - OpenGameArt music loops https://opengameart.org/content/music-loops-0 : CC0、wav/mp3候補（複数ZIP）。実ファイル取得・適合検証未実施。
 - 素材使用時は**各ファイルの実物・付属ライセンス・クレジット条件**を最終確認してから取り込む。検索結果にCC0とあるだけで採用確定しない。
+
+## 2026-12-16 実ファイル収集実績
+- **Kenney Puzzle Pack 2の球PNG 4ファイル、Kenney Interface SoundsのOGG 4ファイル**を公開再配布先から取得し、`docs/01/assets/samples/` に実バイトを保存した。
+- 取得元とGit Blob SHA-1が**8件すべて一致**。資料・原典・権利・ファイル名・SHAは `assets/PROVENANCE.md`。
+- **採用確定ではない**。PNG4色は青・黄・灰・黒であり、赤・緑等を含むゲーム本体の色別最終素材ではない。OGG4件はボタン等の短音であり、連鎖数ごとの十分なSEやBGMは未確保。
+- BGM追加候補： [OpenGameArt「Two Simple Game Music Loops」](https://opengameart.org/content/two-simple-game-music-loops)、[Zuujis CC0音楽ミラー](https://github.com/zuujis-cc0/opengameart-music-19) の `main-menu-music-loop`（後者の配布物は約2.6MB）。これらは**候補確認のみ**でダウンロード・試聴・最終採用は未実施。
