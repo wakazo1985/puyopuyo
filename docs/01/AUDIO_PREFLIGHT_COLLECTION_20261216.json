@@ -1,0 +1,51 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "newOriginals": [
+    {
+      "repository": "jmsansan/audiobox",
+      "ref": "6f89fca7eefb7367738454d64b329c96f4fd81bc",
+      "sourcePath": "README.md",
+      "destination": "docs/01/third_party/audiobox/README.md",
+      "sha": "31dce6f15b8a7b4fc95bfa7919e94052f5327905"
+    },
+    {
+      "repository": "jmsansan/audiobox",
+      "ref": "6f89fca7eefb7367738454d64b329c96f4fd81bc",
+      "sourcePath": "test/mp3.test.ts",
+      "destination": "docs/01/third_party/audiobox/test/mp3.test.ts",
+      "sha": "6b5a51539070063b4321ef08d2642cce504c4962"
+    },
+    {
+      "repository": "stacksjs/ts-audio",
+      "ref": "cc4e670c6e92cda56ab2df078d1e304781f6f59d",
+      "sourcePath": "packages/ogg/src/index.ts",
+      "destination": "docs/01/third_party/ts-audio/packages/ogg/src/index.ts",
+      "sha": "d9995a828ca13e3e67709faf96c1a66150aea1e3"
+    },
+    {
+      "repository": "stacksjs/ts-audio",
+      "ref": "cc4e670c6e92cda56ab2df078d1e304781f6f59d",
+      "sourcePath": "packages/ogg/src/opus-duration.test.ts",
+      "destination": "docs/01/third_party/ts-audio/packages/ogg/src/opus-duration.test.ts",
+      "sha": "96833a1c25350811416f3059e9d09fec5ad17ca8"
+    },
+    {
+      "repository": "stacksjs/ts-audio",
+      "ref": "cc4e670c6e92cda56ab2df078d1e304781f6f59d",
+      "sourcePath": "packages/ts-audio/src/ogg.test.ts",
+      "destination": "docs/01/third_party/ts-audio/packages/ts-audio/src/ogg.test.ts",
+      "sha": "a06ffc42753846d5932f8523a502e7a866acbc09"
+    }
+  ],
+  "priorAdditional": 128,
+  "newAdditional": 5,
+  "totalAdditional": 133,
+  "license": "Both archived upstream projects MIT; existing license files retained. Ogg index.ts requires @ts-audio/core and is not a self-contained dependency; test files may require additional upstream modules and runners.",
+  "evidence": [
+    "docs/01/test_data/audiobox-mp3-probe-20261216.json",
+    "docs/01/test_data/audiobox-strict-frame-probe-20261216.json",
+    "docs/01/test_data/ts-audio-ogg-probe-20261216.json"
+  ],
+  "decision": "audiobox probeMp3 alone rejected as preflight validator (3/7); upstream parseFrameHeader with strict research wrapper 11/11, ts-audio parseOggPage + CRC with research wrapper 18/18. Both are provisional preflight candidates, no final production adoption. Full valid codec variants, payload decode, upstream test execution, actual persistent browser storage and 02 coverage remain."
+}
