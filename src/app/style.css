@@ -4,3 +4,5 @@
 
 /* The board is explicitly sized by layoutOK; flexible HUD must not force overflow. */
 #game-input{grid-template-columns:minmax(160px,1fr) auto;min-width:0}#board{min-width:0;aspect-ratio:1/2}#screen-PLAY{box-sizing:border-box}@media(max-width:567px){#game-input{grid-template-columns:minmax(0,1fr)}.hud{min-width:0}}
+
+#board{display:block;height:auto;aspect-ratio:1/2;border:0;outline:1px solid #94a3b8}#next-canvas{display:block;width:32px;height:64px;aspect-ratio:1/2}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#effect-message,#image-warning{grid-column:1/-1;margin:0}#effect-message:empty,#image-warning:empty{display:none}

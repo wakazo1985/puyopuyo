@@ -5,7 +5,8 @@ import {initialFocus,bindMenu} from './navigation.mjs';
 import {modal} from './dialog.mjs';
 import {keyText,keyRows} from './help.mjs';
 import {ACTIVE} from '../core/session.mjs';
-import {cells} from '../core/pair.mjs';
+import {ImageStore} from '../assets/resolve.mjs';
+import {drawBoard} from '../render/board.mjs';
 const labels={TITLE:'連鎖パズル',HELP:'遊び方',CREDITS:'クレジット',SETTINGS:'設定',AUDIO:'音声',IMAGES:'画像',CONTROLS:'操作',DISPLAY:'表示',STORAGE:'保存',CHAIN:'連鎖SE',NORMAL:'通常SE',BGM:'BGM',VOLUME:'音量',PAUSE:'ポーズ',RESULT:'ゲームオーバー'};
 const btn=(id,label,disabled=false)=>'<button type="button" data-action="'+id+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
 const back=btn('back','戻る');
@@ -24,10 +25,10 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
  section('CONTROLS',future+'<div id="key-list"></div>'+btn('pad','コントローラー設定',true)+btn('reset','キー初期化',true)+back)+
  section('DISPLAY',future+'<p>色識別記号／演出軽減／文字倍率 100・125・150%</p>'+btn('apply','適用（保存）',true)+back)+
  section('STORAGE',future+'<p>使用量：未取得（上限64 MiB）。ブラウザ内保存・別端末非同期。</p><p>ブラウザデータの削除で失われます。バックアップは後続の説明を参照。</p>'+btn('resetAssets','素材全初期化',true)+btn('resetSettings','設定全初期化',true)+btn('resetRecord','記録初期化',true)+back)+
- '<section class="screen play" id="screen-PLAY" hidden aria-label="プレイ"><div id="game-input" tabindex="0" aria-label="ゲーム入力領域"><div class="hud"><div>得点 <output id="score">0</output></div><div>最高点 <output data-best>0</output></div><div>NEXT <span id="next">—</span></div><div>連鎖 <output id="chain">0</output></div></div><div id="board" role="img" aria-label="6列12段の盤面"></div><div id="ready-message"></div></div><button id="pause-button" data-action="pause">ポーズ</button><p data-keys></p></section>'+
+ '<section class="screen play" id="screen-PLAY" hidden aria-label="プレイ"><div id="game-input" tabindex="0" aria-label="ゲーム入力領域"><div class="hud"><div>得点 <output id="score">0</output></div><div>最高点 <output data-best>0</output></div><div>NEXT <span id="next" class="sr-only">—</span><canvas id="next-canvas" aria-label="次の組"></canvas></div><div>連鎖 <output id="chain">0</output></div></div><canvas id="board" role="img" aria-label="6列12段の盤面"></canvas><div id="ready-message"></div><p id="effect-message" aria-live="off"></p><p id="image-warning" role="status"></p></div><button id="pause-button" data-action="pause">ポーズ</button><p data-keys></p></section>'+
  section('PAUSE','<p id="pause-reason">ゲームを停止しています。</p><div class="menu">'+btn('resume','再開')+btn('retry','再挑戦')+btn('title','タイトルへ')+btn('pad','使用機器を選ぶ',true)+'</div>')+
  section('RESULT','<p>得点 <output id="result-score">0</output></p><p>最高点 <output data-best>0</output></p><p>記録の永続保存は未実装です。</p><div class="menu">'+btn('retry','再挑戦')+btn('title','タイトルへ戻る')+'</div>');
- const board=root.querySelector('#board');for(let i=0;i<72;i++){const el=document.createElement('span');el.className='cell';board.append(el);}
+ const board=root.querySelector('#board'),nextCanvas=root.querySelector('#next-canvas');const store=new ImageStore({onWarning:m=>{const el=root.querySelector('#image-warning');el.textContent+=(el.textContent?' ／ ':'')+m;}});let renderOptions={marks:true,reduced:false};store.load();
  function updateKeys(){for(const el of root.querySelectorAll('[data-keys]'))el.textContent=keyText(rt.mapping);root.querySelector('#key-list').replaceChildren(...keyRows(rt.mapping).map(r=>{const el=document.createElement('p');el.textContent=r.label+'：'+r.code;return el;}));}
  function show(name,{focus=true}={}){
   const target=name==='READY'?'PLAY':name;const section=root.querySelector('#screen-'+target);if(!section)throw Error('screen unavailable '+name);
@@ -42,7 +43,7 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
   const input=root.querySelector('#game-input');input.dataset.state=s.state;input.dataset.tick=String(s.tick);input.dataset.pose=s.pair?[s.pair.x,s.pair.y,s.pair.r].join(','):'';
   if(ACTIVE.has(s.state)||s.state==='PAUSE'){
    root.querySelector('#score').textContent=String(s.score);root.querySelector('#next').textContent=s.next??'—';root.querySelector('#chain').textContent=String(s.chain);root.querySelector('#ready-message').textContent=s.state==='READY'?'準備中':'';
-   const rows=s.rows.slice(1).map(r=>[...r]);if(s.pair)cells(s.pair).forEach(([x,y],i)=>{if(y>=0&&y<12)rows[y][x]=s.pair.colors[i];});rows.flat().forEach((c,i)=>{const el=board.children[i];el.dataset.color=c;el.textContent=c==='.'?'':c;});
+   const effect=drawBoard(board,nextCanvas,s,store,renderOptions);root.querySelector('#effect-message').textContent=effect.allClear?'全消し！':s.chain?s.chain+'連鎖':'';
   }
   if(s.state==='RESULT')root.querySelector('#result-score').textContent=String(s.score);
   if(s.state==='TITLE'&&['HELP','CREDITS','SETTINGS','AUDIO','IMAGES','CHAIN','NORMAL','BGM','VOLUME','CONTROLS','DISPLAY','STORAGE'].includes(current))return;
@@ -99,5 +100,5 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
  root.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(el&&!el.disabled)action(el.dataset.action);});
  bindMenu(root,rt.mapping,()=>!dialog.open&&!ACTIVE.has(rt.session.state),()=>{if(current==='PAUSE')action('resume');else action('back');});
  window.addEventListener('resize',()=>{if(ACTIVE.has(rt.session.state)&&!layoutOK())rt.pause(true);});
- updateKeys();show('TITLE');return {sync,action,show,get current(){return current;},updateKeys};
+ updateKeys();show('TITLE');return {sync,action,show,get current(){return current;},updateKeys,images:store,setRenderOptions(options){renderOptions={...renderOptions,...options};}};
 }

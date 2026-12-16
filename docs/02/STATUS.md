@@ -1,6 +1,6 @@
 # 工程02｜制作・検証の進捗
 
-現在の作業位置：**02-E｜ぷよ画像・スキン表示と連鎖・消去演出（未着手）**。
+現在の作業位置：**02-E｜ぷよ画像・スキン表示と連鎖・消去演出（初期実装・検査中）**。
 
 **02-D合格（2026-12-17 JST）**：commit 5d03b8524b0b8a2c3104fbbb2db028307754fa89、run 49841653983 成功。254/254 unit、PC入力8/8、HTTP8/8、画面遷移・結果・再挑戦・縮小復帰 PASS、errors 0。証拠：[02-D_FINAL_CI_20261217.md](02-D_FINAL_CI_20261217.md)。90状態251辺は構造照合、後続の実サービス結合は各担当で検証。次は02-Eのみ。
 
@@ -48,3 +48,6 @@ TC-R14再検査252/252、旧17不合格解消。[証拠](02-C_R14_RECHECK_202612
 - 02-D 回帰失敗 run 49839436092：unit 254/254、HTTP8/8、旧C開始待ちがタイムアウト。通常1000×720でもHUDの拡張幅を必要幅として差し引く計算が不適切。HUD最小160px＋gapを用い、120px盤面を実測して高さの固定部分を差し引く方式へ変更。開始拒否ダイアログを回帰テストの即時診断に追加。実機再検査未確定。
 
 02-D最終CI合格。過去の未検査・失敗記録は履歴として保持し冒頭を正とする。
+
+## 02-E 初期実装
+01固定PNG5枚をSHA検査後distへコピー、FilePond原本を利用。Canvas DPR・90% contain、色マーカー、影、NEXT、12/6tick消去重力、全消し表示、欠損丸代替、後続用画像IF。テスト追加。CI未確定。画像編集・保存は後続。原典 https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage 、https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio 。

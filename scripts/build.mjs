@@ -8,6 +8,15 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = (...p) => join(root, ...p);
 const output = (...p) => join(root, 'dist', ...p);
 const pins = Object.freeze([
+  {"from":"docs/01/assets/samples/round-red-prototype.png","sha":"0bd5d17e283e21bc252c326e2898c058568caba5","to":"assets/puyo/A.png"},
+  {"from":"docs/01/assets/samples/round-green-prototype.png","sha":"e0d2c411931b4490130a2c2366ee805b79d570d5","to":"assets/puyo/B.png"},
+  {"from":"docs/01/assets/samples/round-blue-prototype.png","sha":"b2259e7e37dedc67c40c15c67a3b27858e146811","to":"assets/puyo/C.png"},
+  {"from":"docs/01/assets/samples/round-yellow-prototype.png","sha":"b420f88621ffa7be169d5b602caf6379cd76063e","to":"assets/puyo/D.png"},
+  {"from":"docs/01/assets/samples/round-purple-prototype.png","sha":"aa0cdb918d2a7bf8169d1047121489a600c228a1","to":"assets/puyo/E.png"},
+  {"from":"docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js","sha":"e6eca4d3f97e50f997c11597cf9746d1f331e075","to":"app/render/fitToBounds.mjs"},
+  {"from":"docs/01/third_party/filepond-image-preview-research/LICENSE","sha":"ac1473d8c383f654bc2740212709625c5643156e","to":"licenses/filepond-image-preview-LICENSE.txt"},
+  {"from":"docs/01/third_party/sergiss-grid/LICENSE","sha":"1ce519014e671f40a8340886e3cfc7f2fd8196f2","to":"licenses/sergiss-LICENSE.txt"},
+
   { from: 'docs/01/third_party/howler-2.2.4/dist/howler.core.min.js', sha: '3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31', to: 'app/vendor/howler.core.min.js' },
   { from: 'docs/01/third_party/howler-2.2.4/LICENSE.md', sha: '29686f511f6fbe01c49365d7cea7469180fe89b3', to: 'licenses/howler-LICENSE.md' },
   { from: 'docs/01/third_party/idb-keyval-6.3.0/src/index.ts', sha: '229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084', to: null },
@@ -15,6 +24,18 @@ const pins = Object.freeze([
   { from: 'docs/01/third_party/puyow-tech-research/LICENSE', sha: '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64', to: 'licenses/Apache-2.0.txt' },
 ]);
 const expected = Object.freeze([
+  'app/assets/resolve.mjs',
+  'app/render/effects.mjs',
+  'app/render/board.mjs',
+  'assets/puyo/A.png',
+  'assets/puyo/B.png',
+  'assets/puyo/C.png',
+  'assets/puyo/D.png',
+  'assets/puyo/E.png',
+  'app/render/fitToBounds.mjs',
+  'licenses/filepond-image-preview-LICENSE.txt',
+  'licenses/sergiss-LICENSE.txt',
+
   'app/ui/flow.mjs',
   'app/ui/navigation.mjs',
   'app/ui/dialog.mjs',
@@ -99,6 +120,9 @@ for (const [from, to] of [
   ['src/licenses/focus-trap-research-LICENSE.txt', 'licenses/focus-trap-research-LICENSE.txt'],
   ['src/licenses/tabbable-research-LICENSE.txt', 'licenses/tabbable-research-LICENSE.txt'],
   ['src/licenses/jeweled-ui-reference-LICENSE.txt', 'licenses/jeweled-ui-reference-LICENSE.txt'],
+  ['src/app/assets/resolve.mjs', 'app/assets/resolve.mjs'],
+  ['src/app/render/effects.mjs', 'app/render/effects.mjs'],
+  ['src/app/render/board.mjs', 'app/render/board.mjs'],
   ...pins.filter((pin) => pin.to).map((pin) => [pin.from, pin.to]),
 ]) {
   await mkdir(dirname(output(to)), { recursive: true });

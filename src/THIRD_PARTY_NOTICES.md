@@ -19,3 +19,9 @@ The retained originals and Git blob hashes are recorded in docs/01/ROADMAP_02_EX
 - focus-trap and tabbable (MIT), native dialog focus boundary and enabled visible candidates.
 - Jeweled (MIT), centered title/result action layout; no branding or ranking.
 Full notices in licenses/neon-rush-research-LICENSE.txt, focus-trap-research-LICENSE.txt, tabbable-research-LICENSE.txt, jeweled-ui-reference-LICENSE.txt.
+
+## 02-E
+- Kenney Puzzle Pack 2, CC0 1.0 palette derivatives, 5 fixed PNGs from 01-C (https://kenney.nl/assets/puzzle-pack-2). Same original shape, no official Puyo Puyo assets.
+- sergiss/puyo-puyo (MIT), grid and pair Canvas drawing adapted to the product rules. licenses/sergiss-LICENSE.txt.
+- FilePond image-preview fitToBounds (MIT), pinned original copied by build. licenses/filepond-image-preview-LICENSE.txt.
+- Jeweled (MIT), DPR and transform / Tween interpolation adapted to the fixed logical clock. Existing Jeweled license.
