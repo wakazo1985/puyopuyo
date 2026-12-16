@@ -1,0 +1,590 @@
+{
+  "batch": 4,
+  "sourceCommit": "3ceb59dfab5c45f27a13e94790e67ffeec3516c1",
+  "method": "saved full text read; lexical import/include and declaration scan, not compilation or full call-graph",
+  "rows": [
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/docs/Sound.en.md",
+      "sha": "6f8a7f24dd733bd8d3f204b1161a900641a2bb70",
+      "match": true,
+      "lines": 158,
+      "work": [
+        "02-F"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 112,
+          "code": "class MyEnemy extends PuyoW.Enemy {"
+        },
+        {
+          "line": 113,
+          "code": "constructor() {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/tests/js/core.webaudio.js",
+      "sha": "f669031015d1adc4566ed8dd9a4dc5744ecb5f44",
+      "match": true,
+      "lines": 272,
+      "work": [
+        "02-G"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 31,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 40,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 47,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 54,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 61,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 68,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 75,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 82,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 91,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 100,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 107,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 114,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 121,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 128,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 135,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 142,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 149,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 156,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 163,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 174,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 185,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 192,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 199,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 206,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 213,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 216,
+          "code": "setTimeout(function(i) {"
+        },
+        {
+          "line": 225,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 230,
+          "code": "setTimeout(function() {"
+        },
+        {
+          "line": 236,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 256,
+          "code": "setTimeout(function() {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/tests/js/core.html5audio.js",
+      "sha": "cd546ef7d358a57503b7171b0f085540132143ce",
+      "match": true,
+      "lines": 268,
+      "work": [
+        "02-G"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 33,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 40,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 47,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 54,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 61,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 68,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 75,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 82,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 91,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 100,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 107,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 114,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 121,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 128,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 135,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 142,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 149,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 156,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 163,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 174,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 185,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 192,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 199,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 206,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 213,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 216,
+          "code": "setTimeout(function(i) {"
+        },
+        {
+          "line": 225,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 230,
+          "code": "setTimeout(function() {"
+        },
+        {
+          "line": 236,
+          "code": "function(fn) {"
+        },
+        {
+          "line": 257,
+          "code": "setTimeout(function() {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/png-tools/src/decode.js",
+      "sha": "f27a2413041c0b6df1fe8ab32315c99dd2e5ca9b",
+      "match": true,
+      "lines": 594,
+      "work": [
+        "02-H"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./crc32.js",
+          "resolved": "docs/01/third_party/png-tools/src/crc32.js"
+        },
+        {
+          "specifier": "./constants.js",
+          "resolved": "docs/01/third_party/png-tools/src/constants.js"
+        },
+        {
+          "specifier": "./chunks.js",
+          "resolved": "docs/01/third_party/png-tools/src/chunks.js"
+        },
+        {
+          "specifier": "./util.js",
+          "resolved": "docs/01/third_party/png-tools/src/util.js"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 45,
+          "code": "export function decode(buf, inflate, options) {"
+        },
+        {
+          "line": 181,
+          "code": "function validateIHDR(meta) {"
+        },
+        {
+          "line": 213,
+          "code": "function unfilter(data, height, rowBytes, bytesPerPixel) {"
+        },
+        {
+          "line": 326,
+          "code": "function unpack16(data) {"
+        },
+        {
+          "line": 333,
+          "code": "function unpackSamples(data, width, height, depth, scale) {"
+        },
+        {
+          "line": 350,
+          "code": "function createPalette(palette, transparency) {"
+        },
+        {
+          "line": 362,
+          "code": "function decodeTransparentColor(data, colorType) {"
+        },
+        {
+          "line": 377,
+          "code": "function expandToRGBA("
+        },
+        {
+          "line": 433,
+          "code": "function expandPalette("
+        },
+        {
+          "line": 473,
+          "code": "export function readIHDR(buf, opts = {}) {"
+        },
+        {
+          "line": 494,
+          "code": "export function readChunks(buf, opts = {}) {"
+        },
+        {
+          "line": 510,
+          "code": "export function reader(buf, opts = {}, read = () => {}) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/png-tools/src/crc32.js",
+      "sha": "42a1b0f81da9014ca949abf79fae456f6f820b90",
+      "match": true,
+      "lines": 99,
+      "work": [
+        "02-H"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 24,
+          "code": "function CRC32() {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/png-tools/LICENSE.md",
+      "sha": "8bda602af22ef719d0731d4bff9e83dd8dccc426",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-H"
+      ],
+      "license": [
+        "The MIT License (MIT)",
+        "Copyright (c) 2024 Matt DesLauriers",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/decode-wav.js",
+      "sha": "9f375e3bd5e13fad21b2e4899a60d942cb7e4eda",
+      "match": true,
+      "lines": 316,
+      "work": [
+        "02-H"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 46,
+          "code": "export function decoder() {"
+        },
+        {
+          "line": 49,
+          "code": "decode(data) {"
+        },
+        {
+          "line": 71,
+          "code": "flush() { left = null; return EMPTY },"
+        },
+        {
+          "line": 72,
+          "code": "free() { freed = true; left = null; hdr = null },"
+        },
+        {
+          "line": 76,
+          "code": "function cat(a, b) {"
+        },
+        {
+          "line": 82,
+          "code": "function s4(b, o) { return String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]) }"
+        },
+        {
+          "line": 84,
+          "code": "function scanWavHdr(b) {"
+        },
+        {
+          "line": 134,
+          "code": "function decodeRaw(raw, hdr) {"
+        },
+        {
+          "line": 176,
+          "code": "function scale(n, signed, full) {"
+        },
+        {
+          "line": 187,
+          "code": "function samples(raw, T, n) {"
+        },
+        {
+          "line": 217,
+          "code": "function pcm(raw, ch, frames, nCh, bytes) {"
+        },
+        {
+          "line": 234,
+          "code": "function decodeImaWav(raw, hdr) {"
+        },
+        {
+          "line": 274,
+          "code": "function decodeMsWav(raw, hdr) {"
+        },
+        {
+          "line": 280,
+          "code": "let expand = (nib, c) => {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/LICENSE",
+      "sha": "3d158609af2c6b3ee6849062f669b82e2d347023",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-H"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2025 audiojs",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/audiobox/src/mp3/frame.ts",
+      "sha": "87abb26af59dc0c1c29f17ba6e9aeed2616afb04",
+      "match": true,
+      "lines": 350,
+      "work": [
+        "02-H"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "../errors.ts",
+          "resolved": "docs/01/third_party/audiobox/src/errors.ts"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 77,
+          "code": "export function bitrateIndex(kbps: number): number {"
+        },
+        {
+          "line": 82,
+          "code": "export function sampleRateIndex(hz: number): number {"
+        },
+        {
+          "line": 93,
+          "code": "export function mpeg1FrameLength(bitrateKbps: number, sampleRate: number, padding: boolean): number {"
+        },
+        {
+          "line": 98,
+          "code": "export function mpeg1SideInfoSize(channels: number): number {"
+        },
+        {
+          "line": 103,
+          "code": "export function parseFrameHeader(data: Uint8Array, offset: number): FrameHeader | null {"
+        },
+        {
+          "line": 189,
+          "code": "export function findFrame("
+        },
+        {
+          "line": 216,
+          "code": "export function id3v2Size(data: Uint8Array, offset = 0): number {"
+        },
+        {
+          "line": 254,
+          "code": "export function readVbrHeader("
+        },
+        {
+          "line": 332,
+          "code": "function isPrintable(data: Uint8Array, offset: number, count: number): boolean {"
+        },
+        {
+          "line": 341,
+          "code": "function readU32(data: Uint8Array, offset: number): number {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/audiobox/LICENSE",
+      "sha": "bc5d45ad4c986a36f1f5dcf72cc564eeb479ce88",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-H"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Jose Sanchez",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    }
+  ]
+}
