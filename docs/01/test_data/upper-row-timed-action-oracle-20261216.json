@@ -1,0 +1,685 @@
+{
+  "scope": "constructed stable boards with actual logical tick inputs; not proof of reaching these boards from a normal seed",
+  "oldBlob": "72295b4f79486516ddb6f70f5f819b846e650adc",
+  "changedBlob": "8cd3afe35343b102e3a654da1a785fe8734ef5ac",
+  "sourceBefore": "const pools=['ABC','ABD','ABE','ACD','ACE','ADE','BCD','BCE','BDE','CDE'];\nfunction initOpening(draw){let word=0,count=0;do{word=draw();count++;}while(word>4294967290&&count<64);const pool=pools[(word-1)%10],fallback=word>4294967290;let first='';for(let i=0;i<4;i++)first+=pool[(draw()-1)%3];return {pool,first,words:count+4,fallback};}\nfunction generator(seed){if(!Number.isInteger(seed)||seed<1||seed>4294967295)throw Error('invalid seed');let s=seed;const draw=()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return s>>>0;};const opening=initOpening(draw);return {opening,next:()=>'ABCDE'[(draw()-1)%5]};}\n\n\nfunction suite(Grid,route,highRoutes){\nconst D=[[0,-1],[1,0],[0,1],[-1,0]],C='ABCDE',coef=[0,8,16,32,64,96,128,160,192,224,256,288,320,352,384,416,448,480,512],MAX=Number.MAX_SAFE_INTEGER;\nconst eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nconst required=['TITLE>READY','READY>FALLING','FALLING>LOCK','LOCK>FIND_GROUPS','LOCK>GRAVITY','GRAVITY>FIND_GROUPS','FIND_GROUPS>ERASE','ERASE>GRAVITY','ERASE>FIND_GROUPS','FIND_GROUPS>NEXT','NEXT>FALLING','NEXT>GAME_OVER','GAME_OVER>RESULT','RESULT>READY','RESULT>TITLE','READY>PAUSE','FALLING>PAUSE','ERASE>PAUSE','GRAVITY>PAUSE','PAUSE>READY','PAUSE>FALLING','PAUSE>ERASE','PAUSE>GRAVITY','PAUSE>READY','PAUSE>TITLE'];\nconst coverage=new Set(),checks=[];let totalTicks=0;\nfunction check(id,v,detail){checks.push({id,pass:!!v,...(detail===undefined?{}:{detail})});}\nfunction model(best=0){\nlet m={state:'TITLE',board:new Grid(6,12),hidden:Array(6).fill(-1),best,durable:best,pending:0,saveRequests:0,events:[],session:0,ticks:0};\nconst transition=s=>{coverage.add(m.state+'>'+s);m.state=s};\nfunction start(seed,script=null){if(!['TITLE','RESULT','PAUSE'].includes(m.state)||!Number.isInteger(seed)||seed<1||seed>4294967295)return false;let rng=seed,words=0;const draw=()=>{rng^=rng<<13;rng^=rng>>>17;rng^=rng<<5;words++;m.words=words;return rng>>>0;};Object.assign(m,{board:new Grid(6,12),hidden:Array(6).fill(-1),score:0,words:0,draw,script,pairIndex:0,current:null,next:null,p:null,phase:0,contact:0,recontacts:0,grounded:false,ever:false,quick:null,held:null,heldAge:0,prev:[...(m.prev||[])],blocked:[...(m.prev||[])],chain:0,remaining:60,session:m.session+1,turn:0,sessionTicks:0,events:[],suspended:null,allClears:0,discard:0,lockCount:0});transition('READY');return true;}\nconst at=(x,y)=>y===-2?-1:y===-1?m.hidden[x]:m.board.getCell(x,y);\nconst put=(x,y,v)=>{if(y===-1)m.hidden[x]=v;else if(y>=0)m.board.setCell(x,y,v);};\nconst cells=p=>[[p[0],p[1]],[p[0]+D[p[2]][0],p[1]+D[p[2]][1]]];\nconst valid=p=>cells(p).every(([x,y])=>x>=0&&x<6&&y>=-2&&y<=11&&at(x,y)<0);\nconst cols=()=>Array.from({length:6},(_,x)=>Array.from({length:13},(_,i)=>at(x,11-i)).filter(c=>c>=0).map(c=>C[c]).join(''));\nconst snap=()=>({state:m.state,board:cols(),score:m.score,words:m.words,p:m.p,phase:m.phase,contact:m.contact,recontacts:m.recontacts,chain:m.chain,remaining:m.remaining,sessionTicks:m.sessionTicks,current:m.current,next:m.next,turn:m.turn,events:m.events.length,lockCount:m.lockCount});\nfunction add(n){m.score=n>MAX-m.score?MAX:m.score+n;}\nfunction rot(p,d){const n=(p[2]+d+4)%4,[dx,dy]=D[n];return [[p[0],p[1],n],...(dx?[[p[0]-dx,p[1],n]]:dy===1?[[p[0],p[1]-1,n]]:[])].find(valid)||null;}\nfunction nextPair(){if(m.script)return m.script[m.pairIndex++]||'AA';return C[(m.draw()-1)%5]+C[(m.draw()-1)%5];}\nfunction spawn(){m.p=[2,0,0];if(!valid(m.p))throw Error('blocked spawn');Object.assign(m,{phase:0,contact:0,recontacts:0,grounded:false,ever:false,quick:null,chain:0,held:null,heldAge:0,blocked:[...m.prev],turn:m.turn+1});transition('FALLING');}\nfunction gravity(){let moves=[],max=0;for(let x=0;x<6;x++){let w=11;for(let y=11;y>=-1;y--){const v=at(x,y);if(v<0)continue;if(w!==y)moves.push({x,y,w,v});max=Math.max(max,w-y);w--;}}m.moves=moves;if(max){m.remaining=max*6;transition('GRAVITY');}else find();}\nfunction groups(){let seen=new Set(),out=[];for(let y=0;y<12;y++)for(let x=0;x<6;x++){const k=x*12+y;if(at(x,y)<0||seen.has(k))continue;m.board.findNeighbors(x,y,list=>{list.forEach(v=>seen.add(v));if(list.length>=4)out.push({list,color:m.board.getCellIndex(list[0])});});}return out;}\nfunction find(){transition('FIND_GROUPS');const gs=groups();if(!gs.length){transition('NEXT');if(m.chain&&cols().every(c=>!c)){m.allClears++;m.events.push({type:'allclear',turn:m.turn});}if(at(2,0)>=0||at(2,-1)>=0){transition('GAME_OVER');m.best=Math.max(m.best,m.score);m.pending=Math.max(m.pending,m.best);m.saveRequests++;m.events.push({type:'result',score:m.score});transition('RESULT');return;}m.current=m.next;m.next=nextPair();spawn();return;}m.chain++;let count=gs.reduce((n,q)=>n+q.list.length,0),gain=count*10*Math.max(1,Math.min(999,coef[m.chain-1]+gs.reduce((n,q)=>n+(q.list.length===4?0:q.list.length>=11?10:q.list.length-3),0)+[0,3,6,12,24][new Set(gs.map(q=>q.color)).size-1]));add(gain);m.events.push({type:'chain',turn:m.turn,chain:m.chain,removed:count,gain});m.groups=gs;m.remaining=12;transition('ERASE');}\nfunction lock(){transition('LOCK');m.lastLock={contact:m.contact,recontacts:m.recontacts,pose:[...m.p],turn:m.turn};m.lockCount++;cells(m.p).forEach(([x,y],i)=>{if(y===-2)m.discard++;else put(x,y,C.indexOf(m.current[i]));});m.p=null;m.quick=null;gravity();}\nfunction pause(){if(!['READY','FALLING','ERASE','GRAVITY'].includes(m.state))return false;m.suspended=m.state;m.quick=null;m.held=null;transition('PAUSE');return true;}\nfunction resume(){if(m.state!=='PAUSE')return false;transition(m.suspended);m.suspended=null;m.blocked=[...m.prev];return true;}\nfunction title(){if(!['PAUSE','RESULT'].includes(m.state))return false;transition('TITLE');Object.assign(m,{board:new Grid(6,12),hidden:Array(6).fill(-1),p:null,current:null,next:null,score:0,words:0,draw:null,script:null,pairIndex:0,phase:0,contact:0,recontacts:0,grounded:false,ever:false,quick:null,held:null,heldAge:0,blocked:[...m.prev],prev:[...m.prev],chain:0,remaining:0,sessionTicks:0,turn:0,lockCount:0,allClears:0,discard:0,groups:[],moves:[],events:[],suspended:null});return true;}\nfunction tick(keys=[],presses=null,released=[]){totalTicks++;if(!['READY','FALLING','ERASE','GRAVITY'].includes(m.state)){m.prev=keys;return;}m.blocked=m.blocked.filter(k=>keys.includes(k)&&!released.includes(k));const fresh=(presses===null?keys.filter(k=>!m.prev.includes(k)):presses).filter(k=>!m.blocked.includes(k));const act=[...new Set([...keys.filter(k=>!m.blocked.includes(k)),...fresh])];if(fresh.includes('pause')){pause();m.prev=keys;return;}m.sessionTicks++;m.prev=keys;\nif(m.state==='READY'){if(--m.remaining===0){if(m.script){m.current=nextPair();m.next=nextPair();}else{let a=initOpening(m.draw);m.current=a.first.slice(0,2);m.next=a.first.slice(2);}spawn();}return;}\nif(m.state==='ERASE'){if(--m.remaining===0){m.groups.forEach(q=>m.board.clearList(q.list));m.groups=[];gravity();}return;}\nif(m.state==='GRAVITY'){if(--m.remaining===0){m.moves.forEach(q=>put(q.x,q.y,-1));m.moves.forEach(q=>put(q.x,q.w,q.v));m.moves=[];find();}return;}\nlet direction=act.includes('L')===act.includes('R')?null:act.includes('L')?'L':'R';\nif(direction!==m.held||(direction&&fresh.includes(direction))){m.held=direction;m.heldAge=0;}else m.heldAge++;\nif(direction&&(m.heldAge===0||m.heldAge>=10&&(m.heldAge-10)%3===0)){let p=[m.p[0]+(direction==='L'?-1:1),m.p[1],m.p[2]];if(valid(p)){m.p=p;m.quick=null;}}\nif(m.quick&&m.sessionTicks-m.quick.t>15)m.quick=null;\nif(act.includes('CW')&&act.includes('CCW'))m.quick=null;\nelse {const d=fresh.includes('CW')?1:fresh.includes('CCW')?-1:0;if(d){const q=rot(m.p,d);if(q){m.p=q;m.quick=null;}else if(m.p[2]%2===0&&!rot(m.p,-d)){if(m.quick&&m.quick.d===d&&m.sessionTicks-m.quick.t>=1){let [dx,dy]=D[m.p[2]],q=[m.p[0]+dx,m.p[1]+dy,(m.p[2]+2)%4];if(valid(q))m.p=q;m.quick=null;}else m.quick={d,t:m.sessionTicks};}else m.quick=null;}}\nm.phase+=act.includes('soft')?12:1;if(m.phase>=36){let q=[m.p[0],m.p[1]+1,m.p[2]];if(valid(q)){m.p=q;m.phase-=36;m.quick=null;if(act.includes('soft'))add(1);}else m.phase=0;}\nconst on=!valid([m.p[0],m.p[1]+1,m.p[2]]);if(on){m.contact++;if(!m.grounded){if(m.ever)m.recontacts++;m.ever=true;}}m.grounded=on;if(m.contact>=30||m.recontacts>=8)lock();\n}\nfunction save(ok,score=m.pending){if(ok){m.durable=Math.max(m.durable,score);if(m.durable>=m.pending)m.pending=0;}}\nreturn {m,start,tick,pause,resume,title,save,cols,snap,valid};}\n\nconst cases=[];\nfor(const h of [[13,13,11,12,0,0],[0,12,11,12,13,13],[13,12,11,12,13,13]]) {\nlet a=model();a.start(1);for(let n=0;n<60;n++)a.tick([]);\nfor(let x=0;x<6;x++)for(let y=12-h[x];y<=11;y++){if(y===-1)a.m.hidden[x]=(x+y+5)%5;else a.m.board.setCell(x,y,(x+y+5)%5);}\nlet seq=h[1]===13?[['CW'],[],['CW'],[],['CW'],[],['CCW']]:h[0]===0?[['CW'],[],['CW'],[],['CW'],['L'],['CCW']]:[['CW'],[],['CW'],[],['CW'],['R'],['CCW']];\nlet trace=[];for(const k of seq){a.tick(k);trace.push({k,p:a.m.p&&a.m.p.slice(),contact:a.m.contact,phase:a.m.phase});}\ncases.push({h,seq,trace,entered14:trace.some(x=>x.p?.[1]===-2)});\n}\nlet b=model();b.start(1);for(let n=0;n<60;n++)b.tick([]);\nfor(let y=-1;y<=11;y++){if(y===-1)b.m.hidden[0]=0;else b.m.board.setCell(0,y,(y+5)%5);}\nlet validChild=b.valid([0,-1,0]); // full column blocks axis; use separate 12-cell column\nb.m.hidden[0]=-1;let canDiscardChild=b.valid([0,-1,0]);b.m.p=[0,-1,0];b.m.contact=29;b.tick([]);let childDiscard=b.m.discard===1&&b.m.lockCount===1;\nreturn {cases,validChild,canDiscardChild,childDiscard};\n}",
+  "sourceAfter": "const pools=['ABC','ABD','ABE','ACD','ACE','ADE','BCD','BCE','BDE','CDE'];\nfunction initOpening(draw){let word=0,count=0;do{word=draw();count++;}while(word>4294967290&&count<64);const pool=pools[(word-1)%10],fallback=word>4294967290;let first='';for(let i=0;i<4;i++)first+=pool[(draw()-1)%3];return {pool,first,words:count+4,fallback};}\nfunction generator(seed){if(!Number.isInteger(seed)||seed<1||seed>4294967295)throw Error('invalid seed');let s=seed;const draw=()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return s>>>0;};const opening=initOpening(draw);return {opening,next:()=>'ABCDE'[(draw()-1)%5]};}\n\n\nfunction suite(Grid,route,highRoutes){\nconst D=[[0,-1],[1,0],[0,1],[-1,0]],C='ABCDE',coef=[0,8,16,32,64,96,128,160,192,224,256,288,320,352,384,416,448,480,512],MAX=Number.MAX_SAFE_INTEGER;\nconst eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nconst required=['TITLE>READY','READY>FALLING','FALLING>LOCK','LOCK>FIND_GROUPS','LOCK>GRAVITY','GRAVITY>FIND_GROUPS','FIND_GROUPS>ERASE','ERASE>GRAVITY','ERASE>FIND_GROUPS','FIND_GROUPS>NEXT','NEXT>FALLING','NEXT>GAME_OVER','GAME_OVER>RESULT','RESULT>READY','RESULT>TITLE','READY>PAUSE','FALLING>PAUSE','ERASE>PAUSE','GRAVITY>PAUSE','PAUSE>READY','PAUSE>FALLING','PAUSE>ERASE','PAUSE>GRAVITY','PAUSE>READY','PAUSE>TITLE'];\nconst coverage=new Set(),checks=[];let totalTicks=0;\nfunction check(id,v,detail){checks.push({id,pass:!!v,...(detail===undefined?{}:{detail})});}\nfunction model(best=0){\nlet m={state:'TITLE',board:new Grid(6,12),hidden:Array(6).fill(-1),best,durable:best,pending:0,saveRequests:0,events:[],session:0,ticks:0};\nconst transition=s=>{coverage.add(m.state+'>'+s);m.state=s};\nfunction start(seed,script=null){if(!['TITLE','RESULT','PAUSE'].includes(m.state)||!Number.isInteger(seed)||seed<1||seed>4294967295)return false;let rng=seed,words=0;const draw=()=>{rng^=rng<<13;rng^=rng>>>17;rng^=rng<<5;words++;m.words=words;return rng>>>0;};Object.assign(m,{board:new Grid(6,12),hidden:Array(6).fill(-1),score:0,words:0,draw,script,pairIndex:0,current:null,next:null,p:null,phase:0,contact:0,recontacts:0,grounded:false,ever:false,quick:null,held:null,heldAge:0,prev:[...(m.prev||[])],blocked:[...(m.prev||[])],chain:0,remaining:60,session:m.session+1,turn:0,sessionTicks:0,events:[],suspended:null,allClears:0,discard:0,lockCount:0});transition('READY');return true;}\nconst at=(x,y)=>y===-2?-1:y===-1?m.hidden[x]:m.board.getCell(x,y);\nconst put=(x,y,v)=>{if(y===-1)m.hidden[x]=v;else if(y>=0)m.board.setCell(x,y,v);};\nconst cells=p=>[[p[0],p[1]],[p[0]+D[p[2]][0],p[1]+D[p[2]][1]]];\nconst valid=p=>p[1]>=-1&&cells(p).every(([x,y])=>x>=0&&x<6&&y>=-2&&y<=11&&at(x,y)<0);\nconst cols=()=>Array.from({length:6},(_,x)=>Array.from({length:13},(_,i)=>at(x,11-i)).filter(c=>c>=0).map(c=>C[c]).join(''));\nconst snap=()=>({state:m.state,board:cols(),score:m.score,words:m.words,p:m.p,phase:m.phase,contact:m.contact,recontacts:m.recontacts,chain:m.chain,remaining:m.remaining,sessionTicks:m.sessionTicks,current:m.current,next:m.next,turn:m.turn,events:m.events.length,lockCount:m.lockCount});\nfunction add(n){m.score=n>MAX-m.score?MAX:m.score+n;}\nfunction rot(p,d){const n=(p[2]+d+4)%4,[dx,dy]=D[n];return [[p[0],p[1],n],...(dx?[[p[0]-dx,p[1],n]]:dy===1?[[p[0],p[1]-1,n]]:[])].find(valid)||null;}\nfunction nextPair(){if(m.script)return m.script[m.pairIndex++]||'AA';return C[(m.draw()-1)%5]+C[(m.draw()-1)%5];}\nfunction spawn(){m.p=[2,0,0];m.deepest=0;if(!valid(m.p))throw Error('blocked spawn');Object.assign(m,{phase:0,contact:0,recontacts:0,grounded:false,ever:false,quick:null,chain:0,held:null,heldAge:0,blocked:[...m.prev],turn:m.turn+1});transition('FALLING');}\nfunction gravity(){let moves=[],max=0;for(let x=0;x<6;x++){let w=11;for(let y=11;y>=-1;y--){const v=at(x,y);if(v<0)continue;if(w!==y)moves.push({x,y,w,v});max=Math.max(max,w-y);w--;}}m.moves=moves;if(max){m.remaining=max*6;transition('GRAVITY');}else find();}\nfunction groups(){let seen=new Set(),out=[];for(let y=0;y<12;y++)for(let x=0;x<6;x++){const k=x*12+y;if(at(x,y)<0||seen.has(k))continue;m.board.findNeighbors(x,y,list=>{list.forEach(v=>seen.add(v));if(list.length>=4)out.push({list,color:m.board.getCellIndex(list[0])});});}return out;}\nfunction find(){transition('FIND_GROUPS');const gs=groups();if(!gs.length){transition('NEXT');if(m.chain&&cols().every(c=>!c)){m.allClears++;m.events.push({type:'allclear',turn:m.turn});}if(at(2,0)>=0||at(2,-1)>=0){transition('GAME_OVER');m.best=Math.max(m.best,m.score);m.pending=Math.max(m.pending,m.best);m.saveRequests++;m.events.push({type:'result',score:m.score});transition('RESULT');return;}m.current=m.next;m.next=nextPair();spawn();return;}m.chain++;let count=gs.reduce((n,q)=>n+q.list.length,0),gain=count*10*Math.max(1,Math.min(999,coef[m.chain-1]+gs.reduce((n,q)=>n+(q.list.length===4?0:q.list.length>=11?10:q.list.length-3),0)+[0,3,6,12,24][new Set(gs.map(q=>q.color)).size-1]));add(gain);m.events.push({type:'chain',turn:m.turn,chain:m.chain,removed:count,gain});m.groups=gs;m.remaining=12;transition('ERASE');}\nfunction lock(){transition('LOCK');m.lastLock={contact:m.contact,recontacts:m.recontacts,pose:[...m.p],turn:m.turn};m.lockCount++;cells(m.p).forEach(([x,y],i)=>{if(y===-2)m.discard++;else put(x,y,C.indexOf(m.current[i]));});m.p=null;m.quick=null;gravity();}\nfunction pause(){if(!['READY','FALLING','ERASE','GRAVITY'].includes(m.state))return false;m.suspended=m.state;m.quick=null;m.held=null;transition('PAUSE');return true;}\nfunction resume(){if(m.state!=='PAUSE')return false;transition(m.suspended);m.suspended=null;m.blocked=[...m.prev];return true;}\nfunction title(){if(!['PAUSE','RESULT'].includes(m.state))return false;transition('TITLE');Object.assign(m,{board:new Grid(6,12),hidden:Array(6).fill(-1),p:null,current:null,next:null,score:0,words:0,draw:null,script:null,pairIndex:0,phase:0,contact:0,recontacts:0,grounded:false,ever:false,quick:null,held:null,heldAge:0,blocked:[...m.prev],prev:[...m.prev],chain:0,remaining:0,sessionTicks:0,turn:0,lockCount:0,allClears:0,discard:0,groups:[],moves:[],events:[],suspended:null});return true;}\nfunction tick(keys=[],presses=null,released=[]){totalTicks++;if(!['READY','FALLING','ERASE','GRAVITY'].includes(m.state)){m.prev=keys;return;}m.blocked=m.blocked.filter(k=>keys.includes(k)&&!released.includes(k));const fresh=(presses===null?keys.filter(k=>!m.prev.includes(k)):presses).filter(k=>!m.blocked.includes(k));const act=[...new Set([...keys.filter(k=>!m.blocked.includes(k)),...fresh])];if(fresh.includes('pause')){pause();m.prev=keys;return;}m.sessionTicks++;m.prev=keys;\nif(m.state==='READY'){if(--m.remaining===0){if(m.script){m.current=nextPair();m.next=nextPair();}else{let a=initOpening(m.draw);m.current=a.first.slice(0,2);m.next=a.first.slice(2);}spawn();}return;}\nif(m.state==='ERASE'){if(--m.remaining===0){m.groups.forEach(q=>m.board.clearList(q.list));m.groups=[];gravity();}return;}\nif(m.state==='GRAVITY'){if(--m.remaining===0){m.moves.forEach(q=>put(q.x,q.y,-1));m.moves.forEach(q=>put(q.x,q.w,q.v));m.moves=[];find();}return;}\nlet direction=act.includes('L')===act.includes('R')?null:act.includes('L')?'L':'R';\nif(direction!==m.held||(direction&&fresh.includes(direction))){m.held=direction;m.heldAge=0;}else m.heldAge++;\nif(direction&&(m.heldAge===0||m.heldAge>=10&&(m.heldAge-10)%3===0)){let p=[m.p[0]+(direction==='L'?-1:1),m.p[1],m.p[2]];if(valid(p)){m.p=p;m.quick=null;}}\nif(m.quick&&m.sessionTicks-m.quick.t>15)m.quick=null;\nif(act.includes('CW')&&act.includes('CCW'))m.quick=null;\nelse {const d=fresh.includes('CW')?1:fresh.includes('CCW')?-1:0;if(d){const q=rot(m.p,d);if(q){m.p=q;m.quick=null;}else if(m.p[2]%2===0&&!rot(m.p,-d)){if(m.quick&&m.quick.d===d&&m.sessionTicks-m.quick.t>=1){let [dx,dy]=D[m.p[2]],q=[m.p[0]+dx,m.p[1]+dy,(m.p[2]+2)%4];if(valid(q))m.p=q;m.quick=null;}else m.quick={d,t:m.sessionTicks};}else m.quick=null;}}\nm.deepest=Math.max(m.deepest??m.p[1],m.p[1]);m.phase+=act.includes('soft')?12:1;if(m.phase>=36){let q=[m.p[0],m.p[1]+1,m.p[2]];if(valid(q)){m.p=q;m.phase-=36;m.quick=null;if(act.includes('soft')&&m.p[1]>m.deepest)add(1);m.deepest=Math.max(m.deepest,m.p[1]);}else m.phase=0;}\nconst on=!valid([m.p[0],m.p[1]+1,m.p[2]]);if(on){m.contact++;if(!m.grounded){if(m.ever)m.recontacts++;m.ever=true;}}m.grounded=on;if(m.contact>=30||m.recontacts>=8)lock();\n}\nfunction save(ok,score=m.pending){if(ok){m.durable=Math.max(m.durable,score);if(m.durable>=m.pending)m.pending=0;}}\nreturn {m,start,tick,pause,resume,title,save,cols,snap,valid};}\n\nconst cases=[];\nfor(const h of [[13,13,11,12,0,0],[0,12,11,12,13,13],[13,12,11,12,13,13]]) {\nlet a=model();a.start(1);for(let n=0;n<60;n++)a.tick([]);\nfor(let x=0;x<6;x++)for(let y=12-h[x];y<=11;y++){if(y===-1)a.m.hidden[x]=(x+y+5)%5;else a.m.board.setCell(x,y,(x+y+5)%5);}\nlet seq=h[1]===13?[['CW'],[],['CW'],[],['CW'],[],['CCW']]:h[0]===0?[['CW'],[],['CW'],[],['CW'],['L'],['CCW']]:[['CW'],[],['CW'],[],['CW'],['R'],['CCW']];\nlet trace=[];for(const k of seq){a.tick(k);trace.push({k,p:a.m.p&&a.m.p.slice(),contact:a.m.contact,phase:a.m.phase});}\ncases.push({h,seq,trace,entered14:trace.some(x=>x.p?.[1]===-2)});\n}\nlet b=model();b.start(1);for(let n=0;n<60;n++)b.tick([]);\nfor(let y=-1;y<=11;y++){if(y===-1)b.m.hidden[0]=0;else b.m.board.setCell(0,y,(y+5)%5);}\nlet validChild=b.valid([0,-1,0]); // full column blocks axis; use separate 12-cell column\nb.m.hidden[0]=-1;let canDiscardChild=b.valid([0,-1,0]);b.m.p=[0,-1,0];b.m.contact=29;b.tick([]);let childDiscard=b.m.discard===1&&b.m.lockCount===1;\nreturn {cases,validChild,canDiscardChild,childDiscard};\n}",
+  "before": {
+    "cases": [
+      {
+        "h": [
+          13,
+          13,
+          11,
+          12,
+          0,
+          0
+        ],
+        "seq": [
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CCW"
+          ]
+        ],
+        "trace": [
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 1,
+            "phase": 1
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 2,
+            "phase": 2
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 3,
+            "phase": 3
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 4,
+            "phase": 4
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              3,
+              -1,
+              3
+            ],
+            "contact": 5,
+            "phase": 5
+          },
+          {
+            "k": [],
+            "p": [
+              3,
+              -1,
+              3
+            ],
+            "contact": 6,
+            "phase": 6
+          },
+          {
+            "k": [
+              "CCW"
+            ],
+            "p": [
+              3,
+              -2,
+              2
+            ],
+            "contact": 7,
+            "phase": 7
+          }
+        ],
+        "entered14": true
+      },
+      {
+        "h": [
+          0,
+          12,
+          11,
+          12,
+          13,
+          13
+        ],
+        "seq": [
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [
+            "L"
+          ],
+          [
+            "CCW"
+          ]
+        ],
+        "trace": [
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 1,
+            "phase": 1
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 2,
+            "phase": 2
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 3,
+            "phase": 3
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 4,
+            "phase": 4
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              -1,
+              3
+            ],
+            "contact": 5,
+            "phase": 5
+          },
+          {
+            "k": [
+              "L"
+            ],
+            "p": [
+              1,
+              -1,
+              3
+            ],
+            "contact": 6,
+            "phase": 6
+          },
+          {
+            "k": [
+              "CCW"
+            ],
+            "p": [
+              1,
+              -2,
+              2
+            ],
+            "contact": 7,
+            "phase": 7
+          }
+        ],
+        "entered14": true
+      },
+      {
+        "h": [
+          13,
+          12,
+          11,
+          12,
+          13,
+          13
+        ],
+        "seq": [
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [
+            "R"
+          ],
+          [
+            "CCW"
+          ]
+        ],
+        "trace": [
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 1,
+            "phase": 1
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 2,
+            "phase": 2
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 3,
+            "phase": 3
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 4,
+            "phase": 4
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              -1,
+              3
+            ],
+            "contact": 5,
+            "phase": 5
+          },
+          {
+            "k": [
+              "R"
+            ],
+            "p": [
+              3,
+              -1,
+              3
+            ],
+            "contact": 6,
+            "phase": 6
+          },
+          {
+            "k": [
+              "CCW"
+            ],
+            "p": [
+              3,
+              -2,
+              2
+            ],
+            "contact": 7,
+            "phase": 7
+          }
+        ],
+        "entered14": true
+      }
+    ],
+    "validChild": false,
+    "canDiscardChild": true,
+    "childDiscard": true
+  },
+  "after": {
+    "cases": [
+      {
+        "h": [
+          13,
+          13,
+          11,
+          12,
+          0,
+          0
+        ],
+        "seq": [
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CCW"
+          ]
+        ],
+        "trace": [
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 1,
+            "phase": 1
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 2,
+            "phase": 2
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 3,
+            "phase": 3
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 4,
+            "phase": 4
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              3,
+              -1,
+              3
+            ],
+            "contact": 5,
+            "phase": 5
+          },
+          {
+            "k": [],
+            "p": [
+              3,
+              -1,
+              3
+            ],
+            "contact": 6,
+            "phase": 6
+          },
+          {
+            "k": [
+              "CCW"
+            ],
+            "p": [
+              3,
+              -1,
+              3
+            ],
+            "contact": 7,
+            "phase": 7
+          }
+        ],
+        "entered14": false
+      },
+      {
+        "h": [
+          0,
+          12,
+          11,
+          12,
+          13,
+          13
+        ],
+        "seq": [
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [
+            "L"
+          ],
+          [
+            "CCW"
+          ]
+        ],
+        "trace": [
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 1,
+            "phase": 1
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 2,
+            "phase": 2
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 3,
+            "phase": 3
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 4,
+            "phase": 4
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              -1,
+              3
+            ],
+            "contact": 5,
+            "phase": 5
+          },
+          {
+            "k": [
+              "L"
+            ],
+            "p": [
+              1,
+              -1,
+              3
+            ],
+            "contact": 6,
+            "phase": 6
+          },
+          {
+            "k": [
+              "CCW"
+            ],
+            "p": [
+              1,
+              -1,
+              3
+            ],
+            "contact": 7,
+            "phase": 7
+          }
+        ],
+        "entered14": false
+      },
+      {
+        "h": [
+          13,
+          12,
+          11,
+          12,
+          13,
+          13
+        ],
+        "seq": [
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [],
+          [
+            "CW"
+          ],
+          [
+            "R"
+          ],
+          [
+            "CCW"
+          ]
+        ],
+        "trace": [
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 1,
+            "phase": 1
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              0,
+              0
+            ],
+            "contact": 2,
+            "phase": 2
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 3,
+            "phase": 3
+          },
+          {
+            "k": [],
+            "p": [
+              2,
+              -1,
+              2
+            ],
+            "contact": 4,
+            "phase": 4
+          },
+          {
+            "k": [
+              "CW"
+            ],
+            "p": [
+              2,
+              -1,
+              3
+            ],
+            "contact": 5,
+            "phase": 5
+          },
+          {
+            "k": [
+              "R"
+            ],
+            "p": [
+              3,
+              -1,
+              3
+            ],
+            "contact": 6,
+            "phase": 6
+          },
+          {
+            "k": [
+              "CCW"
+            ],
+            "p": [
+              3,
+              -1,
+              3
+            ],
+            "contact": 7,
+            "phase": 7
+          }
+        ],
+        "entered14": false
+      }
+    ],
+    "validChild": false,
+    "canDiscardChild": true,
+    "childDiscard": true
+  }
+}
