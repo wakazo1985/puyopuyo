@@ -1,0 +1,385 @@
+{
+  "scope": "01-A logical action priority; effective lateral requests and fresh rotations only, not physical input, full quick-turn or full game",
+  "ruleBlob": "3cbf150cd28ada200c9f685d9cdd9102c3c3e2cc",
+  "source": "function run(){\nconst D=[[0,-1],[1,0],[0,1],[-1,0]];\nconst valid=(p,b)=>{const [x,y,o]=p;return [[x,y],[x+D[o][0],y+D[o][1]]].every(([u,v])=>u>=0&&u<6&&v>=-2&&v<=11&&!b.includes(u+','+v));};\nfunction tick(s,k,b){s=JSON.parse(JSON.stringify(s));if(s.state!=='FALLING')return s;\nif(k.pause){s.state='PAUSE';s.pending=null;return s;}\nconst [x,y,o]=s.p;\nconst move=k.left===k.right?0:k.left?-1:1,dir=k.cw===k.ccw?0:k.cw?1:-1;\nif(move){const q=[x+move,y,o];if(valid(q,b)){s.p=q;s.pending=null;}}\nif(k.cw&&k.ccw)s.pending=null;\nif(dir){const [a,c,e]=s.p,n=(e+dir+4)%4,[dx,dy]=D[n];const options=[[a,c,n],...(dx?[[a-dx,c,n]]:dy===1?[[a,c-1,n]]:[])];const q=options.find(p=>valid(p,b));if(q){s.p=q;s.pending=null;}}\ns.phase+=k.soft?12:1;if(s.phase>=36){const q=[s.p[0],s.p[1]+1,s.p[2]];if(valid(q,b)){s.p=q;s.phase-=36;if(k.soft)s.score++;s.pending=null;}else s.phase=0;}\nif(!valid([s.p[0],s.p[1]+1,s.p[2]],b))s.contact++;\nif(s.contact>=30){s.state='LOCK';s.pending=null;}\nreturn s;}\nconst start=(p=[2,5,0],phase=24,contact=0)=>({p,phase,contact,score:0,state:'FALLING',pending:null});\nconst fixtures=[\n['move-rotate-drop',start(),{left:true,cw:true,soft:true},[],{p:[1,6,1],phase:0,score:1,state:'FALLING'}],\n['all-directions-cancel',start(),{left:true,right:true,cw:true,ccw:true,soft:true},[],{p:[2,6,0],phase:0,score:1}],\n['move-before-kick',start([5,5,0]),{left:true,cw:true},[],{p:[4,5,1],phase:25}],\n['floor-rotate-soft',start([2,11,1]),{cw:true,soft:true},[],{p:[2,10,2],phase:0,contact:1,score:0}],\n['pause-preempts-lock',start([2,11,0],35,29),{pause:true,soft:true,cw:true},[],{p:[2,11,0],phase:35,contact:29,score:0,state:'PAUSE'}],\n['lock-once',start([2,11,0],35,29),{soft:true},[],{p:[2,11,0],phase:0,contact:30,score:0,state:'LOCK'}],\n['no-motion-on-locked',{...start([2,11,0],0,30),state:'LOCK'},{left:true,soft:true},[],{p:[2,11,0],phase:0,contact:30,score:0,state:'LOCK'}],\n['blocked-move-then-rotation',start(),{left:true,cw:true},['1,5'],{p:[2,5,1],phase:25}]];\nconst cases=fixtures.map(([id,s,k,b,expected])=>{k={left:false,right:false,cw:false,ccw:false,soft:false,pause:false,...k};const actual=tick(s,k,b);return {id,s,k,b,expected,actual,pass:Object.keys(expected).every(key=>JSON.stringify(expected[key])===JSON.stringify(actual[key]))};});\nlet combinations=0,failed=0;for(let mask=0;mask<64;mask++){const k=Object.fromEntries(['left','right','cw','ccw','soft','pause'].map((a,i)=>[a,!!(mask&(1<<i))]));for(let phase=0;phase<36;phase++){const s=start([2,5,0],phase);const a=tick(s,k,[]);const ok=valid(a.p,[])&&a.phase>=0&&a.phase<36&&a.score<=1&&(!k.pause||a.state==='PAUSE'&&a.phase===phase&&a.p.join(',')==='2,5,0'&&a.score===0)&&(!(k.left&&k.right&&k.cw&&k.ccw)||a.p[0]===2&&a.p[2]===0);combinations++;if(!ok)failed++;}}\nreturn {cases,combinations,failed};}",
+  "cases": [
+    {
+      "id": "move-rotate-drop",
+      "s": {
+        "p": [
+          2,
+          5,
+          0
+        ],
+        "phase": 24,
+        "contact": 0,
+        "score": 0,
+        "state": "FALLING",
+        "pending": null
+      },
+      "k": {
+        "left": true,
+        "right": false,
+        "cw": true,
+        "ccw": false,
+        "soft": true,
+        "pause": false
+      },
+      "b": [],
+      "expected": {
+        "p": [
+          1,
+          6,
+          1
+        ],
+        "phase": 0,
+        "score": 1,
+        "state": "FALLING"
+      },
+      "actual": {
+        "p": [
+          1,
+          6,
+          1
+        ],
+        "phase": 0,
+        "contact": 0,
+        "score": 1,
+        "state": "FALLING",
+        "pending": null
+      },
+      "pass": true
+    },
+    {
+      "id": "all-directions-cancel",
+      "s": {
+        "p": [
+          2,
+          5,
+          0
+        ],
+        "phase": 24,
+        "contact": 0,
+        "score": 0,
+        "state": "FALLING",
+        "pending": null
+      },
+      "k": {
+        "left": true,
+        "right": true,
+        "cw": true,
+        "ccw": true,
+        "soft": true,
+        "pause": false
+      },
+      "b": [],
+      "expected": {
+        "p": [
+          2,
+          6,
+          0
+        ],
+        "phase": 0,
+        "score": 1
+      },
+      "actual": {
+        "p": [
+          2,
+          6,
+          0
+        ],
+        "phase": 0,
+        "contact": 0,
+        "score": 1,
+        "state": "FALLING",
+        "pending": null
+      },
+      "pass": true
+    },
+    {
+      "id": "move-before-kick",
+      "s": {
+        "p": [
+          5,
+          5,
+          0
+        ],
+        "phase": 24,
+        "contact": 0,
+        "score": 0,
+        "state": "FALLING",
+        "pending": null
+      },
+      "k": {
+        "left": true,
+        "right": false,
+        "cw": true,
+        "ccw": false,
+        "soft": false,
+        "pause": false
+      },
+      "b": [],
+      "expected": {
+        "p": [
+          4,
+          5,
+          1
+        ],
+        "phase": 25
+      },
+      "actual": {
+        "p": [
+          4,
+          5,
+          1
+        ],
+        "phase": 25,
+        "contact": 0,
+        "score": 0,
+        "state": "FALLING",
+        "pending": null
+      },
+      "pass": true
+    },
+    {
+      "id": "floor-rotate-soft",
+      "s": {
+        "p": [
+          2,
+          11,
+          1
+        ],
+        "phase": 24,
+        "contact": 0,
+        "score": 0,
+        "state": "FALLING",
+        "pending": null
+      },
+      "k": {
+        "left": false,
+        "right": false,
+        "cw": true,
+        "ccw": false,
+        "soft": true,
+        "pause": false
+      },
+      "b": [],
+      "expected": {
+        "p": [
+          2,
+          10,
+          2
+        ],
+        "phase": 0,
+        "contact": 1,
+        "score": 0
+      },
+      "actual": {
+        "p": [
+          2,
+          10,
+          2
+        ],
+        "phase": 0,
+        "contact": 1,
+        "score": 0,
+        "state": "FALLING",
+        "pending": null
+      },
+      "pass": true
+    },
+    {
+      "id": "pause-preempts-lock",
+      "s": {
+        "p": [
+          2,
+          11,
+          0
+        ],
+        "phase": 35,
+        "contact": 29,
+        "score": 0,
+        "state": "FALLING",
+        "pending": null
+      },
+      "k": {
+        "left": false,
+        "right": false,
+        "cw": true,
+        "ccw": false,
+        "soft": true,
+        "pause": true
+      },
+      "b": [],
+      "expected": {
+        "p": [
+          2,
+          11,
+          0
+        ],
+        "phase": 35,
+        "contact": 29,
+        "score": 0,
+        "state": "PAUSE"
+      },
+      "actual": {
+        "p": [
+          2,
+          11,
+          0
+        ],
+        "phase": 35,
+        "contact": 29,
+        "score": 0,
+        "state": "PAUSE",
+        "pending": null
+      },
+      "pass": true
+    },
+    {
+      "id": "lock-once",
+      "s": {
+        "p": [
+          2,
+          11,
+          0
+        ],
+        "phase": 35,
+        "contact": 29,
+        "score": 0,
+        "state": "FALLING",
+        "pending": null
+      },
+      "k": {
+        "left": false,
+        "right": false,
+        "cw": false,
+        "ccw": false,
+        "soft": true,
+        "pause": false
+      },
+      "b": [],
+      "expected": {
+        "p": [
+          2,
+          11,
+          0
+        ],
+        "phase": 0,
+        "contact": 30,
+        "score": 0,
+        "state": "LOCK"
+      },
+      "actual": {
+        "p": [
+          2,
+          11,
+          0
+        ],
+        "phase": 0,
+        "contact": 30,
+        "score": 0,
+        "state": "LOCK",
+        "pending": null
+      },
+      "pass": true
+    },
+    {
+      "id": "no-motion-on-locked",
+      "s": {
+        "p": [
+          2,
+          11,
+          0
+        ],
+        "phase": 0,
+        "contact": 30,
+        "score": 0,
+        "state": "LOCK",
+        "pending": null
+      },
+      "k": {
+        "left": true,
+        "right": false,
+        "cw": false,
+        "ccw": false,
+        "soft": true,
+        "pause": false
+      },
+      "b": [],
+      "expected": {
+        "p": [
+          2,
+          11,
+          0
+        ],
+        "phase": 0,
+        "contact": 30,
+        "score": 0,
+        "state": "LOCK"
+      },
+      "actual": {
+        "p": [
+          2,
+          11,
+          0
+        ],
+        "phase": 0,
+        "contact": 30,
+        "score": 0,
+        "state": "LOCK",
+        "pending": null
+      },
+      "pass": true
+    },
+    {
+      "id": "blocked-move-then-rotation",
+      "s": {
+        "p": [
+          2,
+          5,
+          0
+        ],
+        "phase": 24,
+        "contact": 0,
+        "score": 0,
+        "state": "FALLING",
+        "pending": null
+      },
+      "k": {
+        "left": true,
+        "right": false,
+        "cw": true,
+        "ccw": false,
+        "soft": false,
+        "pause": false
+      },
+      "b": [
+        "1,5"
+      ],
+      "expected": {
+        "p": [
+          2,
+          5,
+          1
+        ],
+        "phase": 25
+      },
+      "actual": {
+        "p": [
+          2,
+          5,
+          1
+        ],
+        "phase": 25,
+        "contact": 0,
+        "score": 0,
+        "state": "FALLING",
+        "pending": null
+      },
+      "pass": true
+    }
+  ],
+  "combinations": 2304,
+  "failed": 0
+}
