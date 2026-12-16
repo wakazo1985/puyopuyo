@@ -84,3 +84,6 @@
 - docs/01/test_data/combined-input-recheck-20261216.json: 88e6d50a06bc6d11d0f538cbbdbf26f509d76944
 - docs/01/test_data/timing-input-rng-recheck-20261216.json: f6b9b6e40aa4bb17f318ca93175144138906d9bc
 - docs/01/test_data/lifecycle-event-recheck-20261216.json: e948d1e5bbfefad8804c0ee7112f084d406274ee
+
+## 追加監査：完了判定保留（2026-12-16）
+ユーザーの指摘を受け01-Aを継続する。最大連鎖の正解盤面7件・133段階と同tick優先順位2304条件/個別8件を追加検証した。一方、初手・配色補正、速度/難易度と記録、演出、ポーズからの再挑戦/中断、数値境界、通常プレイからの高連鎖到達経路は検討・検査が残る。旧判定の参照計算は保持するが完了扱いしない。01-B以降は保留。
