@@ -1,0 +1,346 @@
+{
+  "scope": "User clarification 2026-12-16: collect real existing publicly available code usable in phase 02, not just design documents, URLs or self-written reference models. Source collection only; no 02 production edits.",
+  "date": "2026-12-16",
+  "count": 44,
+  "sourceRepositories": [
+    {
+      "repo": "HJOW/puyow",
+      "commit": "c9779394bdf607d4c8c32136b8dda4111fd9e4f6",
+      "prefix": "puyow-tech-research/upstream/",
+      "license": "Apache-2.0",
+      "licensePath": "puyow-tech-research/LICENSE",
+      "use": "連鎖・着地予測・連鎖別SE・BGM・設定・タッチ操作・描画・上流Playwrightテスト。puyow.js全体を取得。",
+      "limits": "既存ルール・音声・保存への適合が必要。オンライン/AI/外部資産は非採用。",
+      "files": [
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/src/css/puyow.css",
+          "sourcePath": "src/css/puyow.css",
+          "blob": "04aff36dc15a7400c8b63ace0d8e8e80a2f55c2c",
+          "bytes": 2903
+        },
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/src/js/puyow.js",
+          "sourcePath": "src/js/puyow.js",
+          "blob": "f5bc31531bf6b895b9a89de2a3e460600e6d378f",
+          "bytes": 1428987
+        },
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test01_combo_render.spec.js",
+          "sourcePath": "tests/test01_combo_render.spec.js",
+          "blob": "f45bc4e7e7b11ae027a444bc20f748b516f648d8",
+          "bytes": 4008
+        },
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test01_menu.spec.js",
+          "sourcePath": "tests/test01_menu.spec.js",
+          "blob": "419b55ee37c1a9d0321ea7dcdac2cebdab54f7bf",
+          "bytes": 81756
+        },
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test01_render_cache.spec.js",
+          "sourcePath": "tests/test01_render_cache.spec.js",
+          "blob": "5f974f5c6ab3bc9ae9927c5dc279868a6331dc76",
+          "bytes": 5640
+        },
+        {
+          "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test01_touch_input.spec.js",
+          "sourcePath": "tests/test01_touch_input.spec.js",
+          "blob": "2235189eb98be63f1a70459595640924cddbcf87",
+          "bytes": 25750
+        }
+      ]
+    },
+    {
+      "repo": "FabianoArthur/canvas-arcade",
+      "commit": "40f3707ba4d6fda420d27ee58cf76a0f6977327f",
+      "prefix": "canvas-arcade/",
+      "license": "MIT",
+      "licensePath": "canvas-arcade/LICENSE",
+      "use": "input.ts（押下/保持分離）、loop.ts（60Hz）、storage.ts（エラー処理）、tetris/logic.ts（接地・DAS・着地）、上流テスト",
+      "limits": "テトリス専用回転・得点は転用不可。時計の上限クランプと入力時刻処理は本作の仕様差あり。",
+      "files": [
+        {
+          "path": "docs/01/third_party/canvas-arcade/LICENSE",
+          "sourcePath": "LICENSE",
+          "blob": "d8001093bbe94fe76b9bf839a04a9da3929373a8",
+          "bytes": 1071
+        },
+        {
+          "path": "docs/01/third_party/canvas-arcade/src/engine/input.ts",
+          "sourcePath": "src/engine/input.ts",
+          "blob": "941f50ac15dc1a32e999db5a609fcf6e1cfb6882",
+          "bytes": 1874
+        },
+        {
+          "path": "docs/01/third_party/canvas-arcade/src/engine/loop.ts",
+          "sourcePath": "src/engine/loop.ts",
+          "blob": "ccfef657ff138137954db41753c4fe4e5facb9a2",
+          "bytes": 1701
+        },
+        {
+          "path": "docs/01/third_party/canvas-arcade/src/engine/storage.ts",
+          "sourcePath": "src/engine/storage.ts",
+          "blob": "3f61038e4b3b7ae93232bcabc26c50b56a0cdd10",
+          "bytes": 3490
+        },
+        {
+          "path": "docs/01/third_party/canvas-arcade/src/games/tetris/logic.ts",
+          "sourcePath": "src/games/tetris/logic.ts",
+          "blob": "726d7327809a5d2281c1c97fc0497199631a2426",
+          "bytes": 9426
+        },
+        {
+          "path": "docs/01/third_party/canvas-arcade/tests/engine/input.test.ts",
+          "sourcePath": "tests/engine/input.test.ts",
+          "blob": "324566cb052b3c3099a11aada9db7cb52b7935bb",
+          "bytes": 2453
+        },
+        {
+          "path": "docs/01/third_party/canvas-arcade/tests/games/tetris.test.ts",
+          "sourcePath": "tests/games/tetris.test.ts",
+          "blob": "07db77d5197c939b00d342757acd15baa8d99d6e",
+          "bytes": 8572
+        }
+      ]
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "prefix": "natrix/",
+      "license": "MIT LICENSE本文、package.jsonはISC表記",
+      "licensePath": "natrix/LICENSE",
+      "use": "固定時間ループ、入力バッファ、キーマップ、キーボード、clock、依存ソース、上流テスト",
+      "limits": "LICENSE本文とpackage表記差。キー解放/OS反復・250ms超の停止は本作に未適合。全体のビルド依存は採用しない。",
+      "files": [
+        {
+          "path": "docs/01/third_party/natrix/LICENSE",
+          "sourcePath": "LICENSE",
+          "blob": "197110e59747cf78a65dee3c722e1912853b6435",
+          "bytes": 1063
+        },
+        {
+          "path": "docs/01/third_party/natrix/package.json",
+          "sourcePath": "package.json",
+          "blob": "08c02c2a749982bfade59333c9d897469e3054a8",
+          "bytes": 1362
+        },
+        {
+          "path": "docs/01/third_party/natrix/src/js/input/command-map.js",
+          "sourcePath": "src/js/input/command-map.js",
+          "blob": "50488d9652660e7d940815ed81192c7e30652bb8",
+          "bytes": 1813
+        },
+        {
+          "path": "docs/01/third_party/natrix/src/js/input/input-buffer.js",
+          "sourcePath": "src/js/input/input-buffer.js",
+          "blob": "1828418d16911cd713c4cd7201564e3f584b924b",
+          "bytes": 1547
+        },
+        {
+          "path": "docs/01/third_party/natrix/src/js/input/keyboard-input.js",
+          "sourcePath": "src/js/input/keyboard-input.js",
+          "blob": "482c994f0941486e1f3d73dd78fe95b1df2914a8",
+          "bytes": 1918
+        },
+        {
+          "path": "docs/01/third_party/natrix/src/js/role-config/snake-operation.js",
+          "sourcePath": "src/js/role-config/snake-operation.js",
+          "blob": "a48c0ab8d56dae0a92548a3ba00a08ae4afc9da1",
+          "bytes": 586
+        },
+        {
+          "path": "docs/01/third_party/natrix/src/js/runtime/fixed-timestep-loop.js",
+          "sourcePath": "src/js/runtime/fixed-timestep-loop.js",
+          "blob": "e29483309b94c9b97c509ec1eecfe35b1c16f623",
+          "bytes": 3226
+        },
+        {
+          "path": "docs/01/third_party/natrix/src/js/telemetry/clock.js",
+          "sourcePath": "src/js/telemetry/clock.js",
+          "blob": "1cee9f5c60dcb61e7e6b0f3aef566200f215d217",
+          "bytes": 1059
+        },
+        {
+          "path": "docs/01/third_party/natrix/test/input/command-map.test.js",
+          "sourcePath": "test/input/command-map.test.js",
+          "blob": "64adc64b388dbd7700e491b227aaaaf1dbae8294",
+          "bytes": 1393
+        },
+        {
+          "path": "docs/01/third_party/natrix/test/input/input-buffer.test.js",
+          "sourcePath": "test/input/input-buffer.test.js",
+          "blob": "a02aa02f6fb045cde51854421dda4eeae11b35e1",
+          "bytes": 2157
+        },
+        {
+          "path": "docs/01/third_party/natrix/test/input/keyboard-input.test.js",
+          "sourcePath": "test/input/keyboard-input.test.js",
+          "blob": "c2c5786f54b40ad9d0555e7d641f271ab205e358",
+          "bytes": 2462
+        },
+        {
+          "path": "docs/01/third_party/natrix/test/runtime/fixed-timestep-loop.test.js",
+          "sourcePath": "test/runtime/fixed-timestep-loop.test.js",
+          "blob": "cb743dfa266386734336d75c3404046900e1a571",
+          "bytes": 4395
+        }
+      ]
+    },
+    {
+      "repo": "Borewit/music-metadata",
+      "commit": "c4b2c0e9a8bb611c16c9f86a494e301b88712a40",
+      "prefix": "music-metadata/",
+      "license": "MIT",
+      "licensePath": "music-metadata/LICENSE.txt",
+      "use": "13.6.0のMP3フレーム、Ogg・Vorbis時間/サンプルレート/チャンネル・core",
+      "limits": "選択原本であり完全ライブラリではない。内部モジュール・7外部依存が未取得、単独実行不可。02で使う前に依存込みで取得/比較する。",
+      "files": [
+        {
+          "path": "docs/01/third_party/music-metadata/LICENSE.txt",
+          "sourcePath": "LICENSE.txt",
+          "blob": "dd08dfe2bcee51a2d8df1c0aaf120ca19db46939",
+          "bytes": 1073
+        },
+        {
+          "path": "docs/01/third_party/music-metadata/lib/core.ts",
+          "sourcePath": "lib/core.ts",
+          "blob": "f72cbdb719353e5747c7cd2bf625dc3061b52824",
+          "bytes": 7514
+        },
+        {
+          "path": "docs/01/third_party/music-metadata/lib/mpeg/MpegFrameHeader.ts",
+          "sourcePath": "lib/mpeg/MpegFrameHeader.ts",
+          "blob": "889509fcaabce0a668f8b28559b406ee70b56a52",
+          "bytes": 4073
+        },
+        {
+          "path": "docs/01/third_party/music-metadata/lib/mpeg/MpegParser.ts",
+          "sourcePath": "lib/mpeg/MpegParser.ts",
+          "blob": "fe2eddd96305074194e41aa45f89f4e20c0aac36",
+          "bytes": 30195
+        },
+        {
+          "path": "docs/01/third_party/music-metadata/lib/ogg/OggParser.ts",
+          "sourcePath": "lib/ogg/OggParser.ts",
+          "blob": "8b1cb2af77c3ba591df1f2527d33aaa5aa90ee24",
+          "bytes": 21631
+        },
+        {
+          "path": "docs/01/third_party/music-metadata/lib/ogg/vorbis/VorbisStream.ts",
+          "sourcePath": "lib/ogg/vorbis/VorbisStream.ts",
+          "blob": "107ebf221af164e38b21e2a97cad583661932124",
+          "bytes": 7514
+        },
+        {
+          "path": "docs/01/third_party/music-metadata/package.json",
+          "sourcePath": "package.json",
+          "blob": "994964f26ff811c6f11fda9cc0417c234a0f288f",
+          "bytes": 4359
+        }
+      ]
+    },
+    {
+      "repo": "davidmz/apng-js",
+      "commit": "52f6fab62ffabe2abac3467d6abf82fe98ba4018",
+      "prefix": "apng-js/",
+      "license": "MIT",
+      "licensePath": "apng-js/LICENSE.txt",
+      "use": "1.1.5のparser、crc32、structs、player。PNG署名/acTL/画像寸法の確認。",
+      "limits": "全library原本取得、追加runtime npm依存なし。破損チャンクの境界検証等を別途比較し、無条件に未信頼ファイルへ適用しない。",
+      "files": [
+        {
+          "path": "docs/01/third_party/apng-js/LICENSE.txt",
+          "sourcePath": "LICENSE.txt",
+          "blob": "04de6c027e5cd72097187f41d5d3988c2f13ab75",
+          "bytes": 1083
+        },
+        {
+          "path": "docs/01/third_party/apng-js/package.json",
+          "sourcePath": "package.json",
+          "blob": "1018f5c11ed793509db4df36128da61fc67c9823",
+          "bytes": 1129
+        },
+        {
+          "path": "docs/01/third_party/apng-js/src/library/crc32.js",
+          "sourcePath": "src/library/crc32.js",
+          "blob": "0c3aaadd5258bf847f7e67f6bdfe7107c9b6985f",
+          "bytes": 532
+        },
+        {
+          "path": "docs/01/third_party/apng-js/src/library/parser.js",
+          "sourcePath": "src/library/parser.js",
+          "blob": "baa9c37c9ce6d6fcb18cea637897abeb1334a076",
+          "bytes": 6041
+        },
+        {
+          "path": "docs/01/third_party/apng-js/src/library/player.js",
+          "sourcePath": "src/library/player.js",
+          "blob": "90e441adc4137d3876e0719d8291f94c48286764",
+          "bytes": 4381
+        },
+        {
+          "path": "docs/01/third_party/apng-js/src/library/structs.js",
+          "sourcePath": "src/library/structs.js",
+          "blob": "d138fa97d4a563f165022b25942f638fd4fd06d9",
+          "bytes": 1919
+        }
+      ]
+    },
+    {
+      "repo": "audiojs/decode",
+      "commit": "58c36d894fb2f59e0d943d61f1b584d2777db7a2",
+      "prefix": "audiojs-decode/",
+      "license": "MIT 各package LICENSE本文",
+      "licensePath": "audiojs-decode/packages/decode-mp3/LICENSE",
+      "use": "WAV/MP3/Vorbisのmeta.js各1、LICENSE各1",
+      "limits": "タグ・メタデータ中心。全フレーム時間検証の代替にはならない。採用保留。",
+      "files": [
+        {
+          "path": "docs/01/third_party/audiojs-decode/packages/decode-mp3/LICENSE",
+          "sourcePath": "packages/decode-mp3/LICENSE",
+          "blob": "50ba593a2f2e9178dafc893f87ba6c610cde48e5",
+          "bytes": 1153
+        },
+        {
+          "path": "docs/01/third_party/audiojs-decode/packages/decode-mp3/meta.js",
+          "sourcePath": "packages/decode-mp3/meta.js",
+          "blob": "4f38ba27be42c6ca6766d51a047b511e0a3875dc",
+          "bytes": 5888
+        },
+        {
+          "path": "docs/01/third_party/audiojs-decode/packages/decode-vorbis/LICENSE",
+          "sourcePath": "packages/decode-vorbis/LICENSE",
+          "blob": "50ba593a2f2e9178dafc893f87ba6c610cde48e5",
+          "bytes": 1153
+        },
+        {
+          "path": "docs/01/third_party/audiojs-decode/packages/decode-vorbis/meta.js",
+          "sourcePath": "packages/decode-vorbis/meta.js",
+          "blob": "465094af7449d8c0b7aa1b95c43d67c8caf186fe",
+          "bytes": 4406
+        },
+        {
+          "path": "docs/01/third_party/audiojs-decode/packages/decode-wav/LICENSE",
+          "sourcePath": "packages/decode-wav/LICENSE",
+          "blob": "3d158609af2c6b3ee6849062f669b82e2d347023",
+          "bytes": 1064
+        },
+        {
+          "path": "docs/01/third_party/audiojs-decode/packages/decode-wav/meta.js",
+          "sourcePath": "packages/decode-wav/meta.js",
+          "blob": "effc96a0b31541b606db08344df8ff61acc9ee10",
+          "bytes": 4704
+        }
+      ]
+    }
+  ],
+  "originalBlobAgreement": "44/44 checked at acquisition and subsequent destination tree lookup",
+  "newProductionAdoption": "not yet final; prior selected code retained; these are supplemental source candidates",
+  "notYetCollected": [
+    "complete music-metadata runtime source/dependency distribution",
+    "robust bounded full file preflight for WAV/MP3/Ogg and malformed PNG",
+    "storage real browser test and production-ready integration",
+    "more licensed settings/media customization UI code"
+  ],
+  "previousEvidence": "test_data/ae-gap-audit-20261216.json"
+}
