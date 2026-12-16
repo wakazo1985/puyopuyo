@@ -1,0 +1,685 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "base": "ee094f49f263c1a68ca5d3c2365dd06899e206de",
+  "counts": {
+    "addedPaths": 77,
+    "matched": 77,
+    "distinctPaths": 77,
+    "distinctBlobs": 77
+  },
+  "use": [
+    {
+      "work": "02-B",
+      "ledger": "PUYOAI_DEPENDENCY_COLLECTION_20261216.json",
+      "count": 39,
+      "scope": "key/key_set、plain_field/core_field、色・位置、bit_field等の回転/接地/盤面とテスト参照。追加原本39件の引用includeは保存先で解決。C++全体のビルド・外部glog/gtest依存は採用対象外。JS移植は02。"
+    },
+    {
+      "work": "02-D/E/L",
+      "ledger": "JEWELED_DEPENDENCY_COLLECTION_20261216.json",
+      "count": 19,
+      "scope": "floaters/waves/bolts/particles、render補助、テスト・fixture。多言語・別音声・保存・描画アート・タッチ専用動作は参考依存で非採用。Jeweled全ゲームのmain/cascade/grid等は未収集で、選択関数単位の抽出境界をさらに確認する。"
+    },
+    {
+      "work": "02-J/L",
+      "ledger": "GAMEPAD_BROWSER_MOCK_COLLECTION_20261216.json",
+      "count": 3,
+      "scope": "Playwright addInitScriptでnavigator.getGamepadsを模擬する実コード。実機代替不可。Viteは導入しない。"
+    },
+    {
+      "work": "02-I/L",
+      "ledger": "IDB_TRANSACTION_REFERENCE_COLLECTION_20261216.json",
+      "count": 11,
+      "scope": "ISC idbのtransaction complete/error/abort、blocked/versionchange・実ブラウザテストの参照。idb-keyvalを維持、追加runtimeにしない。"
+    },
+    {
+      "work": "02-C/D/L/M",
+      "ledger": "TEST_HELPER_DEPENDENCY_COLLECTION_20261216.json",
+      "count": 5,
+      "scope": "canvas-arcade rngとテストhelper、gh-pages test/helper、Jeweled dragInput参照。既存xorshift32・PC専用・手動公開は維持。"
+    }
+  ],
+  "records": [
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/key.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/key.h",
+      "sha": "fbb40982bda6fa3070f5712948972721cb18b39c",
+      "bytes": 305
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/key.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/key.cc",
+      "sha": "7aee966e0fed99d3e0d096b34799b09088b3a1cb",
+      "bytes": 877
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/plain_field.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/plain_field.h",
+      "sha": "05cb6565fbad213387be9a465ccbbf39ea0e2cf9",
+      "bytes": 3136
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/plain_field.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/plain_field.cc",
+      "sha": "4675e45b756b7277996b2dd7eeeb71632e42a1cf",
+      "bytes": 9229
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/core_field.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/core_field.h",
+      "sha": "e351fa87412d20ebf60514fcc93811faed6c123d",
+      "bytes": 12153
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/core_field.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/core_field.cc",
+      "sha": "db838a311be697d366e81f2e778e6a6c84ec308c",
+      "bytes": 10317
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/puyo_color.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/puyo_color.h",
+      "sha": "b49ce74412cd14ba8ca77b8a32b5b0877228b832",
+      "bytes": 1171
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/kumipuyo_pos.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_pos.cc",
+      "sha": "919260ac2e3d3f04a1be57ee4b95ceda559bc641",
+      "bytes": 220
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/key_set.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/key_set.cc",
+      "sha": "cfb6fd21eb523a4806168e54b18e2788ed257a13",
+      "bytes": 696
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/field_checker.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/field_checker.h",
+      "sha": "e54a7b7dd3d099e572239aa651a0e75b0fb7134f",
+      "bytes": 1126
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/position.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/position.h",
+      "sha": "0b3f71fd90bfc946e092a385fed562941dc0ea92",
+      "bytes": 845
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/base.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/base.h",
+      "sha": "3d091852d6642b62c75752cd9474a48491e47d49",
+      "bytes": 178
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/bit_field.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/bit_field.h",
+      "sha": "c181663fdfa35b5cedcfce215675751795255e73",
+      "bytes": 10197
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/bit_field.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/bit_field.cc",
+      "sha": "c0ca6c2646fafa1ac5d95c2c9d0680da47534308",
+      "bytes": 5515
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/column_puyo_list.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/column_puyo_list.h",
+      "sha": "24e91353787660540981d0a43f2afcc11d3f1219",
+      "bytes": 5497
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/column_puyo_list.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/column_puyo_list.cc",
+      "sha": "43fa5196c8acb2f6250f8167f65548b25c03e3ba",
+      "bytes": 754
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/rensa_result.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/rensa_result.h",
+      "sha": "c388e4391a484b30b055728fc73f7da558f4637c",
+      "bytes": 2168
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/rensa_result.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/rensa_result.cc",
+      "sha": "b45db6404e06ad2f94e8fb38db7e99af9e27e83d",
+      "bytes": 298
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/column_puyo.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/column_puyo.h",
+      "sha": "4173d625df7b01e15b2edd27abcffb275fff3854",
+      "bytes": 593
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/kumipuyo.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo.h",
+      "sha": "2fbff54c9a93dc87226d72cfe3694ea631fb68b6",
+      "bytes": 991
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/strings.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/strings.h",
+      "sha": "8ca5624602e9642573fb5ca406aaa518a1f52bc9",
+      "bytes": 979
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/compiler_specific.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/compiler_specific.h",
+      "sha": "7fb112379efdb8f566da464c79d6b1911f74aba6",
+      "bytes": 1009
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/macros.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/macros.h",
+      "sha": "3bf2fc9b32fe37aa764688aa25542016f2721627",
+      "bytes": 578
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/sse.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/sse.h",
+      "sha": "6bc2151f5933a01dbb7b27c18ea782eea7287b07",
+      "bytes": 2748
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/field_bits.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/field_bits.h",
+      "sha": "5a9cd3cca4802084f5f7c2bcb45ff3c4ba17243f",
+      "bytes": 11795
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/field_bits.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/field_bits.cc",
+      "sha": "9484f289fc21b4c29756c72c86e347e44851028f",
+      "bytes": 1615
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/rensa_tracker.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/rensa_tracker.h",
+      "sha": "ed3c61325fe29c994b35a14d74a63efd4f8b4e75",
+      "bytes": 1638
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/bit_field_inl.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/bit_field_inl.h",
+      "sha": "9ba88e92be588a3b808f422e5790018fa3c19fa7",
+      "bytes": 9285
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/bit_field_avx2_inl.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/bit_field_avx2_inl.h",
+      "sha": "719ec50b413ab5d456a4d0c6fe0e20d72df9ecb8",
+      "bytes": 9046
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/small_int_set.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/small_int_set.h",
+      "sha": "aa4fb4bbbb7d9ded30817854445d5ca06b55e48a",
+      "bytes": 1043
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/kumipuyo.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo.cc",
+      "sha": "76950d4f8be15b51ebbc7dfd26aca1eeeebd0b5f",
+      "bytes": 184
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/strings.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/strings.cc",
+      "sha": "d4f0965e9ffb7305bcda19a20d71676d834a3aad",
+      "bytes": 1509
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/build/build_config.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/build/build_config.h",
+      "sha": "aba9ac5790508957acba8f05f14255082447b16f",
+      "bytes": 1172
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/builtin.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/builtin.h",
+      "sha": "0452bbb6cf76d6211885cadeb79bf23880b55865",
+      "bytes": 1494
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/unit.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/unit.h",
+      "sha": "2cd0294b948dd77fd9985dc50844606877fb0d6b",
+      "bytes": 67
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/avx.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/avx.h",
+      "sha": "c6d7fb498aa34f827e7149b76b6072c82091ea46",
+      "bytes": 320
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/base/bmi.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/base/bmi.h",
+      "sha": "cc35221b7911ecf797dc5c08c35e2b459e539e9f",
+      "bytes": 1485
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/field_bits_256.h",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/field_bits_256.h",
+      "sha": "af4a40fd931fb216a194d6d08df01caca51184a3",
+      "bytes": 5682
+    },
+    {
+      "repository": "puyoai/puyoai",
+      "ref": "575068dffab021cd42b0178699d480a743ca4e1f",
+      "source": "src/core/field_bits_256.cc",
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/field_bits_256.cc",
+      "sha": "62109906cdbe0e70afde9d54ca2ba0655ca34a96",
+      "bytes": 584
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/floaters.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/floaters.js",
+      "sha": "1bb8eaa5b893ed5aa740d9d6e17ed0407184c35a",
+      "bytes": 10242
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/waves.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/waves.js",
+      "sha": "5d130130babff78b07b8477aeba79cdd2cdaed10",
+      "bytes": 1714
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/bolts.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/bolts.js",
+      "sha": "f5148b4aca1da40489f7a4f735208cfb3de67511",
+      "bytes": 3485
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/particles.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/particles.js",
+      "sha": "5b7a43651e8b34c4ff691066695485e9485a55e0",
+      "bytes": 3059
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/config.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/config.js",
+      "sha": "93bc61259f704e45d28cdd9ffe2d852f0e6d914d",
+      "bytes": 4892
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/i18n.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/i18n.js",
+      "sha": "fcd9d4e22978a82245e10c5df630bf7fe8f1087c",
+      "bytes": 42928
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/sound.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/sound.js",
+      "sha": "7696e51ec0b88f95abf4636b797d39fde53759cc",
+      "bytes": 13174
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/bolts.test.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/bolts.test.js",
+      "sha": "104e31945ecc1261eb8610727fea6ae5ca5698c5",
+      "bytes": 6190
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/floaters.test.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/floaters.test.js",
+      "sha": "142ca406d67371cc54a6040127e85fed1da3c0c3",
+      "bytes": 13964
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/waves.test.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/waves.test.js",
+      "sha": "c51a643412211999fa0780b7721af836bd9eaa61",
+      "bytes": 3855
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/render-env.test.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/render-env.test.js",
+      "sha": "5784c8d04509d5b9c3d9b9439e06993c56ae7088",
+      "bytes": 8728
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/render.test.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/render.test.js",
+      "sha": "daca471f0e392b3ac4989c111edd5c8361e0f04d",
+      "bytes": 28324
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/storage.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/storage.js",
+      "sha": "cb09a5a2dc3114cea93cf65c6f205ebf3b00076b",
+      "bytes": 15714
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "test/helpers.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/helpers.js",
+      "sha": "19894b1844ab966843e392658407cc38335a1bee",
+      "bytes": 4667
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/rng.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/rng.js",
+      "sha": "a5db071172fbde365226580e4c870acb525a98fb",
+      "bytes": 1295
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/painting.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/painting.js",
+      "sha": "7fedffd7f226f6e3e50c7917d1d9695535f57b09",
+      "bytes": 3683
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/debugHud.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/debugHud.js",
+      "sha": "ae71b21fb040cfd9f99f2b874fd215490994b12e",
+      "bytes": 2522
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/input.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/input.js",
+      "sha": "033c75857699452c4f18e019f326d1c74573e0d2",
+      "bytes": 5295
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/dialogs.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/dialogs.js",
+      "sha": "38db67e5cdedfa3ccd7299f7a9b2217416d818c1",
+      "bytes": 4887
+    },
+    {
+      "repository": "htlin222/web-gamepad-starter",
+      "ref": "9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4",
+      "source": "scripts/screenshot.mjs",
+      "path": "docs/01/third_party/web-gamepad-starter-research/scripts/screenshot.mjs",
+      "sha": "97c2938a51e75f514bd7698a69b1e6634e958acd",
+      "bytes": 2805
+    },
+    {
+      "repository": "htlin222/web-gamepad-starter",
+      "ref": "9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4",
+      "source": "package.json",
+      "path": "docs/01/third_party/web-gamepad-starter-research/package.json",
+      "sha": "489e01b507b6fb2ef6291ca08c89a7cc5ac41c4a",
+      "bytes": 569
+    },
+    {
+      "repository": "htlin222/web-gamepad-starter",
+      "ref": "9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4",
+      "source": "README.md",
+      "path": "docs/01/third_party/web-gamepad-starter-research/README.md",
+      "sha": "231aebf04b734a0de415a8cb290d80cf98331240",
+      "bytes": 15263
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/idb-transaction-reference/LICENSE",
+      "sha": "f8b22cee1143cb62423718deeddc4ed898d08d8a",
+      "bytes": 776
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "src/entry.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/src/entry.ts",
+      "sha": "2538d6acc5c64eea629622d30bdb435d98c72033",
+      "bytes": 35100
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "src/wrap-idb-value.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/src/wrap-idb-value.ts",
+      "sha": "d977a5f24b0f4f92f6ef237922b964a1a1b07c94",
+      "bytes": 7477
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "src/database-extras.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/src/database-extras.ts",
+      "sha": "62961f51df86faae46f110f2e68f5280d2494af2",
+      "bytes": 2138
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "test/open.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/test/open.ts",
+      "sha": "1370c7a97521a7cdc4de0c05252798b8f4adeff2",
+      "bytes": 7987
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "test/main.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/test/main.ts",
+      "sha": "bf6ca45ae192e3073c5f27f83013711f460f379c",
+      "bytes": 62472
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "test/index.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/test/index.ts",
+      "sha": "36dcfab4b06e54166b3861d3342bb29842848e0e",
+      "bytes": 875
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "test/index.html",
+      "path": "docs/01/third_party/idb-transaction-reference/test/index.html",
+      "sha": "ce4630ef6ebc7efda6e1260bee7440804432d5b6",
+      "bytes": 154
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "package.json",
+      "path": "docs/01/third_party/idb-transaction-reference/package.json",
+      "sha": "220ec3cb00237916f846a58d8128834853c05213",
+      "bytes": 1478
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "src/util.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/src/util.ts",
+      "sha": "855eafbfee32f208bdab8258d56b353b1b18f232",
+      "bytes": 238
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "test/utils.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/test/utils.ts",
+      "sha": "9709c2af3775370ab494154dbf4b7a7f082e9de4",
+      "bytes": 2096
+    },
+    {
+      "repository": "FabianoArthur/canvas-arcade",
+      "ref": "40f3707ba4d6fda420d27ee58cf76a0f6977327f",
+      "source": "src/engine/rng.ts",
+      "path": "docs/01/third_party/canvas-arcade/src/engine/rng.ts",
+      "sha": "44f50dfbf25aa68828d73f0927d2ef2020371163",
+      "bytes": 1031
+    },
+    {
+      "repository": "FabianoArthur/canvas-arcade",
+      "ref": "40f3707ba4d6fda420d27ee58cf76a0f6977327f",
+      "source": "tests/helpers.ts",
+      "path": "docs/01/third_party/canvas-arcade/tests/helpers.ts",
+      "sha": "23da4e938a059730a0cbfdf149595f9dac94672e",
+      "bytes": 323
+    },
+    {
+      "repository": "FabianoArthur/canvas-arcade",
+      "ref": "40f3707ba4d6fda420d27ee58cf76a0f6977327f",
+      "source": "package.json",
+      "path": "docs/01/third_party/canvas-arcade/package.json",
+      "sha": "1a614ebcc159a0ab904e819e07f21e5fc8d288d8",
+      "bytes": 893
+    },
+    {
+      "repository": "tschaub/gh-pages",
+      "ref": "48f62a750216e72c5e89058bb61dffdb8450949d",
+      "source": "test/helper.js",
+      "path": "docs/01/third_party/gh-pages-research/test/helper.js",
+      "sha": "9964bafe2dd04e15ce5715840eed5c79dfd92734",
+      "bytes": 3523
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/dragInput.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/dragInput.js",
+      "sha": "ae35af69a05929194d3a2b795a5c70b590e8497a",
+      "bytes": 4902
+    }
+  ],
+  "remain": [
+    {
+      "work": "02-B",
+      "finding": "PuyoWのjson5.jsは生成物の個別権利を未確認、PuyoSimのUI/プリセットJSON・jQuery等は選択した連結・重力・得点部品の全モジュール導入をしないため収集保留。選択関数の実依存の切り分けを要す。"
+    },
+    {
+      "work": "02-D/E",
+      "finding": "Jeweled main/cascade/grid/levels/puzzles/leaderboard等は全ゲーム依存。選択関数が実際に必要とするシンボル単位の依存閉包と上流テストの利用可能範囲を再照合する。sergiss game.jsのGrid/AIは二重エンジン防止のため非採用、描画部品の依存を確認する。"
+    },
+    {
+      "work": "02-A/F/G/H/I/J/L/M",
+      "finding": "採用ファイル79参照全件の関数単位の静的依存・テストヘルパー・権利通知を通した全量検査は未完。idb-migrate distはソースから02で生成する予定、上流テストはfake-indexeddb依存。選択部品と非採用外部依存を区別。"
+    }
+  ],
+  "sourceSearch": [
+    "https://github.com/puyoai/puyoai",
+    "https://github.com/lucasdaddiego/jeweled",
+    "https://github.com/htlin222/web-gamepad-starter",
+    "https://github.com/jakearchibald/idb",
+    "https://github.com/FabianoArthur/canvas-arcade",
+    "https://github.com/tschaub/gh-pages"
+  ],
+  "rejected": "browser-game-runtime GPL-2.0のため今回追加採用せず。別エンジン、非採用機能、全runtime導入なし。",
+  "scope": "公開原本を追加取得し固定上流SHA・バイト数照合。製品/上流テスト実行なし。全79参照のシンボル依存閉包監査は未完。"
+}
