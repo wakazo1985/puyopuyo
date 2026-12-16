@@ -113,6 +113,46 @@
       "path": "docs/01/third_party/jeweled-ui-reference/test/helpers.js",
       "sha": "19894b1844ab966843e392658407cc38335a1bee",
       "bytes": 4667
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/rng.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/rng.js",
+      "sha": "a5db071172fbde365226580e4c870acb525a98fb",
+      "bytes": 1295
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/painting.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/painting.js",
+      "sha": "7fedffd7f226f6e3e50c7917d1d9695535f57b09",
+      "bytes": 3683
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/debugHud.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/debugHud.js",
+      "sha": "ae71b21fb040cfd9f99f2b874fd215490994b12e",
+      "bytes": 2522
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/input.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/input.js",
+      "sha": "033c75857699452c4f18e019f326d1c74573e0d2",
+      "bytes": 5295
+    },
+    {
+      "repository": "lucasdaddiego/jeweled",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "source": "src/dialogs.js",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/dialogs.js",
+      "sha": "38db67e5cdedfa3ccd7299f7a9b2217416d818c1",
+      "bytes": 4887
     }
   ],
   "imports": [
@@ -329,6 +369,32 @@
       "imports": [],
       "relevant": [
         "// (array of [name, args]) so tests can assert *what was drawn*, not merely that"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/rng.js",
+      "imports": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/painting.js",
+      "imports": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/debugHud.js",
+      "imports": []
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/input.js",
+      "imports": [
+        "./render.js"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/jeweled-ui-reference/src/dialogs.js",
+      "imports": [
+        "./render.js",
+        "./i18n.js",
+        "./dragInput.js"
       ]
     }
   ],

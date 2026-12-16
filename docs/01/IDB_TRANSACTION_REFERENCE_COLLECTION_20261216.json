@@ -73,6 +73,22 @@
       "path": "docs/01/third_party/idb-transaction-reference/package.json",
       "sha": "220ec3cb00237916f846a58d8128834853c05213",
       "bytes": 1478
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "src/util.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/src/util.ts",
+      "sha": "855eafbfee32f208bdab8258d56b353b1b18f232",
+      "bytes": 238
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "test/utils.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/test/utils.ts",
+      "sha": "9709c2af3775370ab494154dbf4b7a7f082e9de4",
+      "bytes": 2096
     }
   ],
   "findings": [
@@ -195,6 +211,16 @@
       "path": "docs/01/third_party/idb-transaction-reference/package.json",
       "imports": [],
       "lines": []
+    },
+    {
+      "path": "docs/01/third_party/idb-transaction-reference/src/util.ts",
+      "imports": []
+    },
+    {
+      "path": "docs/01/third_party/idb-transaction-reference/test/utils.ts",
+      "imports": [
+        "../src/"
+      ]
     }
   ],
   "scope": "02-I/Lのtransaction complete/abort/error、blocked/versionchangeの実装と上流ブラウザ試験の補助参考。idb-keyval 6.3.0を維持し、idbを追加ランタイム依存にしない。上流テスト未実行。",
