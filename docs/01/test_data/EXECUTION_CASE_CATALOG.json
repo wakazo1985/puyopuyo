@@ -520,7 +520,9 @@
         "assets/ASSET_MANIFEST.json",
         "test_data/fixture_probe.py",
         "SETTINGS_AND_STORAGE_SPEC.md",
-        "ASSET_REPLACEMENT_SPEC.md"
+        "ASSET_REPLACEMENT_SPEC.md",
+        "test_data/boundary_fixture_probe.py",
+        "test_data/boundary-fixture-results-20261216.json"
       ],
       "environment": "browser+physical",
       "operation": "画像5色と音声33枠を個別/一括設定、再読込・再起動・個別初期化",
@@ -548,10 +550,12 @@
         "test_data/fixture_probe.py",
         "test_data/fixture-probe-results-20261216.json",
         "IMAGE_AND_SKIN_SPEC.md",
-        "ASSET_REPLACEMENT_SPEC.md"
+        "ASSET_REPLACEMENT_SPEC.md",
+        "test_data/boundary_fixture_probe.py",
+        "test_data/boundary-fixture-results-20261216.json"
       ],
       "environment": "browser",
-      "operation": "valid、transparent、max-dimension、too-wide、broken、APNG、2MiB+1、欠損標準",
+      "operation": "valid、transparent、max-dimension、too-wide、broken、APNG、2MiB+1、欠損標準。2MiBちょうど/+1byte、2フレームAPNG、半透明PNG",
       "acceptance": "有効画像のみ適用、旧素材維持、標準欠損時基本図形",
       "productStatus": "未実施",
       "evidenceFields": [
@@ -576,10 +580,12 @@
         "test_data/fixture_probe.py",
         "test_data/fixture-probe-results-20261216.json",
         "ASSET_REPLACEMENT_SPEC.md",
-        "SETTINGS_AND_STORAGE_SPEC.md"
+        "SETTINGS_AND_STORAGE_SPEC.md",
+        "test_data/boundary_fixture_probe.py",
+        "test_data/boundary-fixture-results-20261216.json"
       ],
       "environment": "browser",
-      "operation": "破損/容量超過、64MiB境界、quota abort",
+      "operation": "破損/容量超過、64MiB境界、quota abort。BGM3×16MiB+SE8×2MiBで64MiB、別枠+1以上で拒否、旧枠分を引く置換を検査",
       "acceptance": "旧設定/Blob維持、明示警告、成功前適用なし",
       "productStatus": "未実施",
       "evidenceFields": [
@@ -603,7 +609,9 @@
       "fixtures": [
         "SETTINGS_AND_STORAGE_SPEC.md",
         "test_data/ui-control-storage-design-20261216.json",
-        "test_data/fixture_probe.py"
+        "test_data/fixture_probe.py",
+        "test_data/boundary_fixture_probe.py",
+        "test_data/boundary-fixture-results-20261216.json"
       ],
       "environment": "browser+physical",
       "operation": "IDB拒否/破損、再起動、全設定/素材/記録初期化、2タブ競合",
@@ -979,7 +987,8 @@
         "test_data/layout-threshold-results-20261216.json",
         "COMPATIBILITY_MATRIX.md",
         "QUALITY_CRITERIA.md",
-        "IMAGE_AND_SKIN_SPEC.md"
+        "IMAGE_AND_SKIN_SPEC.md",
+        "test_data/layout_threshold_probe.py"
       ],
       "environment": "browser+physical",
       "operation": "9サイズ×3文字倍率、200%ブラウザ拡大、実縦横/無音/軽減、性能測定",
@@ -1141,10 +1150,12 @@
         "test_data/fixture_probe.py",
         "test_data/fixture-probe-results-20261216.json",
         "AUDIO_AND_CHAIN_SPEC.md",
-        "ASSET_REPLACEMENT_SPEC.md"
+        "ASSET_REPLACEMENT_SPEC.md",
+        "test_data/boundary_fixture_probe.py",
+        "test_data/boundary-fixture-results-20261216.json"
       ],
       "environment": "browser+physical",
-      "operation": "生成tone.wav/mp3/ogg、silent、broken、6秒、2MiB+1、180秒超/16MiB+1",
+      "operation": "生成tone.wav/mp3/ogg、silent、broken、6秒、2MiB+1、180秒超/16MiB+1。5秒/180秒のちょうどと+1sample、2MiB/16MiBちょうどと+1byte、3chを追加",
       "acceptance": "有効形式のみ適用、無音/破損/超過拒否、旧設定維持、WAV標準フォールバック",
       "productStatus": "未実施",
       "evidenceFields": [
@@ -1471,6 +1482,8 @@
     "SCREEN_FLOW.md",
     "SETTINGS_AND_STORAGE_SPEC.md",
     "IMAGE_AND_SKIN_SPEC.md",
+    "test_data/boundary_fixture_probe.py",
+    "test_data/boundary-fixture-results-20261216.json",
     "test_data/fixture-probe-results-20261216.json",
     "CONTROL_SPEC.md",
     "test_data/layout-threshold-results-20261216.json",
@@ -1483,6 +1496,7 @@
     "test_data/gravity-clock-recheck-20261216.json",
     "test_data/simultaneous-action-reference-20261216.json",
     "MODE_SCOPE.md",
+    "test_data/layout_threshold_probe.py",
     "TECH_DEPENDENCIES.md",
     "ASSET_REGISTER.md",
     "assets/PROVENANCE.md",
