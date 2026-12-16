@@ -1,0 +1,52 @@
+{
+  "stage": "01-C",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "source": "LICENSE.md",
+      "sha": "613070e1b631a919a74c862f2a75a0f249a631ff",
+      "path": "docs/01/third_party/ffmpeg-conversion-reference/LICENSE.md",
+      "ref": "9abe92e3af7fa7becc8f7f742b1457b4c28220a6",
+      "repository": "FFmpeg/FFmpeg"
+    },
+    {
+      "source": "COPYING.LGPLv2.1",
+      "sha": "40924c2a6da76a2b0c639f6fe7ef0b2d095a6adb",
+      "path": "docs/01/third_party/ffmpeg-conversion-reference/COPYING.LGPLv2.1",
+      "ref": "9abe92e3af7fa7becc8f7f742b1457b4c28220a6",
+      "repository": "FFmpeg/FFmpeg"
+    },
+    {
+      "source": "doc/ffprobe.texi",
+      "sha": "6333249a6e8c709d574939bf72ac8fee062bbeec",
+      "path": "docs/01/third_party/ffmpeg-conversion-reference/doc/ffprobe.texi",
+      "ref": "9abe92e3af7fa7becc8f7f742b1457b4c28220a6",
+      "repository": "FFmpeg/FFmpeg"
+    },
+    {
+      "source": "doc/resampler.texi",
+      "sha": "a6224eefb30fb4142e37517d11c580d892786e5b",
+      "path": "docs/01/third_party/ffmpeg-conversion-reference/doc/resampler.texi",
+      "ref": "9abe92e3af7fa7becc8f7f742b1457b4c28220a6",
+      "repository": "FFmpeg/FFmpeg"
+    },
+    {
+      "source": "libavcodec/pcm.c",
+      "sha": "a51086a92d9ba5c5eef17506b1a965becc0a97ae",
+      "path": "docs/01/third_party/ffmpeg-conversion-reference/libavcodec/pcm.c",
+      "ref": "9abe92e3af7fa7becc8f7f742b1457b4c28220a6",
+      "repository": "FFmpeg/FFmpeg"
+    },
+    {
+      "source": "libavformat/wavenc.c",
+      "sha": "679eb2ce54d73d296347b5db5380a7ecf210cfa7",
+      "path": "docs/01/third_party/ffmpeg-conversion-reference/libavformat/wavenc.c",
+      "ref": "9abe92e3af7fa7becc8f7f742b1457b4c28220a6",
+      "repository": "FFmpeg/FFmpeg"
+    }
+  ],
+  "version": "n7.1.4",
+  "scope": "制作時外部CLIの参考原本。製品へ同梱しない。原本改変・実行なし。",
+  "source": "https://ffmpeg.org/download.html",
+  "license": "https://ffmpeg.org/legal.html"
+}
