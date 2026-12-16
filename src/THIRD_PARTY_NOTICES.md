@@ -10,3 +10,6 @@ The retained originals and Git blob hashes are recorded in docs/01/ROADMAP_02_EX
 - PuyoSim (Nick Woronekin, MIT), dropPuyo and clearBonus: pure board and fixed coefficients; puyosim-LICENSE.txt.
 - puyoai (MIT), KumipuyoMovingState: JS port with RULE_SPEC timing and coordinates; puyoai-LICENSE.txt.
 - SeedGoat (ImIcterine, MIT), xorshift32: integer output and strict seed; seedgoat-LICENSE.txt.
+
+## 02-C adapted source
+- Canvas Arcade (Fabiano Arthur, MIT), input.ts InputBuffer and loop.ts FixedStepper; integer timing and PC input adapted to RULE_SPEC. licenses/canvas-arcade-LICENSE.txt.

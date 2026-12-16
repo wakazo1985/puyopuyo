@@ -1,0 +1,23 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Clock} from '../../src/app/core/clock.mjs';
+import {InputBuffer,DEFAULTS,validateMapping,remap} from '../../src/app/input/actions.mjs';
+import {Session} from '../../src/app/core/session.mjs';
+import {runtime} from '../../src/app/input/keyboard.mjs';
+const run=(hz,events,end=3000000)=>{
+ let n=0,trace=[],i=0;const rt=runtime({now:()=>0});rt.start(1);
+ const step=rt.session.tick.bind(rt.session);rt.session.tick=f=>{const ok=step(f);trace.push(rt.session.snapshot());return ok;};
+ for(let k=1;;k++){const t=Math.min(end,Math.round(k*1000000/hz));while(i<events.length&&events[i][0]<=t){const [at,key,down]=events[i++];rt.input.offer(key,down,at);}rt.frame(t);if(t===end)break;}
+ return trace;
+};
+test('TC-R10 20/30/60/120/144Hz identical tick trace',()=>{const e=[[1010000,'left',true],[1011000,'left',false],[1060000,'cw',true],[1061000,'cw',false],[1100000,'soft',true],[1400000,'soft',false],[2000000,'right',true],[2400000,'right',false]];const ref=run(60,e);for(const hz of [20,30,120,144])assert.deepEqual(run(hz,e),ref);});
+test('TC-R10 READY sixty ticks and no RNG before completion',()=>{const s=new Session();assert.ok(s.start(1));for(let i=0;i<59;i++){s.tick();assert.equal(s.rng.words,0);}s.tick();assert.equal(s.state,'FALLING');assert.equal(s.current,'BE');assert.equal(s.next,'DD');assert.equal(s.rng.words,5);});
+test('TC-R10 external pause preserves phase; gap and rewind',()=>{let t=0;const r=runtime({now:()=>t});r.start(1);r.frame(10000);assert.equal(r.clock.phase,600000);r.frame(260001);assert.equal(r.session.state,'PAUSE');assert.equal(r.clock.phase,600000);t=500000;r.resume();r.frame(507000);assert.equal(r.session.remaining,59);r.frame(506000);assert.equal(r.session.remaining,59);});
+test('TC-R10 pause in catch-up stops remaining ticks and held pause ignored',()=>{let t=0;const r=runtime({now:()=>t});r.start(1);r.input.offer('pause',true,1000);r.frame(50000);assert.equal(r.session.state,'PAUSE');assert.equal(r.clock.processed,1);assert.equal(r.clock.phase,0);t=80000;r.resume();r.frame(100000);assert.equal(r.session.state,'READY');assert.equal(r.session.remaining,59);});
+test('TC-R14 short taps, boundaries, repeats, DAS 0/10/13/16',()=>{const i=new InputBuffer();i.offer('cw',true,16666);i.offer('cw',false,16666);i.offer('ccw',true,16667);assert.equal(i.frame(1000000).cw,true);assert.equal(i.frame(2000000).ccw,true);const b=new InputBuffer();b.offer('left',true,0);const hits=[];for(let n=0;n<=18;n++){b.offer('left',true,n*16667,true);if(b.frame((n+1)*1000000).left)hits.push(n);}assert.deepEqual(hits,[0,10,13,16]);});
+test('TC-R14 simultaneous cancellation and remaining direction fresh',()=>{const i=new InputBuffer();i.offer('left',true,0);i.offer('right',true,0);let f=i.frame(1000000);assert.equal(f.left||f.right,false);i.offer('left',false,20000);assert.equal(i.frame(2000000).right,true);i.offer('cw',true,40000);i.offer('ccw',true,40000);f=i.frame(3000000);assert.ok(f.cw&&f.ccw);});
+test('TC-R13 natural and soft fall',()=>{const s=new Session();s.start(1);for(let i=0;i<60;i++)s.tick();for(let i=0;i<36;i++)s.tick();assert.equal(s.pair.y,1);for(let i=0;i<9;i++)s.tick({soft:true});assert.equal(s.pair.y,4);assert.equal(s.score,3);});
+test('TC-R10 pause freeze in READY/FALLING/ERASE/GRAVITY and retry failure atomic',()=>{for(const state of ['READY','FALLING','ERASE','GRAVITY']){const s=new Session();s.start(1);s.state=state;s.remaining=7;const before=s.snapshot();s.pause();for(let i=0;i<100;i++)s.tick({soft:true});assert.equal(s.start(0),false);s.resume();assert.deepEqual(s.snapshot(),before);}});
+test('TC-C01/C02 mapping contract, no duplicate, reserved or missing keys',()=>{assert.ok(validateMapping(DEFAULTS));assert.equal(remap(DEFAULTS,'game','left','KeyA').game.left,'KeyA');assert.throws(()=>remap(DEFAULTS,'game','left','ArrowRight'));assert.throws(()=>remap(DEFAULTS,'game','left','Tab'));assert.throws(()=>remap(DEFAULTS,'game','left','Escape'));});
+test('TC-R14 held actions blocked on new pair and released/repressed',()=>{const i=new InputBuffer();i.offer('soft',true,0);assert.ok(i.frame(1000000).soft);i.blockHeld();assert.equal(i.frame(2000000).soft,false);i.offer('soft',false,40000);i.offer('soft',true,41000);assert.ok(i.frame(3000000).soft);});
+test('TC-R10 retry new seed and title clears play',()=>{let seed=1;const s=new Session({seedSource:()=>seed++});s.start();for(let i=0;i<60;i++)s.tick();s.pause();assert.ok(s.start());assert.equal(s.rng.state,2);assert.equal(s.rng.words,0);assert.equal(s.next,null);s.pause();assert.ok(s.title());assert.equal(s.rng,null);assert.equal(s.state,'TITLE');});

@@ -15,6 +15,12 @@ const pins = Object.freeze([
   { from: 'docs/01/third_party/puyow-tech-research/LICENSE', sha: '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64', to: 'licenses/Apache-2.0.txt' },
 ]);
 const expected = Object.freeze([
+  'app/core/clock.mjs',
+  'app/input/actions.mjs',
+  'app/core/session.mjs',
+  'app/input/keyboard.mjs',
+  'licenses/canvas-arcade-LICENSE.txt',
+
   'app/core/board.mjs',
   'app/core/score.mjs',
   'app/core/random.mjs',
@@ -67,6 +73,11 @@ for (const [from, to] of [
   ['src/licenses/puyosim-LICENSE.txt', 'licenses/puyosim-LICENSE.txt'],
   ['src/licenses/puyoai-LICENSE.txt', 'licenses/puyoai-LICENSE.txt'],
   ['src/licenses/seedgoat-LICENSE.txt', 'licenses/seedgoat-LICENSE.txt'],
+  ['src/app/core/clock.mjs', 'app/core/clock.mjs'],
+  ['src/app/input/actions.mjs', 'app/input/actions.mjs'],
+  ['src/app/core/session.mjs', 'app/core/session.mjs'],
+  ['src/app/input/keyboard.mjs', 'app/input/keyboard.mjs'],
+  ['src/licenses/canvas-arcade-LICENSE.txt', 'licenses/canvas-arcade-LICENSE.txt'],
   ...pins.filter((pin) => pin.to).map((pin) => [pin.from, pin.to]),
 ]) {
   await mkdir(dirname(output(to)), { recursive: true });

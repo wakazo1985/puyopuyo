@@ -35,3 +35,5 @@ jobs:
           server_pid=$!
           trap 'kill $server_pid 2>/dev/null || true' EXIT
           python tests/browser/run.py --browser chromium --url http://127.0.0.1:8000/puyopuyo/
+
+          python tests/browser/keyboard.py
