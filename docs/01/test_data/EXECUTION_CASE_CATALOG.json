@@ -1,0 +1,1500 @@
+{
+  "scope": "01-E execution input catalog, all original 54 IDs retained; no product test passed; existing feature trace referenced, final trace audit belongs to 01-F/G",
+  "sourceBlobs": {
+    "testCases": "76ed1f266fcbb6357f1ca600601b4834d9c469ad",
+    "priorTrace": "d5d6c283a76b1aeb97224e68338b46b459f26c2c",
+    "features": "6c4ad7c71bc5dc9ca77534e3f4d22a1aada7e5f3"
+  },
+  "environmentDefinitions": {
+    "node": "Node 22.16.0 built-in node:test deterministic tests",
+    "browser": "Playwright 1.57.0 Chromium 144 baseline + Firefox/WebKit per COMPATIBILITY_MATRIX, target actual desktop browsers",
+    "physical": "six target OS/browser combinations per COMPATIBILITY_MATRIX; human inspection and actual hardware measurement",
+    "scope": "source/requirements/config/rights review; no inactive feature execution"
+  },
+  "plans": [
+    {
+      "id": "TC-R01",
+      "name": "3個は消去されない",
+      "input": "同色Aを(0,11),(1,11),(2,11)に置いて解決判定",
+      "expected": "消去0・連鎖0",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/final-board-fixtures-20261216.json"
+      ],
+      "environment": "node",
+      "operation": "R01 rows; resolve",
+      "acceptance": "0消去、0連鎖、3個、0点",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R02",
+      "name": "4個は消える",
+      "input": "同色Aを(0,11)～(3,11)に4個置いて解決判定",
+      "expected": "消去A×4・1連鎖",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/final-board-fixtures-20261216.json"
+      ],
+      "environment": "node",
+      "operation": "R02 rows; resolve",
+      "acceptance": "4消去、1連鎖、40点、残0",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R03",
+      "name": "斜めは連結されない",
+      "input": "同色Aを(0,11),(1,10),(2,9),(3,8)、空きセルまたは支持ブロックを設定し連結検出だけ実行",
+      "expected": "Aの連結グループ数4個未満、Aの消去0",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/final-board-fixtures-20261216.json"
+      ],
+      "environment": "node",
+      "operation": "R03 connectivity-only（重力前）",
+      "acceptance": "斜め4個残、消去0、0点",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R04",
+      "name": "2組同時消去",
+      "input": "最下段(0..3)=A、(4..5)=B、直上(4..5)=B を置き連結検出",
+      "expected": "同一消去フェーズでA4+B4を消去、連鎖数1",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/final-board-fixtures-20261216.json"
+      ],
+      "environment": "node",
+      "operation": "R04とEDGE-02の同色別群",
+      "acceptance": "A4+B4同時240点、同色2群80点、段階各1",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R05",
+      "name": "2連鎖成立",
+      "input": "盤面 y=11: x0..3=A；y=10: x0..2=B, x3=A；y=9: x3=B。列内の隙間なし。1回消去→落下→再評価",
+      "expected": "1段目A5消去→B4が下段で繋がり2段目B4消去、2連鎖",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/final-board-fixtures-20261216.json",
+        "test_data/high-chain-reference-20261216.json"
+      ],
+      "environment": "node",
+      "operation": "R05盤面＋19連鎖7盤面",
+      "acceptance": "A5=100→B4=320、計420、19段各175080・残0",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R06",
+      "name": "全消し",
+      "input": "最後の盤面上のぷよを消す",
+      "expected": "隠し段を含む盤面が空で全消しイベント1回、別加点0",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/final-board-fixtures-20261216.json",
+        "test_data/geometry-settlement-recheck-20261216.json"
+      ],
+      "environment": "node",
+      "operation": "R06、EDGE-04、隠し段・破棄のみ",
+      "acceptance": "消去後残0時のみ全消し1、別加点0",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R07",
+      "name": "固定・壁際回転",
+      "input": "組ぷよを左右壁と床際に移動させ左右回転",
+      "expected": "盤外・重なりなし、補正動作は採用ルールに一致",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/rotation-contact-input-edge-final-20261216.json",
+        "RULE_SPEC.md"
+      ],
+      "environment": "node",
+      "operation": "壁床・上端・回転時間境界",
+      "acceptance": "軸y>=-1、子y>=-2、壁床補正・同方向1～15tick・初回即反転なし",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R08",
+      "name": "ゲームオーバー",
+      "input": "出現領域を閉塞した盤面で次の組を出現",
+      "expected": "次の組を出せずゲームオーバー、結果へ遷移",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/geometry-settlement-recheck-20261216.json",
+        "test_data/integrated-clock-regression-20261216.json"
+      ],
+      "environment": "node",
+      "operation": "出現2マス占有、他列占有、seed=1自然敗北",
+      "acceptance": "閉塞時追加乱数0、結果1回、他列のみでは続行、14129点・57出力",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R09",
+      "name": "得点期待値",
+      "input": "消去4・5、多色同時、2連鎖の盤面",
+      "expected": "RULE_SPEC.md の決定済み得点式に一致",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/final-board-fixtures-20261216.json",
+        "test_data/maximum-score-event-vector-20261216.json",
+        "test_data/upper-row-drop-bonus-research-20261216.json"
+      ],
+      "environment": "node",
+      "operation": "14盤面＋上界イベント・飽和・床際",
+      "acceptance": "係数一致、算術上界185500（到達盤面扱いなし）、最大安全整数飽和、床反復加点0",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R10",
+      "name": "時間とポーズ",
+      "input": "プレイ中ポーズ→時間経過→再開",
+      "expected": "落下・タイマー・入力が停止し復帰後に不正な時間ジャンプなし",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/integrated-clock-regression-20261216.json",
+        "RULE_SPEC.md"
+      ],
+      "environment": "node+browser",
+      "operation": "READY/FALLING/ERASE/GRAVITY停止、250/251ms、非表示",
+      "acceptance": "60tick固定、停止/復帰の位相と盤面一致、251ms自動停止、保持ポーズ再発なし",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R11",
+      "name": "3連鎖（正解盤面あり）",
+      "input": "`test_data/TC-R11.json` のA5→B5→C4消去を検証",
+      "expected": "3連鎖・合計14個消去・得点1240点",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/final-board-fixtures-20261216.json",
+        "test_data/external-rule-oracle-execution-20261216.json"
+      ],
+      "environment": "node",
+      "operation": "R11、5連鎖7件、外部盤面4件",
+      "acceptance": "3連鎖1240点、5連鎖4840点各残0、外部段階一致",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A01",
+      "name": "1連鎖SE",
+      "input": "1段階消去と画像演出",
+      "expected": "chain.1の割当て音1回、他の段階を鳴らさない",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "test_data/final-board-fixtures-20261216.json",
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "assets/ASSET_MANIFEST.json"
+      ],
+      "environment": "browser",
+      "operation": "R02 ERASE",
+      "acceptance": "chain.1の1要求のみ、同期基準Q",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A02",
+      "name": "2連鎖SE",
+      "input": "TC-R05盤面で2連鎖",
+      "expected": "chain.1とchain.2が該当演出に同期",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "test_data/final-board-fixtures-20261216.json",
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "assets/ASSET_MANIFEST.json"
+      ],
+      "environment": "browser",
+      "operation": "R05 ERASE×2",
+      "acceptance": "chain.1→chain.2、各1要求、点数420",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A03",
+      "name": "連鎖音未割当て",
+      "input": "未登録のchain.Nを発生",
+      "expected": "01で確定するフォールバックが機能、例外で停止しない",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "assets/ASSET_MANIFEST.json"
+      ],
+      "environment": "browser",
+      "operation": "chain.7未登録/カスタム破損/標準欠損/共通欠損/無音/範囲外",
+      "acceptance": "標準→共通→無音、無音は再生しない、0以下不正は診断",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A04",
+      "name": "連鎖音差し替え",
+      "input": "chain.2にユーザー音源を選択・プレビュー・適用",
+      "expected": "chain.1不変、chain.2のみ変更、保存・復元できる",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "assets/ASSET_MANIFEST.json",
+        "ASSET_REPLACEMENT_SPEC.md",
+        "test_data/fixture_probe.py",
+        "test_data/ui-control-storage-design-20261216.json"
+      ],
+      "environment": "browser",
+      "operation": "chain.2をtone.wav、プレビュー・取消・適用・再読込",
+      "acceptance": "他37枠不変、確定後同Blob復元、個別標準復元",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A05",
+      "name": "BGM画面遷移",
+      "input": "タイトル→ゲーム→ポーズ→結果→タイトル",
+      "expected": "BGM状態・切替・ループ・音量が仕様一致、重複再生なし",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "SCREEN_FLOW.md",
+        "assets/ASSET_MANIFEST.json"
+      ],
+      "environment": "browser+physical",
+      "operation": "TITLE→READY→PLAY→PAUSE→再開→RESULT→TITLE、各標準曲2周",
+      "acceptance": "同時BGM<=1、停止位置復帰、ループ境界無異常、結果/タイトル独立設定",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A06",
+      "name": "自動再生拒否",
+      "input": "ユーザー操作前に音声再生不可な状態",
+      "expected": "画面操作不能にならず、操作後に許可された音声が鳴る",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "SCREEN_FLOW.md"
+      ],
+      "environment": "browser+physical",
+      "operation": "音声許可前起動・拒否・ユーザー操作・再拒否",
+      "acceptance": "操作前無音、手動解除で現画面BGMのみ、プレイ継続",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A07",
+      "name": "音量設定",
+      "input": "マスター/SE/BGMを順に0と元に戻す",
+      "expected": "それぞれの系統だけに意図した変化、ミュート保存",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "SETTINGS_AND_STORAGE_SPEC.md"
+      ],
+      "environment": "browser",
+      "operation": "Master/BGM/SE 0/100、mute/保存/再読込",
+      "acceptance": "係数どおり、SEとBGM独立、4SE+BGM理論<=0.95、実ピーク<=1",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-I01",
+      "name": "色別画像差し替え",
+      "input": "色1だけ透過画像に変更・適用",
+      "expected": "盤面・NEXT・落下中は色1のみ変更、論理判定不変",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "assets/ASSET_MANIFEST.json",
+        "test_data/fixture_probe.py",
+        "IMAGE_AND_SKIN_SPEC.md",
+        "ASSET_REPLACEMENT_SPEC.md"
+      ],
+      "environment": "browser",
+      "operation": "色1へvalid.png、取消/適用、固定/落下/NEXT",
+      "acceptance": "画像1だけ変更、色2～5と論理結果不変",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-I02",
+      "name": "画像設定永続化",
+      "input": "カスタム画像適用→ページ再読み込み",
+      "expected": "同じ画像が復元される。初期化で標準へ戻る",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "assets/ASSET_MANIFEST.json",
+        "test_data/fixture_probe.py",
+        "SETTINGS_AND_STORAGE_SPEC.md",
+        "ASSET_REPLACEMENT_SPEC.md"
+      ],
+      "environment": "browser+physical",
+      "operation": "画像5色と音声33枠を個別/一括設定、再読込・再起動・個別初期化",
+      "acceptance": "38枠のID/Blobハッシュ/設定一致、対象だけ標準復元",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-I03",
+      "name": "不正画像入力",
+      "input": "壊れたPNG／巨大画像／非対応形式を選択",
+      "expected": "適用拒否・エラー表示、正常な既存画像を維持",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "test_data/fixture_probe.py",
+        "test_data/fixture-probe-results-20261216.json",
+        "IMAGE_AND_SKIN_SPEC.md",
+        "ASSET_REPLACEMENT_SPEC.md"
+      ],
+      "environment": "browser",
+      "operation": "valid、transparent、max-dimension、too-wide、broken、APNG、2MiB+1、欠損標準",
+      "acceptance": "有効画像のみ適用、旧素材維持、標準欠損時基本図形",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-S01",
+      "name": "音源破損・容量不足",
+      "input": "破損MP3と容量超過の音源を適用",
+      "expected": "既存音は維持、エラー理由がユーザーに表示される",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "test_data/fixture_probe.py",
+        "test_data/fixture-probe-results-20261216.json",
+        "ASSET_REPLACEMENT_SPEC.md",
+        "SETTINGS_AND_STORAGE_SPEC.md"
+      ],
+      "environment": "browser",
+      "operation": "破損/容量超過、64MiB境界、quota abort",
+      "acceptance": "旧設定/Blob維持、明示警告、成功前適用なし",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-S02",
+      "name": "ストレージ無効・破損",
+      "input": "保存拒否／容量不足／スキーマ旧版を模擬",
+      "expected": "プレイ続行可能、初期素材で復旧、正確なエラー通知",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "SETTINGS_AND_STORAGE_SPEC.md",
+        "test_data/ui-control-storage-design-20261216.json",
+        "test_data/fixture_probe.py"
+      ],
+      "environment": "browser+physical",
+      "operation": "IDB拒否/破損、再起動、全設定/素材/記録初期化、2タブ競合",
+      "acceptance": "有効データ維持、標準代替、commit後反映、revision競合拒否、epoch/最高点max一致",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-C01",
+      "name": "キー割当て",
+      "input": "右回転キーを別キーに変更→保存→再起動",
+      "expected": "新キーだけ動作し、操作説明も変更、初期化可能",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "CONTROL_SPEC.md",
+        "SETTINGS_AND_STORAGE_SPEC.md",
+        "test_data/ui-control-storage-design-20261216.json"
+      ],
+      "environment": "browser+physical",
+      "operation": "KeyX→KeyV、保存/再読込、説明、初期化",
+      "acceptance": "新キーのみ動作、説明同期、初期10割当て復元",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-C02",
+      "name": "重複キー",
+      "input": "左右など異なる操作に同一キーを割当",
+      "expected": "指定したエラーまたは入替確認、操作不能を作らない",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "CONTROL_SPEC.md",
+        "test_data/ui-control-storage-design-20261216.json"
+      ],
+      "environment": "browser",
+      "operation": "同一context重複、Tab/F5/IME/修飾、別context同コード",
+      "acceptance": "拒否時旧割当て、別context許容、欠落/余分なキー禁止",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-C03",
+      "name": "キー長押しと同時",
+      "input": "左/右同時・回転+落下・押しっぱなしポーズ",
+      "expected": "不正方向暴走なし、フォーカス復帰後に勝手に移動なし",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "CONTROL_SPEC.md",
+        "test_data/integrated-clock-regression-20261216.json"
+      ],
+      "environment": "browser+physical",
+      "operation": "左右同時、0/10/13/16tick、回転・ソフト、保持ポーズ",
+      "acceptance": "RULE_SPECの時刻/順序/相殺一致、OS repeatの重複なし",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-C04",
+      "name": "スマホ操作",
+      "input": "横/縦回転、タッチ長押し、画面スクロール",
+      "expected": "各ボタンが正しく操作し、ゲーム画面が見切れない",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "CONTROL_SPEC.md",
+        "test_data/layout-threshold-results-20261216.json",
+        "COMPATIBILITY_MATRIX.md"
+      ],
+      "environment": "browser+physical",
+      "operation": "縦横9サイズ、左右寄せ、長押し、2指、pointercancel、回転",
+      "acceptance": "48px以上、盤面120px以上、誤スクロールなし、取消で解除、物理端末で片手到達",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-U01",
+      "name": "タイトルと設定導線",
+      "input": "初回起動→遊び方→戻る→設定→戻る→プレイ",
+      "expected": "全導線が遷移し、戻り先とフォーカスが正常",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "SCREEN_FLOW.md",
+        "UI_WIREFRAMES.md",
+        "test_data/ui-control-storage-design-20261216.json"
+      ],
+      "environment": "browser+physical",
+      "operation": "BOOT→全メニュー/戻る/START、設定5分類・ヘルプ/クレジット",
+      "acceptance": "61参照状態・条件付き導線、焦点/戻り先/操作可、無限読込なし",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-U02",
+      "name": "結果と再挑戦",
+      "input": "ゲームオーバー→結果→リトライ/タイトル",
+      "expected": "リトライは新規ゲーム状態、前回入力・タイマー残りなし",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "SCREEN_FLOW.md",
+        "test_data/integrated-clock-regression-20261216.json",
+        "SETTINGS_AND_STORAGE_SPEC.md"
+      ],
+      "environment": "browser",
+      "operation": "敗北→結果→再挑戦、PAUSE→確認取消/タイトル/シード失敗",
+      "acceptance": "旧セッション保持条件、新規初期化、記録1回、前入力なし",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-P01",
+      "name": "GitHub Pages公開物",
+      "input": "02実装後の公開用ビルドをステージング配信",
+      "expected": "相対パス、404防止、画像・音読み込み、HTTPSで動作",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "DEPLOY_PLAN.md",
+        "COMPATIBILITY_MATRIX.md",
+        "QUALITY_CRITERIA.md",
+        "assets/ASSET_MANIFEST.json"
+      ],
+      "environment": "browser+physical",
+      "operation": "ローカル/puyopuyo/配信、404、失敗時再試行、バージョン更新、03 HTTPS再試験",
+      "acceptance": "全相対URL、必要ファイル404=0、未許諾同梱なし、公開は03のみ",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-P02",
+      "name": "回帰試験",
+      "input": "画像/音/入力UI変更後にTC-R01～R10を再実行",
+      "expected": "元のルール・得点・移動に回帰不具合がない",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/integrated-clock-regression-20261216.json",
+        "test_data/final-board-fixtures-20261216.json",
+        "QUALITY_CRITERIA.md"
+      ],
+      "environment": "node+browser",
+      "operation": "変更後対象機能+R01～R14・全関連テストを再実行",
+      "acceptance": "既存期待値一致、失敗0、未実施=未合格",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R12",
+      "name": "盤面境界・NEXT・乱数",
+      "input": "固定シードで組10組を生成し右端・左端・上部隠し段から出現させる",
+      "expected": "同じシードで生成順一致。範囲外配置なし。NEXT更新と出現位置が01確定仕様に一致",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/three-color-opening-seeded-replay-20261216.json",
+        "test_data/opening-draw-lifecycle-20261216.json",
+        "RULE_SPEC.md"
+      ],
+      "environment": "node",
+      "operation": "seed1、初手分布65536、隠し段",
+      "acceptance": "BE DD DB ED BD CB CD CB DD BD、初期5～68、次+2、死亡+0、13段/子破棄",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R13",
+      "name": "速度・固定猶予",
+      "input": "固定36 tick/マス・ソフト3 tick/マスで60Hzと低FPS相当時間進行を比較",
+      "expected": "壁時計相当の落下量一致。通常72 tickで2マス、ソフト9 tickで3マス、接地30 tickまたは再接地8回で固定",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/integrated-clock-regression-20261216.json",
+        "test_data/gravity-clock-recheck-20261216.json"
+      ],
+      "environment": "node+browser",
+      "operation": "20/30/60/120/144Hz、通常72tick、ソフト9tick",
+      "acceptance": "2/3マス、接地30または再接地8、論理60Hz一致",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-R14",
+      "name": "移動・回転・固定中の入力",
+      "input": "回転・ソフトドロップ・接地ロック・無効入力を同一組で連続実行",
+      "expected": "ロック前後に盤外・二重占有が起きず、確定ルールどおりに固定",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "test_data/rotation-contact-input-edge-final-20261216.json",
+        "test_data/simultaneous-action-reference-20261216.json",
+        "test_data/integrated-clock-regression-20261216.json"
+      ],
+      "environment": "node",
+      "operation": "同tick操作・クイックターン・固定境界",
+      "acceptance": "左右相殺、回転相殺、ポーズ優先、固定1回、回帰全一致",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-M01",
+      "name": "候補モードの採否と切替（条件付）",
+      "input": "MODE_SCOPEのとことん・時間制限・練習を個別判定し、採用したモードの開始→終了を実施",
+      "expected": "不採用理由を保存。採用時のみモード固有タイマー・結果・再開が正常",
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "fixtures": [
+        "MODE_SCOPE.md",
+        "RULE_SPEC.md",
+        "test_data/integrated-clock-regression-20261216.json"
+      ],
+      "environment": "node+browser",
+      "operation": "一人用開始→終了、固定速度/5色/初手、未採用モード確認",
+      "acceptance": "とことんのみ、固定速度と結果一致",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-M02",
+      "name": "対戦候補の採否・勝敗（条件付）",
+      "input": "ローカル・AI・オンラインの採否。採用したときのみ勝敗・おじゃまを試験",
+      "expected": "未採用はゲームUIへ入れない。採用なら相殺・勝敗・同期の確定仕様と一致",
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "fixtures": [
+        "MODE_SCOPE.md",
+        "DEPLOY_PLAN.md"
+      ],
+      "environment": "scope",
+      "operation": "UI・依存・ネットワーク点検",
+      "acceptance": "ローカル/AI/オンライン対戦・おじゃま無し",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-U03",
+      "name": "小画面・視認性・演出軽減",
+      "input": "採用最小幅のPC/スマホ、画面回転、ズーム、色識別、動き軽減を操作",
+      "expected": "盤面・設定ボタン欠けなし。音なし・動き軽減でも必要情報を認識できる",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "test_data/layout-threshold-results-20261216.json",
+        "COMPATIBILITY_MATRIX.md",
+        "QUALITY_CRITERIA.md",
+        "IMAGE_AND_SKIN_SPEC.md"
+      ],
+      "environment": "browser+physical",
+      "operation": "9サイズ×3文字倍率、200%ブラウザ拡大、実縦横/無音/軽減、性能測定",
+      "acceptance": "盤面120px以上/48px、重なり0、設定320pxリフロー、低寸法安全停止、色識別、Q基準",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-U04",
+      "name": "設定・エラー導線とフォーカス復旧",
+      "input": "不正画像/音/ストレージ拒否のエラーダイアログから戻る",
+      "expected": "旧素材を維持し、ボタン/画面遷移とフォーカス復帰が正常",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "SCREEN_FLOW.md",
+        "test_data/ui-control-storage-design-20261216.json",
+        "test_data/fixture_probe.py",
+        "ASSET_REPLACEMENT_SPEC.md",
+        "SETTINGS_AND_STORAGE_SPEC.md"
+      ],
+      "environment": "browser",
+      "operation": "不正ファイル/保存拒否、確認取消、38枠の編集/復元",
+      "acceptance": "旧設定維持、理由明示、焦点復帰、全経路到達",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-U05",
+      "name": "日本語以外のUI（採用時のみ）",
+      "input": "言語切替の採否を決め、採用時はタイトル/設定/エラーの全画面を切替",
+      "expected": "採用した言語で欠け・未翻訳なし。未採用なら言語選択UIなし",
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "fixtures": [
+        "SETTINGS_AND_STORAGE_SPEC.md",
+        "SCREEN_FLOW.md"
+      ],
+      "environment": "scope",
+      "operation": "タイトル/設定/エラーの言語UI確認",
+      "acceptance": "日本語のみ、言語切替なし",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A08",
+      "name": "高連鎖SEの段階割当て",
+      "input": "連鎖1～01で定めた最大段と、上限超え+未割当段を強制発火",
+      "expected": "存在する段は段ごとに別音源ID。上限超・未設定は指定した代替処理で停止しない",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "assets/ASSET_MANIFEST.json",
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "test_data/high-chain-reference-20261216.json"
+      ],
+      "environment": "browser",
+      "operation": "19段盤面＋各ID、20/0/不正型、各割当てmode",
+      "acceptance": "19独立ID、段階1回、古いコールバック無効、共通/無音規則一致",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A09",
+      "name": "多重再生・優先順位",
+      "input": "SE10件同時、BGM中の連鎖、音声試聴を連打、画面移動",
+      "expected": "多重発音数・停止優先・音量が確定仕様どおり。クリッピング・無限重複なし",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "QUALITY_CRITERIA.md"
+      ],
+      "environment": "browser+physical",
+      "operation": "SE10要求同時、試聴連打、連鎖+BGM、画面切替",
+      "acceptance": "SE<=4、BGM<=1、試聴<=1、優先順位・停止・実ピーク/遅延基準",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A10",
+      "name": "一般SE全イベント",
+      "input": "着地・消去・全消し・メニュー決定/取消・開始/終了/警告を順に発火",
+      "expected": "SE IDと再生回数がイベント表に一致、連鎖SEと不意に重複しない",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "assets/ASSET_MANIFEST.json"
+      ],
+      "environment": "browser",
+      "operation": "11通常イベントを1回ずつ、失敗回転/同状態再入も入力",
+      "acceptance": "11 ID一致、通常連鎖と共通消去二重なし、失敗回転は無音",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A11",
+      "name": "音声形式・破損・容量・試聴",
+      "input": "MP3/OGG/WAV各1件＋破損/無音/容量超過を選択しプレビュー・取消",
+      "expected": "対応形式は正常デコード・適用可能。拒否条件は既存素材維持と原因表示",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "test_data/fixture_probe.py",
+        "test_data/fixture-probe-results-20261216.json",
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "ASSET_REPLACEMENT_SPEC.md"
+      ],
+      "environment": "browser+physical",
+      "operation": "生成tone.wav/mp3/ogg、silent、broken、6秒、2MiB+1、180秒超/16MiB+1",
+      "acceptance": "有効形式のみ適用、無音/破損/超過拒否、旧設定維持、WAV標準フォールバック",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-A12",
+      "name": "ボイス機能（採用時のみ）",
+      "input": "読み上げ・掛け声の採否と、採用した場合の言語/差替/消音を確認",
+      "expected": "未採用ならボイス設定なし。採用時はイベント同期・音量・差替が仕様一致",
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "fixtures": [
+        "AUDIO_AND_CHAIN_SPEC.md"
+      ],
+      "environment": "scope",
+      "operation": "音声設定と依存・イベント表を検査",
+      "acceptance": "ボイス専用機能なし。音源の個別変更は維持",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-I04",
+      "name": "色別画像と状態別の反映",
+      "input": "色1の画像変更→落下・NEXT・固定・連結・消去・ゴースト・結果を確認",
+      "expected": "色1だけ新素材に変わり、色2以降と消去得点ロジックが不変",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "assets/ASSET_MANIFEST.json",
+        "IMAGE_AND_SKIN_SPEC.md",
+        "RULE_SPEC.md"
+      ],
+      "environment": "browser",
+      "operation": "色1変更→全状態・影/NEXT・消去/連鎖、軽減切替",
+      "acceptance": "色IDと画像独立、消去12tick/重力6tick、倍率/透過/contain一致",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-I05",
+      "name": "一括テーマ・ユーザー背景（採用時のみ）",
+      "input": "一括テーマと背景差し替えの採否。採用時は変更→戻すを行う",
+      "expected": "不採用機能はUIなし。採用した場合、他の個別画像設定を破壊しない",
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "fixtures": [
+        "IMAGE_AND_SKIN_SPEC.md",
+        "ASSET_REPLACEMENT_SPEC.md"
+      ],
+      "environment": "scope",
+      "operation": "テーマ/背景設定・実装ファイルを確認",
+      "acceptance": "テーマ/背景差し替えUIなし、38枠の明示一括割当てあり",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-C05",
+      "name": "フォーカス喪失・入力暴走",
+      "input": "キーを押したまま別タブに移動し戻る。設定のテキスト入力中にも押す",
+      "expected": "復帰後に押下状態リセット。ゲームが勝手に落下・回転しない",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "CONTROL_SPEC.md",
+        "test_data/integrated-clock-regression-20261216.json"
+      ],
+      "environment": "browser+physical",
+      "operation": "保持中blur/visibility、フォーム入力、戻り、同tick短押下",
+      "acceptance": "保持/未処理破棄、明示再開、新規入力のみ、ブラウザ操作阻害なし",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-G01",
+      "name": "ゲームパッド（採用時のみ）",
+      "input": "接続→操作→割当て変更→切断→再接続、複数台",
+      "expected": "採用時に正しい操作と停止/再接続。未採用時はサポート表に明記",
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "fixtures": [
+        "CONTROL_SPEC.md",
+        "COMPATIBILITY_MATRIX.md"
+      ],
+      "environment": "scope",
+      "operation": "UI/実行依存・サポート表確認",
+      "acceptance": "初期ゲームパッド機能なし、対応を謳わない",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-S03",
+      "name": "保存データ旧版・輸出入（採用時）",
+      "input": "旧スキーマと壊れたデータを入力し、輸出入は採否に従う",
+      "expected": "安全にマイグレーション/初期化。採用した輸出入は素材と設定を復元",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "SETTINGS_AND_STORAGE_SPEC.md",
+        "test_data/ui-control-storage-design-20261216.json"
+      ],
+      "environment": "browser",
+      "operation": "v0既知、v1、未知版、破損/移行abort、blocked/versionchange",
+      "acceptance": "既知のみ原子的移行、未知版書込み禁止、明示復旧、輸出入UIなし",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-S04",
+      "name": "外部送信・プライバシー",
+      "input": "カスタム画像/音源を読み込ませ、ネットワークリクエストを監視",
+      "expected": "ユーザーが許可しない外部送信がなく、権限拒否時にゲーム続行",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "SETTINGS_AND_STORAGE_SPEC.md",
+        "DEPLOY_PLAN.md"
+      ],
+      "environment": "browser",
+      "operation": "カスタム38枠読み込み、network監視、外部APIなし",
+      "acceptance": "ユーザーBlob/ファイル名/設定の外部送信0、許可拒否でプレイ可",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-P03",
+      "name": "第三者権利とクレジット",
+      "input": "採用するコード・素材の出典/license/再配布条件を台帳と実ファイルで照合",
+      "expected": "出典・ライセンス・クレジットの必須項目が欠けず、未許諾素材が混ざらない",
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "fixtures": [
+        "TECH_DEPENDENCIES.md",
+        "ASSET_REGISTER.md",
+        "assets/PROVENANCE.md",
+        "assets/ASSET_MANIFEST.json"
+      ],
+      "environment": "scope",
+      "operation": "固定版/LICENSE/素材SHA/公開ファイル/クレジット照合",
+      "acceptance": "採用権利・出典明示、非採用原本と公式素材混入0",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-P04",
+      "name": "操作説明・設定手順の検査",
+      "input": "初回起動から操作、画像/連鎖SE/BGM差し替え、保存/初期化まで説明書どおり実施",
+      "expected": "説明手順だけで迷わず到達でき、各画面の表示キーと手順が一致",
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "fixtures": [
+        "SCREEN_FLOW.md",
+        "CONTROL_SPEC.md",
+        "SETTINGS_AND_STORAGE_SPEC.md",
+        "ASSET_REPLACEMENT_SPEC.md",
+        "UI_WIREFRAMES.md"
+      ],
+      "environment": "physical",
+      "operation": "説明書だけで開始/操作/画像・連鎖SE・BGM変更/復元/設定初期化",
+      "acceptance": "各端末で全手順成功、説明と実割当て一致",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-P05",
+      "name": "追加費用・サーバ依存の点検",
+      "input": "依存一覧・公開設定・外部APIを調べ、有料サービスとサーバ必須機能を抽出",
+      "expected": "追加契約/請求を発生させず、未採用のサーバ機能が実装や公開条件に含まれない",
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "fixtures": [
+        "DEPLOY_PLAN.md",
+        "TECH_DEPENDENCIES.md"
+      ],
+      "environment": "scope",
+      "operation": "Pages設定・公開repo・依存・契約/外部APIの点検",
+      "acceptance": "追加課金0、外部サーバ必須なし、公開設定03以前未変更",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    },
+    {
+      "id": "TC-P06",
+      "name": "01→02ロードマップ照合監査",
+      "input": "機能台帳61件、全採用素材、01テストID、02-A～Mを突合する",
+      "expected": "すべての必須機能に作業・テスト・合格条件・不合格時修正/再検査があり、未決定必須項目0",
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "fixtures": [
+        "../../ROADMAP_02.md",
+        "FEATURE_MATRIX.md",
+        "REQUIREMENT_TEST_TRACE.md",
+        "QUALITY_CRITERIA.md"
+      ],
+      "environment": "scope",
+      "operation": "61機能→02作業→54テスト→素材・版・証拠→03引継ぎ",
+      "acceptance": "必須未決定0、整合率100%、循環依存0、独立監査合格（01-F/Gで実施）",
+      "productStatus": "未実施",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ]
+    }
+  ],
+  "refs": [
+    "test_data/final-board-fixtures-20261216.json",
+    "test_data/high-chain-reference-20261216.json",
+    "test_data/geometry-settlement-recheck-20261216.json",
+    "test_data/rotation-contact-input-edge-final-20261216.json",
+    "RULE_SPEC.md",
+    "test_data/integrated-clock-regression-20261216.json",
+    "test_data/maximum-score-event-vector-20261216.json",
+    "test_data/upper-row-drop-bonus-research-20261216.json",
+    "test_data/external-rule-oracle-execution-20261216.json",
+    "AUDIO_AND_CHAIN_SPEC.md",
+    "assets/ASSET_MANIFEST.json",
+    "ASSET_REPLACEMENT_SPEC.md",
+    "test_data/fixture_probe.py",
+    "test_data/ui-control-storage-design-20261216.json",
+    "SCREEN_FLOW.md",
+    "SETTINGS_AND_STORAGE_SPEC.md",
+    "IMAGE_AND_SKIN_SPEC.md",
+    "test_data/fixture-probe-results-20261216.json",
+    "CONTROL_SPEC.md",
+    "test_data/layout-threshold-results-20261216.json",
+    "COMPATIBILITY_MATRIX.md",
+    "UI_WIREFRAMES.md",
+    "DEPLOY_PLAN.md",
+    "QUALITY_CRITERIA.md",
+    "test_data/three-color-opening-seeded-replay-20261216.json",
+    "test_data/opening-draw-lifecycle-20261216.json",
+    "test_data/gravity-clock-recheck-20261216.json",
+    "test_data/simultaneous-action-reference-20261216.json",
+    "MODE_SCOPE.md",
+    "TECH_DEPENDENCIES.md",
+    "ASSET_REGISTER.md",
+    "assets/PROVENANCE.md",
+    "../../ROADMAP_02.md",
+    "FEATURE_MATRIX.md",
+    "REQUIREMENT_TEST_TRACE.md"
+  ],
+  "counts": {
+    "cases": 54,
+    "featureRows": 61,
+    "traceRows": 61,
+    "missingTestIds": 0,
+    "productPass": 0
+  }
+}
