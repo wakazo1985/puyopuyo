@@ -28,3 +28,6 @@ Full notices in licenses/neon-rush-research-LICENSE.txt, focus-trap-research-LIC
 
 ## 02-F
 30 SE slots use the CC0 source files fixed in 01-C ASSET_MANIFEST, Kenney Interface Sounds and Soundza Interface Sounds (see source provenance). PCM16 WAV conversion at build time, FFmpeg not shipped. Howler 2.2.4 MIT and PuyoW Sound.en.md Apache-2.0 mapping reference. No proprietary Puyo Puyo audio.
+
+## 02-G
+BGM: qubodup, Two Simple Game Music Loops (CC0-1.0), https://opengameart.org/content/two-simple-game-music-loops . Two pinned original Ogg files, PCM16 WAV fallback, independent title/play/result slots. Howler 2.2.4 MIT.

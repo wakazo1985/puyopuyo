@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {produceSE} from './produce-se.mjs';
+import {produceBGM} from './produce-bgm.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = (...p) => join(root, ...p);
@@ -25,6 +26,14 @@ const pins = Object.freeze([
   { from: 'docs/01/third_party/puyow-tech-research/LICENSE', sha: '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64', to: 'licenses/Apache-2.0.txt' },
 ]);
 const expected = Object.freeze([
+  'app/audio/bgm.mjs',
+  'app/audio/activation.mjs',
+  'bgm-production.json',
+  'assets/audio/bgm/menu.ogg',
+  'assets/audio/bgm/menu.wav',
+  'assets/audio/bgm/play.ogg',
+  'assets/audio/bgm/play.wav',
+
   'app/audio/se.mjs',
   'app/audio/manager.mjs',
   'se-production.json',
@@ -161,6 +170,8 @@ for (const [from, to] of [
   ['src/app/render/fitToBounds.mjs', 'app/render/fitToBounds.mjs'],
   ['src/app/audio/se.mjs','app/audio/se.mjs'],
   ['src/app/audio/manager.mjs','app/audio/manager.mjs'],
+  ['src/app/audio/bgm.mjs','app/audio/bgm.mjs'],
+  ['src/app/audio/activation.mjs','app/audio/activation.mjs'],
   ...pins.filter((pin) => pin.to).map((pin) => [pin.from, pin.to]),
 ]) {
   await mkdir(dirname(output(to)), { recursive: true });
@@ -178,6 +189,7 @@ if (!emitted.includes('export function createStore') || !emitted.includes('expor
   throw new Error('Unexpected idb-keyval TypeScript emitted exports');
 }
 await produceSE(root,output());
+await produceBGM(root,output());
 const outputs = {};
 for (const item of expected.filter((item) => item !== 'build-provenance.json')) {
   outputs[item] = sha256(await readFile(output(item)));
