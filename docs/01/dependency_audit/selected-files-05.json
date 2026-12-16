@@ -1,0 +1,399 @@
+{
+  "batch": 5,
+  "sourceCommit": "cc7f3766beef6b8397420801b2e1906b3e303d4f",
+  "method": "saved full text read; lexical import/include and declaration scan, not compilation or full call-graph",
+  "rows": [
+    {
+      "path": "docs/01/third_party/ts-audio/packages/ogg/src/ogg-page.ts",
+      "sha": "14149368f53aeb8e0fd77060455b9d5e01b5e2fa",
+      "match": true,
+      "lines": 229,
+      "work": [
+        "02-H"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 30,
+          "code": "function createOggCrcTable(): Uint32Array {"
+        },
+        {
+          "line": 44,
+          "code": "export function calculateOggCrc(data: Uint8Array): number {"
+        },
+        {
+          "line": 52,
+          "code": "export function parseOggPage(data: Uint8Array, offset: number): OggPage | null {"
+        },
+        {
+          "line": 85,
+          "code": "export function oggPageCrcMatches(page: Uint8Array): boolean {"
+        },
+        {
+          "line": 102,
+          "code": "export class OggPager {"
+        },
+        {
+          "line": 114,
+          "code": "constructor(private readonly serialNumber: number) {}"
+        },
+        {
+          "line": 197,
+          "code": "export function packetsOfStream(pages: OggPage[]): OggPacketRead[] {"
+        },
+        {
+          "line": 218,
+          "code": "export function concatenate(parts: Uint8Array[]): Uint8Array {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/ts-audio/LICENSE.md",
+      "sha": "1aef080d1ae7a2ab737dd918ecdab340fffd263c",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-H"
+      ],
+      "license": [
+        "# MIT License",
+        "Copyright (c) 2024 Open Web Foundation",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/src/migrate.ts",
+      "sha": "042d35a0f53337c2ac3863365342c9a8cc46f217",
+      "match": true,
+      "lines": 167,
+      "work": [
+        "02-I"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./context.js",
+          "resolved": "docs/01/third_party/idb-migrate-research/src/context.ts"
+        },
+        {
+          "specifier": "./errors.js",
+          "resolved": "docs/01/third_party/idb-migrate-research/src/errors.ts"
+        },
+        {
+          "specifier": "./plan.js",
+          "resolved": "docs/01/third_party/idb-migrate-research/src/plan.ts"
+        },
+        {
+          "specifier": "./types.js",
+          "resolved": "docs/01/third_party/idb-migrate-research/src/types.ts"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 20,
+          "code": "export function defineMigration("
+        },
+        {
+          "line": 36,
+          "code": "async function applyMigrations("
+        },
+        {
+          "line": 72,
+          "code": "export function openWithMigrations("
+        },
+        {
+          "line": 162,
+          "code": "function toMigrationError(err: unknown): Error {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/src/context.ts",
+      "sha": "445e668c2085e24d3bd636535dcb58fa8067001a",
+      "match": true,
+      "lines": 69,
+      "work": [
+        "02-I"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./types.js",
+          "resolved": "docs/01/third_party/idb-migrate-research/src/types.ts"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 8,
+          "code": "export function requestToPromise<T>(request: IDBRequest<T>): Promise<T> {"
+        },
+        {
+          "line": 21,
+          "code": "export function createContext("
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/LICENSE",
+      "sha": "025b51f7f4c8e15c0ef0397d531935aaf66e0957",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-I",
+        "02-L"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 browser-storage.com",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/test/rollback.test.mjs",
+      "sha": "07c0678ba4a901e702b3162057b7b3e32dae6909",
+      "match": true,
+      "lines": 142,
+      "work": [
+        "02-I",
+        "02-L"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "../dist/index.js",
+          "resolved": null
+        }
+      ],
+      "includes": [],
+      "external": [
+        "node:test",
+        "node:assert/strict",
+        "fake-indexeddb"
+      ],
+      "symbols": [
+        {
+          "line": 11,
+          "code": "function currentVersion(indexedDB, dbName) {"
+        },
+        {
+          "line": 33,
+          "code": "up(ctx) {"
+        },
+        {
+          "line": 39,
+          "code": "up() {"
+        },
+        {
+          "line": 70,
+          "code": "up(ctx) {"
+        },
+        {
+          "line": 87,
+          "code": "up(ctx) {"
+        },
+        {
+          "line": 93,
+          "code": "up(ctx) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/Controller.js",
+      "sha": "206367fac0dc034f87add3df2508f4b2d6f6b358",
+      "match": true,
+      "lines": 214,
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./EventDispatcher.js",
+          "resolved": "docs/01/third_party/gamepad-manager-research/src/core/EventDispatcher.js"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 20,
+          "code": "export class Controller extends EventDispatcher {"
+        },
+        {
+          "line": 23,
+          "code": "constructor( type ) {"
+        },
+        {
+          "line": 65,
+          "code": "getButtonName( name ) {"
+        },
+        {
+          "line": 76,
+          "code": "getButtonHeld( name ) {"
+        },
+        {
+          "line": 88,
+          "code": "getButtonPressed( name ) {"
+        },
+        {
+          "line": 100,
+          "code": "getButtonReleased( name ) {"
+        },
+        {
+          "line": 112,
+          "code": "getAxis( name ) {"
+        },
+        {
+          "line": 131,
+          "code": "update() {"
+        },
+        {
+          "line": 137,
+          "code": "_getButton( name ) {"
+        },
+        {
+          "line": 151,
+          "code": "_setButton( name, value ) {"
+        },
+        {
+          "line": 175,
+          "code": "_setAxis( name, value ) {"
+        },
+        {
+          "line": 188,
+          "code": "_releaseAll() {"
+        },
+        {
+          "line": 204,
+          "code": "_dispatch( type, name ) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/GamepadController.js",
+      "sha": "a4eeaf02ea2ab8aa2c1d3578876a60c033d78c7e",
+      "match": true,
+      "lines": 348,
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./Controller.js",
+          "resolved": "docs/01/third_party/gamepad-manager-research/src/core/Controller.js"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 111,
+          "code": "export class GamepadController extends Controller {"
+        },
+        {
+          "line": 113,
+          "code": "constructor() {"
+        },
+        {
+          "line": 174,
+          "code": "getButtonName( name ) {"
+        },
+        {
+          "line": 193,
+          "code": "rumble( type, params ) {"
+        },
+        {
+          "line": 203,
+          "code": "stopRumble() {"
+        },
+        {
+          "line": 214,
+          "code": "connect( gamepad ) {"
+        },
+        {
+          "line": 272,
+          "code": "disconnect() {"
+        },
+        {
+          "line": 287,
+          "code": "update( gamepad ) {"
+        },
+        {
+          "line": 334,
+          "code": "_deadZoneScale( magnitude ) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/EventDispatcher.js",
+      "sha": "b1687e07e2c3b6b96f96862460861752b8d571af",
+      "match": true,
+      "lines": 103,
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 5,
+          "code": "export class EventDispatcher {"
+        },
+        {
+          "line": 12,
+          "code": "addEventListener( type, listener ) {"
+        },
+        {
+          "line": 41,
+          "code": "removeEventListener( type, listener ) {"
+        },
+        {
+          "line": 71,
+          "code": "dispatchEvent( event ) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/LICENSE",
+      "sha": "1c0020ceeb7a982d14fcbb566a316295ce5fe0ab",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-J"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Garrett Johnson",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    }
+  ]
+}
