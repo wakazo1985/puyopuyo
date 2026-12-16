@@ -7,7 +7,7 @@ export function runtime({mapping=DEFAULTS,now=()=>Math.round(performance.now()*1
  const clock=new Clock(),input=new InputBuffer();
  const session=new Session({seedSource,onResult,onFence:()=>input.blockHeld()});
  function start(seed){if(!session.start(seed))return false;input.clear();clock.reset(now());clock.resume(now());onChange(session.snapshot());return true;}
- function pause(forget=false){if(session.pause()){clock.pause();input.clear({forget});onChange(session.snapshot());return true;}input.clear({forget});return false;}
+ function pause(forget=false,meta={}){if(session.pause()){clock.pause();input.clear({forget});onChange(session.snapshot(),meta);return true;}input.clear({forget});return false;}
  function resume(){if(!session.resume())return false;input.clear();clock.resume(now());onChange(session.snapshot());return true;}
  function title(){if(!session.title())return false;clock.reset(now());input.clear();onChange(session.snapshot());return true;}
  function frame(t=now()){
@@ -34,7 +34,8 @@ export function bindKeyboard(rt,region,{win=window,doc=document,onMenu=()=>{},no
  function up(e){const held=physical.get(e.code);if(!held)return;physical.delete(e.code);if(held.ctx==='game')rt.input.offer(held.action,false,now());}
  function fence(){physical.clear();rt.pause(true);}
  function visibility(){if(doc.hidden)fence();}
- function regionBlur(e){if(!region.contains(e.relatedTarget)&&!region.closest('#screen-PLAY')?.contains(e.relatedTarget)&&ACTIVE.has(rt.session.state))fence();}
- win.addEventListener('keydown',down);win.addEventListener('keyup',up);win.addEventListener('blur',fence);win.addEventListener('resize',fence);doc.addEventListener('visibilitychange',visibility);region.addEventListener('focusout',regionBlur);
- return ()=>{win.removeEventListener('keydown',down);win.removeEventListener('keyup',up);win.removeEventListener('blur',fence);win.removeEventListener('resize',fence);doc.removeEventListener('visibilitychange',visibility);region.removeEventListener('focusout',regionBlur);};
+ const playRegion=region.closest('#screen-PLAY')||region;
+ function regionBlur(e){if(!playRegion.contains(e.relatedTarget)&&ACTIVE.has(rt.session.state)){physical.clear();rt.pause(true,{preserveFocus:Boolean(e.relatedTarget?.isConnected&&!playRegion.contains(e.relatedTarget))});}}
+ win.addEventListener('keydown',down);win.addEventListener('keyup',up);win.addEventListener('blur',fence);win.addEventListener('resize',fence);doc.addEventListener('visibilitychange',visibility);playRegion.addEventListener('focusout',regionBlur);
+ return ()=>{win.removeEventListener('keydown',down);win.removeEventListener('keyup',up);win.removeEventListener('blur',fence);win.removeEventListener('resize',fence);doc.removeEventListener('visibilitychange',visibility);playRegion.removeEventListener('focusout',regionBlur);};
 }

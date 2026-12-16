@@ -85,6 +85,7 @@ def run():
         begin()
         page.evaluate("const input=document.createElement('input'); input.id='test-edit'; document.body.append(input); input.focus()")
         state("PAUSE")
+        assert page.evaluate("document.activeElement.id")=="test-edit", page.evaluate("document.activeElement.outerHTML")
         page.keyboard.press("KeyX")
         assert page.locator("#test-edit").input_value()=="x"
         assert region.get_attribute("data-state")=="PAUSE"

@@ -36,7 +36,7 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
   for(const el of root.querySelectorAll('.screen'))el.hidden=el!==section;
   if(focus){if(target==='PLAY')root.querySelector('#game-input').focus();else initialFocus(section);}
  }
- function sync(s){last=s;const target=ACTIVE.has(s.state)?(s.state==='READY'?'READY':'PLAY'):s.state;
+ function sync(s,{preserveFocus=false}={}){last=s;const target=ACTIVE.has(s.state)?(s.state==='READY'?'READY':'PLAY'):s.state;
   if(s.state==='RESULT')best=Math.max(best,s.score);
   for(const el of root.querySelectorAll('[data-best]'))el.textContent=String(best);
   const input=root.querySelector('#game-input');input.dataset.state=s.state;input.dataset.tick=String(s.tick);input.dataset.pose=s.pair?[s.pair.x,s.pair.y,s.pair.r].join(','):'';
@@ -46,7 +46,7 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
   }
   if(s.state==='RESULT')root.querySelector('#result-score').textContent=String(s.score);
   if(s.state==='TITLE'&&['HELP','CREDITS','SETTINGS','AUDIO','IMAGES','CHAIN','NORMAL','BGM','VOLUME','CONTROLS','DISPLAY','STORAGE'].includes(current))return;
-  if(current!==target)show(target,{focus:!(current==='READY'&&target==='PLAY')});
+  if(current!==target)show(target,{focus:!preserveFocus&&!(current==='READY'&&target==='PLAY')});
  }
  function error(){modal(dialog,{title:'開始できません',message:'乱数シードの取得に失敗しました。現在の状態を維持します。',onlyClose:true});}
  function start(){if(!rt.start())error();}

@@ -22,7 +22,7 @@ if (!ready) throw new Error('02-A bootstrap contract validation failed');
 
 import {runtime,bindKeyboard} from './input/keyboard.mjs';
 import {mountScreens} from './ui/screens.mjs';
-let ui;const rt=runtime({onChange:s=>ui?.sync(s)});
+let ui;const rt=runtime({onChange:(s,meta)=>ui?.sync(s,meta)});
 ui=mountScreens(document.querySelector('#screens'),rt);
 bindKeyboard(rt,document.querySelector('#game-input'));
 // UI focus transitions are handled by native controls; gameplay clock remains sole owner.
