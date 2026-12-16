@@ -1,0 +1,218 @@
+{
+  "scope": "01-A score table comparison only, not game engine; different reported rules not interchangeable",
+  "source": {
+    "upstream": "https://github.com/puyonexus/puyosim/blob/7f009eb6419bb41be5232e016ca3f59081dffe8a/resources/json/attackpowers.json",
+    "blob": "c5f1c536ad4b86b233f6266246273755e1425d12",
+    "reportedSolo": "https://puyonexus.com/wiki/List_of_attack_powers",
+    "formula": "https://puyonexus.com/wiki/Scoring",
+    "warning": "Scoring example claims single player but uses standard values. Published community examples are internally inconsistent."
+  },
+  "tables": {
+    "standard": [
+      0,
+      8,
+      16,
+      32,
+      64,
+      96,
+      128,
+      160,
+      192,
+      224,
+      256,
+      288,
+      320,
+      352,
+      384,
+      416,
+      448,
+      480,
+      512
+    ],
+    "classic1992": [
+      0,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      999,
+      999,
+      999,
+      999,
+      999,
+      999,
+      999,
+      999,
+      999,
+      999,
+      999
+    ],
+    "singlePlayerReported": [
+      4,
+      20,
+      24,
+      32,
+      48,
+      96,
+      160,
+      240,
+      320,
+      480,
+      600,
+      700,
+      800,
+      900,
+      999,
+      999,
+      999,
+      999,
+      999
+    ]
+  },
+  "standardMatchesAll19": true,
+  "comparisons": [
+    {
+      "id": "single4",
+      "steps": [
+        [
+          [
+            "A",
+            4
+          ]
+        ]
+      ],
+      "standard": 40,
+      "classic1992": 40,
+      "singlePlayerReported": 160,
+      "previousExpected": 40,
+      "standardMatches": true
+    },
+    {
+      "id": "single5",
+      "steps": [
+        [
+          [
+            "A",
+            5
+          ]
+        ]
+      ],
+      "standard": 100,
+      "classic1992": 100,
+      "singlePlayerReported": 300,
+      "previousExpected": 100,
+      "standardMatches": true
+    },
+    {
+      "id": "twoColors",
+      "steps": [
+        [
+          [
+            "A",
+            4
+          ],
+          [
+            "B",
+            4
+          ]
+        ]
+      ],
+      "standard": 240,
+      "classic1992": 240,
+      "singlePlayerReported": 560,
+      "previousExpected": 240,
+      "standardMatches": true
+    },
+    {
+      "id": "twoGroupsSameColor",
+      "steps": [
+        [
+          [
+            "A",
+            4
+          ],
+          [
+            "A",
+            4
+          ]
+        ]
+      ],
+      "standard": 80,
+      "classic1992": 80,
+      "singlePlayerReported": 320,
+      "previousExpected": 80,
+      "standardMatches": true
+    },
+    {
+      "id": "twoChain",
+      "steps": [
+        [
+          [
+            "A",
+            5
+          ]
+        ],
+        [
+          [
+            "B",
+            4
+          ]
+        ]
+      ],
+      "standard": 420,
+      "classic1992": 420,
+      "singlePlayerReported": 1100,
+      "previousExpected": 420,
+      "standardMatches": true
+    },
+    {
+      "id": "threeChain",
+      "steps": [
+        [
+          [
+            "A",
+            5
+          ]
+        ],
+        [
+          [
+            "B",
+            5
+          ]
+        ],
+        [
+          [
+            "C",
+            4
+          ]
+        ]
+      ],
+      "standard": 1240,
+      "classic1992": 1240,
+      "singlePlayerReported": 2360,
+      "previousExpected": 1240,
+      "standardMatches": true
+    },
+    {
+      "id": "elevenGroup",
+      "steps": [
+        [
+          [
+            "A",
+            11
+          ]
+        ]
+      ],
+      "standard": 1100,
+      "classic1992": 1100,
+      "singlePlayerReported": 1540,
+      "previousExpected": 1100,
+      "standardMatches": true
+    }
+  ],
+  "code": "(t,i,groups)=>10*groups.reduce((n,g)=>n+g[1],0)*Math.max(1,Math.min(999,t[i-1]+groups.reduce((n,g)=>n+group(g[1]),0)+color[new Set(groups.map(g=>g[0])).size-1]))",
+  "decision": "Current standard formula agrees with actual pinned MIT simulator data and existing expectations; retain as candidate, do not claim faithful reproduction of single player Tsu."
+}
