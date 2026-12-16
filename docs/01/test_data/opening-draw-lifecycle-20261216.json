@@ -1,0 +1,41 @@
+{
+  "scope": "01-A reference model, not game product",
+  "generatorEvidenceBlob": "b94b70e97fd74a37cb738482289e0dcd1ef48949",
+  "source": "function run(){\nconst pools=['ABC','ABD','ABE','ACD','ACE','ADE','BCD','BCE','BDE','CDE'];\nfunction initial(draw){let u,n=0;do{u=draw();n++;}while(u>4294967290&&n<64);let pool=pools[(u-1)%10],four='';for(let i=0;i<4;i++)four+=pool[(draw()-1)%3];return {pool,four,n:n+4};}\nfunction ledger(draw){let state='TITLE',words=0,current=null,next=null;const word=()=>{words++;return draw()};return {get:()=>({state,words,current,next}),start:()=>{state='READY'},ready:()=>{if(state!=='READY')return;const a=initial(word);current=a.four.slice(0,2);next=a.four.slice(2);state='FALLING'},settle:blocked=>{if(state!=='FALLING')return;if(blocked){state='RESULT';current=null;return;}current=next;next='ABCDE'[(word()-1)%5]+'ABCDE'[(word()-1)%5]},pause:()=>{if(state==='FALLING')state='PAUSE'},resume:()=>{if(state==='PAUSE')state='FALLING'},abort:()=>{if(state==='PAUSE'){state='TITLE';current=null;next=null}}}}\nlet result=[];\nfunction test(name,fn){try{result.push({name,pass:fn()===true})}catch(e){result.push({name,pass:false,error:String(e)})}}\nfunction seed1(){let s=1;return ()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return s>>>0}}\ntest('ready before draw',()=>{let x=ledger(seed1());x.start();return x.get().words===0});\ntest('seed1 initial and next',()=>{let x=ledger(seed1());x.start();x.ready();let a=x.get();x.settle(false);let b=x.get();return a.words===5&&a.current==='BE'&&a.next==='DD'&&b.words===7&&b.current==='DD'&&b.next==='DB'});\ntest('defeat zero additional words',()=>{let x=ledger(seed1());x.start();x.ready();x.settle(true);x.settle(false);return x.get().words===5&&x.get().state==='RESULT'});\ntest('pause then resume no draws',()=>{let x=ledger(seed1());x.start();x.ready();x.pause();x.settle(false);x.resume();return x.get().words===5&&x.get().current==='BE'});\ntest('pause abort no draws',()=>{let x=ledger(seed1());x.start();x.ready();x.pause();x.abort();return x.get().words===5&&x.get().state==='TITLE'});\ntest('one rejection plus next',()=>{let i=0,x=ledger(()=>i++===0?4294967295:1);x.start();x.ready();let a=x.get();x.settle(false);return a.words===6&&x.get().words===8});\ntest('64 rejections plus next',()=>{let i=0,x=ledger(()=>i++<64?4294967295:1);x.start();x.ready();let a=x.get();x.settle(false);return a.words===68&&x.get().words===70});\ntest('raw seed1 ten pairs',()=>{let x=ledger(seed1());x.start();x.ready();let a=[x.get().current,x.get().next];for(let i=0;i<8;i++){x.settle(false);a.push(x.get().next)}return a.join(',')==='BE,DD,DB,ED,BD,CB,CD,CB,DD,BD'});\nreturn result;\n}",
+  "results": [
+    {
+      "name": "ready before draw",
+      "pass": true
+    },
+    {
+      "name": "seed1 initial and next",
+      "pass": true
+    },
+    {
+      "name": "defeat zero additional words",
+      "pass": true
+    },
+    {
+      "name": "pause then resume no draws",
+      "pass": true
+    },
+    {
+      "name": "pause abort no draws",
+      "pass": true
+    },
+    {
+      "name": "one rejection plus next",
+      "pass": true
+    },
+    {
+      "name": "64 rejections plus next",
+      "pass": true
+    },
+    {
+      "name": "raw seed1 ten pairs",
+      "pass": true
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}
