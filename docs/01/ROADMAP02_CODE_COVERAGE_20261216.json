@@ -30,9 +30,10 @@
       "paths": [
         "docs/01/third_party/canvas-arcade/src/engine/input.ts",
         "docs/01/third_party/canvas-arcade/src/engine/loop.ts",
-        "docs/01/third_party/natrix/src/js/runtime/fixed-timestep-loop.js"
+        "docs/01/third_party/natrix/src/js/runtime/fixed-timestep-loop.js",
+        "docs/01/third_party/neon-rush-research/src/core/Input.js"
       ],
-      "remaining": "Canvas Arcade押下/解放/clear/frameの部分採用候補を01-A時刻割当て参照と組合せ、1009/1009合格。原本単独の時刻割当ては不可。実ブラウザと停止・逆行・ゲーム状態統合は未確認。",
+      "remaining": "Canvas Arcade押下/解放/clear/frameの部分採用候補を01-A時刻割当て参照と組合せ、1009/1009合格。原本単独の時刻割当ては不可。実ブラウザと停止・逆行・ゲーム状態統合は未確認。 NEON-RUSHの公開原本を追加。DOM導線・入力・音量・保存の参照用、製品組込みと試験は02。",
       "status": "partial-reuse-only"
     },
     {
@@ -41,9 +42,14 @@
       "paths": [
         "docs/01/third_party/puyow-tech-research/upstream/tests/test01_menu.spec.js",
         "docs/01/third_party/focus-trap-research/index.js",
-        "docs/01/third_party/tabbable-research/src/index.js"
+        "docs/01/third_party/tabbable-research/src/index.js",
+        "docs/01/third_party/neon-rush-research/src/ui/Menu.js",
+        "docs/01/third_party/neon-rush-research/src/core/GameState.js",
+        "docs/01/third_party/neon-rush-research/src/core/Game.js",
+        "docs/01/third_party/neon-rush-research/src/style.css",
+        "docs/01/third_party/neon-rush-research/index.html"
       ],
-      "remaining": "native dialog baseline 4/5; focus-trap候補は未実行。タイトル等の状態統合は固有仕様",
+      "remaining": "native dialog baseline 4/5; focus-trap候補は未実行。タイトル等の状態統合は固有仕様 NEON-RUSHの公開原本を追加。DOM導線・入力・音量・保存の参照用、製品組込みと試験は02。",
       "status": "reference-candidate"
     },
     {
@@ -62,9 +68,10 @@
       "title": "連鎖SE",
       "paths": [
         "docs/01/third_party/howler-2.2.4/src/howler.core.js",
-        "docs/01/third_party/puyow-tech-research/upstream/docs/Sound.en.md"
+        "docs/01/third_party/puyow-tech-research/upstream/docs/Sound.en.md",
+        "docs/01/third_party/neon-rush-research/src/audio/Audio.js"
       ],
-      "remaining": "連鎖19段・優先順位・エラー復帰の統合方式未検証",
+      "remaining": "連鎖19段・優先順位・エラー復帰の統合方式未検証 NEON-RUSHの公開原本を追加。DOM導線・入力・音量・保存の参照用、製品組込みと試験は02。",
       "status": "reference-candidate"
     },
     {
@@ -72,9 +79,11 @@
       "title": "BGM・音声状態",
       "paths": [
         "docs/01/third_party/howler-2.2.4/tests/js/core.webaudio.js",
-        "docs/01/third_party/howler-2.2.4/tests/js/core.html5audio.js"
+        "docs/01/third_party/howler-2.2.4/tests/js/core.html5audio.js",
+        "docs/01/third_party/neon-rush-research/src/audio/Audio.js",
+        "docs/01/third_party/neon-rush-research/src/main.js"
       ],
-      "remaining": "音声解放・ループ・画面遷移の実行候補。実音声・失敗時復帰未確定",
+      "remaining": "音声解放・ループ・画面遷移の実行候補。実音声・失敗時復帰未確定 NEON-RUSHの公開原本を追加。DOM導線・入力・音量・保存の参照用、製品組込みと試験は02。",
       "status": "reference-candidate"
     },
     {
@@ -95,9 +104,10 @@
       "paths": [
         "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
         "docs/01/third_party/wpt-indexeddb/IndexedDB/idbtransaction_abort.any.js",
-        "docs/01/third_party/wpt-indexeddb/IndexedDB/structured-clone.any.js"
+        "docs/01/third_party/wpt-indexeddb/IndexedDB/structured-clone.any.js",
+        "docs/01/third_party/neon-rush-research/src/save/SaveSystem.js"
       ],
-      "remaining": "WPT原本確保。ブラウザ実オリジン制限、保存・移行・容量不足未検証",
+      "remaining": "WPT原本確保。ブラウザ実オリジン制限、保存・移行・容量不足未検証 NEON-RUSHの公開原本を追加。DOM導線・入力・音量・保存の参照用、製品組込みと試験は02。",
       "status": "reference-candidate"
     },
     {

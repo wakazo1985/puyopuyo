@@ -1,0 +1,128 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "repository": "ig7ninja/NEON-RUSH",
+  "ref": "070d0dfda895d0c56467148df1bd877c0f6ac500",
+  "version": "1.0.0",
+  "license": "MIT",
+  "previous": 232,
+  "new": 12,
+  "total": 244,
+  "originals": [
+    {
+      "source": "LICENSE",
+      "path": "docs/01/third_party/neon-rush-research/LICENSE",
+      "sha": "06f706e74cbf5c9532ac2e47ab1e891e60eae6ec"
+    },
+    {
+      "source": "package.json",
+      "path": "docs/01/third_party/neon-rush-research/package.json",
+      "sha": "60c1d62273dc4858f27dacda8262dd597dd67392"
+    },
+    {
+      "source": "src/ui/Menu.js",
+      "path": "docs/01/third_party/neon-rush-research/src/ui/Menu.js",
+      "sha": "7333bdc446b689322c3927062241d01060a6a5c5"
+    },
+    {
+      "source": "src/core/GameState.js",
+      "path": "docs/01/third_party/neon-rush-research/src/core/GameState.js",
+      "sha": "0383e9e7472816fcbd039481d3b3b79731783c23"
+    },
+    {
+      "source": "src/core/Game.js",
+      "path": "docs/01/third_party/neon-rush-research/src/core/Game.js",
+      "sha": "3d654cfee778829768d19f08b351615834967ecf"
+    },
+    {
+      "source": "src/audio/Audio.js",
+      "path": "docs/01/third_party/neon-rush-research/src/audio/Audio.js",
+      "sha": "b7f9b5a15d7d35c3d4f0fd326190d5f5d2a56502"
+    },
+    {
+      "source": "src/save/SaveSystem.js",
+      "path": "docs/01/third_party/neon-rush-research/src/save/SaveSystem.js",
+      "sha": "58c4fcfc93804cabd746cf1f9cc2367f798c4711"
+    },
+    {
+      "source": "src/main.js",
+      "path": "docs/01/third_party/neon-rush-research/src/main.js",
+      "sha": "a558d1e7577432ab354b082f9275345e056a1e33"
+    },
+    {
+      "source": "src/style.css",
+      "path": "docs/01/third_party/neon-rush-research/src/style.css",
+      "sha": "31371ad8356217599871d312e2117ce63ff770d0"
+    },
+    {
+      "source": "src/data/levels.js",
+      "path": "docs/01/third_party/neon-rush-research/src/data/levels.js",
+      "sha": "b14b2db6588cc0e55352f217b95f17c013ea580d"
+    },
+    {
+      "source": "src/core/Input.js",
+      "path": "docs/01/third_party/neon-rush-research/src/core/Input.js",
+      "sha": "0f2837f37cbe08feed8f769639874a6d92002019"
+    },
+    {
+      "source": "index.html",
+      "path": "docs/01/third_party/neon-rush-research/index.html",
+      "sha": "a20dee53c5f91d5f3c0ae47086d411db2c2b4505"
+    }
+  ],
+  "scope": "PC browser DOM menu, title/settings/pause/result screen transitions, keyboard/mouse input, audio unlock and volume, save/load, CSS and HTML. Preserve existing Vanilla JS+Canvas approach. Reference/extraction only; no full NEON-RUSH adoption, unrelated level/shooting mechanics or assets not adopted. No source changes or test execution.",
+  "imports": [
+    {
+      "source": "src/ui/Menu.js",
+      "imports": [
+        "import { LEVELS } from '../data/levels.js';",
+        "import { UPGRADES, DRONE_TINTS } from '../core/GameState.js';"
+      ]
+    },
+    {
+      "source": "src/core/Game.js",
+      "imports": [
+        "import { Input } from './Input.js';",
+        "import { GameState } from './GameState.js';",
+        "import { Player } from '../player/Player.js';",
+        "import { Arena } from '../world/Arena.js';",
+        "import { Scoring } from '../systems/Scoring.js';",
+        "import { Progression } from '../systems/Progression.js';",
+        "import { Renderer } from '../rendering/Renderer.js';",
+        "import { HUD } from '../ui/HUD.js';",
+        "import { Menu } from '../ui/Menu.js';",
+        "import { SaveSystem } from '../save/SaveSystem.js';",
+        "import { Audio } from '../audio/Audio.js';",
+        "import { LEVELS } from '../data/levels.js';"
+      ]
+    },
+    {
+      "source": "src/main.js",
+      "imports": [
+        "import { Game } from './core/Game.js';"
+      ]
+    }
+  ],
+  "usage": {
+    "02-D": [
+      "src/ui/Menu.js",
+      "src/core/Game.js",
+      "src/core/GameState.js",
+      "src/style.css",
+      "index.html"
+    ],
+    "02-C": [
+      "src/core/Input.js",
+      "src/core/Game.js"
+    ],
+    "02-F/G": [
+      "src/audio/Audio.js",
+      "src/main.js"
+    ],
+    "02-I": [
+      "src/save/SaveSystem.js",
+      "src/core/GameState.js"
+    ]
+  },
+  "constraints": "Game.js has uncollected game-specific imports; selected references not a runnable project. SaveSystem localStorage is not a replacement for existing IndexedDB. Audio synthesizes effects and does not implement custom BGM replacement. Menu references game-specific LEVELS and upgrade data. Adaptation and execution belong to 02. No existing game asset or sound files copied."
+}
