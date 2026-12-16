@@ -1154,5 +1154,16 @@
     }
   ],
   "historicalCounters": "旧累計288と機械照合283の差5は以前の集計定義が異なり原本総数として使用しない。現行21台帳の302明示path/SHA記録を正本。旧70参照表記は現行79延べ/66固有パスに訂正。別欄のbind-managerライセンスは別途確認。比較原本を製品採用としない。",
-  "limits": "過去の研究試験・資料・原本の照合。全上流ネットワーク再取得・全原本実行・実機/IDB/音声変換/公開なし。01-Gは未実施。"
+  "limits": "過去の研究試験・資料・原本の照合。全上流ネットワーク再取得・全原本実行・実機/IDB/音声変換/公開なし。01-Gは未実施。",
+  "finalChecks": {
+    "all61Rows": true,
+    "undecided": 0,
+    "allReferences": true,
+    "decisionPending": [],
+    "allCollectionLedgers": true,
+    "allSelected": true,
+    "allAssets": true,
+    "allLicenses": true,
+    "qaReferenceMatches": 47
+  }
 }

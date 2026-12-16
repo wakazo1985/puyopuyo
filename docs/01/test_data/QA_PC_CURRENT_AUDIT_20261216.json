@@ -278,14 +278,14 @@
     },
     {
       "path": "docs/01/FEATURE_MATRIX.md",
-      "sha": "764612bf00577dff57fe38e1d7c7c39892ca8bc3"
+      "sha": "f86d9763f6b57632424c80f2408d0baca673b6d0"
     },
     {
       "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
-      "sha": "933c13cf60aacfbd5a585eedb166c8b97650a665"
+      "sha": "4501a796f1f5a08746ce23d70c9983aa9818995f"
     }
   ],
-  "notes": "旧監査のSHAは履歴。現行参照のみ再照合。実機/実IDB/公開未実施。 TEST_CASES表は履歴の重複を含む64行・固有54 ID。 最終仕様コミット後の4参照SHAを再取得して更新。",
+  "notes": "旧監査のSHAは履歴。現行参照のみ再照合。実機/実IDB/公開未実施。 TEST_CASES表は履歴の重複を含む64行・固有54 ID。 最終仕様コミット後の4参照SHAを再取得して更新。 01-Fの台帳修正後に参照SHAを再取得。",
   "finalReferenceRefresh": [
     {
       "path": "docs/01/COMPATIBILITY_MATRIX.md",
@@ -306,6 +306,18 @@
       "path": "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
       "before": "edcdcf73cc8467bcd3d7ebde29896bda4f251245",
       "after": "806d3d582dc9e5171db0b51377a9b170619355be"
+    }
+  ],
+  "handoffReferenceRefresh": [
+    {
+      "path": "docs/01/FEATURE_MATRIX.md",
+      "before": "764612bf00577dff57fe38e1d7c7c39892ca8bc3",
+      "after": "f86d9763f6b57632424c80f2408d0baca673b6d0"
+    },
+    {
+      "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
+      "before": "933c13cf60aacfbd5a585eedb166c8b97650a665",
+      "after": "4501a796f1f5a08746ce23d70c9983aa9818995f"
     }
   ]
 }
