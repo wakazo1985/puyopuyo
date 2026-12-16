@@ -1,0 +1,143 @@
+{
+  "stage": "01-B",
+  "source": "jmsansan/audiobox",
+  "ref": "6f89fca7eefb7367738454d64b329c96f4fd81bc",
+  "sourceBlobs": [
+    {
+      "path": "frame.ts",
+      "sha": "87abb26af59dc0c1c29f17ba6e9aeed2616afb04"
+    },
+    {
+      "path": "probe.ts",
+      "sha": "4454cd728cde515635ad52652dcb3eaa8ab25e37"
+    },
+    {
+      "path": "errors.ts",
+      "sha": "68cd67a624f3cf53ea51b568a7921abaf956e961"
+    }
+  ],
+  "scope": "V8 execution of archived probe/frame/errors TS with targeted type-only erasure (not tsc or PCM decoding). Strict traversal uses upstream parseFrameHeader. Research-only MP3 inputs.",
+  "loader": "function erase(s){return s.replace(/^import .*;\\s*$/gm,\"\").replace(/^export interface \\w+ \\{[\\s\\S]*?^\\}/gm,\"\").replace(/^export type \\w+ =[\\s\\S]*?;/gm,\"\").replace(/\\bexport /g,\"\").replace(/^\\s*readonly \\w+: [^;]+;/gm,\"\").replace(/options\\?: \\{[^}]+\\}/g,\"options\").replace(/\\bsignal\\?: AbortSignalLike/g,\"signal\").replace(/: \\{ offset: number; header: FrameHeader \\} \\| null/g,\"\").replace(/: Record<MpegVersion, number\\[\\]>/g,\"\").replace(/: readonly number\\[\\]/g,\"\").replace(/: (?:FrameHeader \\| null|VbrInfo \\| null|Uint8Array|MpegVersion|ChannelMode|FrameHeader|VbrInfo|Mp3Info|ErrorCode|number\\[\\]|number|string|boolean|void)(?=\\s*[,)=;{])/g,\"\").replace(/ as (?:const|ErrorOptions)\\b/g,\"\").replace(/\\]!(?!=)/g,\"]\");}",
+  "base64Decoder": "function decode(s){s=s.replace(/\\s/g,\"\");const a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\",o=new Uint8Array(Math.floor(s.length*3/4)-(s.endsWith(\"==\")?2:s.endsWith(\"=\")?1:0));let j=0;for(let i=0;i<s.length;i+=4){const x=a.indexOf(s[i]),y=a.indexOf(s[i+1]),z=Math.max(0,a.indexOf(s[i+2])),w=Math.max(0,a.indexOf(s[i+3]));o[j++]=(x<<2)|(y>>4);if(j<o.length)o[j++]=(y<<4)|(z>>2);if(j<o.length)o[j++]=(z<<6)|w;}return o}",
+  "results": [
+    {
+      "name": "bgm-menu-source.mp3",
+      "sha": "fcd031f312755b435d81468e91446a6117f0b0cf",
+      "bytes": 2634971,
+      "probe": {
+        "duration": 109.68097505668935,
+        "sampleRate": 44100,
+        "channels": 2,
+        "channelMode": "joint",
+        "bitrate": 192104,
+        "vbr": false,
+        "mpegVersion": 1,
+        "layer": 3,
+        "frameCount": 4200,
+        "audioOffset": 1203,
+        "encoderDelay": 576,
+        "encoderPadding": 893
+      },
+      "strictFrameCount": 4201,
+      "complete": true,
+      "pass": true
+    },
+    {
+      "name": "bgm-menu-source.mp3 first16",
+      "accepted": true,
+      "probe": {
+        "duration": 0.026122448979591838,
+        "sampleRate": 44100,
+        "channels": 2,
+        "channelMode": "joint",
+        "bitrate": 191713,
+        "vbr": false,
+        "mpegVersion": 1,
+        "layer": 3,
+        "frameCount": 1,
+        "audioOffset": 0
+      },
+      "pass": false
+    },
+    {
+      "name": "bgm-menu-source.mp3 last100Removed",
+      "accepted": true,
+      "probe": {
+        "duration": 109.68097505668935,
+        "sampleRate": 44100,
+        "channels": 2,
+        "channelMode": "joint",
+        "bitrate": 192104,
+        "vbr": false,
+        "mpegVersion": 1,
+        "layer": 3,
+        "frameCount": 4200,
+        "audioOffset": 1203,
+        "encoderDelay": 576,
+        "encoderPadding": 893
+      },
+      "pass": false
+    },
+    {
+      "name": "bgm-level-theme.mp3",
+      "sha": "0f5a91ce3174b553538378ce13575f31902d2c1f",
+      "bytes": 2183627,
+      "probe": {
+        "duration": 90.98448979591836,
+        "sampleRate": 44100,
+        "channels": 2,
+        "channelMode": "stereo",
+        "bitrate": 192000,
+        "vbr": false,
+        "mpegVersion": 1,
+        "layer": 3,
+        "frameCount": 3483,
+        "audioOffset": 0
+      },
+      "strictFrameCount": 3483,
+      "complete": true,
+      "pass": true
+    },
+    {
+      "name": "bgm-level-theme.mp3 first16",
+      "accepted": true,
+      "probe": {
+        "duration": 0.026122448979591838,
+        "sampleRate": 44100,
+        "channels": 2,
+        "channelMode": "stereo",
+        "bitrate": 191713,
+        "vbr": false,
+        "mpegVersion": 1,
+        "layer": 3,
+        "frameCount": 1,
+        "audioOffset": 0
+      },
+      "pass": false
+    },
+    {
+      "name": "bgm-level-theme.mp3 last100Removed",
+      "accepted": true,
+      "probe": {
+        "duration": 90.98448979591836,
+        "sampleRate": 44100,
+        "channels": 2,
+        "channelMode": "stereo",
+        "bitrate": 192000,
+        "vbr": false,
+        "mpegVersion": 1,
+        "layer": 3,
+        "frameCount": 3483,
+        "audioOffset": 0
+      },
+      "pass": false
+    },
+    {
+      "name": "zeros",
+      "pass": true,
+      "error": "DecodeError: No valid MPEG audio frame found; this is not a readable MP3."
+    }
+  ],
+  "passed": 3,
+  "total": 7
+}
