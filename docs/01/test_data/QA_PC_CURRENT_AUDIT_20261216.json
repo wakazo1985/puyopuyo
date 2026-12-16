@@ -202,7 +202,7 @@
     },
     {
       "path": "docs/01/COMPATIBILITY_MATRIX.md",
-      "sha": "611d277e55a187c8484d15116aaadca200e56c1e"
+      "sha": "9ee8c8570faac811038ea0a683a42ff00c71b8cb"
     },
     {
       "path": "docs/01/UI_WIREFRAMES.md",
@@ -210,11 +210,11 @@
     },
     {
       "path": "docs/01/DEPLOY_PLAN.md",
-      "sha": "0b0dad38af87786e7489916236cc3200594feb4d"
+      "sha": "67c754b4176a8a2d26b508305fec54f85d1e03c0"
     },
     {
       "path": "docs/01/QUALITY_CRITERIA.md",
-      "sha": "5638a450274e2732c90b42e6e808df173d32d5c4"
+      "sha": "4fcb5310a9f6ba8be5a417db94e81c99335f5c0e"
     },
     {
       "path": "docs/01/test_data/three-color-opening-seeded-replay-20261216.json",
@@ -270,7 +270,7 @@
     },
     {
       "path": "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
-      "sha": "edcdcf73cc8467bcd3d7ebde29896bda4f251245"
+      "sha": "806d3d582dc9e5171db0b51377a9b170619355be"
     },
     {
       "path": "ROADMAP_02.md",
@@ -285,5 +285,27 @@
       "sha": "933c13cf60aacfbd5a585eedb166c8b97650a665"
     }
   ],
-  "notes": "旧監査のSHAは履歴。現行参照のみ再照合。実機/実IDB/公開未実施。 TEST_CASES表は履歴の重複を含む64行・固有54 ID。"
+  "notes": "旧監査のSHAは履歴。現行参照のみ再照合。実機/実IDB/公開未実施。 TEST_CASES表は履歴の重複を含む64行・固有54 ID。 最終仕様コミット後の4参照SHAを再取得して更新。",
+  "finalReferenceRefresh": [
+    {
+      "path": "docs/01/COMPATIBILITY_MATRIX.md",
+      "before": "611d277e55a187c8484d15116aaadca200e56c1e",
+      "after": "9ee8c8570faac811038ea0a683a42ff00c71b8cb"
+    },
+    {
+      "path": "docs/01/DEPLOY_PLAN.md",
+      "before": "0b0dad38af87786e7489916236cc3200594feb4d",
+      "after": "67c754b4176a8a2d26b508305fec54f85d1e03c0"
+    },
+    {
+      "path": "docs/01/QUALITY_CRITERIA.md",
+      "before": "5638a450274e2732c90b42e6e808df173d32d5c4",
+      "after": "4fcb5310a9f6ba8be5a417db94e81c99335f5c0e"
+    },
+    {
+      "path": "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+      "before": "edcdcf73cc8467bcd3d7ebde29896bda4f251245",
+      "after": "806d3d582dc9e5171db0b51377a9b170619355be"
+    }
+  ]
 }
