@@ -1,0 +1,63 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "repository": "audiojs/decode",
+  "ref": "58c36d894fb2f59e0d943d61f1b584d2777db7a2",
+  "package": "@audio/decode-wav@2.0.1",
+  "license": "MIT (package LICENSE archived); package.json has no runtime dependencies. Other codecs not included because bundled component licensing must be individually checked.",
+  "newOriginals": [
+    {
+      "source": "packages/decode-wav/LICENSE",
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/LICENSE",
+      "sha": "3d158609af2c6b3ee6849062f669b82e2d347023",
+      "characters": 1064
+    },
+    {
+      "source": "packages/decode-wav/package.json",
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/package.json",
+      "sha": "08f2d44c97704e4af27b0da09076614b70f1c01b",
+      "characters": 1138
+    },
+    {
+      "source": "packages/decode-wav/decode-wav.js",
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/decode-wav.js",
+      "sha": "9f375e3bd5e13fad21b2e4899a60d942cb7e4eda",
+      "characters": 14793
+    },
+    {
+      "source": "packages/decode-wav/decode-wav.d.ts",
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/decode-wav.d.ts",
+      "sha": "01e8c161e6ec86137cc5906e153c297fc0162090",
+      "characters": 485
+    },
+    {
+      "source": "packages/decode-wav/meta.js",
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/meta.js",
+      "sha": "effc96a0b31541b606db08344df8ff61acc9ee10",
+      "characters": 4352
+    },
+    {
+      "source": "packages/decode-wav/audio.js",
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/audio.js",
+      "sha": "49f283becf3c1e971b3ed6512eff68d049c9112a",
+      "characters": 358
+    },
+    {
+      "source": "packages/decode-wav/audio.d.ts",
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/audio.d.ts",
+      "sha": "0be4393d51b11865ce9292d1bdd10fb156a6bf6c",
+      "characters": 1038
+    },
+    {
+      "source": "packages/decode-wav/test.js",
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/test.js",
+      "sha": "f3aff40a86d7849ad68b5a1454b87ef625d1ce96",
+      "characters": 17592
+    }
+  ],
+  "priorAdditional": 133,
+  "newAdditional": 8,
+  "totalAdditional": 141,
+  "proof": "docs/01/test_data/audiojs-wav-upstream-probe-20261216.json",
+  "decision": "WAV PCM decoding candidate; use alongside strict preflight and native audio playback only after size/format/limits, malformed-input rejection and real browser integration verified. MP3/Ogg PCM, IndexedDB persistence and full 02 coverage remain unverified."
+}
