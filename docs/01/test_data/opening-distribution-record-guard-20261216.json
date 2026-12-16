@@ -1,0 +1,287 @@
+{
+  "scope": "01-A published aggregate (not raw 65536 rows), exact model counts, forced RNG guards, abstract record transaction outcomes; no actual storage API",
+  "sourceUrl": "https://puyo.bondo.link/posts/139864",
+  "sourceAuthor": "ケーケー",
+  "sourceDate": "2021-05-01",
+  "datasetSource": "https://puyo-camp.jp/posts/86154",
+  "source": "function compare(){\nconst empirical={AAAA:1949,AAAB:9390,AABB:4375,AABC:5123,ABAA:9134,ABAB:9894,ABAC:20782,ABCC:4889,ABCD:0};\nconst canonical=s=>{const q=[];for(const a of [s.slice(0,2),s[1]+s[0]])for(const b of [s.slice(2),s[3]+s[2]]){const seen=[];q.push([...(a+b)].map(c=>{if(!seen.includes(c))seen.push(c);return 'ABCDE'[seen.indexOf(c)];}).join(''));}return q.sort()[0];};\nfunction dist(pool,accept){const counts={};let total=0;for(let a of pool)for(let b of pool)for(let c of pool)for(let d of pool){const s=a+b+c+d;if(!accept(s))continue;const k=canonical(s);counts[k]=(counts[k]||0)+1;total++;}return {counts,total,totalVariation:Object.keys(empirical).reduce((s,k)=>s+Math.abs((counts[k]||0)/total-empirical[k]/65536),0)/2};}\nconst models={independent5:dist('ABCDE',()=>true),firstMax3:dist('ABCDE',s=>new Set(s).size<=3),randomThreePool:dist('ABC',()=>true),first2or3:dist('ABCDE',s=>[2,3].includes(new Set(s).size))};\nfunction openingFrom(draw){let p='',count=0;for(let i=0;i<64;i++){p=draw()+draw()+draw()+draw();count+=4;if(new Set(p).size<=3)return {p,count,fallback:false};}return {p:p.slice(0,3)+p[0],count,fallback:true};}\nconst fallback=openingFrom((()=>{let i=0;return ()=>'ABCD'[i++%4];})());\nconst atLast=openingFrom((()=>{let i=0;return ()=>i<252?'ABCD'[i++%4]:(i++,'A');})());\nconst first=openingFrom((()=>{let i=0;return ()=>'DDAE'[i++%4];})());\nconst guard=[{id:'all64rejected',actual:fallback,expected:{p:'ABCA',count:256,fallback:true}},{id:'accept64th',actual:atLast,expected:{p:'AAAA',count:256,fallback:false}},{id:'firstAccepted',actual:first,expected:{p:'DDAE',count:4,fallback:false}}].map(x=>({...x,pass:JSON.stringify(x.actual)===JSON.stringify(x.expected)}));\nfunction newSeed(draw){try{for(let i=0;i<64;i++){const x=draw();if(Number.isInteger(x)&&x>0&&x<=4294967295)return {ok:true,seed:x};}return {ok:false,reason:'seed_unavailable'};}catch{return {ok:false,reason:'seed_unavailable'};}}\nconst seedTests=[{id:'zero-then1',actual:newSeed((()=>{let i=0;return ()=>i++?1:0;})()),expected:{ok:true,seed:1}},{id:'allzero',actual:newSeed(()=>0),expected:{ok:false,reason:'seed_unavailable'}},{id:'throw',actual:newSeed(()=>{throw Error('fail')}),expected:{ok:false,reason:'seed_unavailable'}}].map(x=>({...x,pass:JSON.stringify(x.actual)===JSON.stringify(x.expected)}));\nfunction recordTrace(events){let durable=100,session=100,pending=0,attempts=0;for(const e of events){if(e.type==='result'){session=Math.max(session,e.score);pending=Math.max(pending,session);attempts++;}\nelse if(e.type==='saved'){durable=Math.max(durable,e.score);if(durable>=pending)pending=0;}\nelse if(e.type==='failed'){/* pending stays */}\nelse if(e.type==='abort'){/* no update */}\n}return {durable,session,pending,attempts};}\nconst recordCases=[\n['fail-then-lower-result',[{type:'result',score:420},{type:'failed'},{type:'result',score:40},{type:'saved',score:420}],{durable:420,session:420,pending:0,attempts:2}],\n['out-of-order-saves',[{type:'result',score:420},{type:'result',score:1240},{type:'saved',score:1240},{type:'saved',score:420}],{durable:1240,session:1240,pending:0,attempts:2}],\n['abort-no-record',[{type:'abort',score:99999}],{durable:100,session:100,pending:0,attempts:0}],\n['old-result-while-new-pending',[{type:'result',score:420},{type:'result',score:1240},{type:'saved',score:420}],{durable:420,session:1240,pending:1240,attempts:2}]\n].map(([id,events,expected])=>{let actual=recordTrace(events);return {id,events,expected,actual,pass:JSON.stringify(actual)===JSON.stringify(expected)};});\nreturn {empirical,empiricalTotal:Object.values(empirical).reduce((a,b)=>a+b,0),models,guard,seedTests,recordCases};\n}",
+  "inputs": {
+    "timing": "bb04f4d61173b233a920f79e230bd68d07d2c589",
+    "score": "1e6b69a073a4c42f9899d6fe182e026b461fe2e8"
+  },
+  "results": {
+    "empirical": {
+      "AAAA": 1949,
+      "AAAB": 9390,
+      "AABB": 4375,
+      "AABC": 5123,
+      "ABAA": 9134,
+      "ABAB": 9894,
+      "ABAC": 20782,
+      "ABCC": 4889,
+      "ABCD": 0
+    },
+    "empiricalTotal": 65536,
+    "models": {
+      "independent5": {
+        "counts": {
+          "AAAA": 5,
+          "AAAB": 40,
+          "AABB": 20,
+          "AABC": 60,
+          "ABAA": 40,
+          "ABAB": 40,
+          "ABAC": 240,
+          "ABCC": 60,
+          "ABCD": 120
+        },
+        "total": 625,
+        "totalVariation": 0.298120849609375
+      },
+      "firstMax3": {
+        "counts": {
+          "AAAA": 5,
+          "AAAB": 40,
+          "AABB": 20,
+          "AABC": 60,
+          "ABAA": 40,
+          "ABAB": 40,
+          "ABAC": 240,
+          "ABCC": 60
+        },
+        "total": 505,
+        "totalVariation": 0.24299213673808784
+      },
+      "randomThreePool": {
+        "counts": {
+          "AAAA": 3,
+          "AAAB": 12,
+          "AABB": 6,
+          "AABC": 6,
+          "ABAA": 12,
+          "ABAB": 12,
+          "ABAC": 24,
+          "ABCC": 6
+        },
+        "total": 81,
+        "totalVariation": 0.028257016782407413
+      },
+      "first2or3": {
+        "counts": {
+          "AAAB": 40,
+          "AABB": 20,
+          "AABC": 60,
+          "ABAA": 40,
+          "ABAB": 40,
+          "ABAC": 240,
+          "ABCC": 60
+        },
+        "total": 500,
+        "totalVariation": 0.250120849609375
+      }
+    },
+    "guard": [
+      {
+        "id": "all64rejected",
+        "actual": {
+          "p": "ABCA",
+          "count": 256,
+          "fallback": true
+        },
+        "expected": {
+          "p": "ABCA",
+          "count": 256,
+          "fallback": true
+        },
+        "pass": true
+      },
+      {
+        "id": "accept64th",
+        "actual": {
+          "p": "AAAA",
+          "count": 256,
+          "fallback": false
+        },
+        "expected": {
+          "p": "AAAA",
+          "count": 256,
+          "fallback": false
+        },
+        "pass": true
+      },
+      {
+        "id": "firstAccepted",
+        "actual": {
+          "p": "DDAE",
+          "count": 4,
+          "fallback": false
+        },
+        "expected": {
+          "p": "DDAE",
+          "count": 4,
+          "fallback": false
+        },
+        "pass": true
+      }
+    ],
+    "seedTests": [
+      {
+        "id": "zero-then1",
+        "actual": {
+          "ok": true,
+          "seed": 1
+        },
+        "expected": {
+          "ok": true,
+          "seed": 1
+        },
+        "pass": true
+      },
+      {
+        "id": "allzero",
+        "actual": {
+          "ok": false,
+          "reason": "seed_unavailable"
+        },
+        "expected": {
+          "ok": false,
+          "reason": "seed_unavailable"
+        },
+        "pass": true
+      },
+      {
+        "id": "throw",
+        "actual": {
+          "ok": false,
+          "reason": "seed_unavailable"
+        },
+        "expected": {
+          "ok": false,
+          "reason": "seed_unavailable"
+        },
+        "pass": true
+      }
+    ],
+    "recordCases": [
+      {
+        "id": "fail-then-lower-result",
+        "events": [
+          {
+            "type": "result",
+            "score": 420
+          },
+          {
+            "type": "failed"
+          },
+          {
+            "type": "result",
+            "score": 40
+          },
+          {
+            "type": "saved",
+            "score": 420
+          }
+        ],
+        "expected": {
+          "durable": 420,
+          "session": 420,
+          "pending": 0,
+          "attempts": 2
+        },
+        "actual": {
+          "durable": 420,
+          "session": 420,
+          "pending": 0,
+          "attempts": 2
+        },
+        "pass": true
+      },
+      {
+        "id": "out-of-order-saves",
+        "events": [
+          {
+            "type": "result",
+            "score": 420
+          },
+          {
+            "type": "result",
+            "score": 1240
+          },
+          {
+            "type": "saved",
+            "score": 1240
+          },
+          {
+            "type": "saved",
+            "score": 420
+          }
+        ],
+        "expected": {
+          "durable": 1240,
+          "session": 1240,
+          "pending": 0,
+          "attempts": 2
+        },
+        "actual": {
+          "durable": 1240,
+          "session": 1240,
+          "pending": 0,
+          "attempts": 2
+        },
+        "pass": true
+      },
+      {
+        "id": "abort-no-record",
+        "events": [
+          {
+            "type": "abort",
+            "score": 99999
+          }
+        ],
+        "expected": {
+          "durable": 100,
+          "session": 100,
+          "pending": 0,
+          "attempts": 0
+        },
+        "actual": {
+          "durable": 100,
+          "session": 100,
+          "pending": 0,
+          "attempts": 0
+        },
+        "pass": true
+      },
+      {
+        "id": "old-result-while-new-pending",
+        "events": [
+          {
+            "type": "result",
+            "score": 420
+          },
+          {
+            "type": "result",
+            "score": 1240
+          },
+          {
+            "type": "saved",
+            "score": 420
+          }
+        ],
+        "expected": {
+          "durable": 420,
+          "session": 1240,
+          "pending": 1240,
+          "attempts": 2
+        },
+        "actual": {
+          "durable": 420,
+          "session": 1240,
+          "pending": 1240,
+          "attempts": 2
+        },
+        "pass": true
+      }
+    ]
+  }
+}
