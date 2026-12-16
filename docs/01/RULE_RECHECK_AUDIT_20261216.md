@@ -87,3 +87,31 @@
 
 ## 追加監査：完了判定保留（2026-12-16）
 ユーザーの指摘を受け01-Aを継続する。最大連鎖の正解盤面7件・133段階と同tick優先順位2304条件/個別8件を追加検証した。一方、初手・配色補正、速度/難易度と記録、演出、ポーズからの再挑戦/中断、数値境界、通常プレイからの高連鎖到達経路は検討・検査が残る。旧判定の参照計算は保持するが完了扱いしない。01-B以降は保留。
+
+
+## 追加作業結果｜6残件の調査・仕様反映（2026-12-16）
+旧完了判定は再使用しない。今回の結果は01-A参照検査と設計反映であり製品実行ではない。
+
+| 前回残件 | 新規実行・設計反映 | 判定 |
+|---|---|---|
+| 初手・配色補正 | 公開65536配ぷよ集計と4方式比較。3色集合方式TV距離0.02826（5色独立0.29812、最大3色再抽選0.24299、2～3色制限0.25012）。採用方式65536シード違反0、ガード2/2、消費状態8/8 | 設計反映済み・参照検査合格 |
+| 速度/難易度と記録 | 7固定操作列の36/30/18/12/3tick比較7/7,7/7,7/7,1/7,0/7。速度36/3、単一ルール記録維持 | 比較完了・操作性実機未検査 |
+| 演出 | 7例408～474tick、公開式参考推定1519～1541tick。独自12/6tick、移動距離と状態停止契約 | 設計反映済み・実機未検査 |
+| ポーズ中断/再挑戦 | 状態10/10、シード失敗3/3、乱数状態8/8。途中中断を記録しない、結果1回、再挑戦成功時のみ初期化 | 参照検査合格 |
+| 数値境界 | 型14/14、加算7/7、保存値8/8、記録順序4/4。理論上界185500、175盤面の観測最大184560 | 参照検査合格、上界実現未発見 |
+| 通常プレイの高連鎖到達 | 指定配ぷよ19連鎖7/7、266組49827tick。採用通常seed=1で20組5872tick、最大7連鎖・総得点14080。独立Grid再現 | 当該経路の参照検査合格、通常seed19連鎖は未実証 |
+
+### 新規証拠11件（再取得時のGit Blob SHA）
+- `test_data/high-chain-placement-path-20261216.json`：5cfaa24d356daab36ffc4dcc3279a603c81cfacb
+- `test_data/high-chain-placement-alternate-20261216.json`：667b303cfc48bea69993f77afbad5e54c709a8e5
+- `test_data/high-chain-placement-replay-20261216.json`：f8df07da599707b3a770e624d4a204b281b4f943
+- `test_data/opening-score-boundary-20261216.json`：1e6b69a073a4c42f9899d6fe182e026b461fe2e8
+- `test_data/opening-lifecycle-timing-20261216.json`：bb04f4d61173b233a920f79e230bd68d07d2c589
+- `test_data/seeded-chain-search-20261216.json`：b673df483dac039fb8e85369763da9ccc7e1c276
+- `test_data/seeded-chain-replay-20261216.json`：8fc52ae4758429487da1dd9d3081adaaee15ac2f
+- `test_data/maximum-chain-score-board-20261216.json`：77273638b8c3e3cd56825a6ccf70aa5a5418b617
+- `test_data/opening-distribution-record-guard-20261216.json`：7754168a6daa7cfd53f788cd1c08bf69977b7945
+- `test_data/three-color-opening-seeded-replay-20261216.json`：b94b70e97fd74a37cb738482289e0dcd1ef48949
+- `test_data/opening-draw-lifecycle-20261216.json`：6df122c4176ca82eb1c38053c4d4159bcd8afe12
+
+RULE_SPECを統合し、MODE_SCOPE、TEST_CASES、DECISIONS、FEATURE_MATRIXのRULE行、SCORE_RESEARCH、REQUIREMENT_TEST_TRACEの該当行を同期。旧初手4/6出力の期待値は現行5～68/+2に更新。01-A完了判定は保留。参照検査は分割モデルと特定操作列であり、採用生成器から敗北・中断・記録・再挑戦までを一つの参照実行に統合した境界・相互作用の監査は未実施。実機試験は02に属し、01-Aに製品制作を要求しない。後続01-B以降は保留。
