@@ -1,0 +1,207 @@
+{
+  "scope": "01-A reference clock, key schedule, pause freeze and RNG sample; no DOM or actual user input",
+  "ruleBlob": "b09d6329fc28aae0d89da6651dfd41285ffa9d7f",
+  "source": "function probe(){\nfunction frameClock(times){let last=times[0],phase=0,ticks=0,paused=false;for(const t of times.slice(1)){const gap=t-last;last=t;if(paused)continue;if(gap>250000){paused=true;continue;}if(gap<0)throw Error('nonmonotonic');phase+=gap*60;ticks+=Math.floor(phase/1000000);phase%=1000000;}return {ticks,phase,paused};}\nconst frameTests=[30,60,120,144].map(hz=>({id:hz+'Hz',actual:frameClock(Array.from({length:hz+1},(_,i)=>Math.round(i*1000000/hz))),expected:{ticks:60,phase:0,paused:false}}));\nframeTests.push({id:'gap250ms',actual:frameClock([0,250000]),expected:{ticks:15,phase:0,paused:false}},{id:'gap251ms',actual:frameClock([0,251000]),expected:{ticks:0,phase:0,paused:true}});\nconst states=['READY','FALLING','ERASE','GRAVITY'];\nconst stateTests=states.map(state=>{const data={state,ticks:8,score:40,phase:17,held:[],paused:false};const before=JSON.stringify(data);data.paused=true;for(let i=0;i<300;i++){if(!data.paused)data.ticks--;}data.paused=false;return {id:'pause-'+state,pass:before===JSON.stringify(data)};});\nfunction repeatTicks(actions){let held=null,start=-1;const out=[];for(let t=0;t<actions.length;t++){const a=actions[t];const d=a==='L'||a==='R'?a:null;if(d!==held){held=d;start=t;if(d)out.push([t,d]);}else if(d&&t-start>=10&&(t-start-10)%3===0)out.push([t,d]);}return out;}\nconst held=Array(17).fill('L'),both=['L','B','B','R','R','R'];\nconst keyTests=[{id:'held repeat',actual:repeatTicks(held),expected:[[0,'L'],[10,'L'],[13,'L'],[16,'L']]},{id:'opposite cancellation',actual:repeatTicks(both),expected:[[0,'L'],[3,'R']]}];\nlet rng=1;const counts=[0,0,0,0,0];let same=0,previous=null;for(let i=0;i<1000000;i++){rng^=rng<<13;rng^=rng>>>17;rng^=rng<<5;const col=((rng>>>0)-1)%5;counts[col]++;if(i%2===0)previous=col;else if(previous===col)same++;}\nreturn {frameTests:frameTests.map(c=>({...c,pass:JSON.stringify(c.actual)===JSON.stringify(c.expected)})),stateTests,keyTests:keyTests.map(c=>({...c,pass:JSON.stringify(c.actual)===JSON.stringify(c.expected)})),rngSample:{seed:1,outputs:1000000,colorCounts:counts,samePairs:same,pairs:500000,expectedEqualColorCountOverFullPeriod:858993459,scope:'sample frequency only, not randomness certification'},designTradeoff:[3,4,5].map(colors=>({colors,samePairProbabilityUnderIndependentUniformModel:1/colors,possibleOrderedPairs:colors*colors}))};\n}",
+  "frameTests": [
+    {
+      "id": "30Hz",
+      "actual": {
+        "ticks": 60,
+        "phase": 0,
+        "paused": false
+      },
+      "expected": {
+        "ticks": 60,
+        "phase": 0,
+        "paused": false
+      },
+      "pass": true
+    },
+    {
+      "id": "60Hz",
+      "actual": {
+        "ticks": 60,
+        "phase": 0,
+        "paused": false
+      },
+      "expected": {
+        "ticks": 60,
+        "phase": 0,
+        "paused": false
+      },
+      "pass": true
+    },
+    {
+      "id": "120Hz",
+      "actual": {
+        "ticks": 60,
+        "phase": 0,
+        "paused": false
+      },
+      "expected": {
+        "ticks": 60,
+        "phase": 0,
+        "paused": false
+      },
+      "pass": true
+    },
+    {
+      "id": "144Hz",
+      "actual": {
+        "ticks": 60,
+        "phase": 0,
+        "paused": false
+      },
+      "expected": {
+        "ticks": 60,
+        "phase": 0,
+        "paused": false
+      },
+      "pass": true
+    },
+    {
+      "id": "gap250ms",
+      "actual": {
+        "ticks": 15,
+        "phase": 0,
+        "paused": false
+      },
+      "expected": {
+        "ticks": 15,
+        "phase": 0,
+        "paused": false
+      },
+      "pass": true
+    },
+    {
+      "id": "gap251ms",
+      "actual": {
+        "ticks": 0,
+        "phase": 0,
+        "paused": true
+      },
+      "expected": {
+        "ticks": 0,
+        "phase": 0,
+        "paused": true
+      },
+      "pass": true
+    }
+  ],
+  "stateTests": [
+    {
+      "id": "pause-READY",
+      "pass": true
+    },
+    {
+      "id": "pause-FALLING",
+      "pass": true
+    },
+    {
+      "id": "pause-ERASE",
+      "pass": true
+    },
+    {
+      "id": "pause-GRAVITY",
+      "pass": true
+    }
+  ],
+  "keyTests": [
+    {
+      "id": "held repeat",
+      "actual": [
+        [
+          0,
+          "L"
+        ],
+        [
+          10,
+          "L"
+        ],
+        [
+          13,
+          "L"
+        ],
+        [
+          16,
+          "L"
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          "L"
+        ],
+        [
+          10,
+          "L"
+        ],
+        [
+          13,
+          "L"
+        ],
+        [
+          16,
+          "L"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "opposite cancellation",
+      "actual": [
+        [
+          0,
+          "L"
+        ],
+        [
+          3,
+          "R"
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          "L"
+        ],
+        [
+          3,
+          "R"
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "rngSample": {
+    "seed": 1,
+    "outputs": 1000000,
+    "colorCounts": [
+      199838,
+      199714,
+      200539,
+      199856,
+      200053
+    ],
+    "samePairs": 100228,
+    "pairs": 500000,
+    "expectedEqualColorCountOverFullPeriod": 858993459,
+    "scope": "sample frequency only, not randomness certification"
+  },
+  "designTradeoff": [
+    {
+      "colors": 3,
+      "samePairProbabilityUnderIndependentUniformModel": 0.3333333333333333,
+      "possibleOrderedPairs": 9
+    },
+    {
+      "colors": 4,
+      "samePairProbabilityUnderIndependentUniformModel": 0.25,
+      "possibleOrderedPairs": 16
+    },
+    {
+      "colors": 5,
+      "samePairProbabilityUnderIndependentUniformModel": 0.2,
+      "possibleOrderedPairs": 25
+    }
+  ]
+}
