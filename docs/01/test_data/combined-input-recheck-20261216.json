@@ -1,0 +1,23 @@
+{
+  "scope": "01-A state-transition reference, sampled seeded inputs, not game engine or exhaustive temporal proof",
+  "ruleBlob": "b09d6329fc28aae0d89da6651dfd41285ffa9d7f",
+  "source": "function probe(){\nconst offsets=[[0,-1],[1,0],[0,1],[-1,0]];\nconst valid=(p,occ)=>{const [x,y,o]=p,[dx,dy]=offsets[o];return [[x,y],[x+dx,y+dy]].every(([a,b])=>a>=0&&a<6&&b>=-2&&b<=11&&!occ.has(a+','+b))};\nfunction rot(p,d,b){let [x,y,o]=p,n=(o+d+4)%4,q=[x,y,n];if(valid(q,b))return q;let [dx,dy]=offsets[n];q=dx?[x-dx,y,n]:dy===1?[x,y-1,n]:p;return valid(q,b)?q:p;}\nfunction step(s,a,b){if(s.locked||s.paused&&a!=='resume')return;if(a==='pause'){s.paused=true;s.pending=null;return;}if(a==='resume'){s.paused=false;return;}s.tick++;if(s.pending&&s.tick-s.pending.tick>15)s.pending=null;\nlet p=s.p,move=a==='left'?-1:a==='right'?1:0;\nif(move){const q=[p[0]+move,p[1],p[2]];if(valid(q,b)){p=q;s.pending=null;}}\nlet d=a==='cw'?1:a==='ccw'?-1:0;\nif(d){let q=rot(p,d,b);if(q!==p){p=q;s.pending=null;}else if(p[2]%2===0&&rot(p,-d,b)===p){if(s.pending&&s.pending.dir===d&&s.tick-s.pending.tick>=1&&s.tick-s.pending.tick<=15){const [dx,dy]=offsets[p[2]],q=[p[0]+dx,p[1]+dy,(p[2]+2)%4];if(valid(q,b)){p=q;s.pending=null;}}else s.pending={dir:d,tick:s.tick};}else s.pending=null;}\ns.phase+=a==='soft'?12:1;if(s.phase>=36){const q=[p[0],p[1]+1,p[2]];if(valid(q,b)){p=q;s.phase-=36;s.pending=null;if(a==='soft')s.score++;}else s.phase=0;}\ns.p=p;const grounded=!valid([p[0],p[1]+1,p[2]],b);if(grounded){s.groundTicks++;if(!s.grounded){if(s.everGrounded)s.recontacts++;s.everGrounded=true;}}s.grounded=grounded;if(s.groundTicks>=30||s.recontacts>=8){s.locked=true;s.pending=null;s.lockCount++;}\n}\nconst init=p=>({p,phase:0,score:0,tick:0,groundTicks:0,recontacts:0,grounded:false,everGrounded:false,locked:false,lockCount:0,pending:null,paused:false});\nlet state=1;function rand(){state^=state<<13;state^=state>>>17;state^=state<<5;return state>>>0;}\nconst actions=['none','left','right','cw','ccw','soft'];let cases=0,steps=0,failures=[],maxTicks=0;\nfor(let i=0;i<1000;i++){const b=new Set();for(let x=0;x<6;x++){const height=rand()%12;for(let y=12-height;y<=11;y++)b.add(x+','+y);}\nconst s=init([2,0,0]);if(!valid(s.p,b))continue;cases++;\nfor(let tick=0;tick<2000&&!s.locked;tick++){const oldScore=s.score,oldGround=s.groundTicks;step(s,actions[rand()%actions.length],b);steps++;if(!valid(s.p,b)||s.phase<0||s.phase>=36||s.score<oldScore||s.score-oldScore>1||s.groundTicks<oldGround||s.lockCount>1){failures.push({i,tick,s});break;}}\nif(!s.locked)failures.push({i,reason:'not locked by 2000 ticks',s});maxTicks=Math.max(maxTicks,s.tick);}\nconst floor=init([2,11,0]);for(let i=0;i<29;i++)step(floor,'none',new Set());const before=!floor.locked;step(floor,'none',new Set());const after=floor.locked&&floor.lockCount===1;\nconst pause=init([2,5,0]);for(let i=0;i<35;i++)step(pause,'none',new Set());step(pause,'pause',new Set());const snapshot=JSON.stringify(pause);for(let i=0;i<300;i++)step(pause,'soft',new Set());const frozen=JSON.stringify(pause)===snapshot;step(pause,'resume',new Set());step(pause,'none',new Set());\nconst narrow=new Set(['1,5','3,5']);const quick=init([2,5,0]);step(quick,'cw',narrow);step(quick,'cw',narrow);\nreturn {cases,steps,maxTicks,failures,individual:[{id:'lock30',pass:before&&after},{id:'pause300',pass:frozen&&pause.p[1]===6&&pause.score===0},{id:'quick_swap',pass:quick.p.join(',')==='2,4,2'&&quick.pending===null&&quick.phase===2}]};}",
+  "cases": 1000,
+  "steps": 109824,
+  "maxTicks": 218,
+  "failures": [],
+  "individual": [
+    {
+      "id": "lock30",
+      "pass": true
+    },
+    {
+      "id": "pause300",
+      "pass": true
+    },
+    {
+      "id": "quick_swap",
+      "pass": true
+    }
+  ]
+}
