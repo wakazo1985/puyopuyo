@@ -1,0 +1,334 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "source": {
+    "repo": "eshaz/codec-parser",
+    "commit": "8277dbee6d99ac205fb3d236e16ed531fa289b6d",
+    "version": "2.5.0",
+    "license": "LGPL-3.0-or-later",
+    "runtimeDependencies": 0
+  },
+  "originals": [
+    {
+      "sourcePath": "LICENSE",
+      "destination": "docs/01/third_party/codec-parser/LICENSE",
+      "blobSHA": "0a041280bd00a9d068f503b8ee7ce35214bd24a1",
+      "size": 7652
+    },
+    {
+      "sourcePath": "README.md",
+      "destination": "docs/01/third_party/codec-parser/README.md",
+      "blobSHA": "690696d24706afb52ce153f29031039aa35319d4",
+      "size": 14301
+    },
+    {
+      "sourcePath": "index.d.ts",
+      "destination": "docs/01/third_party/codec-parser/index.d.ts",
+      "blobSHA": "a8a98af83375da55622b0ac15a54f1842abf0737",
+      "size": 7396
+    },
+    {
+      "sourcePath": "index.js",
+      "destination": "docs/01/third_party/codec-parser/index.js",
+      "blobSHA": "b5ed0e536d7358f5f3dd0ab8191f6db8be385fb8",
+      "size": 3919
+    },
+    {
+      "sourcePath": "package.json",
+      "destination": "docs/01/third_party/codec-parser/package.json",
+      "blobSHA": "31a2df9de3b6d65a2799841e3cd05d8eb5203ef9",
+      "size": 1185
+    },
+    {
+      "sourcePath": "src/CodecParser.js",
+      "destination": "docs/01/third_party/codec-parser/src/CodecParser.js",
+      "blobSHA": "a628fc141e34af3f24bbc2217f4d6ffe45c27211",
+      "size": 8531
+    },
+    {
+      "sourcePath": "src/codecs/CodecFrame.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/CodecFrame.js",
+      "blobSHA": "4aee1418ae1a5e28a13a81ccaf681827e786afc1",
+      "size": 2146
+    },
+    {
+      "sourcePath": "src/codecs/CodecHeader.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/CodecHeader.js",
+      "blobSHA": "acb59b839e2c9870179520f70cc44baa821837b9",
+      "size": 1255
+    },
+    {
+      "sourcePath": "src/codecs/HeaderCache.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/HeaderCache.js",
+      "blobSHA": "e6010ca7ee06adb2da630cf9f5805004efee2c1c",
+      "size": 2613
+    },
+    {
+      "sourcePath": "src/codecs/Parser.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/Parser.js",
+      "blobSHA": "f250b7b0cf42a6c430ee490386275afce4880b8f",
+      "size": 2802
+    },
+    {
+      "sourcePath": "src/codecs/aac/AACFrame.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/aac/AACFrame.js",
+      "blobSHA": "86ca2e7b85353f9b926b699352a516f0ae97ce69",
+      "size": 1224
+    },
+    {
+      "sourcePath": "src/codecs/aac/AACHeader.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/aac/AACHeader.js",
+      "blobSHA": "1d3ebd82ef2992052eb38918c1c861af13079789",
+      "size": 11064
+    },
+    {
+      "sourcePath": "src/codecs/aac/AACParser.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/aac/AACParser.js",
+      "blobSHA": "96e06b5282e5a8c7a78d1a2ec7e829cff06e56ab",
+      "size": 1295
+    },
+    {
+      "sourcePath": "src/codecs/flac/FLACFrame.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/flac/FLACFrame.js",
+      "blobSHA": "0cc1fe549941e9b26fe20229a4b07f3fce51ce32",
+      "size": 1688
+    },
+    {
+      "sourcePath": "src/codecs/flac/FLACHeader.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/flac/FLACHeader.js",
+      "blobSHA": "d48aed56d71916d11f73dcf8cac5f2e9a8946229",
+      "size": 12862
+    },
+    {
+      "sourcePath": "src/codecs/flac/FLACParser.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/flac/FLACParser.js",
+      "blobSHA": "3c2d8eb2fe9e33e22c1e5585849111810762cf4d",
+      "size": 5162
+    },
+    {
+      "sourcePath": "src/codecs/mpeg/MPEGFrame.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/mpeg/MPEGFrame.js",
+      "blobSHA": "fdbd535fc61c35375f74eabe251b27ab3cbcbc2d",
+      "size": 1229
+    },
+    {
+      "sourcePath": "src/codecs/mpeg/MPEGHeader.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/mpeg/MPEGHeader.js",
+      "blobSHA": "3f43c73e89c3d8944047c8f4bf1aec2e893ce725",
+      "size": 9925
+    },
+    {
+      "sourcePath": "src/codecs/mpeg/MPEGParser.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/mpeg/MPEGParser.js",
+      "blobSHA": "ac52aa42e53ed09a11e86471126df0ff7f8b7294",
+      "size": 1316
+    },
+    {
+      "sourcePath": "src/codecs/opus/OpusFrame.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/opus/OpusFrame.js",
+      "blobSHA": "f057eb677dc4fed20eb5abe10a9e30289d1c5ee1",
+      "size": 938
+    },
+    {
+      "sourcePath": "src/codecs/opus/OpusHeader.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/opus/OpusHeader.js",
+      "blobSHA": "e7d98fcd3b724f5abefc19de49cc8a811591c1f3",
+      "size": 11334
+    },
+    {
+      "sourcePath": "src/codecs/opus/OpusParser.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/opus/OpusParser.js",
+      "blobSHA": "db8e9c0802638a7a84c04b06b0614958f497afee",
+      "size": 2812
+    },
+    {
+      "sourcePath": "src/codecs/vorbis/VorbisFrame.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/vorbis/VorbisFrame.js",
+      "blobSHA": "445bdcd798f016228bd792e633b783e4509e516f",
+      "size": 940
+    },
+    {
+      "sourcePath": "src/codecs/vorbis/VorbisHeader.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/vorbis/VorbisHeader.js",
+      "blobSHA": "cbd71c7a3b7f47fe75acc48ab8c366b28f4844bc",
+      "size": 5013
+    },
+    {
+      "sourcePath": "src/codecs/vorbis/VorbisParser.js",
+      "destination": "docs/01/third_party/codec-parser/src/codecs/vorbis/VorbisParser.js",
+      "blobSHA": "58e1a5c603e497701ebbca50ef9521bfab3e7ee8",
+      "size": 6278
+    },
+    {
+      "sourcePath": "src/constants.js",
+      "destination": "docs/01/third_party/codec-parser/src/constants.js",
+      "blobSHA": "a964530101dc6a0d2f5db78f4304d612cd154183",
+      "size": 7477
+    },
+    {
+      "sourcePath": "src/containers/Frame.js",
+      "destination": "docs/01/third_party/codec-parser/src/containers/Frame.js",
+      "blobSHA": "17a13edf7631cfd6716da506123ad108e29907c5",
+      "size": 1034
+    },
+    {
+      "sourcePath": "src/containers/ogg/OggPage.js",
+      "destination": "docs/01/third_party/codec-parser/src/containers/ogg/OggPage.js",
+      "blobSHA": "5a07734c999b931ca1cd8a99d7c6fed51aee68c0",
+      "size": 2553
+    },
+    {
+      "sourcePath": "src/containers/ogg/OggPageHeader.js",
+      "destination": "docs/01/third_party/codec-parser/src/containers/ogg/OggPageHeader.js",
+      "blobSHA": "7844a5fce925a88e12b669ddded208774f6eb7de",
+      "size": 5556
+    },
+    {
+      "sourcePath": "src/containers/ogg/OggParser.js",
+      "destination": "docs/01/third_party/codec-parser/src/containers/ogg/OggParser.js",
+      "blobSHA": "7db2a3747d5d7c3b2fe707a61ec085efc6a7d9a4",
+      "size": 5832
+    },
+    {
+      "sourcePath": "src/globals.js",
+      "destination": "docs/01/third_party/codec-parser/src/globals.js",
+      "blobSHA": "1e72771930f3239df8cc737b12554678596cd1e8",
+      "size": 83
+    },
+    {
+      "sourcePath": "src/metadata/ID3v2.js",
+      "destination": "docs/01/third_party/codec-parser/src/metadata/ID3v2.js",
+      "blobSHA": "07eb2b5ad6dd848d5640d091d4ebe41ed57cd8fb",
+      "size": 3495
+    },
+    {
+      "sourcePath": "src/utilities.js",
+      "destination": "docs/01/third_party/codec-parser/src/utilities.js",
+      "blobSHA": "1dfd3162b293287d97e0927f24a77f1913c05d16",
+      "size": 5639
+    },
+    {
+      "sourcePath": "test/CodecParser.test.js",
+      "destination": "docs/01/third_party/codec-parser/test/CodecParser.test.js",
+      "blobSHA": "a73ef4dea567b2f0ce4d431c7c0a58556daef99b",
+      "size": 20578
+    },
+    {
+      "sourcePath": "test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_1.json",
+      "destination": "docs/01/third_party/codec-parser/test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_1.json",
+      "blobSHA": "85d627e348ad3e2f89353b4449574740c22cc7a9",
+      "size": 5816
+    },
+    {
+      "sourcePath": "test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_2.json",
+      "destination": "docs/01/third_party/codec-parser/test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_2.json",
+      "blobSHA": "aacc4c425eb3a80625aa1d40e6fa32f880070a0b",
+      "size": 642
+    },
+    {
+      "sourcePath": "test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_3.json",
+      "destination": "docs/01/third_party/codec-parser/test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_3.json",
+      "blobSHA": "aacc4c425eb3a80625aa1d40e6fa32f880070a0b",
+      "size": 642
+    },
+    {
+      "sourcePath": "test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_4.json",
+      "destination": "docs/01/third_party/codec-parser/test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_4.json",
+      "blobSHA": "85d627e348ad3e2f89353b4449574740c22cc7a9",
+      "size": 5816
+    },
+    {
+      "sourcePath": "test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_false_pos_1.json",
+      "destination": "docs/01/third_party/codec-parser/test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_false_pos_1.json",
+      "blobSHA": "9fbe1baaf63b82b5fe58e62071228f89eb6c81a0",
+      "size": 5168
+    },
+    {
+      "sourcePath": "test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_false_pos_2.json",
+      "destination": "docs/01/third_party/codec-parser/test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_false_pos_2.json",
+      "blobSHA": "9fbe1baaf63b82b5fe58e62071228f89eb6c81a0",
+      "size": 5168
+    },
+    {
+      "sourcePath": "test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_false_pos_3.json",
+      "destination": "docs/01/third_party/codec-parser/test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_false_pos_3.json",
+      "blobSHA": "7bb2d975a331ced9f800f95ad2374a732c8a44ba",
+      "size": 11009
+    },
+    {
+      "sourcePath": "test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_false_pos_4.json",
+      "destination": "docs/01/third_party/codec-parser/test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_false_pos_4.json",
+      "blobSHA": "9855a7aa4671fb08480b613ef5c58275c8460e40",
+      "size": 16866
+    },
+    {
+      "sourcePath": "test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_invalid_data_1.json",
+      "destination": "docs/01/third_party/codec-parser/test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_invalid_data_1.json",
+      "blobSHA": "85d627e348ad3e2f89353b4449574740c22cc7a9",
+      "size": 5816
+    },
+    {
+      "sourcePath": "test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_invalid_data_2.json",
+      "destination": "docs/01/third_party/codec-parser/test/expected-results/mpeg.cbr.16k.mp3_iterator_sync_invalid_data_2.json",
+      "blobSHA": "b3ef05776d583512ea1336e3e63ba0853b334a80",
+      "size": 11658
+    },
+    {
+      "sourcePath": "test/utils.js",
+      "destination": "docs/01/third_party/codec-parser/test/utils.js",
+      "blobSHA": "5793debd197bdf9d3642f0c6a74e319560ca5669",
+      "size": 1155
+    }
+  ],
+  "originalsVerified": 45,
+  "runtimeVerified": 29,
+  "upstreamTests": {
+    "testFiles": 2,
+    "expectedResultFiles": 10,
+    "execution": "not executed: upstream binary fixtures not acquired; rights not assessed"
+  },
+  "supplementalLicense": {
+    "path": "docs/01/third_party/codec-parser/COPYING.GPLv3",
+    "source": "https://github.com/FFmpeg/FFmpeg/blob/master/COPYING.GPLv3",
+    "blobSHA": "94a9ed024d3859793618152ea559a168bbcbb5e2"
+  },
+  "comparison": [
+    {
+      "candidate": "mp3-parser",
+      "result": "Previous unrestricted search detected Layer I false candidates in both archived MP3s; do not use as complete validator."
+    },
+    {
+      "candidate": "codec-parser",
+      "result": "Two MP3s parse as Layer III only, two Ogg files yield frames and durations; one truncated MP3 yields a frame and two truncated Ogg files throw RangeError. Does not independently prove valid file integrity, correct durations, or decoder compatibility. Not adopted."
+    },
+    {
+      "candidate": "audiobox",
+      "result": "MIT probe source already acquired, not executed in this batch."
+    },
+    {
+      "candidate": "music-metadata",
+      "result": "Browser parseBlob support but prior archived partial modules not sufficient for complete library execution."
+    },
+    {
+      "candidate": "mediabunny",
+      "result": "MPL-2.0, broad media demux support, not acquired in this batch."
+    },
+    {
+      "candidate": "PicoBrief/audio-info",
+      "result": "package.json says MIT; repository lacks standalone license text; not copied."
+    }
+  ],
+  "execution": {
+    "file": "docs/01/test_data/codec-parser-upstream-probe-20261216.json",
+    "blob": "05378798d8c65b646876c7d55abac92a87984358",
+    "passed": 7,
+    "total": 10,
+    "failures": [
+      "16-byte truncated MP3 returns 1 frame",
+      "16-byte truncated Ogg SE throws RangeError",
+      "16-byte truncated Ogg BGM throws RangeError"
+    ],
+    "limitations": "No independent duration comparison, PCM decoding, browser/IDB testing, or complete upstream test suite. A controlled preflight must fail closed on truncation and decoder failure; adoption decision stays pending."
+  },
+  "decision": "research only; no runtime adoption, no game implementation, no roadmap or criteria changes. LGPL/GPL copies retained; if product incorporation later proposed, assess replaceability and distribution obligations."
+}
