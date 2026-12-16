@@ -1,0 +1,38 @@
+{
+  "scope": "bounded search by inserting two last-chain colors within incomplete columns of public 19-chain boards; exact board resolution only, not natural RNG reachability",
+  "sourceBoardBlob": "17964d51f02b1e86b695eeca1da0ec61c0678f35",
+  "gridBlob": "002bcd3b2206bca21fa71e20d5ca96c12466537f",
+  "source": "function examine(Grid,boards){\nconst C='ABCDE',bonus=[0,8,16,32,64,96,128,160,192,224,256,288,320,352,384,416,448,480,512];function evalBoard(rows){let h=[...rows[0]].map(c=>C.indexOf(c)),g=new Grid(6,12);for(let y=0;y<12;y++)for(let x=0;x<6;x++)g.setCell(x,y,C.indexOf(rows[y+1][x]));let score=0,steps=[];\nfunction gravity(){for(let x=0;x<6;x++){let w=11;for(let y=11;y>=-1;y--){let c=y===-1?h[x]:g.getCell(x,y);if(c<0)continue;if(y===-1)h[x]=-1;else g.setCell(x,y,-1);if(w===-1)h[x]=c;else g.setCell(x,w,c);w--;}}}gravity();\nfor(let c=0;c<19;c++){let seen=new Set(),groups=[];for(let y=0;y<12;y++)for(let x=0;x<6;x++){let k=x*12+y;if(seen.has(k)||g.getCell(x,y)<0)continue;g.findNeighbors(x,y,list=>{list.forEach(v=>seen.add(v));if(list.length>=4)groups.push({list,color:C[g.getCellIndex(list[0])]});});}if(!groups.length)break;const n=groups.reduce((s,g)=>s+g.list.length,0),points=n*10*Math.max(1,Math.min(999,bonus[c]+groups.reduce((s,g)=>s+(g.list.length===4?0:g.list.length>=11?10:g.list.length-3),0)+[0,3,6,12,24][new Set(groups.map(g=>g.color)).size-1]));score+=points;groups.forEach(q=>g.clearList(q.list));gravity();steps.push({chain:c+1,groups:groups.map(g=>[g.color,g.list.length]),removed:n,score:points,after:[h.map(c=>'.ABCDE'[c+1]).join(''),...Array.from({length:12},(_,y)=>Array.from({length:6},(_,x)=>'.ABCDE'[g.getCell(x,y)+1]).join(''))]});}\nreturn {score,steps,remaining:h.filter(c=>c>=0).length+g.data.filter(c=>c>=0).length};}\n\nconst results=[];let tested=0,best=null;\nfor(const b of boards){const cols=Array.from({length:6},(_,x)=>b.rows.map(r=>r[x]).filter(c=>c!=='.'));const vacancies=cols.flatMap((c,x)=>Array(13-c.length).fill(x));if(vacancies.length!==2)throw Error('vacancies');const [x,y]=vacancies;\nconst last=b.result.stages[18].groups[0][0];\nfor(let i=0;i<=cols[x].length;i++)for(let k=0;k<=cols[y].length+(x===y?1:0);k++){let a=cols.map(c=>c.slice());a[x].splice(i,0,last);a[y].splice(k,0,last);const rows=Array.from({length:13},(_,j)=>a.map(c=>c[j]).join(''));const r=evalBoard(rows);tested++;if(!best||r.score>best.score)best={base:b.id,positions:[i,k],columns:[x,y],color:last,rows,chain:r.steps.length,score:r.score,remaining:r.remaining};if(r.score===185500&&r.steps.length===19){results.push({...best,base:b.id,positions:[i,k],columns:[x,y],color:last,rows,steps:r.steps,score:r.score,remaining:r.remaining});return {tested,best,results};}}}\nreturn {tested,best,results};}",
+  "tested": 1183,
+  "best": {
+    "base": "PARARA-7",
+    "positions": [
+      0,
+      0
+    ],
+    "columns": [
+      2,
+      3
+    ],
+    "color": "B",
+    "rows": [
+      "CDBBDB",
+      "DABAAD",
+      "DADDAB",
+      "CDACAB",
+      "DBDADD",
+      "ABABCD",
+      "ADBABB",
+      "BAACCD",
+      "ABACDC",
+      "AABDCC",
+      "CCDBAA",
+      "CDCABA",
+      "DCCAAB"
+    ],
+    "chain": 19,
+    "score": 182320,
+    "remaining": 0
+  },
+  "results": []
+}
