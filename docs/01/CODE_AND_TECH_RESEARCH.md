@@ -74,3 +74,6 @@
 
 ## 2026-12-16｜01-B再選定の実行
 [追加の比較・取得・検査結果](TECH_RESELECTION_20261216.md) を参照。PuyoSimの重力・得点、PuyoWの連結検出、Howler 2.2.4とidb-keyval 6.3.0の実ソース・ライセンスを収集。12原本＋選択抽出1件を再取得。既存18盤面で連結・消去後重力・得点が18/18一致、係数32/32一致。PuyoW回転の床蹴り・初回即反転・上端の軸制限は3件不一致、無変更移植不可。音声・保存ライブラリの採否は未確定。ローカルHTTP遷移はERR_BLOCKED_BY_ADMINISTRATORで実保存に到達せず。01-B未合格、01ゲート1/16。ゲーム本体は未制作。
+
+## 01-B 最終比較・採用（2026-12-16）
+[最終判定](TECH_FINAL_SELECTION_20261216.md)、[固定版・依存・権利一覧](TECH_DEPENDENCIES.md) を優先する。puyoai MIT固定575068dffab021cd42b0178699d480a743ca4e1fのkumipuyo_moving_state.cc/.h、kumipuyo_pos.h、key_set.hの原本4点保存。既存frame.hと16テスト定義を取得確認。回転・接地構造を移植元に採用するが、16tick落下・20tickクイックターン・入力順・即固定は本作と不一致のため仕様適合が必要。C++実行は未実施。sergissのgame.js/pair.js/cell.js/index.htmlの4原本保存、描画・入力部分を再利用する。Howler・idb-keyval採用、11/11非再生・模擬契約合格、Chromium基礎4/4、実DB open失敗。連結検出10000回72万セル一致、1335ms（隔離V8）。元素材を流用せず、採用版・取得位置・依存・権利確定。元ロードマップの01-B選定判定合格、01ゲート2/16。製品実動作未検証。
