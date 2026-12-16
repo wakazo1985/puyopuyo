@@ -50,18 +50,38 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
  }
  function error(){modal(dialog,{title:'開始できません',message:'乱数シードの取得に失敗しました。現在の状態を維持します。',onlyClose:true});}
  function layoutOK(){
+ // HUD and board share a measured content width, not the expanded grid track.
+ // Probe at 120px first, measure fixed overhead, then enlarge up to 240px.
  const play=root.querySelector('#screen-PLAY'),wasHidden=play.hidden;
- if(wasHidden){Object.assign(play.style,{visibility:'hidden',position:'fixed',top:'0',left:'0',right:'0'});play.hidden=false;}
- const hud=play.querySelector('.hud'),input=play.querySelector('#game-input'),brd=play.querySelector('#board'),keys=play.querySelector('[data-keys]');
- const compact=window.innerWidth<568;
- const availableWidth=input.clientWidth-8-(compact?0:hud.getBoundingClientRect().width+16);
- const top=input.getBoundingClientRect().top;
- const statusHeight=document.querySelector('#status').getBoundingClientRect().height;
- const remaining=window.innerHeight-(wasHidden?statusHeight+48:top)-keys.getBoundingClientRect().height-96-(compact?hud.getBoundingClientRect().height+8:0);
- const width=Math.floor(Math.min(240,availableWidth,remaining/2));
- brd.style.width=Math.max(120,width)+'px';
- if(wasHidden){play.hidden=true;Object.assign(play.style,{visibility:'',position:'',top:'',left:'',right:''});}
- return width>=120;
+ const input=play.querySelector('#game-input'),hud=play.querySelector('.hud'),board=play.querySelector('#board');
+ const savedStyle=play.getAttribute('style'),previousWidth=board.style.width;
+ try{
+  if(wasHidden){
+   const rootRect=root.getBoundingClientRect();
+   Object.assign(play.style,{visibility:'hidden',position:'fixed',top:Math.max(0,rootRect.top)+'px',left:rootRect.left+'px',width:rootRect.width+'px',margin:'0'});
+   play.hidden=false;
+  }
+  const compact=window.innerWidth<568;
+  const css=getComputedStyle(input);
+  const inner=input.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
+  const gap=parseFloat(css.columnGap)||0;
+  // HUD is a flexible track, therefore its current width is not a minimum.
+  const maxWidth=Math.floor(Math.min(240,inner-(compact?0:160+gap)));
+  if(maxWidth<120)return false;
+  board.style.width='120px';
+  const top=play.getBoundingClientRect().top;
+  const fixedHeight=play.getBoundingClientRect().height-240;
+  const maxHeightWidth=Math.floor((window.innerHeight-top-fixedHeight-8)/2);
+  const width=Math.min(maxWidth,maxHeightWidth);
+  if(width<120)return false;
+  board.style.width=width+'px';
+  const b=board.getBoundingClientRect(),p=play.getBoundingClientRect(),h=hud.getBoundingClientRect();
+  const ok=b.width>=120&&b.width<=240&&p.bottom<=window.innerHeight&&p.right<=window.innerWidth&&b.right<=window.innerWidth&&h.right<=window.innerWidth;
+  if(!ok)board.style.width=previousWidth;
+  return ok;
+ }finally{
+  if(wasHidden){play.hidden=true;if(savedStyle===null)play.removeAttribute('style');else play.setAttribute('style',savedStyle);}
+ }
  }
  function layoutError(){modal(dialog,{title:'ウィンドウを広げてください',message:'盤面と操作情報を表示できる大きさに調整してから開始・再開してください。',onlyClose:true});}
  function start(){if(!layoutOK()){layoutError();return;}if(!rt.start())error();}

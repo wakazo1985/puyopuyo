@@ -24,6 +24,7 @@ def run():
                 page.locator("#screen-PAUSE [data-action=resume]").click()
             else:
                 start.click()
+            assert not page.locator("#modal").is_visible(), page.locator("#dialog-title").inner_text()
             state("FALLING")
         begin()
         page.keyboard.press("ArrowLeft")
