@@ -50,6 +50,22 @@
       "source": "html/semantics/embedded-content/the-img-element/img-complete-after-error.html",
       "path": "docs/01/third_party/wpt-asset-validation-reference/html/semantics/embedded-content/the-img-element/img-complete-after-error.html",
       "sha": "9f4e971cef31a9e563e4a682d1f9cd363f2d3077"
+    },
+    {
+      "repository": "web-platform-tests/wpt",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "source": "compression/resources/decompression-input.js",
+      "path": "docs/01/third_party/wpt-asset-validation-reference/compression/resources/decompression-input.js",
+      "sha": "ef0acfb9ced7994ab575ec793a55bbe52c45d76f",
+      "bytes": 879
+    },
+    {
+      "repository": "web-platform-tests/wpt",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "source": "compression/resources/formats.js",
+      "path": "docs/01/third_party/wpt-asset-validation-reference/compression/resources/formats.js",
+      "sha": "efbf7c08e580aab93318b6bae644d0e57f124020",
+      "bytes": 72
     }
   ],
   "findings": [
@@ -112,6 +128,23 @@
       "meta": [
         "<script src=\"/resources/testharness.js\"></script>",
         "<script src=\"/resources/testharnessreport.js\"></script>"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/wpt-asset-validation-reference/compression/resources/decompression-input.js",
+      "meta": [
+        "const deflateChunkValue = new Uint8Array([120, 156, 75, 173, 40, 72, 77, 46, 73, 77, 81, 200, 47, 45, 41, 40, 45, 1, 0, 48, 173, 6, 36]);",
+        "const gzipChunkValue = new Uint8Array([31, 139, 8, 0, 0, 0, 0, 0, 0, 3, 75, 173, 40, 72, 77, 46, 73, 77, 81, 200, 47, 45, 41, 40, 45, 1, 0, 176, 1, 57, 179, 15, 0, 0, 0]);",
+        "const deflateRawChunkValue = new Uint8Array([",
+        "const brotliChunkValue = new Uint8Array([",
+        "const compressedBytes = [",
+        "const expectedChunkValue = new TextEncoder().encode('expected output');"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/wpt-asset-validation-reference/compression/resources/formats.js",
+      "meta": [
+        "const formats = ["
       ]
     }
   ],
