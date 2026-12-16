@@ -81,6 +81,14 @@
       "path": "docs/01/third_party/random-seedable-xorshift-reference/package.json",
       "sha": "a8609b7b3cc5205742bef04af64e6711fdfe95ce",
       "bytes": 1834
+    },
+    {
+      "repository": "ChrisAkroyd/random-seedable",
+      "ref": "b23fce2e77cc17c3bf3964688e80a5456045ab95",
+      "source": "test/common.js",
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/test/common.js",
+      "sha": "5d8aad6aa29b4359925d5e82b9a3b0307ca4ab2d",
+      "bytes": 12466
     }
   ],
   "findings": [
@@ -269,6 +277,11 @@
       "path": "docs/01/third_party/random-seedable-xorshift-reference/package.json",
       "imports": [],
       "lines": []
+    },
+    {
+      "path": "docs/01/third_party/random-seedable-xorshift-reference/test/common.js",
+      "imports": [],
+      "scope": "上流のtestRunnerと既知整数出力40点の検証手順。02で既存node:testへ適合。"
     }
   ],
   "scope": "02-B/Cの既定xorshift32 state transitionの公開コード。seedgoatはJSの13/>>>17/5とuint32 state更新を参照、nextの浮動小数返却・文字列seed・ゼロseedはそのまま採用しない。random-seedableはBigInt uint32 castの独立参照・C++正解・上流試験。Prandoは算術右シフトで既定仕様不一致、canvas-arcade rngはMulberry32で不採用。固定ルールの非ゼロseed・crypto取得・初手抽選・出力uを維持。新規ライブラリ依存・実装・テスト実行なし。",
