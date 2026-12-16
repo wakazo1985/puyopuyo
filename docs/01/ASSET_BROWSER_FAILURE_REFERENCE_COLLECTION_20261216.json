@@ -1,0 +1,120 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "web-platform-tests/wpt",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "source": "LICENSE.md",
+      "path": "docs/01/third_party/wpt-asset-validation-reference/LICENSE.md",
+      "sha": "39c46d03ac2988226f949ee7ab3c7347d5481bd8"
+    },
+    {
+      "repository": "web-platform-tests/wpt",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "source": "compression/decompression-corrupt-input.any.js",
+      "path": "docs/01/third_party/wpt-asset-validation-reference/compression/decompression-corrupt-input.any.js",
+      "sha": "46592d634bbd000e69f8a7b7a0d1f7bbba4218d0"
+    },
+    {
+      "repository": "web-platform-tests/wpt",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "source": "compression/decompression-bad-chunks.any.js",
+      "path": "docs/01/third_party/wpt-asset-validation-reference/compression/decompression-bad-chunks.any.js",
+      "sha": "6b80a1c12abaad248013ea3b255b17bffea4a512"
+    },
+    {
+      "repository": "web-platform-tests/wpt",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "source": "compression/decompression-extra-input.any.js",
+      "path": "docs/01/third_party/wpt-asset-validation-reference/compression/decompression-extra-input.any.js",
+      "sha": "24d0484c662987e3daebb9248aec75b778f85db9"
+    },
+    {
+      "repository": "web-platform-tests/wpt",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "source": "FileAPI/url/url-in-tags-revoke.window.js",
+      "path": "docs/01/third_party/wpt-asset-validation-reference/FileAPI/url/url-in-tags-revoke.window.js",
+      "sha": "476daba6f1b38b6187bde1e052b4757174fd0a82"
+    },
+    {
+      "repository": "web-platform-tests/wpt",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "source": "FileAPI/url/url_createobjecturl_file_img-manual.html",
+      "path": "docs/01/third_party/wpt-asset-validation-reference/FileAPI/url/url_createobjecturl_file_img-manual.html",
+      "sha": "36fbe136ec252281d599aab4767071239b72ed9b"
+    },
+    {
+      "repository": "web-platform-tests/wpt",
+      "ref": "ca6f678db45f6b493e1e3df506a1998c00ec84ea",
+      "source": "html/semantics/embedded-content/the-img-element/img-complete-after-error.html",
+      "path": "docs/01/third_party/wpt-asset-validation-reference/html/semantics/embedded-content/the-img-element/img-complete-after-error.html",
+      "sha": "9f4e971cef31a9e563e4a682d1f9cd363f2d3077"
+    }
+  ],
+  "findings": [
+    {
+      "path": "docs/01/third_party/wpt-asset-validation-reference/LICENSE.md",
+      "meta": []
+    },
+    {
+      "path": "docs/01/third_party/wpt-asset-validation-reference/compression/decompression-corrupt-input.any.js",
+      "meta": [
+        "// META: global=window,worker",
+        "// META: script=resources/decompression-input.js",
+        "// This test checks that DecompressionStream behaves according to the standard",
+        "  const ds = new DecompressionStream(format);"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/wpt-asset-validation-reference/compression/decompression-bad-chunks.any.js",
+      "meta": [
+        "// META: global=window,worker",
+        "// META: script=resources/formats.js",
+        "    const ds = new DecompressionStream(format);"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/wpt-asset-validation-reference/compression/decompression-extra-input.any.js",
+      "meta": [
+        "// META: global=window,worker",
+        "// META: script=resources/decompression-input.js",
+        "    const ds = new DecompressionStream(format);"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/wpt-asset-validation-reference/FileAPI/url/url-in-tags-revoke.window.js",
+      "meta": [
+        "// META: timeout=long",
+        "  const url = URL.createObjectURL(blob);",
+        "  URL.revokeObjectURL(url);",
+        "  const url = URL.createObjectURL(blob);",
+        "    URL.revokeObjectURL(url);",
+        "  const url = URL.createObjectURL(blob);",
+        "  URL.revokeObjectURL(url);",
+        "  const url = URL.createObjectURL(blob);",
+        "  URL.revokeObjectURL(url);",
+        "  const url = URL.createObjectURL(blob);",
+        "  URL.revokeObjectURL(url);",
+        "  const url = URL.createObjectURL(blob);",
+        "  URL.revokeObjectURL(url);",
+        "  const url = URL.createObjectURL(blob);"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/wpt-asset-validation-reference/FileAPI/url/url_createobjecturl_file_img-manual.html",
+      "meta": [
+        "    img.src = window.URL.createObjectURL(fileInput.files[0]);"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/wpt-asset-validation-reference/html/semantics/embedded-content/the-img-element/img-complete-after-error.html",
+      "meta": [
+        "<script src=\"/resources/testharness.js\"></script>",
+        "<script src=\"/resources/testharnessreport.js\"></script>"
+      ]
+    }
+  ],
+  "scope": "02-H/Lの破損圧縮データ・Blob URL失効・画像読込エラーの上流検証参照。png-toolsのCRC/構造検査とブラウザの完全復号を維持。DecompressionStreamは比較・破損テスト参照、同期inflate引数へ直接代入しない。新規runtime採用なし。WPT単独実行不可、未実行。",
+  "license": "BSD-3-Clause; LICENSE.md"
+}
