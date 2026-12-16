@@ -12,6 +12,6 @@ Node.js 22.16.0、TypeScript 5.8.3、Python Playwright 1.57.0。FFmpeg参照 n7.
 2. node --test tests/unit/*.test.mjs
 3. python -m http.server 8000 --bind 127.0.0.1 --directory stage
 
-ビルド後にローカル配布試験用として stage/puyopuyo/ に dist/ のみ配置します（例: cp -a dist stage/puyopuyo）。サーバーを起動した状態で python tests/browser/run.py --browser chromium --url http://127.0.0.1:8000/puyopuyo/ を実行します。実験用の localhost に限り実施し、GitHub Pages の公開設定は変更しません。
+ビルド時に dist/ から stage/puyopuyo/ へ許可ファイルのみ自動配置しSHAを照合します。サーバーを起動した状態で python tests/browser/run.py --browser chromium --url http://127.0.0.1:8000/puyopuyo/ を実行します。実験用の localhost に限り実施し、GitHub Pages の公開設定は変更しません。
 
 固定原本のGit blob SHAに不一致があればビルドは停止します。ビルドは dist/ をクリアして許可ファイルのみ生成し、SHA-256 を記録します。成功条件・後続工程への移行条件は ROADMAP_02.md の02-Aに従います。
