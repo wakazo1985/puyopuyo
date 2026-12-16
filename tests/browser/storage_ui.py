@@ -9,7 +9,7 @@ def run():
         page.on("pageerror",lambda e:errors.append(str(e)))
         base="http://127.0.0.1:8000/puyopuyo/"
         page.goto(base)
-        page.wait_for_selector('#storage-notice[data-loaded=true]')
+        page.locator('#storage-notice[data-loaded=true]').wait_for(state='attached'); assert page.locator('#storage-notice').get_attribute('data-ready')=='true', page.locator('#storage-notice').text_content(); assert page.locator('#screen-TITLE').is_visible()
         def click(a):page.locator(".screen:visible [data-action="+a+"]").click()
         def screen(s):page.wait_for_function("(s)=>document.querySelector('#screens').dataset.screen===s",arg=s)
         click("settings");click("audio");click("volume")
@@ -28,7 +28,7 @@ def run():
         page.locator(".screen:visible [data-file]").set_input_files({"name":"green.png","mimeType":"image/png","buffer":data})
         page.wait_for_function("document.querySelector('#screen-EDIT_IMAGE [data-meta]').textContent.includes('green.png')")
         page.locator(".screen:visible [data-editor=apply]").click();screen("IMAGES")
-        page.reload();page.wait_for_selector('#storage-notice[data-loaded=true]')
+        page.reload();page.locator('#storage-notice[data-loaded=true]').wait_for(state='attached'); assert page.locator('#storage-notice').get_attribute('data-ready')=='true', page.locator('#storage-notice').text_content(); assert page.locator('#screen-TITLE').is_visible()
         click("settings");click("images")
         assert "green.png" in page.locator('[data-slot-row="puyo.color.1"]').inner_text()
         click("back");click("audio");click("volume")
