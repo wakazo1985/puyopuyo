@@ -1,0 +1,64 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "repository": "web-platform-tests/wpt",
+  "ref": "1f22ef314d01b61bcddd8bb0d9a6399d186983d3",
+  "originals": [
+    {
+      "source": "LICENSE.md",
+      "path": "docs/01/third_party/wpt-indexeddb/LICENSE.md",
+      "sha": "39c46d03ac2988226f949ee7ab3c7347d5481bd8"
+    },
+    {
+      "source": "IndexedDB/README.md",
+      "path": "docs/01/third_party/wpt-indexeddb/IndexedDB/README.md",
+      "sha": "545f0bec6d9822e7862fc4010fb8d52d3dc4b768"
+    },
+    {
+      "source": "IndexedDB/structured-clone.any.js",
+      "path": "docs/01/third_party/wpt-indexeddb/IndexedDB/structured-clone.any.js",
+      "sha": "d304777d677abf0dbf8c70949fc0b2fe495ace2c"
+    },
+    {
+      "source": "IndexedDB/idbobjectstore_put.any.js",
+      "path": "docs/01/third_party/wpt-indexeddb/IndexedDB/idbobjectstore_put.any.js",
+      "sha": "2be7a54a8369ab33e3fb2b929385f6627eea3a55"
+    },
+    {
+      "source": "IndexedDB/idbtransaction_abort.any.js",
+      "path": "docs/01/third_party/wpt-indexeddb/IndexedDB/idbtransaction_abort.any.js",
+      "sha": "1f14bbe4d5dd7c82a9fea8dc96cc6e63362d2104"
+    },
+    {
+      "source": "IndexedDB/resources/support.js",
+      "path": "docs/01/third_party/wpt-indexeddb/IndexedDB/resources/support.js",
+      "sha": "732dc3c7f63a81b23d6e163aa6f22850a132f9b3"
+    },
+    {
+      "source": "IndexedDB/resources/support-promises.js",
+      "path": "docs/01/third_party/wpt-indexeddb/IndexedDB/resources/support-promises.js",
+      "sha": "f64b73adc903287b58c62bac8b17475d32f753ae"
+    },
+    {
+      "source": "common/subset-tests.js",
+      "path": "docs/01/third_party/wpt-indexeddb/common/subset-tests.js",
+      "sha": "58e93413de4090792f09e02010ef81c4a627d6bf"
+    },
+    {
+      "source": "resources/testharness.js",
+      "path": "docs/01/third_party/wpt-indexeddb/resources/testharness.js",
+      "sha": "dd841a084662637b32b7f064b1816ab0b35f89d1"
+    },
+    {
+      "source": "resources/testharnessreport.js",
+      "path": "docs/01/third_party/wpt-indexeddb/resources/testharnessreport.js",
+      "sha": "405a2d8b06f00fe8292e0e9d5b917e193cfd416c"
+    }
+  ],
+  "errors": [],
+  "license": "BSD-3-Clause root license; preserve individual source notices. For independent test use only, not runtime.",
+  "use": "02-I structured cloning, put/update, transaction rollback and independent standard oracle. WPT runner dependencies and valid origin needed; not executed in this turn.",
+  "previousAdditional": 173,
+  "newAdditional": 10,
+  "totalAdditional": 183
+}
