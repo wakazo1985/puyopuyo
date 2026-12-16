@@ -1,0 +1,377 @@
+{
+  "scope": "Pinned upstream Grid/Pair source executed in isolated V8 JS; fixture adapter handles group collection and gravity; no browser or final engine tests",
+  "upstream": "sergiss/puyo-puyo",
+  "commit": "443137de379cb29f46b3c10c69c7d9f4b0a989e8",
+  "blobs": {
+    "grid": "002bcd3b2206bca21fa71e20d5ca96c12466537f",
+    "pair": "ada21c303dc4e065d01c6741888627f438716870",
+    "cell": "db55f3ef5a493ad353c5ca3101c81fd8cfeb5488"
+  },
+  "fixtureBlobs": [
+    {
+      "name": "TC-R01",
+      "sha": "fe21266a097c2227315859fdf6d82121db968703"
+    },
+    {
+      "name": "TC-R02",
+      "sha": "7cdb007f692e1a4fc5e86681e14d15e522fad699"
+    },
+    {
+      "name": "TC-R03",
+      "sha": "cfe1b7ef670f9f242c1e7468a06241b4bd1aa5ca"
+    },
+    {
+      "name": "TC-R04",
+      "sha": "edb21c5077f458b82284c4686f0e2f0e194f7db0"
+    },
+    {
+      "name": "TC-R05",
+      "sha": "b68fcdf227d2a80d1c7996f223e138e79bd6b713"
+    },
+    {
+      "name": "TC-R06",
+      "sha": "49aacc7dfef8ad364f3b257c4a15570f8ae4301a"
+    },
+    {
+      "name": "TC-R11",
+      "sha": "408a1ab162dabf439230e7602b218bf59a70ea60"
+    },
+    {
+      "name": "edge-fixtures",
+      "sha": "f9b8999d036684af0a877def318bed2062d95f56"
+    }
+  ],
+  "results": [
+    {
+      "id": "TC-R01",
+      "actual": [],
+      "expected": [],
+      "remaining": 3,
+      "expectedRemaining": 3,
+      "pass": true
+    },
+    {
+      "id": "TC-R02",
+      "actual": [
+        {
+          "colors": {
+            "A": 4
+          },
+          "removed": 4
+        }
+      ],
+      "expected": [
+        {
+          "colors": {
+            "A": 4
+          },
+          "removed": 4
+        }
+      ],
+      "remaining": 0,
+      "expectedRemaining": 0,
+      "pass": true
+    },
+    {
+      "id": "TC-R03",
+      "actual": [],
+      "expected": [],
+      "remaining": 4,
+      "expectedRemaining": 4,
+      "pass": true
+    },
+    {
+      "id": "TC-R04",
+      "actual": [
+        {
+          "colors": {
+            "B": 4,
+            "A": 4
+          },
+          "removed": 8
+        }
+      ],
+      "expected": [
+        {
+          "colors": {
+            "A": 4,
+            "B": 4
+          },
+          "removed": 8
+        }
+      ],
+      "remaining": 0,
+      "expectedRemaining": 0,
+      "pass": true
+    },
+    {
+      "id": "TC-R05",
+      "actual": [
+        {
+          "colors": {
+            "A": 5
+          },
+          "removed": 5
+        },
+        {
+          "colors": {
+            "B": 4
+          },
+          "removed": 4
+        }
+      ],
+      "expected": [
+        {
+          "colors": {
+            "A": 5
+          },
+          "removed": 5
+        },
+        {
+          "colors": {
+            "B": 4
+          },
+          "removed": 4
+        }
+      ],
+      "remaining": 0,
+      "expectedRemaining": 0,
+      "pass": true
+    },
+    {
+      "id": "TC-R06",
+      "actual": [
+        {
+          "colors": {
+            "A": 4
+          },
+          "removed": 4
+        }
+      ],
+      "expected": [
+        {
+          "colors": {
+            "A": 4
+          },
+          "removed": 4
+        }
+      ],
+      "remaining": 0,
+      "expectedRemaining": 0,
+      "pass": true
+    },
+    {
+      "id": "TC-R11",
+      "actual": [
+        {
+          "colors": {
+            "A": 5
+          },
+          "removed": 5
+        },
+        {
+          "colors": {
+            "B": 5
+          },
+          "removed": 5
+        },
+        {
+          "colors": {
+            "C": 4
+          },
+          "removed": 4
+        }
+      ],
+      "expected": [
+        {
+          "colors": {
+            "A": 5
+          },
+          "removed": 5
+        },
+        {
+          "colors": {
+            "B": 5
+          },
+          "removed": 5
+        },
+        {
+          "colors": {
+            "C": 4
+          },
+          "removed": 4
+        }
+      ],
+      "remaining": 0,
+      "expectedRemaining": 0,
+      "pass": true
+    },
+    {
+      "id": "EDGE-01",
+      "actual": [
+        {
+          "colors": {
+            "A": 4
+          },
+          "removed": 4
+        }
+      ],
+      "expected": [
+        {
+          "colors": {
+            "A": 4
+          },
+          "removed": 4
+        }
+      ],
+      "remaining": 0,
+      "expectedRemaining": 0,
+      "pass": true
+    },
+    {
+      "id": "EDGE-02",
+      "actual": [
+        {
+          "colors": {
+            "A": 8
+          },
+          "removed": 8
+        }
+      ],
+      "expected": [
+        {
+          "colors": {
+            "A": 8
+          },
+          "removed": 8
+        }
+      ],
+      "remaining": 0,
+      "expectedRemaining": 0,
+      "pass": true
+    },
+    {
+      "id": "EDGE-03",
+      "actual": [
+        {
+          "colors": {
+            "A": 6
+          },
+          "removed": 6
+        }
+      ],
+      "expected": [
+        {
+          "colors": {
+            "A": 6
+          },
+          "removed": 6
+        }
+      ],
+      "remaining": 0,
+      "expectedRemaining": 0,
+      "pass": true
+    },
+    {
+      "id": "EDGE-04",
+      "actual": [
+        {
+          "colors": {
+            "A": 4
+          },
+          "removed": 4
+        }
+      ],
+      "expected": [
+        {
+          "colors": {
+            "A": 4
+          },
+          "removed": 4
+        }
+      ],
+      "remaining": 1,
+      "expectedRemaining": 1,
+      "pass": true
+    },
+    {
+      "id": "EDGE-05",
+      "actual": [],
+      "expected": [],
+      "remaining": 5,
+      "expectedRemaining": 5,
+      "pass": true
+    },
+    {
+      "id": "EDGE-06",
+      "actual": [
+        {
+          "colors": {
+            "A": 4
+          },
+          "removed": 4
+        }
+      ],
+      "expected": [
+        {
+          "colors": {
+            "A": 4
+          },
+          "removed": 4
+        }
+      ],
+      "remaining": 2,
+      "expectedRemaining": 2,
+      "pass": true
+    },
+    {
+      "id": "EDGE-07",
+      "actual": [
+        {
+          "colors": {
+            "A": 11
+          },
+          "removed": 11
+        }
+      ],
+      "expected": [
+        {
+          "colors": {
+            "A": 11
+          },
+          "removed": 11
+        }
+      ],
+      "remaining": 0,
+      "expectedRemaining": 0,
+      "pass": true
+    }
+  ],
+  "limitations": [
+    {
+      "id": "hidden-row participation",
+      "actual": 4,
+      "expected": 3,
+      "pass": false
+    },
+    {
+      "id": "out-of-range alias",
+      "actual": 2,
+      "pass": false
+    },
+    {
+      "id": "obstacle wall kick",
+      "actual": [
+        2,
+        5,
+        0
+      ],
+      "expected": [
+        1,
+        5,
+        1
+      ],
+      "pass": false
+    }
+  ]
+}
