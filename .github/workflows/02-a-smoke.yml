@@ -57,3 +57,5 @@ jobs:
           python tests/browser/se_integration.py
 
           python tests/browser/se_signal.py
+
+          python tests/browser/se_realtime.py

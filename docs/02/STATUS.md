@@ -1,6 +1,6 @@
 # 工程02｜制作・検証の進捗
 
-現在の作業位置：**02-F｜連鎖段階別SEと効果音マッピング（デジタル信号CI合格・変換前ピーク検査中）**。
+現在の作業位置：**02-F｜連鎖段階別SEと効果音マッピング（ピーク補正CI合格・実時間同期検査中／物理検査未実施）**。
 
 **02-E合格（2026-12-17 JST）**：commit 203bbb7fe8c92f8ea11cfa3f730c07ea80d97b13、run 49843971760 SUCCESS。266/266 unit、Canvas追加42/42、標準5色、DPR、欠損時代替、描画/非描画960回比較、A〜D回帰合格、errors 0。証拠：[02-E_FINAL_CI_20261217.md](02-E_FINAL_CI_20261217.md)。画像ファイル検証・編集・保存はH/I、実機総合はJ/L。次は02-Fのみ。
 
@@ -68,3 +68,5 @@ TC-R14再検査252/252、旧17不合格解消。[証拠](02-C_R14_RECHECK_202612
 02-F 統合CI 49846920601 SUCCESS。268/268、95/95実連鎖同期、描画差p95 15.8ms、出力推定p95 24.0204ms、30音源峰値<=1、追加12/12。[証拠](02-F_INTEGRATED_CI_20261217.md)。実Web Audioデジタル出力19段の峰値/RMS/スペクトル重心、隣接18比較、同時4音/ミュート、HTML5実再生19段の追加検査を登録。信号測定は聴感・物理音響出力ではない。参照 https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp 、https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode 。物理測定は接続されていない環境では実行不能のため02-F合格宣言なし。
 
 02-F 追加CI 49847630304 成功。実信号19/19、HTML5 19/19、隣接18測定、混音ピーク0.1378137767、mute 0、268/268回帰。[証拠](02-F_SIGNAL_CI_20261217.md)。PCM16変換後の上限付近だけで原信号の過大入力を判定できないため、FFmpeg resample後float PCMの峰値/超過サンプルを取得し、必要時のみ量子化前ゲインを適用。変換前後の峰値・サンプル数を比較。参照 https://ffmpeg.org/ffmpeg-filters.html#volume 、https://www.ffmpeg.org/ffmpeg-resampler.html 。再検査未確定。物理スピーカー/マイクおよび人間聴感の実測なし、合格条件変更なし。
+
+02-F run 49848290211 成功、30/30変換、chain.13の浮動小数点PCMピーク1.050229・上限超過2サンプルを減衰補正し0.999969へ。268/268、95/95加速tick同期、19/19実デジタル信号・HTML5、ブラウザエラー0。[証拠](02-F_PEAK_CI_20261217.md)。先行の加速tick試験に加え、製品Clockをそのまま用いた実時間60Hzの19連鎖×5をCIに追加。描画処理とgetOutputTimestamp推定は実機画面・物理出力の実測ではない。参考 https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp 。物理出力機器・聴感検査は利用できる環境がないため未実施。合格条件を変更せず、次工程へ移さない。
