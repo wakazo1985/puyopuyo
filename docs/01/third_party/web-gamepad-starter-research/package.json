@@ -1,0 +1,25 @@
+{
+  "name": "web-gamepad-starter",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Zero-dependency gamepad input layer for the web, plus a live controller tester. Verified on 8BitDo Pro 2 (X mode).",
+  "license": "MIT",
+  "keywords": [
+    "gamepad",
+    "controller",
+    "gamepad-api",
+    "8bitdo",
+    "xinput",
+    "input"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "screenshot": "node scripts/screenshot.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1",
+    "vite": "^7.1.0"
+  }
+}

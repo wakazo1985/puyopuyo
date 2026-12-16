@@ -1,0 +1,164 @@
+{
+  "stage": "01-B",
+  "scope": "V8 original source evaluation, ESM export markers removed, mock navigator/window/performance, structuredClone replaced with JSON clone for plain bindings. No actual browser or hardware; bind-manager files not executed.",
+  "sources": [
+    {
+      "path": "docs/01/third_party/web-gamepad-starter-research/src/input.js",
+      "sha": "e501a1c355ffc3e9bbccbc4a0a04abf41880e575"
+    },
+    {
+      "path": "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js",
+      "sha": "d0c37ac18d85b42406884b4d7a10d62e3af2ddb7"
+    }
+  ],
+  "webGamepadStarter": [
+    {
+      "name": "keyboard press",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "pad joins held key no new edge",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "keyboard release while pad held",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "last source release",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "deadzone suppress drift",
+      "expected": {
+        "x": 0,
+        "y": 0,
+        "magnitude": 0
+      },
+      "actual": {
+        "x": 0,
+        "y": 0,
+        "magnitude": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "hat neutral",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "hat up-right",
+      "expected": [
+        "DPAD_UP",
+        "DPAD_RIGHT"
+      ],
+      "actual": [
+        "DPAD_UP",
+        "DPAD_RIGHT"
+      ],
+      "pass": true
+    },
+    {
+      "name": "held at capture ignored",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "fresh button capture",
+      "expected": {
+        "pad": "FACE_RIGHT"
+      },
+      "actual": {
+        "pad": "FACE_RIGHT"
+      },
+      "pass": true
+    },
+    {
+      "name": "rebound mapping",
+      "expected": "FACE_RIGHT",
+      "actual": "FACE_RIGHT",
+      "pass": true
+    },
+    {
+      "name": "cancel capture",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "unknown nonstandard mapping must not assume standard",
+      "expected": false,
+      "actual": true,
+      "pass": false
+    },
+    {
+      "name": "permission denial nonthrowing",
+      "expected": false,
+      "actual": true,
+      "pass": false
+    },
+    {
+      "name": "duplicate assignment rejected",
+      "expected": "FACE_RIGHT",
+      "actual": "DPAD_RIGHT",
+      "pass": false
+    }
+  ],
+  "spaceChakra": [
+    {
+      "name": "neutral fence blocks held input",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "fresh press after neutral",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "no repeat",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "permission loss clears held state",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "reconnect held must not be new press",
+      "expected": false,
+      "actual": true,
+      "pass": false
+    },
+    {
+      "name": "small stick drift",
+      "expected": {
+        "x": 0,
+        "y": 0
+      },
+      "actual": {
+        "x": 0,
+        "y": 0
+      },
+      "pass": true
+    }
+  ],
+  "runnerSource": "async code=>{let pads=[],denied=false;let handlers={};const navigator={getGamepads:()=>{if(denied)throw Error(\"SecurityError\");return pads}};const window={addEventListener:(n,f)=>handlers[n]=f,removeEventListener:()=>{}};const {InputManager,applyRadialDeadzone,readHat}=Function(\"navigator\",\"window\",\"structuredClone\",code+\"\\nreturn {InputManager,applyRadialDeadzone,readHat};\")(navigator,window,x=>JSON.parse(JSON.stringify(x)));const input=new InputManager({bindings:{left:{pad:\"DPAD_LEFT\",key:\"ArrowLeft\"},right:{pad:\"DPAD_RIGHT\",key:\"ArrowRight\"},cw:{pad:\"FACE_DOWN\",key:\"KeyX\"}}}).attach();const pad=(pressed=[],axes=[0,0,0,0],mapping=\"standard\")=>({id:\"synthetic pad\",index:0,connected:true,mapping,axes,buttons:Array.from({length:17},(_,i)=>({pressed:pressed.includes(i),value:pressed.includes(i)?1:0}))});const cases=[];const check=(name,expected,actual)=>cases.push({name,expected,actual,pass:JSON.stringify(expected)===JSON.stringify(actual)});\npads=[pad()];input.poll();handlers.keydown({code:\"ArrowLeft\"});input.poll();check(\"keyboard press\",true,input.justPressed(\"left\"));pads=[pad([14])];input.poll();check(\"pad joins held key no new edge\",false,input.justPressed(\"left\"));handlers.keyup({code:\"ArrowLeft\"});input.poll();check(\"keyboard release while pad held\",true,input.isDown(\"left\"));pads=[pad()];input.poll();check(\"last source release\",true,input.justReleased(\"left\"));check(\"deadzone suppress drift\",{x:0,y:0,magnitude:0},applyRadialDeadzone(.05,.04));check(\"hat neutral\",[],readHat(9/7));check(\"hat up-right\",[\"DPAD_UP\",\"DPAD_RIGHT\"],readHat(-5/7));\npads=[pad([0])];input.poll();const pending=input.beginRebind(\"cw\");input.poll();check(\"held at capture ignored\",true,!!input._rebind);pads=[pad()];input.poll();pads=[pad([1])];input.poll();check(\"fresh button capture\",{pad:\"FACE_RIGHT\"},await pending);check(\"rebound mapping\",\"FACE_RIGHT\",input.bindings.cw.pad);\npads=[pad()];input.poll();const cancel=input.beginRebind(\"cw\");input.cancelRebind();check(\"cancel capture\",null,await cancel);\npads=[pad([14],undefined,\"\")];input.poll();check(\"unknown nonstandard mapping must not assume standard\",false,input.isDown(\"left\"));denied=true;let error=false;try{input.poll()}catch{error=true}check(\"permission denial nonthrowing\",false,error);denied=false;pads=[pad([15])];input.poll();const duplicate=input.beginRebind(\"cw\");pads=[pad()];input.poll();pads=[pad([15])];input.poll();await duplicate;check(\"duplicate assignment rejected\",\"FACE_RIGHT\",input.bindings.cw.pad);\nreturn cases}",
+  "limitations": "No full axis hysteresis, keyboard event timestamp integration, remap persistence, selected-device isolation or actual controller test. Candidate source components only."
+}

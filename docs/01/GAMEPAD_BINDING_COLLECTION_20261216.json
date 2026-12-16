@@ -1,0 +1,91 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "previous": 212,
+  "new": 11,
+  "total": 223,
+  "originals": [
+    {
+      "repository": "htlin222/web-gamepad-starter",
+      "ref": "9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/web-gamepad-starter-research/LICENSE",
+      "sha": "cd97dd13b991aaaad712b7851b36c77d31501699"
+    },
+    {
+      "repository": "htlin222/web-gamepad-starter",
+      "ref": "9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4",
+      "source": "package.json",
+      "path": "docs/01/third_party/web-gamepad-starter-research/package.json",
+      "sha": "489e01b507b6fb2ef6291ca08c89a7cc5ac41c4a"
+    },
+    {
+      "repository": "htlin222/web-gamepad-starter",
+      "ref": "9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4",
+      "source": "src/input.js",
+      "path": "docs/01/third_party/web-gamepad-starter-research/src/input.js",
+      "sha": "e501a1c355ffc3e9bbccbc4a0a04abf41880e575"
+    },
+    {
+      "repository": "SpaceChakra/gamepad-rumble-kit",
+      "ref": "814f9e572eaa38c55c0e67873ac38de8a1e6c505",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/gamepad-rumble-kit-research/LICENSE",
+      "sha": "20eb7871fcde90ff9028d69db6297978dc121dc5"
+    },
+    {
+      "repository": "SpaceChakra/gamepad-rumble-kit",
+      "ref": "814f9e572eaa38c55c0e67873ac38de8a1e6c505",
+      "source": "gamepad.js",
+      "path": "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js",
+      "sha": "d0c37ac18d85b42406884b4d7a10d62e3af2ddb7"
+    },
+    {
+      "repository": "materia79/bind-manager",
+      "ref": "9a7f83522ec683267d915c0fb394b118e9e21972",
+      "source": "LICENSE.md",
+      "path": "docs/01/third_party/bind-manager-research/LICENSE.md",
+      "sha": "30e4a730cc0182a93acb46d604a2f9eae0ebeb5a"
+    },
+    {
+      "repository": "materia79/bind-manager",
+      "ref": "9a7f83522ec683267d915c0fb394b118e9e21972",
+      "source": "package.json",
+      "path": "docs/01/third_party/bind-manager-research/package.json",
+      "sha": "5fc4fb156af68666925011b075d9ebad528adfd9"
+    },
+    {
+      "repository": "materia79/bind-manager",
+      "ref": "9a7f83522ec683267d915c0fb394b118e9e21972",
+      "source": "src/core/binding-store.js",
+      "path": "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
+      "sha": "015017f09b737b77dcd6daba3ccf44ebb63077a9"
+    },
+    {
+      "repository": "materia79/bind-manager",
+      "ref": "9a7f83522ec683267d915c0fb394b118e9e21972",
+      "source": "src/input/gamepad-runtime.js",
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+      "sha": "7cbecfa2e35ce5418cf6e66500325bacf8e75d63"
+    },
+    {
+      "repository": "materia79/bind-manager",
+      "ref": "9a7f83522ec683267d915c0fb394b118e9e21972",
+      "source": "tests/input/gamepad-latch.test.js",
+      "path": "docs/01/third_party/bind-manager-research/tests/input/gamepad-latch.test.js",
+      "sha": "1a69a53217f0f826fa9bc476bb821e53a2920944"
+    },
+    {
+      "repository": "materia79/bind-manager",
+      "ref": "9a7f83522ec683267d915c0fb394b118e9e21972",
+      "source": "tests/core/binding-store.test.js",
+      "path": "docs/01/third_party/bind-manager-research/tests/core/binding-store.test.js",
+      "sha": "55e53dcdb0b2b670cc1d49bf0568587db6d044e9"
+    }
+  ],
+  "decisions": [
+    "web-gamepad-starter MIT: source-level OR/edge and capture-baseline patterns tested; full import rejected because unknown mapping, duplicate binding and permission handling fail.",
+    "gamepad-rumble-kit MIT: explicit neutral fence and permission guard tested; reconnect held fails unless called by integration. Do not adopt rumble.",
+    "bind-manager MIT: binding store, profile and latch sources + tests archived for comparison, dependency closure and test execution pending. No new production dependency."
+  ]
+}

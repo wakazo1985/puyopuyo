@@ -108,9 +108,13 @@
         "docs/01/third_party/focus-trap-research/index.js",
         "docs/01/third_party/gamepads-js-research/gamepads.js",
         "docs/01/third_party/gamepad-api-research/src/gamepad-api.js",
-        "docs/01/third_party/gamepad-api-research/test/gamepad-api.test.js"
+        "docs/01/third_party/gamepad-api-research/test/gamepad-api.test.js",
+        "docs/01/third_party/web-gamepad-starter-research/src/input.js",
+        "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js",
+        "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
+        "docs/01/third_party/bind-manager-research/tests/input/gamepad-latch.test.js"
       ],
-      "remaining": "Gamepads.jsの切断・権限拒否適合試作：初回13/15→index修正後18/18。標準mapping/差分の部分流用候補。軸ヒステリシス・非標準mapping・入力元集約・再割当て・実機検査は残件。",
+      "remaining": "追加3候補でキーボード併用OR・再割当て捕捉・中立待ち・デッドゾーンを実行比較。未知mapping拒否、重複割当て拒否、再接続の中立待ち統合、軸ヒステリシス・保存・実機は未解決。",
       "status": "partial-reuse-only-gamepad"
     },
     {

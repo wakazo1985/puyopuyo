@@ -3,6 +3,7 @@
 最終更新：2026-12-16。対象：`wakazo1985/puyopuyo` main。**ゲーム本体は制作していない**。
 
 ## 現在の作業位置（2026-12-16）
+- **第14回PCコントローラー実コード収集・適合検査（01-B継続）**：[追加原本台帳](GAMEPAD_BINDING_COLLECTION_20261216.json)。MIT3候補11原本、追加累計223件。[実行証拠](test_data/gamepad-binding-compat-20261216.json)：web-gamepad-starter 11/14、gamepad-rumble-kit 5/6。キーボード併用OR、短押下差分、再割当て捕捉、中立待ち、ドリフト除去の候補。未知mapping・重複割当て・再接続中立待ち等の不合格保持。bind-manager上流試験未実行、軸ヒステリシス・実保存・実機未検査。01-B未合格、1/16、02未着手。
 - **第13回再修正・再検査（01-B継続）**：[切断・権限拒否再検査](test_data/gamepad-disconnect-recheck-20261216.json)。初回13/15の不合格2件は配列位置と機器番号の混同。機器番号で追跡する方式に修正し、前回15件と仕様形状の疎配列3件を再実行、18/18。再現ランナーも保存。実機・軸・再割当て・統合安全停止未検査。01-B未合格、1/16、追加原本累計212件。PC限定。
 - **第13回PCコントローラー適合検査（01-B継続）**：[切断・権限拒否再検査](test_data/gamepad-disconnect-recheck-20261216.json)。Gamepads.js原本9/15、限定適合試作13/15。切断時の押下解除、SecurityError時の全入力元解除、復帰、複数台、connected=falseを模擬検査。[研究コード](test_data/gamepad-disconnect-research-20261216.js.txt)。軸・非標準mapping・キーボード併用・再割当て・実機は未検証。追加原本累計212件維持。01-B未合格、1/16、02未着手。
 - **第12回PCコントローラー収集・適合検査（01-B継続）**：[原本台帳](GAMEPAD_CODE_COLLECTION_20261216.json)。3候補11原本、追加累計212件。[模擬実行](test_data/gamepad-original-compat-20261216.json)：Gamepads.js 7/9、gamepad-api 1/4。前者の差分/標準mappingを候補維持、切断解除・権限拒否は未達。後者は180ms反復・解放なしで無変更採用不可。neogeek実行未実施。実機未検査。01-B未合格、1/16、02未着手。PC限定。
