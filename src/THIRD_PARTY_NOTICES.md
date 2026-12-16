@@ -31,3 +31,6 @@ Full notices in licenses/neon-rush-research-LICENSE.txt, focus-trap-research-LIC
 
 ## 02-G
 BGM: qubodup, Two Simple Game Music Loops (CC0-1.0), https://opengameart.org/content/two-simple-game-music-loops . Two pinned original Ogg files, PCM16 WAV fallback, independent title/play/result slots. Howler 2.2.4 MIT.
+
+## 02-H selected parser components
+png-tools CRC32 (101arrowz MIT), audiobox frame.ts and ts-audio ogg-page.ts (fixed 01 originals, selected function slices), audiojs decode-wav header scan reference (no WASM). License notices: licenses/audiobox-LICENSE.txt, licenses/audiojs-decode-wav-2.0.1-LICENSE.txt, licenses/png-tools-LICENSE.txt, licenses/ts-audio-LICENSE.txt. Original paths and SHA in build-provenance.

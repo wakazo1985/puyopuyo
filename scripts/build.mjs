@@ -10,6 +10,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = (...p) => join(root, ...p);
 const output = (...p) => join(root, 'dist', ...p);
 const pins = Object.freeze([
+  {"from":"docs/01/third_party/png-tools/src/crc32.js","sha":"42a1b0f81da9014ca949abf79fae456f6f820b90","to":null},
+  {"from":"docs/01/third_party/png-tools/src/decode.js","sha":"f27a2413041c0b6df1fe8ab32315c99dd2e5ca9b","to":null},
+  {"from":"docs/01/third_party/audiojs-decode-wav-2.0.1/decode-wav.js","sha":"9f375e3bd5e13fad21b2e4899a60d942cb7e4eda","to":null},
+  {"from":"docs/01/third_party/audiobox/src/mp3/frame.ts","sha":"87abb26af59dc0c1c29f17ba6e9aeed2616afb04","to":null},
+  {"from":"docs/01/third_party/ts-audio/packages/ogg/src/ogg-page.ts","sha":"14149368f53aeb8e0fd77060455b9d5e01b5e2fa","to":null},
+  {"from":"docs/01/third_party/audiobox/LICENSE","sha":"bc5d45ad4c986a36f1f5dcf72cc564eeb479ce88","to":"licenses/audiobox-LICENSE.txt"},
+  {"from":"docs/01/third_party/audiojs-decode-wav-2.0.1/LICENSE","sha":"3d158609af2c6b3ee6849062f669b82e2d347023","to":"licenses/audiojs-decode-wav-2.0.1-LICENSE.txt"},
+  {"from":"docs/01/third_party/png-tools/LICENSE.md","sha":"8bda602af22ef719d0731d4bff9e83dd8dccc426","to":"licenses/png-tools-LICENSE.txt"},
+  {"from":"docs/01/third_party/ts-audio/LICENSE.md","sha":"1aef080d1ae7a2ab737dd918ecdab340fffd263c","to":"licenses/ts-audio-LICENSE.txt"},
+
   {"from":"docs/01/assets/samples/round-red-prototype.png","sha":"0bd5d17e283e21bc252c326e2898c058568caba5","to":"assets/puyo/A.png"},
   {"from":"docs/01/assets/samples/round-green-prototype.png","sha":"e0d2c411931b4490130a2c2366ee805b79d570d5","to":"assets/puyo/B.png"},
   {"from":"docs/01/assets/samples/round-blue-prototype.png","sha":"b2259e7e37dedc67c40c15c67a3b27858e146811","to":"assets/puyo/C.png"},
@@ -26,6 +36,16 @@ const pins = Object.freeze([
   { from: 'docs/01/third_party/puyow-tech-research/LICENSE', sha: '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64', to: 'licenses/Apache-2.0.txt' },
 ]);
 const expected = Object.freeze([
+  'app/assets/validate.mjs',
+  'app/assets/draft.mjs',
+  'app/assets/png-crc.mjs',
+  'app/assets/mp3-frame.mjs',
+  'app/assets/ogg-page.mjs',
+  'licenses/audiobox-LICENSE.txt',
+  'licenses/audiojs-decode-wav-2.0.1-LICENSE.txt',
+  'licenses/png-tools-LICENSE.txt',
+  'licenses/ts-audio-LICENSE.txt',
+
   'app/audio/bgm.mjs',
   'app/audio/activation.mjs',
   'bgm-production.json',
@@ -172,6 +192,8 @@ for (const [from, to] of [
   ['src/app/audio/manager.mjs','app/audio/manager.mjs'],
   ['src/app/audio/bgm.mjs','app/audio/bgm.mjs'],
   ['src/app/audio/activation.mjs','app/audio/activation.mjs'],
+  ['src/app/assets/validate.mjs','app/assets/validate.mjs'],
+  ['src/app/assets/draft.mjs','app/assets/draft.mjs'],
   ...pins.filter((pin) => pin.to).map((pin) => [pin.from, pin.to]),
 ]) {
   await mkdir(dirname(output(to)), { recursive: true });
@@ -188,6 +210,14 @@ const emitted = await readFile(output('app/vendor/index.js'), 'utf8');
 if (!emitted.includes('export function createStore') || !emitted.includes('export function setMany')) {
   throw new Error('Unexpected idb-keyval TypeScript emitted exports');
 }
+// Selected upstream parsing functions only; no WASM or secondary decoder.
+const ts=(await import('typescript')).default;
+await copyFile(source('docs/01/third_party/png-tools/src/crc32.js'),output('app/assets/png-crc.mjs'));
+const frame=await readFile(source('docs/01/third_party/audiobox/src/mp3/frame.ts'),'utf8');
+const frameSlice=frame.slice(0,frame.indexOf('/** Information carried by a Xing')).replace("import { DecodeError } from '../errors.ts';","");
+const ogg=await readFile(source('docs/01/third_party/ts-audio/packages/ogg/src/ogg-page.ts'),'utf8');
+const oggSlice=ogg.slice(0,ogg.indexOf('/** About what libogg aims for'));
+for(const [name,input] of [['mp3-frame',frameSlice],['ogg-page',oggSlice]])await writeFile(output('app/assets/'+name+'.mjs'),ts.transpileModule(input,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText);
 await produceSE(root,output());
 await produceBGM(root,output());
 const outputs = {};
