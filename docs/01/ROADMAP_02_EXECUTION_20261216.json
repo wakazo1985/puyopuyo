@@ -1456,7 +1456,7 @@
     "https://playwright.dev/python/docs/browsers",
     "https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site"
   ],
-  "status": "独立照合待ち。02開始禁止。",
+  "status": "製作計画のみ。01-G独立監査の判定正本は ROADMAP_01.md と ROADMAP_02_INDEPENDENT_AUDIT_20261216.json。16/16合格・保存再取得前は02開始禁止。",
   "ownerCorrections": [
     {
       "test": "TC-C05",

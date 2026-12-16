@@ -1,6 +1,6 @@
 # 01-F/G 要求→仕様→画面→素材→制作→検証対応（2026-12-16）
 
-[全行の機械可読対応表](HANDOFF_TRACE_CURRENT_20261216.json)。全61行。仕様・画面・素材の該当なしは—、非採用は混入防止。全製品テスト未実施。01-Gのロードマップ独立監査は未実施。
+[全行の機械可読対応表](HANDOFF_TRACE_CURRENT_20261216.json)。全61行。仕様・画面・素材の該当なしは—、非採用は混入防止。全製品テスト未実施。01-Gのロードマップ独立監査は別証拠を正本とする。
 
 | 機能ID | 採否 | 仕様 | 画面/素材 | 関連作業 | テストID |
 |---|---|---|---|---|---|
@@ -65,3 +65,7 @@
 | SHIP-059 | 02必須 | DEPLOY_PLAN.md・TEST_AND_RELEASE_TEMPLATES.md・TECH_DEPENDENCIES.md | 0状態/0素材（詳細JSON） | 02-M | `TC-P05` |
 | PLAN-060 | 02必須 | HANDOFF_TO_02.md・TECH_RESELECTION_FINAL_20261216.json・ROADMAP_02.md | 0状態/0素材（詳細JSON） | 01-G・02-M | `TC-P06` |
 | PLAN-061 | 02必須 | HANDOFF_TO_02.md・EVIDENCE_LOG.md・DECISIONS.md・TECH_RESELECTION_FINAL_20261216.json | 0状態/0素材（詳細JSON） | 01-F・01-G・02-M | `TC-P06` |
+
+
+## 01-G 制作・検証の実行対応
+[02確定ロードマップ](../../ROADMAP_02.md)・[13作業の実行台帳](ROADMAP_02_EXECUTION_20261216.json)に全61行の制作作業と54テストの最終責任工程を登録。部分検査と最終検査を分離し、前工程未実装の後続機能を合格扱いしない。01-Gの判定は[独立照合](ROADMAP_02_INDEPENDENT_AUDIT_20261216.json)・ROADMAP_01のゲートを正本とする。全製品テスト未実施。

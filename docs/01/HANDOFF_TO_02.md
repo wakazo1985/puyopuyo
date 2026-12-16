@@ -1,7 +1,7 @@
 # 01-F → 02 制作引継ぎ確定資料（2026-12-16）
 **01-G最終ロードマップ独立検査と16ゲート完了まで02開始禁止。** 01-Fの制作入力を確定した。ゲーム実装・候補コード改変・実機試験・公開は未実施。PC専用、キーボードとマウス＋ゲームパッド必須、追加課金禁止。
 ## 制作正本・優先順位
-1. AGENTS.mdとユーザー明示・ROADMAP_01.mdを最優先。01-GでROADMAP_02.mdを最終化（現時点は暫定）。
+1. AGENTS.mdとユーザー明示・ROADMAP_01.mdを最優先。01-GでROADMAP_02.mdを最終化（確定版・ゲート判定はROADMAP_01を参照）。
 2. RULE_SPEC.md・MODE_SCOPE.md：一人用とことん、6×12＋隠し1段、5色・初手3色集合、固定60tick、NEXT1、確定回転・接地・得点・全消し・ゴースト。公式の完全再現ではない。
 3. TECH_RESELECTION_FINAL_20261216.json（選択元、固定版、実ファイル、ライセンス、部品と制約）、TECH_DEPENDENCIES.md。採用は選択部品だけ、全ゲーム・比較候補を無断導入しない。
 4. ASSET_MANIFEST、ASSET_REPLACEMENT_SPEC、AUDIO_AND_CHAIN_SPEC、IMAGE_AND_SKIN_SPEC、ASSET_PRODUCTION_REFERENCE：差し替え38枠、UI15制作仕様。PNG、WAV/MP3/Ogg、元素材→変換先、同梱条件・例外・権利を確定。標準素材の聴感・実変換は02-F/G。
@@ -29,9 +29,13 @@
 - キー・パッドは同一論理操作に集約し入力元ごとのOR、同一tick規則、フォーカス/切断時解除。画面状態はSCREEN_FLOW/UI_PC_SUPPLEMENTで一本化。Canvas描画・DOM操作を分離し、仮想タッチパッドなし。
 - 38のasset:<id>を唯一の差し替え単位。色別5、連鎖19、通常11、BGM3（タイトル/結果の標準原本共有・設定独立）。標準/カスタム/共通(chain)/無音(audio)の既存契約。プレビュー候補と確定値分離、検査後の原子的保存、完了後だけ反映。Howler単一音声責務（4SE/1BGM）、Blob URLの参照寿命、古いコールバック無効。別の音声エンジン・テーマ管理・個別背景機能は追加しない。
 - 既存専用IndexedDBの単一store、assetレコードv1、settings+metaとrevision/epoch、記録max、gamepad profileを維持。idb-keyvalを中心にidb-migrateの処理を参考。二重保存方式・サーバ送信・自動同期なし。
-- フォルダ設計はDEPLOY_PLANのmain src/、tests/、docs/01/（研究のみ）、dist/（検査済み製品候補）、dist index.html・.nojekyll・404.html・app/・assets/・licenses/・通知/説明。標準素材予定pathはASSET_MANIFEST。02-G最終化ではなく01-Gで既存作業順・成果物・入出力を確定。03のみgh-pages rootを作成し公開、ローカル/実HTTPSを分離。
+- フォルダ設計はDEPLOY_PLANのmain src/、tests/、docs/01/（研究のみ）、dist/（検査済み製品候補）、dist index.html・.nojekyll・404.html・app/・assets/・licenses/・通知/説明。標準素材予定pathはASSET_MANIFEST。01-GのROADMAP_02で既存作業順・成果物・入出力を確定。03のみgh-pages rootを作成し公開、ローカル/実HTTPSを分離。
 ## 検証・非採用・残件
 [61行の対応表](HANDOFF_TRACE_CURRENT_20261216.json)に仕様・画面・素材・02作業・テストを登録。必須52、採用2、非採用7、未決定0。90画面状態・38素材枠・UI15・全54 IDが対応。非採用機能は混入防止テスト。既存ルール、画面、権利、性能・入力応答、同期、保存・実機条件を緩和しない。不合格→原因→修正→再検査→回帰、未合格で次へ進まない。
 未実施：製品コード、実DB、対応4実PCとコントローラー、全音源実試聴/変換、公開。これらは02/03の合格条件で、現行01の未決定とは別。既知実環境制約：ローカル遷移管理者制限、実DB未成功、物理端末・Firefox/WebKit実機未確保。制限回避・有料購入なし。利用可能環境で検査し確保不能ならBLOCKED。01-G最終ロードマップ検査の完了前に02を開始しない。
 ## 証拠
 [収集/照合監査](HANDOFF_EVIDENCE_CURRENT_20261216.json)、[採否ログ](DECISIONS.md)、[現行機能台帳](FEATURE_MATRIX.md)、[テスト実行カタログ](test_data/EXECUTION_CASE_CATALOG.json)。過去の暫定・不合格の記録はGit履歴に保持。
+
+
+## 01-G 制作・検証の実行対応
+[02確定ロードマップ](../../ROADMAP_02.md)・[13作業の実行台帳](ROADMAP_02_EXECUTION_20261216.json)に全61行の制作作業と54テストの最終責任工程を登録。部分検査と最終検査を分離し、前工程未実装の後続機能を合格扱いしない。01-Gの判定は[独立照合](ROADMAP_02_INDEPENDENT_AUDIT_20261216.json)・ROADMAP_01のゲートを正本とする。全製品テスト未実施。

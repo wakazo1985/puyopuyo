@@ -1,6 +1,6 @@
 # 01 機能・制作準備台帳（01-F確定、2026-12-16）
 
-PC専用、キーボード・マウス・ゲームパッド必須。全61行を02必須／採用／不採用に確定。採用は初期範囲、非採用は混入防止を検査。01資料確定と製品合格を区別する。PLAN-060/061の01-G最終検査は未実施。
+PC専用、キーボード・マウス・ゲームパッド必須。全61行を02必須／採用／不採用に確定。採用は初期範囲、非採用は混入防止を検査。01資料確定と製品合格を区別する。PLAN-060/061の01-G判定はROADMAP_01と独立照合証拠を正本とする。
 
 | ID | 領域 | 要件 | 採否 | 根拠 | 状態 |
 |---|---|---|---|---|---|
@@ -63,5 +63,5 @@ PC専用、キーボード・マウス・ゲームパッド必須。全61行を0
 | SHIP-057 | 権利 | 公式ブランド・画像・音声無断流用防止・ライセンス台帳 | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md)・[PROVENANCE.md](assets/PROVENANCE.md) | 01設計・資料確定、製品未実施 |
 | SHIP-058 | 操作マニュアル | PCの操作、素材差し替え、初期化 | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) | 01設計・資料確定、製品未実施 |
 | SHIP-059 | 無料運用 | 追加課金禁止・サーバ依存機能の採否 | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) | 01設計・資料確定、製品未実施 |
-| PLAN-060 | 02詳細ロードマップ | 実装順、依存関係、成果、検証、修正、03引継ぎ | 02必須 | 現行仕様・資料で確定／[HANDOFF_TO_02.md](HANDOFF_TO_02.md)・[TECH_RESELECTION_FINAL_20261216.json](TECH_RESELECTION_FINAL_20261216.json)・[ROADMAP_02.md](../../ROADMAP_02.md) | 01-G最終照合待ち |
-| PLAN-061 | 01証拠と照合 | 原典、素材、テスト、仕様、02の行対応 | 02必須 | 現行仕様・資料で確定／[HANDOFF_TO_02.md](HANDOFF_TO_02.md)・[EVIDENCE_LOG.md](EVIDENCE_LOG.md)・[DECISIONS.md](DECISIONS.md)・[TECH_RESELECTION_FINAL_20261216.json](TECH_RESELECTION_FINAL_20261216.json) | 01-G最終照合待ち |
+| PLAN-060 | 02詳細ロードマップ | 実装順、依存関係、成果、検証、修正、03引継ぎ | 02必須 | 現行仕様・資料で確定／[HANDOFF_TO_02.md](HANDOFF_TO_02.md)・[TECH_RESELECTION_FINAL_20261216.json](TECH_RESELECTION_FINAL_20261216.json)・[ROADMAP_02.md](../../ROADMAP_02.md) | 01-G判定はROADMAP_01と独立照合証拠を参照、製品未実施 |
+| PLAN-061 | 01証拠と照合 | 原典、素材、テスト、仕様、02の行対応 | 02必須 | 現行仕様・資料で確定／[HANDOFF_TO_02.md](HANDOFF_TO_02.md)・[EVIDENCE_LOG.md](EVIDENCE_LOG.md)・[DECISIONS.md](DECISIONS.md)・[TECH_RESELECTION_FINAL_20261216.json](TECH_RESELECTION_FINAL_20261216.json) | 01-G判定はROADMAP_01と独立照合証拠を参照、製品未実施 |
