@@ -51,9 +51,9 @@ export class Storage{
    if(this.generation>token+1)throw error('読込の後着','stale');
    this.revision=snapshot.meta.revision;this.readOnly=snapshot.future;
    if(!snapshot.future&&(snapshot.migration.size||snapshot.repair||!rows.has('meta'))){
-    await this.transact((current,store)=>{if(hasFuture(current))throw error('未知版','future');const rev=current.get('meta')?.revision??0;if(rev!==this.revision)throw error('別タブ更新：再読み込み','conflict');
+    await this.transact((current,store)=>{if(hasFuture(current))throw error('未知版','future');const rawRev=current.get('meta')?.revision;const rev=safeInt(rawRev)?rawRev:0;if(rev!==this.revision)throw error('別タブ更新：再読み込み','conflict');
      for(const [k,v] of snapshot.migration){current.set(k,v);store.put(v,k);}
-     const m=ledger(current,this.revision+1);store.put(m,'meta');snapshot.meta=m;return m;});
+     if(this.revision>=Number.MAX_SAFE_INTEGER)throw error('revision上限');const m=ledger(current,this.revision+1);store.put(m,'meta');snapshot.meta=m;return m;});
     this.revision=snapshot.meta.revision;
    }
    this.available=true;for(const w of snapshot.warnings)this.onWarning(w);return snapshot;

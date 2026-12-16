@@ -100,3 +100,5 @@ TC-R14再検査252/252、旧17不合格解消。[証拠](02-C_R14_RECHECK_202612
 02-I 設定画面接続：起動時DB検証→画像/音声復元・音量/表示/キー反映、素材保存complete後のみ適用、キー捕捉・取消・初期化、最高点epoch/max、設定/記録個別初期化、未知版全削除確認、別タブrevision警告。Hの保存拒否回帰は検査用注入へ変更、製品には模擬成功を残さない。実製品UI保存→reload検査追加。実DB基盤CIは未確定。追加CI未確定。全38実保存・容量・異常・性能の最終検査は残る。根拠 MDN IDBTransaction complete/abort、idb-keyval custom stores。
 
 02-I CI 49864098652 FAILURE：274/274 unit、実DB10/10、A-H回帰合格。storage_ui.py 初回待機が空の通知要素をvisible判定し30秒で失敗。実ログはdata-ready=true/data-loaded=true。初回/再読込の待機2箇所をattached＋ready＋TITLE可視assertへ修正。検査の実質条件維持。証拠 [02-I_CI_FAILURE_20261217.md](02-I_CI_FAILURE_20261217.md)。修正後CI未確定。
+
+02-I run 49866162373 SUCCESS：274/274 unit、実DB10/10、製品UI5/5、A-H回帰、errors0。[証拠](02-I_INITIAL_CI_20261217.md)。全38枠を実製品一括UIで保存→永続Chromiumプロファイルを終了/再起動→全Blob SHA/ID/容量/表示照合、個別初期化で37枠維持、既知v0/破損台帳/破損Blob/未知版/明示初期化の実DB検査を追加。不正revision修復時の比較を正規化しrevision上限も検査。根拠 https://www.w3.org/TR/IndexedDB/ 、https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB 、https://github.com/jakearchibald/idb-keyval/blob/main/custom-stores.md 。追加CI未確定。64MiB実DB性能・拒否・時限等は残る。
