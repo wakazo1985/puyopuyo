@@ -1,0 +1,402 @@
+{
+  "batch": 2,
+  "sourceCommit": "69cf619ef72aab7a2378cdee52111151fb7a2b11",
+  "method": "saved full text read; lexical import/include and declaration scan, not compilation or full call-graph",
+  "rows": [
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/LICENSE",
+      "sha": "754e255d5fa206d2be5ed2846643bac50534e6df",
+      "match": true,
+      "lines": 53,
+      "work": [
+        "02-B"
+      ],
+      "license": [
+        "is licensed under MIT license.",
+        "The MIT License (MIT)",
+        "Copyright (c) 2013- mayah, peria, test_lockit, shinh, pascal, and other puyoai contributors.",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/src/engine/input.ts",
+      "sha": "941f50ac15dc1a32e999db5a609fcf6e1cfb6882",
+      "match": true,
+      "lines": 75,
+      "work": [
+        "02-C"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 30,
+          "code": "export function keyToAction(code: string): Action | null {"
+        },
+        {
+          "line": 39,
+          "code": "export class InputBuffer {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/tests/engine/input.test.ts",
+      "sha": "324566cb052b3c3099a11aada9db7cb52b7935bb",
+      "match": true,
+      "lines": 84,
+      "work": [
+        "02-C"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "../../src/engine/input",
+          "resolved": "docs/01/third_party/canvas-arcade/src/engine/input.ts"
+        }
+      ],
+      "includes": [],
+      "external": [
+        "vitest"
+      ],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/LICENSE",
+      "sha": "d8001093bbe94fe76b9bf839a04a9da3929373a8",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-C",
+        "02-L"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Fabiano Arthur",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/src/ui/Menu.js",
+      "sha": "7333bdc446b689322c3927062241d01060a6a5c5",
+      "match": true,
+      "lines": 432,
+      "work": [
+        "02-D"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "../data/levels.js",
+          "resolved": "docs/01/third_party/neon-rush-research/src/data/levels.js"
+        },
+        {
+          "specifier": "../core/GameState.js",
+          "resolved": "docs/01/third_party/neon-rush-research/src/core/GameState.js"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 4,
+          "code": "export class Menu {"
+        },
+        {
+          "line": 5,
+          "code": "constructor(layer, game) {"
+        },
+        {
+          "line": 18,
+          "code": "buildScreens() {"
+        },
+        {
+          "line": 117,
+          "code": "bindMouse() {"
+        },
+        {
+          "line": 144,
+          "code": "show(name, opts = {}) {"
+        },
+        {
+          "line": 163,
+          "code": "hideAll() {"
+        },
+        {
+          "line": 169,
+          "code": "update(dt) {"
+        },
+        {
+          "line": 211,
+          "code": "paintSelection() {"
+        },
+        {
+          "line": 217,
+          "code": "activate(el) {"
+        },
+        {
+          "line": 255,
+          "code": "upgradeBack() {"
+        },
+        {
+          "line": 263,
+          "code": "resetProgress() {"
+        },
+        {
+          "line": 270,
+          "code": "buildLevelGrid() {"
+        },
+        {
+          "line": 292,
+          "code": "buildUpgradeGrid() {"
+        },
+        {
+          "line": 325,
+          "code": "buyUpgrade(id) {"
+        },
+        {
+          "line": 341,
+          "code": "showLevelComplete(results, isFinal, runActive) {"
+        },
+        {
+          "line": 392,
+          "code": "paintSettings() {"
+        },
+        {
+          "line": 406,
+          "code": "adjustSetting(key, dir) {"
+        },
+        {
+          "line": 429,
+          "code": "function clamp01(v) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/src/core/GameState.js",
+      "sha": "0383e9e7472816fcbd039481d3b3b79731783c23",
+      "match": true,
+      "lines": 68,
+      "work": [
+        "02-D"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 41,
+          "code": "export class GameState {"
+        },
+        {
+          "line": 42,
+          "code": "constructor(saveSystem) {"
+        },
+        {
+          "line": 48,
+          "code": "getDashCooldownRank() { return this.save.getUpgradeRank('dashCooldown'); }"
+        },
+        {
+          "line": 49,
+          "code": "getComboWindowRank() { return this.save.getUpgradeRank('comboWindow'); }"
+        },
+        {
+          "line": 50,
+          "code": "getShieldRank() { return this.save.getUpgradeRank('shieldCharge'); }"
+        },
+        {
+          "line": 51,
+          "code": "getTintRank() { return this.save.getUpgradeRank('droneTint'); }"
+        },
+        {
+          "line": 53,
+          "code": "getDroneColor() { return DRONE_TINTS[this.getTintRank() % DRONE_TINTS.length]; }"
+        },
+        {
+          "line": 55,
+          "code": "getDashCooldown(base) {"
+        },
+        {
+          "line": 59,
+          "code": "getComboWindow(base) {"
+        },
+        {
+          "line": 63,
+          "code": "applySettingChange(key, value) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/LICENSE",
+      "sha": "06f706e74cbf5c9532ac2e47ab1e891e60eae6ec",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-D"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 ig7ninja",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/focus-trap-research/index.js",
+      "sha": "345429e4369e393431871cb8ec7f4883cc158f26",
+      "match": true,
+      "lines": 1498,
+      "work": [
+        "02-D"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [
+        "tabbable"
+      ],
+      "symbols": [
+        {
+          "line": 15,
+          "code": "const releasePendingIsolation = (activation) => {"
+        },
+        {
+          "line": 26,
+          "code": "getActiveTrap(trapStack) {"
+        },
+        {
+          "line": 34,
+          "code": "activateTrap(trapStack, trap) {"
+        },
+        {
+          "line": 52,
+          "code": "deactivateTrap(trapStack, trap) {"
+        },
+        {
+          "line": 62,
+          "code": "pauseTrap(trapStack) {"
+        },
+        {
+          "line": 68,
+          "code": "unpauseTrap(trapStack) {"
+        },
+        {
+          "line": 221,
+          "code": "const getOption = (configOverrideOptions, optionName, configOptionName) => {"
+        },
+        {
+          "line": 453,
+          "code": "nextTabbableNode(node, forward = true) {"
+        },
+        {
+          "line": 1100,
+          "code": "activate(activateOptions) {"
+        },
+        {
+          "line": 1141,
+          "code": "const finishActivation = () => {"
+        },
+        {
+          "line": 1149,
+          "code": "const afterListeners = () => {"
+        },
+        {
+          "line": 1202,
+          "code": "deactivate(deactivateOptions) {"
+        },
+        {
+          "line": 1261,
+          "code": "const completeDeactivation = () => {"
+        },
+        {
+          "line": 1282,
+          "code": "const finishDeactivation = () => {"
+        },
+        {
+          "line": 1301,
+          "code": "pause(pauseOptions) {"
+        },
+        {
+          "line": 1311,
+          "code": "unpause(unpauseOptions) {"
+        },
+        {
+          "line": 1330,
+          "code": "updateContainerElements(containerElements) {"
+        },
+        {
+          "line": 1357,
+          "code": "value() {"
+        },
+        {
+          "line": 1362,
+          "code": "value(paused, options) {"
+        },
+        {
+          "line": 1395,
+          "code": "const finishUnpause = () => {"
+        },
+        {
+          "line": 1401,
+          "code": "const afterListeners = () => {"
+        },
+        {
+          "line": 1439,
+          "code": "value(isEnabled) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/focus-trap-research/LICENSE",
+      "sha": "693c454faf5c8cbb3a74d50e462167827fcc0e71",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-D"
+      ],
+      "license": [
+        "The MIT License (MIT)",
+        "Copyright (c) 2015-2016 David Clark",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/tabbable-research/src/index.js",
+      "sha": "42b2052b9172ab68042145908893619dc2e964cd",
+      "match": true,
+      "lines": 734,
+      "work": [
+        "02-D"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    }
+  ]
+}
