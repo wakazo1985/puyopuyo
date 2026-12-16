@@ -15,7 +15,7 @@ def run():
         page.wait_for_function("document.querySelector('#game-input').dataset.pose.startsWith('1,')")
         page.keyboard.press("KeyX")
         page.wait_for_function("document.querySelector('#game-input').dataset.pose.endsWith(',1')")
-        page.keyboard.press("Escape")
+        page.keyboard.down("Escape")
         page.wait_for_function("document.querySelector('#game-input').dataset.state === 'PAUSE'")
         tick=region.get_attribute("data-tick")
         page.wait_for_timeout(150)

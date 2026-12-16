@@ -7,7 +7,7 @@ import {openingPairs,advancePair} from './rules.mjs';
 export const ACTIVE=new Set(['READY','FALLING','ERASE','GRAVITY']);
 export class Session {
  constructor({onFence=()=>{},onResult=()=>{},seedSource=secureSeed}={}){this.onFence=onFence;this.onResult=onResult;this.seedSource=seedSource;this.state='TITLE';this.reset();}
- reset(){this.board=create();this.pair=null;this.current=null;this.next=null;this.rng=null;this.score=0;this.chain=0;this.remaining=0;this.tickCount=0;this.turn=0;this.events=[];this.lockCount=0;this.moves=[];this.targets=[];this.suspended=null;this.resultSent=false;this.error=null;}
+ reset(){this.board=create();this.pair=null;this.current=null;this.next=null;this.rng=null;this.score=0;this.chain=0;this.remaining=0;this.tickCount=0;this.turn=0;this.events=[];this.lockCount=0;this.moves=[];this.targets=[];this.gravityTarget=null;this.suspended=null;this.resultSent=false;this.error=null;}
  start(seed){if(!['TITLE','RESULT','PAUSE'].includes(this.state))return false;let rng;try{rng=generator(seed===undefined?this.seedSource():seed);}catch(e){this.error=String(e);return false;}this.reset();this.rng=rng;this.state='READY';this.remaining=60;this.onFence();return true;}
  pause(){if(!ACTIVE.has(this.state))return false;this.suspended=this.state;this.state='PAUSE';if(this.pair)this.pair.quick=null;this.onFence();return true;}
  resume(){if(this.state!=='PAUSE')return false;this.state=this.suspended;this.suspended=null;this.onFence();return true;}
