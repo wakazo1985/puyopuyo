@@ -34,6 +34,7 @@ export function bindKeyboard(rt,region,{win=window,doc=document,onMenu=()=>{},no
  function up(e){const held=physical.get(e.code);if(!held)return;physical.delete(e.code);if(held.ctx==='game')rt.input.offer(held.action,false,now());}
  function fence(){physical.clear();rt.pause(true);}
  function visibility(){if(doc.hidden)fence();}
- win.addEventListener('keydown',down);win.addEventListener('keyup',up);win.addEventListener('blur',fence);win.addEventListener('resize',fence);doc.addEventListener('visibilitychange',visibility);
- return ()=>{win.removeEventListener('keydown',down);win.removeEventListener('keyup',up);win.removeEventListener('blur',fence);win.removeEventListener('resize',fence);doc.removeEventListener('visibilitychange',visibility);};
+ function regionBlur(e){if(!region.contains(e.relatedTarget)&&ACTIVE.has(rt.session.state))fence();}
+ win.addEventListener('keydown',down);win.addEventListener('keyup',up);win.addEventListener('blur',fence);win.addEventListener('resize',fence);doc.addEventListener('visibilitychange',visibility);region.addEventListener('focusout',regionBlur);
+ return ()=>{win.removeEventListener('keydown',down);win.removeEventListener('keyup',up);win.removeEventListener('blur',fence);win.removeEventListener('resize',fence);doc.removeEventListener('visibilitychange',visibility);region.removeEventListener('focusout',regionBlur);};
 }
