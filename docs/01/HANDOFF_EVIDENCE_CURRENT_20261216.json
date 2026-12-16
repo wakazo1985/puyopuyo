@@ -1111,7 +1111,7 @@
     },
     {
       "path": "ROADMAP_02.md",
-      "sha": "9a7c4d0e90822bebac468be947611942f8751763"
+      "sha": "fd11d13c564090fe40509aacd9cd28a53bc2c45d"
     },
     {
       "path": "docs/01/FEATURE_MATRIX.md",
@@ -1167,5 +1167,5 @@
     "qaReferenceMatches": 47
   },
   "notes01G": "01-F判定は履歴。01-Gで更新された参照SHAを反映。",
-  "notes01GDependency": "01-G旧独立照合は履歴。追加依存調査中、02開始保留。"
+  "notes01GDependency": "旧01-Gは参照存在だけで不十分だったため保留し、追加原本114/114・66固有採用ファイル・59直接依存辺の解決区分・58参照箇所を再照合。最終24/24設計検査。製品未実施。"
 }
