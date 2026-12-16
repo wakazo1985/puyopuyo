@@ -1111,7 +1111,7 @@
     },
     {
       "path": "ROADMAP_02.md",
-      "sha": "5245f0be35d9ad9bdbfa8363f075f0476e967ba9"
+      "sha": "9a7c4d0e90822bebac468be947611942f8751763"
     },
     {
       "path": "docs/01/FEATURE_MATRIX.md",
@@ -1166,5 +1166,6 @@
     "allLicenses": true,
     "qaReferenceMatches": 47
   },
-  "notes01G": "01-F判定は履歴。01-Gで更新された参照SHAを反映。"
+  "notes01G": "01-F判定は履歴。01-Gで更新された参照SHAを反映。",
+  "notes01GDependency": "01-G旧独立照合は履歴。追加依存調査中、02開始保留。"
 }

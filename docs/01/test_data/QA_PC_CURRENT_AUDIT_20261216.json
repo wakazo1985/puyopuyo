@@ -274,7 +274,7 @@
     },
     {
       "path": "ROADMAP_02.md",
-      "sha": "5245f0be35d9ad9bdbfa8363f075f0476e967ba9"
+      "sha": "9a7c4d0e90822bebac468be947611942f8751763"
     },
     {
       "path": "docs/01/FEATURE_MATRIX.md",
@@ -285,7 +285,7 @@
       "sha": "bbcd256090ed8e268b61d8b989fa4311ae3de7e5"
     }
   ],
-  "notes": "旧監査のSHAは履歴。現行参照のみ再照合。実機/実IDB/公開未実施。 TEST_CASES表は履歴の重複を含む64行・固有54 ID。 最終仕様コミット後の4参照SHAを再取得して更新。 01-Fの台帳修正後に参照SHAを再取得。 01-G確定版の参照更新。",
+  "notes": "旧監査のSHAは履歴。現行参照のみ再照合。実機/実IDB/公開未実施。 TEST_CASES表は履歴の重複を含む64行・固有54 ID。 最終仕様コミット後の4参照SHAを再取得して更新。 01-Fの台帳修正後に参照SHAを再取得。 01-G確定版の参照更新。 01-G追加収集によるROADMAP_02参照更新。01-Gの完了判定は保留、実製品検査なし。",
   "finalReferenceRefresh": [
     {
       "path": "docs/01/COMPATIBILITY_MATRIX.md",
@@ -335,6 +335,13 @@
       "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
       "before": "4501a796f1f5a08746ce23d70c9983aa9818995f",
       "after": "bbcd256090ed8e268b61d8b989fa4311ae3de7e5"
+    }
+  ],
+  "dependencyRecheckReferenceRefresh": [
+    {
+      "path": "ROADMAP_02.md",
+      "before": "5245f0be35d9ad9bdbfa8363f075f0476e967ba9",
+      "after": "9a7c4d0e90822bebac468be947611942f8751763"
     }
   ]
 }
