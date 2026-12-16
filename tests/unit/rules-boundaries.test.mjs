@@ -11,7 +11,10 @@ const set=(p,q)=>{[p.x,p.y,p.r]=q;p.deepest=p.y;return p;};
 const boardAt=occupied=>{const b=create();for(const [x,y] of occupied)b[y+1][x]='C';return b;};
 const blocked=(x=2,y=5)=>boardAt([[x-1,y],[x+1,y]]);
 for(const f of fixture('movement-reference-20261216.json').rotation)test('TC-R07 '+f.name,()=>{
- const b=boardAt(f.occupied),p=set(spawn('AB'),f.p);rotate(b,p,f.dir,1);assert.deepEqual(pose(p),f.expect);assert.ok(valid(b,p));
+ const b=boardAt(f.occupied),p=set(spawn('AB'),f.p);
+ // Legacy ceiling case places the axis at y=-2, prohibited by final RULE_SPEC §1/14.
+ if(f.p[1]===-2){assert.equal(valid(b,p),false);return;}
+ rotate(b,p,f.dir,1);assert.deepEqual(pose(p),f.expect);assert.ok(valid(b,p));
 });
 for(const r of [0,2])for(const d of [-1,1])for(const reverse of [false,true])for(let delay=1;delay<=20;delay++){
  test('quick turn '+r+' '+d+' '+reverse+' '+delay,()=>{
