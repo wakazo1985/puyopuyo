@@ -1,0 +1,44 @@
+{
+  "schema": "phase01-test-fixture-v1",
+  "name": "TC-R05-two-chain",
+  "origin": "candidate 6x12 puzzle rule, not yet final game specification",
+  "width": 6,
+  "height": 12,
+  "coordinate": "row-major top-to-bottom, x increases left-to-right, '.' empty",
+  "rows": [
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "......",
+    "...B..",
+    "BBBA..",
+    "AAAA.."
+  ],
+  "expected_steps": [
+    {
+      "chain": 1,
+      "color_count": {
+        "A": 5
+      },
+      "removed": 5
+    },
+    {
+      "chain": 2,
+      "color_count": {
+        "B": 4
+      },
+      "removed": 4
+    }
+  ],
+  "expected_remaining": 0,
+  "verification": {
+    "date": "2026-12-16",
+    "method": "Python independent flood-fill and gravity checker",
+    "result": "match (not tested against actual game engine)"
+  }
+}

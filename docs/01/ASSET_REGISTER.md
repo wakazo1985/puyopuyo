@@ -6,8 +6,8 @@
 |---|---|---|---|---|
 | 必須 | 色別のぷよ本体画像 | [Kenney Puzzle Pack 2](https://kenney.nl/assets/puzzle-pack-2) | 公式ページでCC0、795ファイル | **候補**：丸い連鎖駒として適切か、各色・透過・解像度は未照合。非適合なら独自素材制作仕様を確定 |
 | 必須 | タイトルUI・ボタン画像 | [Kenney Puzzle Pack 2](https://kenney.nl/assets/puzzle-pack-2) 等 | 当該パック公式表示CC0 | **候補**：ロゴ・固有意匠は独自制作。公式ゲームのロゴ・キャラは不使用 |
-| 必須 | クリック・決定・キャンセル・連鎖SE | [Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds) | 既存再配布リポジトリのLICENSEにCC0を確認。個別パック公式の内容再確認必要 | **候補**：連鎖1～高連鎖を区別できる音が何個あるか未確認。ライセンスと構成ファイルの再取得必要 |
-| 必須 | タイトル・プレイ・結果画面BGM | 未選定 | **未確認** | 権利とループを含めた音楽を調達、あるいはオリジナル制作方針を確定する |
+| 必須 | クリック・決定・キャンセル・連鎖SE | [Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds) | 公式ページにCC0・100件を確認。収録音源の実ファイルとゲーム適合は未検査 | **候補**：連鎖1～高連鎖を区別できる音が何個あるか未確認。ライセンスと構成ファイルの再取得必要 |
+| 必須 | タイトル・プレイ・結果画面BGM | [OpenGameArt music loop variations](https://opengameart.org/content/music-loop-variations)、[OpenGameArt music loops](https://opengameart.org/content/music-loops-0) | 作品ページにCC0を表示 | **候補**：ループ長、曲調、コーデック、ダウンロード音源の権利を確認し、画面別の採用曲は未決定 |
 | 必須 | 消去/連鎖/全消しエフェクト・数字 | 素材候補の調査中 | **未確認** | 形式・アニメーションの方式を決定する |
 | 必須 | フォント | システムフォント／自由利用フォントを検討 | 未決定 | 配信時の読み込み、表示崩れ、ライセンスを確認 |
 | 必須 | テスト用の壊れた画像/音声と小さい正規音源 | テスト素材を新規作成する案 | 自作素材の使用条件を登録 | 検査パターンと取得証拠未作成 |
@@ -27,3 +27,9 @@
 - [ ] 02テストIDとの対応記録
 
 **この台帳の進捗は素材確保済みではなく、候補確認段階。**
+## 追加確認：2026-12-16
+- Kenney Interface Sounds 公式 https://kenney.nl/assets/interface-sounds : CC0、100個を表示。**セット内の個別音声名・再生内容は未検査**。
+- Kenney Music Jingles https://kenney.nl/assets/music-jingles : CC0、85ファイル。短いジングルでありBGMの長時間ループに適するかは未評価。
+- OpenGameArt music loop variations https://opengameart.org/content/music-loop-variations : CC0、6ループ掲載。個別データ取得・再生確認は未実施。
+- OpenGameArt music loops https://opengameart.org/content/music-loops-0 : CC0、wav/mp3候補（複数ZIP）。実ファイル取得・適合検証未実施。
+- 素材使用時は**各ファイルの実物・付属ライセンス・クレジット条件**を最終確認してから取り込む。検索結果にCC0とあるだけで採用確定しない。
