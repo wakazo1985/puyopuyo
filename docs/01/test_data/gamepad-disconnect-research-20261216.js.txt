@@ -54,7 +54,7 @@ const Gamepads = (() => {
                             event._dispatch(this._callbacks['connect'])
                         }
                     }
-                    connectedIndices.push(index)
+                    connectedIndices.push(String(gamepad.index))
                 }
             }
             // check if any tracked gamepads are now absent/disconnected from the browser's gamepads

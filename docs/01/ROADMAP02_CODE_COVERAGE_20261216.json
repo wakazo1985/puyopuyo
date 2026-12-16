@@ -110,7 +110,7 @@
         "docs/01/third_party/gamepad-api-research/src/gamepad-api.js",
         "docs/01/third_party/gamepad-api-research/test/gamepad-api.test.js"
       ],
-      "remaining": "Gamepads.jsの切断・権限拒否適合試作13/15。標準mapping/差分の部分流用候補。軸ヒステリシス・非標準mapping・入力元集約・再割当て・実機検査は残件。",
+      "remaining": "Gamepads.jsの切断・権限拒否適合試作：初回13/15→index修正後18/18。標準mapping/差分の部分流用候補。軸ヒステリシス・非標準mapping・入力元集約・再割当て・実機検査は残件。",
       "status": "partial-reuse-only-gamepad"
     },
     {

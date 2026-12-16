@@ -491,5 +491,302 @@
     "Library reconnect emits release for initially held button without preceding down. Product must ignore unmatched release and require neutral before new action.",
     "No remap, nonstandard mapping, axis hysteresis, actual event timestamps, multi-source input, focus-loss integration or real hardware demonstrated."
   ],
-  "decision": "Use only button edge and standard mapping subset as adaptation candidate. Original not adopted unmodified."
+  "decision": "Use only button edge and standard mapping subset as adaptation candidate. Original not adopted unmodified.",
+  "final": [
+    {
+      "name": "connect",
+      "expected": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "press",
+      "expected": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "held",
+      "expected": {
+        "events": [],
+        "error": null
+      },
+      "actual": {
+        "events": [],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "release",
+      "expected": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "hold two",
+      "expected": {
+        "events": [
+          "down:0:0",
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "down:0:0",
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "disconnect release",
+      "expected": {
+        "events": [
+          "up:0:0",
+          "up:0:14",
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:0:0",
+          "up:0:14",
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "reconnect held",
+      "expected": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:0"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "reconnect release",
+      "expected": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "reconnect fresh press",
+      "expected": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "down:0:14"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "second device",
+      "expected": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "only lost device releases",
+      "expected": {
+        "events": [
+          "up:0:14",
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:0:14",
+          "disconnect:0"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "permission denied",
+      "expected": {
+        "events": [
+          "up:1:1",
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:1:1",
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "repeat permission denied",
+      "expected": {
+        "events": [],
+        "error": null
+      },
+      "actual": {
+        "events": [],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "permission restored with compact synthetic array",
+      "expected": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "connected false snapshot",
+      "expected": {
+        "events": [
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "spec sparse array reconnect",
+      "expected": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "connect:1"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "spec sparse array press",
+      "expected": {
+        "events": [
+          "down:1:9"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "down:1:9"
+        ],
+        "error": null
+      },
+      "pass": true
+    },
+    {
+      "name": "spec sparse array disconnect",
+      "expected": {
+        "events": [
+          "up:1:9",
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "actual": {
+        "events": [
+          "up:1:9",
+          "disconnect:1"
+        ],
+        "error": null
+      },
+      "pass": true
+    }
+  ],
+  "finalScope": "15 prior cases rerun and 3 spec-shaped sparse array cases added. The compact array is synthetic defensive robustness, not a claimed browser behavior. Changed connectedIndices to actual gamepad.index.",
+  "runnerSource": "(code)=>{let pads=[],denied=false;let events=[];const m={exports:{}};const api=Function(\"navigator\",\"requestAnimationFrame\",\"module\",\"exports\",code+\";return Gamepads;\")({getGamepads:()=>{if(denied)throw Object.assign(new Error(\"blocked\"),{name:\"SecurityError\"});return pads}},()=>{},m,m.exports);\napi.addEventListener(\"connect\",e=>{let g=e.gamepad,i=g.gamepad.index;events.push(\"connect:\"+i);g.addEventListener(\"buttonpress\",x=>events.push(\"down:\"+i+\":\"+x.index));g.addEventListener(\"buttonrelease\",x=>events.push(\"up:\"+i+\":\"+x.index))});api.addEventListener(\"disconnect\",e=>events.push(\"disconnect:\"+e.gamepad.gamepad.index));\nlet stamp=0;const pad=(i,b=[],connected=true)=>({index:i,id:\"pad\"+i,connected,mapping:\"standard\",timestamp:++stamp,axes:[0,0,0,0],buttons:Array.from({length:17},(_,k)=>({pressed:b.includes(k),value:b.includes(k)?1:0}))});\nconst cases=[];function test(name,next,expected,block=false){pads=next;denied=block;events=[];let err=null;try{api.poll()}catch(e){err=e.name}const actual={events:[...events],error:err};cases.push({name,expected:{events:expected,error:null},actual,pass:!err&&JSON.stringify(events)===JSON.stringify(expected)});}\ntest(\"connect\",[pad(0)],[\"connect:0\"]);test(\"press\",[pad(0,[14])],[\"down:0:14\"]);test(\"held\",[pad(0,[14])],[]);test(\"release\",[pad(0)],[\"up:0:14\"]);test(\"hold two\",[pad(0,[0,14])],[\"down:0:0\",\"down:0:14\"]);test(\"disconnect release\",[null],[\"up:0:0\",\"up:0:14\",\"disconnect:0\"]);test(\"reconnect held\",[pad(0,[14])],[\"connect:0\"]);test(\"reconnect release\",[pad(0)],[\"up:0:14\"]);test(\"reconnect fresh press\",[pad(0,[14])],[\"down:0:14\"]);test(\"second device\",[pad(0,[14]),pad(1,[1])],[\"connect:1\"]);test(\"only lost device releases\",[null,pad(1,[1])],[\"up:0:14\",\"disconnect:0\"]);test(\"permission denied\",[],[\"up:1:1\",\"disconnect:1\"],true);test(\"repeat permission denied\",[],[],true);test(\"permission restored with compact synthetic array\",[pad(1)],[\"connect:1\"]);test(\"connected false snapshot\",[pad(1,[],false)],[\"disconnect:1\"]);test(\"spec sparse array reconnect\",[null,pad(1)],[\"connect:1\"]);test(\"spec sparse array press\",[null,pad(1,[9])],[\"down:1:9\"]);test(\"spec sparse array disconnect\",[null,null],[\"up:1:9\",\"disconnect:1\"]);return cases;}",
+  "finalDecision": "Button edge subset, release on loss, permission error handling and index tracking verified in synthetic snapshots; physical compatibility, remap, axis and integrated pause remain open."
 }
