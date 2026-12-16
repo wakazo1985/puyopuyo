@@ -3,6 +3,7 @@
 最終更新：2026-12-16。対象：`wakazo1985/puyopuyo` main。**ゲーム本体は制作していない**。
 
 ## 現在の作業位置（2026-12-16）
+- **第7回実コード収集（01-B継続）**：[WASM依存原本台帳](WASM_SOURCE_COLLECTION_20261216.json)。mpg123 1.0.3/Vorbis 0.1.20/common 9.0.7の実ソース、C接続、ビルド、README・submodule、audiojs固定版lockの11原本を追加、累計173件。READMEのMIT宣言・依存ライセンスを確認、上流LICENSE別ファイル404。生成WASM・Cライブラリ全体と再配布条件は未確定で採用保留。01-B未合格、1/16。
 - **第6回実コード収集（01-B継続）**：[圧縮音声復号ソース台帳](COMPRESSED_AUDIO_COLLECTION_20261216.json)。audiojs/decode固定版のMP3/Vorbis復号ラッパー・メタデータ・共通ヘルパー・上流試験・ビルド・権利等15原本、追加累計162件。WAV上流全試験V8記録112/112（Node Buffer代替）。圧縮復号WASM依存本体・権利・実PCM、実IndexedDB、02全機能対応は未完。01-B未合格、1/16、後続保留。追加課金なし。
 - **第6回実データ収集（01-B継続）**：[WAV上流全試験V8記録](test_data/audiojs-wav-full-v8-20261216.json)。audiojs/decode固定版の上流FFmpeg生成fixture6点を原Blob一致で取得。試験112合格/0不合格。Node BufferをUint8Array代替、ネイティブNode・実ブラウザ未検証。追加収集累計147件。MP3/Ogg PCM・実IndexedDB・02全機能対応未完。01-B未合格、1/16維持、後続保留。
 - **第5回実コード収集（01-B継続）**：[WAV復号原本台帳](WAV_DECODER_COLLECTION_20261216.json)。audiojs/decode固定版 `58c36d894fb2`、@audio/decode-wav 2.0.1（MIT）の配布コード・型・メタデータ・audioアダプタ・上流試験・package.json・LICENSEの8原本、追加累計141件（補足ライセンス除く）。[上流試験部分実行](test_data/audiojs-wav-upstream-probe-20261216.json)：84合格/0不合格。Node外部fixture・Buffer試験は未実施。WAV復号候補の収集であり、MP3/Ogg PCM復号、破損/容量制限の統合、実IndexedDB、02全機能の対応確認は未完。01-B未合格、1/16、後続保留。追加課金なし。

@@ -1,0 +1,124 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "eshaz/wasm-audio-decoders",
+      "ref": "5db1ecd6c3725e568f5b669355f766fe82410c2d",
+      "source": "README.md",
+      "path": "docs/01/third_party/wasm-audio-decoders-source/README.md",
+      "sha": "969b3a725fd528ab5e065fcaf80bd3310dbf5b1e"
+    },
+    {
+      "repository": "eshaz/wasm-audio-decoders",
+      "ref": "5db1ecd6c3725e568f5b669355f766fe82410c2d",
+      "source": ".gitmodules",
+      "path": "docs/01/third_party/wasm-audio-decoders-source/.gitmodules",
+      "sha": "ba53c9b099ccc53c66d759b19052369fbecb1f85"
+    },
+    {
+      "repository": "eshaz/wasm-audio-decoders",
+      "ref": "5db1ecd6c3725e568f5b669355f766fe82410c2d",
+      "source": "Makefile",
+      "path": "docs/01/third_party/wasm-audio-decoders-source/Makefile",
+      "sha": "321d1169b459a0a2dfefa0de2b6618670b64c96b"
+    },
+    {
+      "repository": "eshaz/wasm-audio-decoders",
+      "ref": "5db1ecd6c3725e568f5b669355f766fe82410c2d",
+      "source": "src/mpg123-decoder/package.json",
+      "path": "docs/01/third_party/wasm-audio-decoders-source/src/mpg123-decoder/package.json",
+      "sha": "f4ee1bf8b2fe9397890eb770b5ff5a8e149ff3b6"
+    },
+    {
+      "repository": "eshaz/wasm-audio-decoders",
+      "ref": "5db1ecd6c3725e568f5b669355f766fe82410c2d",
+      "source": "src/ogg-vorbis/package.json",
+      "path": "docs/01/third_party/wasm-audio-decoders-source/src/ogg-vorbis/package.json",
+      "sha": "fae62533f87818dbcb4bc41ea74a571d7d96c1f7"
+    },
+    {
+      "repository": "eshaz/wasm-audio-decoders",
+      "ref": "5db1ecd6c3725e568f5b669355f766fe82410c2d",
+      "source": "src/common/package.json",
+      "path": "docs/01/third_party/wasm-audio-decoders-source/src/common/package.json",
+      "sha": "cdd0de57f5df494011c1a62ab84fdc2fc7ff2283"
+    },
+    {
+      "repository": "eshaz/wasm-audio-decoders",
+      "ref": "5db1ecd6c3725e568f5b669355f766fe82410c2d",
+      "source": "src/mpg123-decoder/src/MPEGDecoder.js",
+      "path": "docs/01/third_party/wasm-audio-decoders-source/src/mpg123-decoder/src/MPEGDecoder.js",
+      "sha": "1441507ae9363239cb8515207aa9435a6b44cd24"
+    },
+    {
+      "repository": "eshaz/wasm-audio-decoders",
+      "ref": "5db1ecd6c3725e568f5b669355f766fe82410c2d",
+      "source": "src/ogg-vorbis/src/OggVorbisDecoder.js",
+      "path": "docs/01/third_party/wasm-audio-decoders-source/src/ogg-vorbis/src/OggVorbisDecoder.js",
+      "sha": "9592603791614c8c518692ae4d02b8848a872837"
+    },
+    {
+      "repository": "eshaz/wasm-audio-decoders",
+      "ref": "5db1ecd6c3725e568f5b669355f766fe82410c2d",
+      "source": "src/common/src/WASMAudioDecoderCommon.js",
+      "path": "docs/01/third_party/wasm-audio-decoders-source/src/common/src/WASMAudioDecoderCommon.js",
+      "sha": "d7bbcbca5b19861e9951fc8240b743780226efe5"
+    },
+    {
+      "repository": "eshaz/wasm-audio-decoders",
+      "ref": "5db1ecd6c3725e568f5b669355f766fe82410c2d",
+      "source": "src/mpg123-decoder/src/mpeg_frame_decoder.c",
+      "path": "docs/01/third_party/wasm-audio-decoders-source/src/mpg123-decoder/src/mpeg_frame_decoder.c",
+      "sha": "67f7e92771e563da3fe3d75d16be47d15d3bcbcc"
+    },
+    {
+      "repository": "audiojs/decode",
+      "ref": "58c36d894fb2f59e0d943d61f1b584d2777db7a2",
+      "source": "package-lock.json",
+      "path": "docs/01/third_party/audiojs-decode-compressed/package-lock.json",
+      "sha": "636ee74ed4cda7ac9c73aede8374852c414e9ce3"
+    }
+  ],
+  "previous": 162,
+  "new": 11,
+  "total": 173,
+  "licenses": {
+    "scope": "Research source only. No generated binary distribution or product adoption. Upstream README declares MIT for original source, package authors Ethan Halsall, package licenses MIT. Root/package LICENSE paths 404. Compiled third-party license obligations not resolved.",
+    "sources": [
+      "https://github.com/eshaz/wasm-audio-decoders/blob/5db1ecd6c3725e568f5b669355f766fe82410c2d/README.md",
+      "https://audio.js.org/package/decode-mp3/",
+      "https://audio.js.org/package/decode-vorbis/"
+    ],
+    "dependencies": {
+      "node_modules/@wasm-audio-decoders/common": {
+        "version": "9.0.7",
+        "license": "MIT"
+      },
+      "node_modules/@wasm-audio-decoders/ogg-vorbis": {
+        "version": "0.1.20",
+        "license": "MIT"
+      },
+      "node_modules/codec-parser": {
+        "version": "2.5.0",
+        "license": "LGPL-3.0-or-later"
+      },
+      "node_modules/mpg123-decoder": {
+        "version": "1.0.3",
+        "license": "MIT"
+      },
+      "node_modules/simple-yenc": {
+        "version": "1.0.4",
+        "license": "MIT"
+      }
+    },
+    "compiledLicenses": [
+      "libmpg123 LGPL-2.1-only",
+      "libvorbis BSD-3-Clause",
+      "codec-parser LGPL-3.0-or-later",
+      "simple-yenc MIT",
+      "puff zlib"
+    ],
+    "limitations": "No generated EmscriptenWasm.js, native library sources or fixed submodule hashes acquired; package version equality is not proof of identical published tarball. Do not distribute bundles until corresponding licenses/source/relink terms verified."
+  }
+}
