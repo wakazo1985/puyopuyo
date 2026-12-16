@@ -1,0 +1,323 @@
+{
+  "scope": "01 specification reference checks, not game engine",
+  "seed": 1,
+  "words": [
+    270369,
+    67634689,
+    2647435461,
+    307599695,
+    2398689233,
+    745495504,
+    632435482,
+    435756210,
+    2005365029,
+    2916098932,
+    2657092299,
+    1495045943,
+    3031976842,
+    82049198,
+    87470069,
+    3385103793,
+    891394312,
+    3323190024,
+    321008529,
+    4283899417
+  ],
+  "pairs": [
+    "DD",
+    "AE",
+    "CD",
+    "BE",
+    "DB",
+    "DC",
+    "BC",
+    "DC",
+    "BD",
+    "DB"
+  ],
+  "rotation": [
+    {
+      "name": "normal CW",
+      "p": [
+        2,
+        5,
+        0
+      ],
+      "dir": 1,
+      "occupied": [],
+      "expect": [
+        2,
+        5,
+        1
+      ]
+    },
+    {
+      "name": "left wall",
+      "p": [
+        0,
+        5,
+        0
+      ],
+      "dir": -1,
+      "occupied": [],
+      "expect": [
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "name": "right wall",
+      "p": [
+        5,
+        5,
+        0
+      ],
+      "dir": 1,
+      "occupied": [],
+      "expect": [
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "name": "floor",
+      "p": [
+        2,
+        11,
+        1
+      ],
+      "dir": 1,
+      "occupied": [],
+      "expect": [
+        2,
+        10,
+        2
+      ]
+    },
+    {
+      "name": "ceiling",
+      "p": [
+        2,
+        -2,
+        1
+      ],
+      "dir": -1,
+      "occupied": [],
+      "expect": [
+        2,
+        -2,
+        1
+      ]
+    },
+    {
+      "name": "obstacle kick",
+      "p": [
+        2,
+        5,
+        0
+      ],
+      "dir": 1,
+      "occupied": [
+        [
+          3,
+          5
+        ]
+      ],
+      "expect": [
+        1,
+        5,
+        1
+      ]
+    },
+    {
+      "name": "both sides",
+      "p": [
+        2,
+        5,
+        0
+      ],
+      "dir": 1,
+      "occupied": [
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "expect": [
+        2,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "blocked floor kick",
+      "p": [
+        2,
+        11,
+        1
+      ],
+      "dir": 1,
+      "occupied": [
+        [
+          2,
+          10
+        ]
+      ],
+      "expect": [
+        2,
+        11,
+        1
+      ]
+    },
+    {
+      "name": "CCW",
+      "p": [
+        2,
+        5,
+        0
+      ],
+      "dir": -1,
+      "occupied": [],
+      "expect": [
+        2,
+        5,
+        3
+      ]
+    }
+  ],
+  "results": [
+    {
+      "name": "normal CW",
+      "expected": [
+        2,
+        5,
+        1
+      ],
+      "actual": [
+        2,
+        5,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "name": "left wall",
+      "expected": [
+        1,
+        5,
+        3
+      ],
+      "actual": [
+        1,
+        5,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "right wall",
+      "expected": [
+        4,
+        5,
+        1
+      ],
+      "actual": [
+        4,
+        5,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "name": "floor",
+      "expected": [
+        2,
+        10,
+        2
+      ],
+      "actual": [
+        2,
+        10,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "ceiling",
+      "expected": [
+        2,
+        -2,
+        1
+      ],
+      "actual": [
+        2,
+        -2,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "name": "obstacle kick",
+      "expected": [
+        1,
+        5,
+        1
+      ],
+      "actual": [
+        1,
+        5,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "name": "both sides",
+      "expected": [
+        2,
+        5,
+        0
+      ],
+      "actual": [
+        2,
+        5,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "blocked floor kick",
+      "expected": [
+        2,
+        11,
+        1
+      ],
+      "actual": [
+        2,
+        11,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "name": "CCW",
+      "expected": [
+        2,
+        5,
+        3
+      ],
+      "actual": [
+        2,
+        5,
+        3
+      ],
+      "pass": true
+    }
+  ],
+  "rngFirstFiveMatch": true
+}
