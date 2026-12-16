@@ -1,0 +1,277 @@
+{
+  "sourceRepository": "https://github.com/puyoai/puyoai",
+  "sourceCommit": "575068dffab021cd42b0178699d480a743ca4e1f",
+  "license": "MIT for src/ unless explicitly specified otherwise; original LICENSE archived",
+  "sourceFiles": [
+    {
+      "path": "LICENSE",
+      "blob": "754e255d5fa206d2be5ed2846643bac50534e6df"
+    },
+    {
+      "path": "src/core/kumipuyo_seq_generator_test.cc",
+      "blob": "bdebcf19f45957ebca096e08270594215311a3ea",
+      "testDefinitions": [
+        "TEST(KumipuyoSeqGeneratorTest, generateRandomSequence)",
+        "TEST(KumipuyoSeqGeneratorTest, checkRestriction)",
+        "TEST(KumipuyoSeqGeneratorTest, withSeed)"
+      ]
+    },
+    {
+      "path": "src/core/kumipuyo_moving_state_test.cc",
+      "blob": "628f4869746268d43a449c708c57b4749ed647e8",
+      "testDefinitions": [
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoWithOnlyArrowKey)",
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoWithOnlyArrowKey_Right)",
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoWithOnlyArrowKey_Left)",
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoWithOnlyArrowKey_Down)",
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoFreefall)",
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoWithTurnKey)",
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoMultipleKeys)",
+        "TEST(KumipuyoMovingStateTest, wontGrounding)",
+        "TEST(KumipuyoMovingStateTest, grounding)",
+        "TEST(KumipuyoMovingStateTest, fixAfterEightGrounding)",
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoWithLiftingAxis_RightTurn)",
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoWithLiftingAxis_LeftTurn)",
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoWithLiftingAxis12)",
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoWithLiftingAxis13)",
+        "TEST(KumipuyoMovingStateTest, moveKumipuyoQuickTurn)",
+        "TEST(KumipuyoMovingStateTest, moveForWii)"
+      ]
+    },
+    {
+      "path": "src/core/core_field_test.cc",
+      "blob": "fe67033bb31c33662d4353bdb1793e62c52966d3",
+      "testDefinitions": [
+        "TEST(CoreFieldTest, constructor)",
+        "TEST(CoreFieldTest, color)",
+        "TEST(CoreFieldTest, countColorPuyos1)",
+        "TEST(CoreFieldTest, countColorPuyos2)",
+        "TEST(CoreFieldTest, countColorPuyos3)",
+        "TEST(CoreFieldTest, countColor)",
+        "TEST(CoreFieldTest, countUnreachableSpaces1)",
+        "TEST(CoreFieldTest, countUnreachableSpaces2)",
+        "TEST(CoreFieldTest, countReachableSpaces_empty)",
+        "TEST(CoreFieldTest, countReachableSpaces1)",
+        "TEST(CoreFieldTest, countReachableSpaces2)",
+        "TEST(CoreFieldTest, ridgeHeight1)",
+        "TEST(CoreFieldTest, ridgeHeight2)",
+        "TEST(CoreFieldTest, ridgeHeight3)",
+        "TEST(CoreFieldTest, valleyDepth1)",
+        "TEST(CoreFieldTest, valleyDepth2)",
+        "TEST(CoreFieldTest, simulate1)",
+        "TEST(CoreFieldTest, simulate2)",
+        "TEST(CoreFieldTest, ChainAndScoreTest3)",
+        "TEST(CoreFieldTest, FramesTest) {",
+        "TEST(CoreFieldTest, vanishWithIron)",
+        "TEST(CoreFieldTest, height)",
+        "TEST(CoreFieldTest, heightShouldBeCopied)",
+        "TEST(CoreFieldTest, HeightAfterSimulate)",
+        "TEST(CoreFieldTest, HeightAfterSimulate2)",
+        "TEST(CoreFieldTest, quick)",
+        "TEST(CoreFieldTest, notQuick)",
+        "TEST(CoreFieldTest, fallOjama1)",
+        "TEST(CoreFieldTest, fallOjama2)",
+        "TEST(CoreFieldTest, dropPuyoOn)",
+        "TEST(CoreFieldTest, dropPuyoOnWithMaxHeight)",
+        "TEST(CoreFieldTest, dropPuyoOnWithMaxHeightEdgeCase)",
+        "TEST(CoreFieldTest, removePuyoFrom)",
+        "TEST(CoreFieldTest, framesToDropNextWithoutChigiri)",
+        "TEST(CoreFieldTest, framesToDropNextWithChigiri)",
+        "TEST(CoreFieldTest, framesToDropNextOn13thRow)",
+        "TEST(CoreFieldTest, SimulateWithOjama)",
+        "TEST(CoreFieldTest, countConnectedPuyos)",
+        "TEST(CoreFieldTest, countConnectedPuyosEmptyCase1)",
+        "TEST(CoreFieldTest, countConnectedPuyosEmptyCase2)",
+        "TEST(CoreFieldTest, countConnectedPuyosInvisibleCase)",
+        "TEST(CoreFieldTest, countConnectedPuyosMax4)",
+        "TEST(CoreFieldTest, countConnectedPuyosMax4EdgeCase)",
+        "TEST(CoreFieldTest, isChigiriDecision1)",
+        "TEST(CoreFieldTest, isChigiriDecision2)",
+        "TEST(CoreFieldTest, rensaWillOccurWhenLastDecisionIs)",
+        "TEST(CoreFieldTest, rensaWillOccur)",
+        "TEST(CoreFieldTest, vanishDrop)",
+        "TEST(CoreFieldTest, vanishDrop_quick)",
+        "TEST(CoreFieldTest, erasingPuyoPositions1)",
+        "TEST(CoreFieldTest, erasingPuyoPositions2)"
+      ]
+    },
+    {
+      "path": "src/core/bit_field_test.cc",
+      "blob": "b9e0b70794a84cf8b9d3ab7909ca409a003939e9",
+      "testDefinitions": [
+        "TEST(BitFieldTest, constructor1)",
+        "TEST(BitFieldTest, constructor2)",
+        "TEST(BitFieldTest, constructor3)",
+        "TEST(BitFieldTest, isNormalColor)",
+        "TEST(BitFieldTest, setColor)",
+        "TEST(BitFieldTest, setColorAll)",
+        "TEST(BitFieldTest, setAllIfEmpty)",
+        "TEST(BitFieldTest, isZenkeshi)",
+        "TEST(BitFieldTest, isConnectedPuyo)",
+        "TEST(BitFieldTest, isConnectedPuyoEdge)",
+        "TEST(BitFieldTest, countConnectedPuyos)",
+        "TEST(BitFieldTest, countConnectedPuyosEdge)",
+        "TEST(BitFieldTest, countConnectedPuyosWithChecked)",
+        "TEST(BitFieldTest, countConnectedPuyosMax4)",
+        "TEST(BitFieldTest, countConnectedPuyosMax4Edge)",
+        "TEST(BitFieldTest, countConnection)",
+        "TEST(BitFieldTest, hasFloatingPuyo)",
+        "TEST(BitFieldTest, hasEmptyNeighbor)",
+        "TEST(BitFieldTest, hasEmptyNeighborEdge)",
+        "TEST(BitFieldTest, fillSameColorPosition)",
+        "TEST(BitFieldTest, fillSameColorPositionEdge)",
+        "TEST(BitFieldTest, simulate)",
+        "TEST(BitFieldTest, simulateFast)",
+        "TEST(BitFieldTest, simulateAVX2)",
+        "TEST(BitFieldTest, simulateFastAVX2)",
+        "TEST(BitFieldTest, vanishDrop)",
+        "TEST(BitFieldTest, vanishDropFast)",
+        "TEST(BitFieldTest, vanishDropAVX2)",
+        "TEST(BitFieldTest, vanishDropFastAVX2)",
+        "TEST(BitFieldTest, ignitionPuyoBits)",
+        "TEST(BitFieldTest, calculateHeight)",
+        "TEST(BitFieldTest, hash)"
+      ]
+    },
+    {
+      "path": "src/core/rensa_tracker/rensa_chain_tracker_test.cc",
+      "blob": "4c97013904c68e5e44db181835d03282d1e16618",
+      "testDefinitions": [
+        "TEST(RensaChainTrackResult, initial)",
+        "TEST(RensaChainTrackResult, constructor)",
+        "TEST(RensaChainTrackerTest, simulate1)",
+        "TEST(RensaChainTrackerTest, simulate2)"
+      ]
+    },
+    {
+      "path": "src/core/pattern/field_pattern_test.cc",
+      "blob": "32b4b530f79a8496300295542e7ff52d41a9411c",
+      "testDefinitions": [
+        "TEST(FieldPatternTest, varCount)",
+        "TEST(FieldPatternTest, notVars)",
+        "TEST(FieldPatternTest, mirror)"
+      ]
+    },
+    {
+      "path": "src/core/field_constant.h",
+      "blob": "c40620b70fcb9f226ce94cf90d937a537b6b01e5"
+    },
+    {
+      "path": "src/core/frame.h",
+      "blob": "a3b4244d6e92e4e98492110ef741449ce8481c09"
+    },
+    {
+      "path": "src/core/score.h",
+      "blob": "faa04a5576b2b5cfc6f6d2c3727ea923c61dd8b7"
+    },
+    {
+      "path": "src/core/kumipuyo_seq_generator.cc",
+      "blob": "cdfddfe42b4d4b96f9780bc45d820b1113e4749a"
+    },
+    {
+      "path": "src/core/decision.h",
+      "blob": "2354db86197256a57201ff971df0b762022ae9fc"
+    },
+    {
+      "path": "src/core/puyo_color.cc",
+      "blob": "83609128ef97a2058a7f2b81bb46aee0f79215ef"
+    }
+  ],
+  "boardExpectations": [
+    {
+      "encoded": "050745574464446676456474656476657564547564747676466766747674757644657575475755",
+      "expectedChains": 19,
+      "expectedScore": 175080,
+      "compatible": true,
+      "reason": "color-only data; coordinate conversion still to verify"
+    },
+    {
+      "encoded": "500467767675744454754657447767667644674545455767477644457474656455446775455646",
+      "expectedChains": 19,
+      "expectedScore": 175080,
+      "compatible": true,
+      "reason": "color-only data; coordinate conversion still to verify"
+    },
+    {
+      "encoded": "000550050455045451045745074745074645067674067674056567056567515167444416555155",
+      "expectedChains": 2,
+      "expectedScore": 38540,
+      "compatible": false,
+      "reason": "contains nuisance/wall/iron; excluded from base game"
+    },
+    {
+      "encoded": "050550040455075451075745064745064645067674057674747574776567675156644415555155",
+      "expectedChains": 3,
+      "expectedScore": 43260,
+      "compatible": false,
+      "reason": "contains nuisance/wall/iron; excluded from base game"
+    },
+    {
+      "encoded": "000550040455075451775745464745464645467674457674147574776567675156644415555155",
+      "expectedChains": 4,
+      "expectedScore": 50140,
+      "compatible": false,
+      "reason": "contains nuisance/wall/iron; excluded from base game"
+    },
+    {
+      "encoded": "745550576455666451175745564745564745567674157674747574776566615156644415555155",
+      "expectedChains": 5,
+      "expectedScore": 68700,
+      "compatible": false,
+      "reason": "contains nuisance/wall/iron; excluded from base game"
+    },
+    {
+      "encoded": "444411114141414114114111414144411114414111114414411114441114111141444141111141",
+      "expectedChains": 4,
+      "expectedScore": 4840,
+      "compatible": false,
+      "reason": "contains nuisance/wall/iron; excluded from base game"
+    },
+    {
+      "encoded": "545544544454454545454545454545545454445544554455454545545454554544445455455445",
+      "expectedChains": 9,
+      "expectedScore": 49950,
+      "compatible": true,
+      "reason": "color-only data; coordinate conversion still to verify"
+    },
+    {
+      "encoded": "444446544611446164564441546166565615454551441444111111111111111111111111111111",
+      "expectedChains": 9,
+      "expectedScore": 32760,
+      "compatible": false,
+      "reason": "contains nuisance/wall/iron; excluded from base game"
+    },
+    {
+      "encoded": "667547466555661677471475451447461666661547457477556446776555744646476466744555",
+      "expectedChains": 18,
+      "expectedScore": 155980,
+      "compatible": false,
+      "reason": "contains nuisance/wall/iron; excluded from base game"
+    },
+    {
+      "encoded": "444044144414114144411411414144141414414141441414114411441144414141141414144144",
+      "expectedChains": 11,
+      "expectedScore": 47080,
+      "compatible": false,
+      "reason": "contains nuisance/wall/iron; excluded from base game"
+    },
+    {
+      "encoded": "000000444444444444444444444444444444444444444444444444444444444444444444444444",
+      "expectedChains": 1,
+      "expectedScore": 7200,
+      "compatible": true,
+      "reason": "color-only data; coordinate conversion still to verify"
+    }
+  ],
+  "encoding": {
+    "empty": "0",
+    "garbage": "1",
+    "wall": "2",
+    "iron": "3",
+    "red": "4",
+    "blue": "5",
+    "yellow": "6",
+    "green": "7"
+  },
+  "scope": "Original source data extracted, not new independent implementation. Upstream test definitions not executed, coordinates/rule compatibility require later adoption review. Upstream expected scores are not claims of local pass."
+}
