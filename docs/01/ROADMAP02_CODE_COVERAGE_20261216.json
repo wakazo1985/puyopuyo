@@ -131,9 +131,14 @@
     {
       "id": "02-M",
       "title": "公開用成果物",
-      "paths": [],
-      "remaining": "既存DEPLOY_PLANの静的配信方式。無料の静的ビルド/配布検証例の実コード収集と適合確認が必要。公開設定は変更しない",
-      "status": "missing-code-example"
+      "paths": [
+        "docs/01/third_party/gh-pages-research/lib/index.js",
+        "docs/01/third_party/gh-pages-research/lib/git.js",
+        "docs/01/third_party/gh-pages-research/test/integration/basic.spec.js",
+        "docs/01/third_party/gh-pages-research/test/integration/include.spec.js"
+      ],
+      "remaining": "静的配布・対象ファイル選別の候補原本取得。Python HTTP試作6/6。実製品dist、権利一覧、全回帰、公開HTTPSは未検証。gh-pagesライブラリは比較のみ、既存手動公開方式維持。",
+      "status": "reference-candidate"
     }
   ],
   "referenceNote": "Paths taken from existing TECH_DEPENDENCIES and collection ledgers; previous original-match evidence retained. Only newly acquired WPT/focus source hashes were rechecked in this turn. This audit is not an all-reference new hash check.",

@@ -1,0 +1,49 @@
+{
+  "scope": "Actual local Python HTTP client and stdlib server with synthetic staged fixture; not actual browser, game or GitHub Pages deployment.",
+  "python": "3.13.5",
+  "cases": [
+    {
+      "path": "/puyopuyo/",
+      "expected": 200,
+      "actual": 200,
+      "contentType": "text/html",
+      "passed": true
+    },
+    {
+      "path": "/puyopuyo/app/main.js",
+      "expected": 200,
+      "actual": 200,
+      "contentType": "text/javascript",
+      "passed": true
+    },
+    {
+      "path": "/puyopuyo/assets/demo.txt",
+      "expected": 200,
+      "actual": 200,
+      "contentType": "text/plain",
+      "passed": true
+    },
+    {
+      "path": "/puyopuyo/.nojekyll",
+      "expected": 200,
+      "actual": 200,
+      "contentType": "application/octet-stream",
+      "passed": true
+    },
+    {
+      "path": "/puyopuyo/missing.js",
+      "expected": 404,
+      "actual": 404,
+      "contentType": "text/html;charset=utf-8",
+      "passed": true
+    },
+    {
+      "path": "/docs/01/STATUS.md",
+      "expected": 404,
+      "actual": 404,
+      "contentType": "text/html;charset=utf-8",
+      "passed": true
+    }
+  ],
+  "limitations": "Local Python client only; Chromium origin navigation previously blocked. No real game, public branch, or browser IndexedDB tested."
+}

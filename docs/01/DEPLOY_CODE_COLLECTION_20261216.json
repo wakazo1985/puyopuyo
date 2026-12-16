@@ -1,0 +1,63 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "repo": "tschaub/gh-pages",
+  "ref": "48f62a750216e72c5e89058bb61dffdb8450949d",
+  "version": "6.3.0",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^14.0.0",
+    "email-addresses": "^5.0.0",
+    "filenamify": "^4.3.0",
+    "find-cache-dir": "^3.3.1",
+    "fs-extra": "^11.1.1",
+    "tinyglobby": "^0.2.14"
+  },
+  "originals": [
+    {
+      "source": "LICENSE",
+      "path": "docs/01/third_party/gh-pages-research/LICENSE",
+      "sha": "44ab00136002ae4657a47562e98316d3c491fd68"
+    },
+    {
+      "source": "package.json",
+      "path": "docs/01/third_party/gh-pages-research/package.json",
+      "sha": "3a37222424558dfb3df911278debd08dd1df0ac8"
+    },
+    {
+      "source": "lib/index.js",
+      "path": "docs/01/third_party/gh-pages-research/lib/index.js",
+      "sha": "7b271753256ca9d73d1c36f5b5f11a108682aea2"
+    },
+    {
+      "source": "lib/git.js",
+      "path": "docs/01/third_party/gh-pages-research/lib/git.js",
+      "sha": "5b729336a283c40781e140e9a0107b0bf774d894"
+    },
+    {
+      "source": "lib/util.js",
+      "path": "docs/01/third_party/gh-pages-research/lib/util.js",
+      "sha": "ef6398f79b60f30e41a80d529d739576dc2b9cbd"
+    },
+    {
+      "source": "test/integration/basic.spec.js",
+      "path": "docs/01/third_party/gh-pages-research/test/integration/basic.spec.js",
+      "sha": "db5e3d62488dbd295db4101ae40ab547afe1aace"
+    },
+    {
+      "source": "test/integration/include.spec.js",
+      "path": "docs/01/third_party/gh-pages-research/test/integration/include.spec.js",
+      "sha": "36aa5edfc2142920ab8d443c50025306a2b2132c"
+    },
+    {
+      "source": "readme.md",
+      "path": "docs/01/third_party/gh-pages-research/readme.md",
+      "sha": "eb82dd24c7282e21309ee3d36b9ec7fc742bf01d"
+    }
+  ],
+  "errors": [],
+  "previous": 193,
+  "new": 8,
+  "total": 201,
+  "decision": "02-M research reference for isolated distribution, file inclusion/exclusion and branch publication. Existing manual gh-pages branch plan retained; no npm runtime or deployment action adopted. Upstream integration suite not run. Actual local HTTP probe stored separately."
+}
