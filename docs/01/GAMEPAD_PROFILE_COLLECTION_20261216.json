@@ -1,0 +1,67 @@
+{
+  "stage": "01-B",
+  "date": "2026-12-16",
+  "repository": "materia79/bind-manager",
+  "ref": "9a7f83522ec683267d915c0fb394b118e9e21972",
+  "license": "MIT",
+  "licenseArchive": "docs/01/third_party/bind-manager-research/LICENSE.md",
+  "licenseBlob": "30e4a730cc0182a93acb46d604a2f9eae0ebeb5a",
+  "previous": 223,
+  "new": 9,
+  "total": 232,
+  "originals": [
+    {
+      "source": "src/input/gamepad-codes.js",
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-codes.js",
+      "sha": "f4c278be3cc8f54d543735fb39f4199e584008c2"
+    },
+    {
+      "source": "src/input/gamepad-profiles.js",
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-profiles.js",
+      "sha": "8c77178794148b1243a3f3fd648dda8387c0387f"
+    },
+    {
+      "source": "src/input/gamepad-profile-resolver.js",
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-profile-resolver.js",
+      "sha": "ff1852d523a451e92465d90dab44d17c6e8e48c4"
+    },
+    {
+      "source": "src/input/controller_definitions/index.js",
+      "path": "docs/01/third_party/bind-manager-research/src/input/controller_definitions/index.js",
+      "sha": "dd90eba60a934564a3a05c108634c935288edd3b"
+    },
+    {
+      "source": "src/input/controller_definitions/profiles/054c-0ce6.js",
+      "path": "docs/01/third_party/bind-manager-research/src/input/controller_definitions/profiles/054c-0ce6.js",
+      "sha": "666829f6b10eac4b8de30e30a63c143f0f2a47c0"
+    },
+    {
+      "source": "src/input/key-names.js",
+      "path": "docs/01/third_party/bind-manager-research/src/input/key-names.js",
+      "sha": "82312e0ae533da11b6b4fbaf58e0bb0f6ca75d29"
+    },
+    {
+      "source": "src/core/action-registry.js",
+      "path": "docs/01/third_party/bind-manager-research/src/core/action-registry.js",
+      "sha": "e0383905432721ba1cc9cd1512e7c0221a6ffbec"
+    },
+    {
+      "source": "tests/input/gamepad-profile-gating.test.js",
+      "path": "docs/01/third_party/bind-manager-research/tests/input/gamepad-profile-gating.test.js",
+      "sha": "e619d2f9cab246b21b2f09df45c555aa60f93aa8"
+    },
+    {
+      "source": "tests/input/gamepad-index-swap.test.js",
+      "path": "docs/01/third_party/bind-manager-research/tests/input/gamepad-index-swap.test.js",
+      "sha": "9751010fabf92687c913b9425f375c2f9778243b"
+    }
+  ],
+  "purpose": "02-J controller mapping and remap dependencies for already archived gamepad-runtime.js / binding-store.js: input codes, profiles, profile resolution, device definition, action registry, key names; upstream profile gating and index replacement tests. 7 source files, 2 upstream test files. No implementation changes, test execution, or new dependency adoption. Native controller validation belongs to 02.",
+  "review": "Static import and exported interfaces reviewed. Device coverage limited to actual profile data; unknown devices not guaranteed. Existing MIT license archived from same pinned commit. Retain source unchanged.",
+  "references": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Gamepad/mapping",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API",
+    "https://github.com/materia79/bind-manager/tree/9a7f83522ec683267d915c0fb394b118e9e21972"
+  ],
+  "remaining": "Review remaining code/rights/feature coverage across 02; select source and version during 01-B. Product adaptation and product tests in 02."
+}
