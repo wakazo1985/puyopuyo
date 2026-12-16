@@ -1,0 +1,1457 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "base": "1b722b61a638ec99102a1f900d7ee9dbb76a8518",
+  "scope": "02実行設計のみ。製品未実装・未検査。",
+  "phases": [
+    {
+      "l": "A",
+      "purpose": "固定原本・権利・再現可能な起動環境・単一インターフェースを確立する。",
+      "spec": [
+        "HANDOFF_TO_02.md",
+        "TECH_DEPENDENCIES.md",
+        "TECH_RESELECTION_FINAL_20261216.json",
+        "DEPLOY_PLAN.md",
+        "COMPATIBILITY_MATRIX.md",
+        "TEST_CASES.md"
+      ],
+      "files": [
+        "src/index.html",
+        "src/app/main.mjs",
+        "src/app/contracts.mjs",
+        "src/app/vendor/",
+        "src/licenses/",
+        "src/THIRD_PARTY_NOTICES.md",
+        "scripts/build.mjs",
+        "tests/unit/smoke.test.mjs",
+        "tests/browser/run.py",
+        "README.md"
+      ],
+      "uses": "全38枠のmanifest・15 UI制作仕様・全原本は読み取り専用。Aでは標準素材の変換/全コピーはしない。",
+      "impl": "Howler固定distとidb-keyval固定TSを正式通知付きでローカル利用、TS5.8.3でESM化。Node22.16.0、Python Playwright1.57.0、FFmpeg n7.1.4制作参照版の確認（実バイナリ差は記録）。src/→dist/の静的ビルド、stage/puyopuyo/で相対URL起動、唯一の論理盤面/時計/入力/音声/素材/保存のIF契約を定義。後続の本体ロジックを先行実装しない。",
+      "test": "初期スモーク：固定原本SHA・権利・ESM構文・静的ローカル起動・相対URL・外部通信なし・ビルド再現性。TC-P01/P03/P05の基盤部分のみ。",
+      "pass": "許可された対象開発環境でビルドと起動成功、初期HTTPリクエスト必要ファイル200、エラー0、固定版/通知/ハッシュ台帳一致、研究資料混入0、契約の重複0。未確保環境はBLOCKED。",
+      "fault": "依存版・import・相対パス・HTTP制限・通知漏れをログと入力SHAで切り分け。基盤の範囲だけ修正しビルド/起動/権利スモークを再実行。",
+      "full": [],
+      "partial": [
+        "TC-P01",
+        "TC-P03",
+        "TC-P05"
+      ],
+      "id": "02-A",
+      "name": "01引継ぎ・技術/素材基盤の固定",
+      "dependsOn": [
+        "01-16/16"
+      ],
+      "specs": [
+        "docs/01/HANDOFF_TO_02.md",
+        "docs/01/TECH_DEPENDENCIES.md",
+        "docs/01/TECH_RESELECTION_FINAL_20261216.json",
+        "docs/01/DEPLOY_PLAN.md",
+        "docs/01/COMPATIBILITY_MATRIX.md",
+        "docs/01/TEST_CASES.md"
+      ],
+      "tech": {
+        "source": "goldfire/howler.js@v2.2.4; jakearchibald/idb-keyval@v6.3.0",
+        "choice": "Howler 2.2.4 + idb-keyval 6.3.0",
+        "license": "MIT / Apache-2.0",
+        "files": [
+          {
+            "path": "docs/01/third_party/howler-2.2.4/dist/howler.core.min.js",
+            "sha": "3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31"
+          },
+          {
+            "path": "docs/01/third_party/howler-2.2.4/LICENSE.md",
+            "sha": "29686f511f6fbe01c49365d7cea7469180fe89b3"
+          },
+          {
+            "path": "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
+            "sha": "229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084"
+          },
+          {
+            "path": "docs/01/third_party/idb-keyval-6.3.0/LICENCE",
+            "sha": "e234988309ac5645fdf88a85156381bbb6820dbe"
+          }
+        ],
+        "limitations": "固定版の通知を保持。実起動・変換は02。"
+      },
+      "requirements": [],
+      "traceTests": [],
+      "regression": "基盤スモーク",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "B",
+      "purpose": "描画に依存しない唯一の盤面・ルール・得点を完成させる。",
+      "spec": [
+        "RULE_SPEC.md",
+        "MODE_SCOPE.md",
+        "RULE_FINAL_SCOPE_AUDIT_20261216.md",
+        "test_data/final-board-fixtures-20261216.json",
+        "test_data/high-chain-reference-20261216.json",
+        "test_data/maximum-score-event-vector-20261216.json",
+        "test_data/rotation-contact-input-edge-final-20261216.json"
+      ],
+      "files": [
+        "src/app/core/board.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/rules.mjs",
+        "src/app/core/random.mjs",
+        "src/app/core/score.mjs",
+        "tests/unit/rules.test.mjs",
+        "tests/unit/score.test.mjs"
+      ],
+      "uses": "色ID A～E、盤面・係数・シード・正解イベント。画像/SEは論理IDだけ。",
+      "impl": "PuyoW findExplosionGroupsOnBoard、PuyoSim dropPuyo/clearBonus、puyoai moving stateの選択部品を同一6列×13論理段に適合。表示12段、軸y>=-1、子y>=-2・固定時破棄、4上下左右、重力→再評価、連鎖・全消し、通係数・安全整数飽和、3列目敗北。初手3色集合/5色独立生成、READY60tick完了時の初手/NEXT、軸最深到達段ソフト加点、接地30tick/再接地8回、壁床補正・クイックターン。固定シード/盤面/tick入力アダプタを用い、他エンジン二重導入なし。",
+      "test": "node:testで固定盤面、最大得点イベント、19連鎖7盤面、上端・乱数・敗北・回転境界。TC-R01～R09/R11/R12のルール部分。R10/R13/R14の論理境界はCで時計統合。",
+      "pass": "確定正解の消去数・得点・残盤面・乱数・イベント完全一致、R05=420、R11=1240、19連鎖固定7盤面各175080、盤外/重複LOCKなし。算術上界185500を到達可能盤面としない。",
+      "fault": "盤面座標変換、探索連結、重力順、係数、乱数消費、固定を個別ログ比較して該当部品を修正。Bの全ルールテスト＋Aスモーク回帰。",
+      "full": [
+        "TC-R01",
+        "TC-R02",
+        "TC-R03",
+        "TC-R04",
+        "TC-R05",
+        "TC-R06",
+        "TC-R07",
+        "TC-R08",
+        "TC-R09",
+        "TC-R11",
+        "TC-R12"
+      ],
+      "partial": [
+        "TC-R10",
+        "TC-R13",
+        "TC-R14"
+      ],
+      "id": "02-B",
+      "name": "盤面・組ぷよ・消去・連鎖・得点のロジック",
+      "dependsOn": [
+        "02-A"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/MODE_SCOPE.md",
+        "docs/01/RULE_FINAL_SCOPE_AUDIT_20261216.md",
+        "docs/01/test_data/final-board-fixtures-20261216.json",
+        "docs/01/test_data/high-chain-reference-20261216.json",
+        "docs/01/test_data/maximum-score-event-vector-20261216.json",
+        "docs/01/test_data/rotation-contact-input-edge-final-20261216.json"
+      ],
+      "tech": {
+        "source": "HJOW/puyow@c9779394bdf607d4c8c32136b8dda4111fd9e4f6; puyonexus/puyosim@7f009eb6419bb41be5232e016ca3f59081dffe8a; puyoai/puyoai@575068dffab021cd42b0178699d480a743ca4e1f",
+        "choice": "PuyoW連結、PuyoSim重力・得点、puyoai移動・回転・接地",
+        "license": "Apache-2.0 / MIT / MIT",
+        "files": [
+          {
+            "path": "docs/01/third_party/puyow-tech-research/upstream/src/js/puyow.js",
+            "sha": "f5bc31531bf6b895b9a89de2a3e460600e6d378f"
+          },
+          {
+            "path": "docs/01/third_party/puyow-tech-research/LICENSE",
+            "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+          },
+          {
+            "path": "docs/01/third_party/puyosim-tech-research/resources/scripts/simulator.js",
+            "sha": "e999e6d54716a89e5bd00665faae9dcdba96afbe"
+          },
+          {
+            "path": "docs/01/third_party/puyosim-tech-research/LICENSE",
+            "sha": "eeaf22f20477939325b8a516d93f567f79d66dd0"
+          },
+          {
+            "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc",
+            "sha": "f14f1a8a76cad57c47300b097a91d460b72c1ca0"
+          },
+          {
+            "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state_test.cc",
+            "sha": "628f4869746268d43a449c708c57b4749ed647e8"
+          },
+          {
+            "path": "docs/01/third_party/puyoai-rule-research/LICENSE",
+            "sha": "754e255d5fa206d2be5ed2846643bac50534e6df"
+          }
+        ],
+        "limitations": "既存18盤面・係数32一致、PuyoW回転3/6不一致。C++をJSに移植、座標・隠し段・接地を02で検証。"
+      },
+      "requirements": [
+        "RULE-001",
+        "RULE-002",
+        "RULE-003",
+        "RULE-004",
+        "RULE-005",
+        "RULE-006",
+        "TEST-049"
+      ],
+      "traceTests": [
+        "TC-R08",
+        "TC-R12",
+        "TC-R11",
+        "TC-R07",
+        "TC-R14",
+        "TC-R10",
+        "TC-R13",
+        "TC-R01",
+        "TC-R02",
+        "TC-R03",
+        "TC-R04",
+        "TC-R05",
+        "TC-R06",
+        "TC-R09"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "C",
+      "purpose": "固定tickとPCキーの実入力をルールへ統合する。",
+      "spec": [
+        "RULE_SPEC.md",
+        "CONTROL_SPEC.md",
+        "MODE_SCOPE.md",
+        "test_data/integrated-clock-regression-20261216.json",
+        "test_data/simultaneous-action-reference-20261216.json",
+        "test_data/gravity-clock-recheck-20261216.json"
+      ],
+      "files": [
+        "src/app/core/clock.mjs",
+        "src/app/core/session.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/input/keyboard.mjs",
+        "tests/unit/clock.test.mjs",
+        "tests/browser/keyboard.py"
+      ],
+      "uses": "NEXTと盤面の論理ID、固定seedと操作列。",
+      "impl": "Canvas Arcade input.tsの押下/解放/clearを利用。固定60tick・36/3tick、DAS10/ARR3、入力優先順、同tickの両方向相殺、短押し取りこぼし防止、READY/消去/重力/ポーズ、250ms超安全停止、復帰解放待ち、NEXT1、リトライ新seed、TITLEへの破棄。ゲーム/メニュー10キーの一元マッピング。変更候補・検証契約のみ、確定保存UIはI、パッドの物理取得はJ。",
+      "test": "20/30/60/120/144Hz同一入力再生と停止復帰、実PCキー・フォーカス、TC-R10/R13/R14、TC-C01/C02の入力契約、TC-C03/C05の操作。",
+      "pass": "全tick/入力/乱数/得点一致、押下0,10,13…、タイマー飛び・保持残留・回転連打暴走0、ポーズ/再開/リトライ仕様一致。保存を伴うC01/C02はIで最終、実機応答はL。",
+      "fault": "タイムスタンプ/イベント配送/保持集合/時刻基準の差をtick単位で追跡、入力・時計だけ修正。A～B全テストとCを再実行。",
+      "full": [
+        "TC-R10",
+        "TC-R13",
+        "TC-R14",
+        "TC-C03",
+        "TC-C05"
+      ],
+      "partial": [
+        "TC-C01",
+        "TC-C02",
+        "TC-M01"
+      ],
+      "id": "02-C",
+      "name": "ゲームループ・PC入力・ポーズ・NEXT",
+      "dependsOn": [
+        "02-B"
+      ],
+      "specs": [
+        "docs/01/RULE_SPEC.md",
+        "docs/01/CONTROL_SPEC.md",
+        "docs/01/MODE_SCOPE.md",
+        "docs/01/test_data/integrated-clock-regression-20261216.json",
+        "docs/01/test_data/simultaneous-action-reference-20261216.json",
+        "docs/01/test_data/gravity-clock-recheck-20261216.json"
+      ],
+      "tech": {
+        "source": "FabianoArthur/canvas-arcade@40f3707ba4d6fda420d27ee58cf76a0f6977327f",
+        "choice": "Canvas Arcade入力部品 + 01-A固定整数時計",
+        "license": "MIT",
+        "files": [
+          {
+            "path": "docs/01/third_party/canvas-arcade/src/engine/input.ts",
+            "sha": "941f50ac15dc1a32e999db5a609fcf6e1cfb6882"
+          },
+          {
+            "path": "docs/01/third_party/canvas-arcade/tests/engine/input.test.ts",
+            "sha": "324566cb052b3c3099a11aada9db7cb52b7935bb"
+          },
+          {
+            "path": "docs/01/third_party/canvas-arcade/LICENSE",
+            "sha": "d8001093bbe94fe76b9bf839a04a9da3929373a8"
+          }
+        ],
+        "limitations": "既存入力研究1009/1009、上流単独の時刻割当て不可。停止・実ブラウザ統合は02。"
+      },
+      "requirements": [
+        "RULE-003",
+        "RULE-007",
+        "RULE-008",
+        "RULE-009",
+        "INPUT-038",
+        "INPUT-039",
+        "INPUT-040",
+        "INPUT-041",
+        "TEST-053"
+      ],
+      "traceTests": [
+        "TC-R07",
+        "TC-R14",
+        "TC-R10",
+        "TC-R13",
+        "TC-U01",
+        "TC-U02",
+        "TC-M01",
+        "TC-C01",
+        "TC-C03",
+        "TC-C05",
+        "TC-C02",
+        "TC-C04",
+        "TC-G01"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "D",
+      "purpose": "全画面のDOM構造・焦点・単一画面状態の基盤を完成させる。",
+      "spec": [
+        "SCREEN_FLOW.md",
+        "UI_WIREFRAMES.md",
+        "UI_FINAL_DESIGN_20261216.md",
+        "UI_PC_SUPPLEMENT_20261216.md",
+        "test_data/ui-pc-supplement-20261216.json",
+        "MODE_SCOPE.md"
+      ],
+      "files": [
+        "src/app/ui/screens.mjs",
+        "src/app/ui/navigation.mjs",
+        "src/app/ui/dialog.mjs",
+        "src/app/ui/help.mjs",
+        "src/app/style.css",
+        "tests/browser/navigation.py"
+      ],
+      "uses": "ui.logo/titleBackground/boardFrame/boardBackground/nextFrame/scoreDigits/buttons/settings/pause/result/help/font/faviconの制作仕様。音/画像実素材は後続の責務。",
+      "impl": "NEON-RUSH Menu/GameStateの分岐、focus-trap/tabbable参考とネイティブdialog、Jeweled title/result/sceneCommon原本を用い、BOOT/TITLE/HELP/CREDITS/SETTINGS/PLAY/PAUSE/RESULT・確認/エラーを構成。90状態251経路の構造とコールバック契約を定義、未実装の素材・保存・パッド操作は成功を偽装せず無効/テスト用注入に限定。確定動作はH/I/Jで順次接続。日本語、仮称、公式素材なし。",
+      "test": "DOM/キーボード・マウス遷移、確認/取消/戻り/焦点、TC-U01/U02/U03/U04/P04のD範囲。状態グラフを仕様と照合し後続経路は責任工程で実動作検査。",
+      "pass": "D対象実画面と遷移全件一致、旧プレイ残留0、フォーカス復帰/取消/タイトル復帰正常、文言と現在キー同期。未実装機能の成功表示0。全90状態の実連携はJ/L。",
+      "fault": "状態/イベント/戻り先/焦点/DOM重複を再現。画面責務内修正、A～CとD遷移回帰。",
+      "full": [
+        "TC-U02"
+      ],
+      "partial": [
+        "TC-U01",
+        "TC-U03",
+        "TC-U04",
+        "TC-P04",
+        "TC-M01"
+      ],
+      "id": "02-D",
+      "name": "タイトル・プレイ・結果・設定画面の導線",
+      "dependsOn": [
+        "02-C"
+      ],
+      "specs": [
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/UI_WIREFRAMES.md",
+        "docs/01/UI_FINAL_DESIGN_20261216.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/test_data/ui-pc-supplement-20261216.json",
+        "docs/01/MODE_SCOPE.md"
+      ],
+      "tech": {
+        "source": "ig7ninja/NEON-RUSH@070d0dfda895d0c56467148df1bd877c0f6ac500; focus-trap/focus-trap@5ee8e85ee800d07865e2a882fb7be04516ac091f; focus-trap/tabbable@777538ca3626f972bb29fdc0792d6716992873b0",
+        "choice": "DOM画面状態・メニュー、ネイティブdialog",
+        "license": "MIT",
+        "files": [
+          {
+            "path": "docs/01/third_party/neon-rush-research/src/ui/Menu.js",
+            "sha": "7333bdc446b689322c3927062241d01060a6a5c5"
+          },
+          {
+            "path": "docs/01/third_party/neon-rush-research/src/core/GameState.js",
+            "sha": "0383e9e7472816fcbd039481d3b3b79731783c23"
+          },
+          {
+            "path": "docs/01/third_party/neon-rush-research/LICENSE",
+            "sha": "06f706e74cbf5c9532ac2e47ab1e891e60eae6ec"
+          },
+          {
+            "path": "docs/01/third_party/focus-trap-research/index.js",
+            "sha": "345429e4369e393431871cb8ec7f4883cc158f26"
+          },
+          {
+            "path": "docs/01/third_party/focus-trap-research/LICENSE",
+            "sha": "693c454faf5c8cbb3a74d50e462167827fcc0e71"
+          },
+          {
+            "path": "docs/01/third_party/tabbable-research/src/index.js",
+            "sha": "42b2052b9172ab68042145908893619dc2e964cd"
+          },
+          {
+            "path": "docs/01/third_party/tabbable-research/LICENSE",
+            "sha": "6d347c0662da9206da1e92cc6dc452bf4765c230"
+          }
+        ],
+        "limitations": "NEON-RUSH固有importは使用しない。dialog基礎4/5の記録、Tab循環・状態統合は02。"
+      },
+      "requirements": [
+        "RULE-007",
+        "RULE-009",
+        "UI-011",
+        "UI-012",
+        "UI-013",
+        "UI-014",
+        "UI-015",
+        "UI-016",
+        "UI-017",
+        "IMG-034",
+        "TEST-050"
+      ],
+      "traceTests": [
+        "TC-R10",
+        "TC-U01",
+        "TC-U02",
+        "TC-R14",
+        "TC-M01",
+        "TC-A05",
+        "TC-A06",
+        "TC-P03",
+        "TC-U03",
+        "TC-I04",
+        "TC-S02",
+        "TC-U04",
+        "TC-C01",
+        "TC-P04",
+        "TC-G01",
+        "TC-S01"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "E",
+      "purpose": "色ID画像レンダラと消去・落下等の表示を実装する。",
+      "spec": [
+        "IMAGE_AND_SKIN_SPEC.md",
+        "assets/ASSET_MANIFEST.json",
+        "ASSET_PRODUCTION_REFERENCE_20261216.md",
+        "RULE_SPEC.md",
+        "UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "files": [
+        "src/app/render/board.mjs",
+        "src/app/render/effects.mjs",
+        "src/app/assets/resolve.mjs",
+        "src/assets/puyo/",
+        "tests/browser/render.py"
+      ],
+      "uses": "5色PNG（128×128）、UI15制作仕様の描画部分、同一画像を落下/固定/NEXT/消去/影で共用。",
+      "impl": "sergiss render、FilePond fitToBounds、Jeweled animations/render選択部品。色IDの解決、標準画像・欠損時Canvas丸、90%contain、平滑化、記号、影alpha0.25とちぎり後位置、READY中NEXT空、12tick消去/6tick重力補間、連鎖/全消し表示、軽減時論理時間不変。候補画像を差し替えられる単一描画IF、ファイル選択/保存はH/I。テーマ機能は非採用。",
+      "test": "実ブラウザで標準5色/欠損/縦横比/透過/論理ID不変・NEXT/影/演出、TC-I04、I01/I03の描画部分、TC-U03。",
+      "pass": "5色ID一致、画像切れ/盤面外描画0、論理得点/消去時刻/乱数不変、READY/影/全消しの表示期待値一致。",
+      "fault": "画像デコード・fit・座標/DPR・演出時計・URL参照の差をログ/画像で切り分け、A～D＋R01～R14回帰。",
+      "full": [
+        "TC-I04"
+      ],
+      "partial": [
+        "TC-I01",
+        "TC-I03",
+        "TC-U03"
+      ],
+      "id": "02-E",
+      "name": "ぷよ画像・スキン表示と連鎖・消去演出",
+      "dependsOn": [
+        "02-D"
+      ],
+      "specs": [
+        "docs/01/IMAGE_AND_SKIN_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json",
+        "docs/01/ASSET_PRODUCTION_REFERENCE_20261216.md",
+        "docs/01/RULE_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md"
+      ],
+      "tech": {
+        "source": "sergiss/puyo-puyo@443137de379cb29f46b3c10c69c7d9f4b0a989e8; pqina/filepond-plugin-image-preview@0c0d97f43385d701253c58864317457abb9a93f4; lucasdaddiego/jeweled@3700742246037b1988023c14236042e58985429c",
+        "choice": "sergiss Canvas描画 + FilePond fitToBounds + Jeweled Tween/粒子",
+        "license": "MIT",
+        "files": [
+          {
+            "path": "docs/01/third_party/sergiss-grid/reference/resources/js/game.js",
+            "sha": "ddf61b0b349a87bd658890c6a7c9c33c236a57cc"
+          },
+          {
+            "path": "docs/01/third_party/sergiss-grid/LICENSE",
+            "sha": "1ce519014e671f40a8340886e3cfc7f2fd8196f2"
+          },
+          {
+            "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js",
+            "sha": "e6eca4d3f97e50f997c11597cf9746d1f331e075"
+          },
+          {
+            "path": "docs/01/third_party/filepond-image-preview-research/LICENSE",
+            "sha": "ac1473d8c383f654bc2740212709625c5643156e"
+          },
+          {
+            "path": "docs/01/third_party/jeweled-animation-research/src/animations.js",
+            "sha": "f6411ad0a7e150d8a4f85b10481b523056bc98a3"
+          },
+          {
+            "path": "docs/01/third_party/jeweled-animation-research/src/particles.js",
+            "sha": "5b7a43651e8b34c4ff691066695485e9485a55e0"
+          },
+          {
+            "path": "docs/01/third_party/jeweled-animation-research/src/config.js",
+            "sha": "93bc61259f704e45d28cdd9ffe2d852f0e6d914d"
+          },
+          {
+            "path": "docs/01/third_party/jeweled-animation-research/LICENSE",
+            "sha": "2ad9dc47466b5eb70e0bad762f34aab385d190e4"
+          }
+        ],
+        "limitations": "負dt/乱数分離/停止・縦横比は02。上流演出未実行。"
+      },
+      "requirements": [
+        "IMG-030",
+        "IMG-031",
+        "IMG-032",
+        "IMG-033",
+        "IMG-034",
+        "IMG-035"
+      ],
+      "traceTests": [
+        "TC-I01",
+        "TC-I02",
+        "TC-I03",
+        "TC-S02",
+        "TC-I04",
+        "TC-U01",
+        "TC-U03",
+        "TC-P03"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "F",
+      "purpose": "19段階と11通常SEを単一音声管理に接続する。",
+      "spec": [
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "ASSET_REPLACEMENT_SPEC.md",
+        "assets/ASSET_MANIFEST.json",
+        "ASSET_PRODUCTION_REFERENCE_20261216.md",
+        "QUALITY_CRITERIA.md"
+      ],
+      "files": [
+        "src/app/audio/manager.mjs",
+        "src/app/audio/se.mjs",
+        "src/assets/audio/se/",
+        "tests/browser/se.py"
+      ],
+      "uses": "連鎖19＋通常11、30原本→30 WAV予定パス、FFmpeg固定参照とCC0通知。",
+      "impl": "Howler固定版とPuyoW音声仕様参照、30 WAV PCM16/44100変換・全復号/峰値、連鎖ERASE1段1要求、通常11イベント、標準/共通/無音/破損代替、最大4SE優先、前段停止、セッション/イベントID重複拒否。Master/SE係数と音声許可の共通IF、BGMはG、差し替えUIはH。",
+      "test": "全19段の実音・隣接試聴・同期19×5回以上、30音源復号、TC-A01/A02/A03/A08/A09/A10、A04/A07/A11/S01の音声部分。",
+      "pass": "各段1要求・全30枠、同期p95<=80ms/max<=150ms、SE<=4、音源破損/無音でも論理時間不変、峰値<=1、聴感・段階識別を記録。音の選定変更は権利・ID維持。",
+      "fault": "イベント時刻、Howlロード/停止、優先キュー、変換ログと波形を比較。SE責務内修正、A～Eと音声/ルール回帰。",
+      "full": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A03",
+        "TC-A08",
+        "TC-A10"
+      ],
+      "partial": [
+        "TC-A04",
+        "TC-A07",
+        "TC-A09",
+        "TC-A11",
+        "TC-S01"
+      ],
+      "id": "02-F",
+      "name": "連鎖段階別SEと効果音マッピング",
+      "dependsOn": [
+        "02-E"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json",
+        "docs/01/ASSET_PRODUCTION_REFERENCE_20261216.md",
+        "docs/01/QUALITY_CRITERIA.md"
+      ],
+      "tech": {
+        "source": "goldfire/howler.js@v2.2.4; HJOW/puyow@c9779394bdf607d4c8c32136b8dda4111fd9e4f6",
+        "choice": "Howler 2.2.4 + PuyoW音声仕様参照",
+        "license": "MIT / Apache-2.0",
+        "files": [
+          {
+            "path": "docs/01/third_party/howler-2.2.4/src/howler.core.js",
+            "sha": "5198bdfcd09ee0cf8ae7135c9e455cc493873fc3"
+          },
+          {
+            "path": "docs/01/third_party/howler-2.2.4/LICENSE.md",
+            "sha": "29686f511f6fbe01c49365d7cea7469180fe89b3"
+          },
+          {
+            "path": "docs/01/third_party/puyow-tech-research/upstream/docs/Sound.en.md",
+            "sha": "6f8a7f24dd733bd8d3f204b1161a900641a2bb70"
+          },
+          {
+            "path": "docs/01/third_party/puyow-tech-research/LICENSE",
+            "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+          }
+        ],
+        "limitations": "既存非再生契約7/7。実音と連鎖同期は02。上流音声資産を使わない。"
+      },
+      "requirements": [
+        "AUDIO-019",
+        "AUDIO-020",
+        "AUDIO-022",
+        "AUDIO-023",
+        "AUDIO-026",
+        "AUDIO-028",
+        "TEST-051"
+      ],
+      "traceTests": [
+        "TC-A01",
+        "TC-A02",
+        "TC-A08",
+        "TC-A04",
+        "TC-A10",
+        "TC-A09",
+        "TC-A07",
+        "TC-S02",
+        "TC-A11",
+        "TC-S01",
+        "TC-A05",
+        "TC-A03",
+        "TC-A06"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "G",
+      "purpose": "画面別BGMと音声許可・音量の統合を完成する。",
+      "spec": [
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "assets/ASSET_MANIFEST.json",
+        "ASSET_PRODUCTION_REFERENCE_20261216.md",
+        "UI_PC_SUPPLEMENT_20261216.md",
+        "QUALITY_CRITERIA.md"
+      ],
+      "files": [
+        "src/app/audio/bgm.mjs",
+        "src/app/audio/activation.mjs",
+        "src/app/audio/manager.mjs",
+        "src/assets/audio/bgm/",
+        "tests/browser/bgm.py"
+      ],
+      "uses": "BGM3枠・標準2曲OGG＋2 WAV fallback、title/result標準共有だが保存ID独立。",
+      "impl": "HowlerのWebAudio/HTML5経路を使用、単一BGM・画面別切替、PAUSE位置保持、GAME_OVER停止、RESULT開始、全体ミュート/3音量、0.35BGM/各0.15SE×Master、4SE+BGM理論0.95。LOCKED/REQUEST/UNLOCKED/SUSPENDED、信頼されたクリック/キー、拒否・遅延・復帰・古いコールバック拒否。パッド許可IFを定義し実物はJ。試聴IFはH。フェード不採用。",
+      "test": "TC-A05/A06/A07/A09のBGM/許可/係数部分、2曲各2周の波形/聴感、4SE+BGM実ピーク、WebAudio/HTML5フォールバック。保存と実パッド許可はI/J。",
+      "pass": "同時BGM<=1・SE<=4、峰値<=1、ループ異常・二重再生0、未許可でもプレイ、現在画面BGMのみ復帰。音量/許可の既存期待値一致。",
+      "fault": "画面状態、許可Promise/AudioContext、Howlerの停止/再生順・ループ/ゲインを切り分け、F音声とA～E全回帰。",
+      "full": [
+        "TC-A09"
+      ],
+      "partial": [
+        "TC-A05",
+        "TC-A06",
+        "TC-A07"
+      ],
+      "id": "02-G",
+      "name": "タイトル・プレイ・結果BGMと音声状態管理",
+      "dependsOn": [
+        "02-F"
+      ],
+      "specs": [
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json",
+        "docs/01/ASSET_PRODUCTION_REFERENCE_20261216.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/QUALITY_CRITERIA.md"
+      ],
+      "tech": {
+        "source": "goldfire/howler.js@v2.2.4",
+        "choice": "Howler 2.2.4",
+        "license": "MIT",
+        "files": [
+          {
+            "path": "docs/01/third_party/howler-2.2.4/src/howler.core.js",
+            "sha": "5198bdfcd09ee0cf8ae7135c9e455cc493873fc3"
+          },
+          {
+            "path": "docs/01/third_party/howler-2.2.4/tests/js/core.webaudio.js",
+            "sha": "f669031015d1adc4566ed8dd9a4dc5744ecb5f44"
+          },
+          {
+            "path": "docs/01/third_party/howler-2.2.4/tests/js/core.html5audio.js",
+            "sha": "cd546ef7d358a57503b7171b0f085540132143ce"
+          },
+          {
+            "path": "docs/01/third_party/howler-2.2.4/LICENSE.md",
+            "sha": "29686f511f6fbe01c49365d7cea7469180fe89b3"
+          }
+        ],
+        "limitations": "実ブラウザ再生・画面遷移は02。NEON-RUSH音生成は比較のみ。"
+      },
+      "requirements": [
+        "AUDIO-024",
+        "AUDIO-025",
+        "AUDIO-026",
+        "AUDIO-027",
+        "TEST-051"
+      ],
+      "traceTests": [
+        "TC-A05",
+        "TC-A11",
+        "TC-S02",
+        "TC-A07",
+        "TC-A06",
+        "TC-G01",
+        "TC-A01",
+        "TC-A08",
+        "TC-A09",
+        "TC-A02",
+        "TC-A03",
+        "TC-A10"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "H",
+      "purpose": "全38素材枠の選択・検証・プレビュー・割当てUIを実装する。",
+      "spec": [
+        "ASSET_REPLACEMENT_SPEC.md",
+        "IMAGE_AND_SKIN_SPEC.md",
+        "AUDIO_AND_CHAIN_SPEC.md",
+        "assets/ASSET_MANIFEST.json",
+        "SCREEN_FLOW.md",
+        "test_data/EXECUTION_CASE_CATALOG.json"
+      ],
+      "files": [
+        "src/app/assets/validate.mjs",
+        "src/app/assets/draft.mjs",
+        "src/app/ui/asset-editor.mjs",
+        "src/app/ui/asset-batch.mjs",
+        "tests/browser/assets.py"
+      ],
+      "uses": "38枠、標準48サンプルから採用原本、権利確認済み生成fixtureと境界データ。",
+      "impl": "png-tools、audiojs WAV、audiobox MP3 frame、ts-audio Ogg page、FilePond fitToBoundsの選択部品＋ブラウザ完全復号。PNG1～1024px/2MiB、SE5秒/2MiB、BGM180秒/16MiB、1～2ch、合計64MiB。破損/無音/APNG/完全透明/非対応形式拒否、プレビュー/試聴1件、世代token、個別・一括明示ID、重複・未割当て・取消・初期化、候補と確定分離。保存IFに接続、Hのテスト用注入でcommit/abortを検証し実DBはI。製品に模擬成功を残さない。",
+      "test": "TC-A04/A11/I01/I02/I03/S01/U04の選択/表示/内容検証部分、11実復号＋14境界の参考fixture、38ID個別/一括・取消・標準代替、64MiBと超過。",
+      "pass": "全38枠の候補/プレビュー・明示割当て・異常拒否、旧値維持、画像/音声が対象IDのみ、URL寿命・後着拒否。実永続化をHで合格扱いしない。",
+      "fault": "header/decoder/ファイル制限/候補世代/Blob参照/対象IDの差を記録、H限定修正、A～G全回帰。",
+      "full": [
+        "TC-I03"
+      ],
+      "partial": [
+        "TC-A04",
+        "TC-A11",
+        "TC-I01",
+        "TC-I02",
+        "TC-S01",
+        "TC-U04"
+      ],
+      "id": "02-H",
+      "name": "画像・連鎖SE・BGMの差し替え設定UI",
+      "dependsOn": [
+        "02-G"
+      ],
+      "specs": [
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/IMAGE_AND_SKIN_SPEC.md",
+        "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+        "docs/01/assets/ASSET_MANIFEST.json",
+        "docs/01/SCREEN_FLOW.md",
+        "docs/01/test_data/EXECUTION_CASE_CATALOG.json"
+      ],
+      "tech": {
+        "source": "mattdesl/png-tools@65f34255f7a0ad6afa9be1b5e66394ea9aea0cbd; audiojs/decode@58c36d894fb2f59e0d943d61f1b584d2777db7a2; jmsansan/audiobox@6f89fca7eefb7367738454d64b329c96f4fd81bc; stacksjs/ts-audio@cc4e670c6e92cda56ab2df078d1e304781f6f59d; pqina/filepond-plugin-image-preview@0c0d97f43385d701253c58864317457abb9a93f4",
+        "choice": "標準File/Blob/URL + PNG・WAV・MP3・Oggの選択部品",
+        "license": "MIT",
+        "files": [
+          {
+            "path": "docs/01/third_party/png-tools/src/decode.js",
+            "sha": "f27a2413041c0b6df1fe8ab32315c99dd2e5ca9b"
+          },
+          {
+            "path": "docs/01/third_party/png-tools/src/crc32.js",
+            "sha": "42a1b0f81da9014ca949abf79fae456f6f820b90"
+          },
+          {
+            "path": "docs/01/third_party/png-tools/LICENSE.md",
+            "sha": "8bda602af22ef719d0731d4bff9e83dd8dccc426"
+          },
+          {
+            "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/decode-wav.js",
+            "sha": "9f375e3bd5e13fad21b2e4899a60d942cb7e4eda"
+          },
+          {
+            "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/LICENSE",
+            "sha": "3d158609af2c6b3ee6849062f669b82e2d347023"
+          },
+          {
+            "path": "docs/01/third_party/audiobox/src/mp3/frame.ts",
+            "sha": "87abb26af59dc0c1c29f17ba6e9aeed2616afb04"
+          },
+          {
+            "path": "docs/01/third_party/audiobox/LICENSE",
+            "sha": "bc5d45ad4c986a36f1f5dcf72cc564eeb479ce88"
+          },
+          {
+            "path": "docs/01/third_party/ts-audio/packages/ogg/src/ogg-page.ts",
+            "sha": "14149368f53aeb8e0fd77060455b9d5e01b5e2fa"
+          },
+          {
+            "path": "docs/01/third_party/ts-audio/LICENSE.md",
+            "sha": "1aef080d1ae7a2ab737dd918ecdab340fffd263c"
+          },
+          {
+            "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js",
+            "sha": "e6eca4d3f97e50f997c11597cf9746d1f331e075"
+          },
+          {
+            "path": "docs/01/third_party/filepond-image-preview-research/LICENSE",
+            "sha": "ac1473d8c383f654bc2740212709625c5643156e"
+          }
+        ],
+        "limitations": "既存MP3厳格試作11/11・Ogg18/18は履歴。完全検証・URL解放・rollbackは02。file-preview権利通知未確認、codec-parser LGPL、WASM依存未解決、music-metadata部分取得は非採用。"
+      },
+      "requirements": [
+        "UI-014",
+        "UI-016",
+        "AUDIO-019",
+        "AUDIO-021",
+        "AUDIO-025",
+        "AUDIO-028",
+        "IMG-030",
+        "IMG-033",
+        "SET-044",
+        "TEST-052",
+        "TEST-054"
+      ],
+      "traceTests": [
+        "TC-U01",
+        "TC-U04",
+        "TC-S01",
+        "TC-S02",
+        "TC-A01",
+        "TC-A02",
+        "TC-A08",
+        "TC-A04",
+        "TC-A11",
+        "TC-A05",
+        "TC-I01",
+        "TC-I02",
+        "TC-I03",
+        "TC-A07",
+        "TC-C01",
+        "TC-G01",
+        "TC-S03",
+        "TC-P01"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "I",
+      "purpose": "単一IndexedDBで全設定・素材・記録を原子的に永続化する。",
+      "spec": [
+        "SETTINGS_AND_STORAGE_SPEC.md",
+        "ASSET_REPLACEMENT_SPEC.md",
+        "CONTROL_SPEC.md",
+        "UI_PC_SUPPLEMENT_20261216.md",
+        "QUALITY_CRITERIA.md"
+      ],
+      "files": [
+        "src/app/storage/store.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/ui/settings-save.mjs",
+        "tests/browser/storage.py"
+      ],
+      "uses": "38 asset:<id>、settings/meta/record、gamepad profileスキーマ。実保存fixture/容量境界。",
+      "impl": "idb-keyval6.3.0、idb-migrate abort/cursor参照、DB wakazo1985-puyopuyo-v1/store records/version1、revision/epoch・合計64MiB・atomic max、v0既知移行・未知版拒否。復号をtransaction外、complete後のみ反映、2タブ競合、quota/abort/blocked/10秒状態不明、初期化3分類・設定/音量/キー/素材を接続、パッドprofile永続化契約をJへ。Blob URL保存禁止、外部送信なし。",
+      "test": "許可されたlocalhostの実IndexedDBで再起動・全38枠・音量/キー・記録・初期化・旧版/将来版・破損・競合・容量・拒否。TC-A04/A07/A11/I01/I02/S01/S02/S03/S04/C01/C02/U04のI範囲。",
+      "pass": "実DB成功と再読込一致、原子性・旧値保持・revision/epoch/最高点max一致、確定前成功表示0、容量・時限・性能閾値維持、外部送信0。パッド実機と統合導線はJ/L。",
+      "fault": "IDB request/transaction complete/abort、DB版・キー・実Blobサイズ・revisionと競合再現を採取。制限回避なし。I修正後A～H回帰、物理実DB未確保はBLOCKED。",
+      "full": [
+        "TC-A04",
+        "TC-A07",
+        "TC-A11",
+        "TC-I01",
+        "TC-I02",
+        "TC-S01",
+        "TC-S04",
+        "TC-C01",
+        "TC-C02"
+      ],
+      "partial": [
+        "TC-S02",
+        "TC-S03",
+        "TC-U04"
+      ],
+      "id": "02-I",
+      "name": "ブラウザ設定・カスタム素材の永続保存",
+      "dependsOn": [
+        "02-H"
+      ],
+      "specs": [
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+        "docs/01/ASSET_REPLACEMENT_SPEC.md",
+        "docs/01/CONTROL_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/QUALITY_CRITERIA.md"
+      ],
+      "tech": {
+        "source": "jakearchibald/idb-keyval@v6.3.0; browser-storage-com/idb-migrate@2e584c83923c367e46d4425a287385aeb70c0461",
+        "choice": "idb-keyval 6.3.0 + IndexedDB + idb-migrate移行部品",
+        "license": "Apache-2.0 / MIT",
+        "files": [
+          {
+            "path": "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
+            "sha": "229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084"
+          },
+          {
+            "path": "docs/01/third_party/idb-keyval-6.3.0/LICENCE",
+            "sha": "e234988309ac5645fdf88a85156381bbb6820dbe"
+          },
+          {
+            "path": "docs/01/third_party/idb-migrate-research/src/migrate.ts",
+            "sha": "042d35a0f53337c2ac3863365342c9a8cc46f217"
+          },
+          {
+            "path": "docs/01/third_party/idb-migrate-research/src/context.ts",
+            "sha": "445e668c2085e24d3bd636535dcb58fa8067001a"
+          },
+          {
+            "path": "docs/01/third_party/idb-migrate-research/LICENSE",
+            "sha": "025b51f7f4c8e15c0ef0397d531935aaf66e0957"
+          },
+          {
+            "path": "docs/01/third_party/idb-migrate-research/test/rollback.test.mjs",
+            "sha": "07c0678ba4a901e702b3162057b7b3e32dae6909"
+          }
+        ],
+        "limitations": "既存模擬4/4。実DB未成功。blocked遅延・quota・移行は02。"
+      },
+      "requirements": [
+        "INPUT-039",
+        "SET-044",
+        "SET-045",
+        "SET-046",
+        "SET-047",
+        "SET-048",
+        "TEST-054"
+      ],
+      "traceTests": [
+        "TC-C01",
+        "TC-C02",
+        "TC-I02",
+        "TC-S02",
+        "TC-A04",
+        "TC-A07",
+        "TC-G01",
+        "TC-U04",
+        "TC-S01",
+        "TC-S03",
+        "TC-S04",
+        "TC-P01"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "J",
+      "purpose": "PCコントローラー必須・全画面のアクセシビリティと実機連携を完成する。",
+      "spec": [
+        "CONTROL_SPEC.md",
+        "UI_PC_SUPPLEMENT_20261216.md",
+        "SETTINGS_AND_STORAGE_SPEC.md",
+        "COMPATIBILITY_MATRIX.md",
+        "QUALITY_CRITERIA.md",
+        "WPT_GAMEPAD_TEST_REFERENCE_20261216.json"
+      ],
+      "files": [
+        "src/app/input/gamepad.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/ui/gamepad-settings.mjs",
+        "src/app/ui/help.mjs",
+        "src/app/style.css",
+        "tests/browser/gamepad.py",
+        "tests/browser/accessibility.py"
+      ],
+      "uses": "10操作、標準mapping、profile、全画面UI、90状態251辺。物理パッドとWPT原本（ハーネス参照のみ）。",
+      "impl": "gamepad-manager _setButton/軸、starter OR/edge、bind-manager割当て、rumble-kit中立待ち。0.1 radial deadzone/0.5押下/<0.4解除、標準初期10操作、1～2 token・重複拒否、非標準手動、複数台選択、切断/再接続/中立・明示再開、同型profile/永続indexなし、キー併用、許可成立/拒否をGのIFへ接続。全画面遷移、フォーカス、PC寸法120～240盤面・48px・8px・320設定・ズーム/文字/コントラスト/軽減、説明の動的同期。仮想タッチパッドなし。",
+      "test": "TC-G01実物（対象4実PC）、C04非採用、U01/U03/U04全導線・9サイズ×3倍率/200%/DPR、A06パッド音声許可、S02/S03パッド復元・P04説明、C03/C05再確認。",
+      "pass": "全10操作・設定・再接続、実機誤入力/保持残留/自動再開0、90状態251経路の適用可能な全経路、視認性・入力応答・保存/音声拒否回復の基準合格。実機なし/DBなしはBLOCKED。",
+      "fault": "mapping/軸値/配列/選択index/保持入力/許可状態/viewport/焦点を実測で特定し、J責務内修正、A～Iの入力/ルール/音声/保存/UI回帰。",
+      "full": [
+        "TC-G01",
+        "TC-C04",
+        "TC-U01",
+        "TC-U03",
+        "TC-U04",
+        "TC-A05",
+        "TC-A06",
+        "TC-S02",
+        "TC-S03"
+      ],
+      "partial": [
+        "TC-P04"
+      ],
+      "id": "02-J",
+      "name": "PC表示・アクセシビリティとゲームパッド",
+      "dependsOn": [
+        "02-I"
+      ],
+      "specs": [
+        "docs/01/CONTROL_SPEC.md",
+        "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+        "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+        "docs/01/COMPATIBILITY_MATRIX.md",
+        "docs/01/QUALITY_CRITERIA.md",
+        "docs/01/WPT_GAMEPAD_TEST_REFERENCE_20261216.json"
+      ],
+      "tech": {
+        "source": "gkjohnson/gamepad-manager@f36a0253c5d3e13403000d2b618752936f05ffc3; htlin222/web-gamepad-starter@9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4; materia79/bind-manager@9a7f83522ec683267d915c0fb394b118e9e21972; SpaceChakra/gamepad-rumble-kit@814f9e572eaa38c55c0e67873ac38de8a1e6c505",
+        "choice": "Gamepad API + gamepad-manager軸、web-gamepad-starter入力、bind-manager割当、gamepad-rumble-kit中立待ち",
+        "license": "MIT",
+        "files": [
+          {
+            "path": "docs/01/third_party/gamepad-manager-research/src/core/Controller.js",
+            "sha": "206367fac0dc034f87add3df2508f4b2d6f6b358"
+          },
+          {
+            "path": "docs/01/third_party/gamepad-manager-research/src/core/GamepadController.js",
+            "sha": "a4eeaf02ea2ab8aa2c1d3578876a60c033d78c7e"
+          },
+          {
+            "path": "docs/01/third_party/gamepad-manager-research/src/core/EventDispatcher.js",
+            "sha": "b1687e07e2c3b6b96f96862460861752b8d571af"
+          },
+          {
+            "path": "docs/01/third_party/gamepad-manager-research/LICENSE",
+            "sha": "1c0020ceeb7a982d14fcbb566a316295ce5fe0ab"
+          },
+          {
+            "path": "docs/01/third_party/web-gamepad-starter-research/src/input.js",
+            "sha": "e501a1c355ffc3e9bbccbc4a0a04abf41880e575"
+          },
+          {
+            "path": "docs/01/third_party/web-gamepad-starter-research/LICENSE",
+            "sha": "cd97dd13b991aaaad712b7851b36c77d31501699"
+          },
+          {
+            "path": "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
+            "sha": "015017f09b737b77dcd6daba3ccf44ebb63077a9"
+          },
+          {
+            "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+            "sha": "7cbecfa2e35ce5418cf6e66500325bacf8e75d63"
+          },
+          {
+            "path": "docs/01/third_party/bind-manager-research/tests/input/gamepad-latch.test.js",
+            "sha": "1a69a53217f0f826fa9bc476bb821e53a2920944"
+          },
+          {
+            "path": "docs/01/third_party/bind-manager-research/LICENSE.md",
+            "sha": "30e4a730cc0182a93acb46d604a2f9eae0ebeb5a"
+          },
+          {
+            "path": "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js",
+            "sha": "d0c37ac18d85b42406884b4d7a10d62e3af2ddb7"
+          },
+          {
+            "path": "docs/01/third_party/gamepad-rumble-kit-research/LICENSE",
+            "sha": "20eb7871fcde90ff9028d69db6297978dc121dc5"
+          }
+        ],
+        "limitations": "全Manager無変更導入不可。例外拒否、切断中立、実機、閾値は01-D/02既存条件維持。API標準mappingはMDN原典。"
+      },
+      "requirements": [
+        "UI-015",
+        "UI-017",
+        "INPUT-041",
+        "INPUT-042",
+        "INPUT-043",
+        "TEST-053"
+      ],
+      "traceTests": [
+        "TC-C01",
+        "TC-P04",
+        "TC-G01",
+        "TC-U03",
+        "TC-U04",
+        "TC-C05",
+        "TC-C04",
+        "TC-A06",
+        "TC-S03",
+        "TC-C02",
+        "TC-C03"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "K",
+      "purpose": "確定した非採用範囲の混入を防ぎ、基本一人用だけを確認する。",
+      "spec": [
+        "MODE_SCOPE.md",
+        "DECISIONS.md",
+        "FEATURE_MATRIX.md",
+        "HANDOFF_TRACE_CURRENT_20261216.json"
+      ],
+      "files": [
+        "tests/unit/scope.test.mjs",
+        "docs/02/scope-audit.md"
+      ],
+      "uses": "既存採否台帳。追加素材・モードなし。",
+      "impl": "追加モード制作対象なし。既存機能・コード・UI・依存・保存キーを監査し、難易度選択、対戦、AI、オンライン、おじゃま、専用ボイス、多言語、テーマ/背景変更、輸出入、タッチ専用等の非採用を確認。38枠一括割当て、通常/連鎖SE、必須パッドは削らない。",
+      "test": "TC-M01/M02/U05/A12/I05、C04/S03/P05の非採用範囲。",
+      "pass": "とことん固定速度のみ、非採用機能混入0、必須機能の欠落0。新規追加実装なし。",
+      "fault": "混入のコード・UI・依存を根拠台帳と照合して該当箇所のみ除去、A～J回帰。",
+      "full": [
+        "TC-M01",
+        "TC-M02",
+        "TC-U05",
+        "TC-A12",
+        "TC-I05"
+      ],
+      "partial": [
+        "TC-C04",
+        "TC-S03",
+        "TC-P05"
+      ],
+      "id": "02-K",
+      "name": "採用した追加モード・ルールの制作と検証（採否による）",
+      "dependsOn": [
+        "02-J"
+      ],
+      "specs": [
+        "docs/01/MODE_SCOPE.md",
+        "docs/01/DECISIONS.md",
+        "docs/01/FEATURE_MATRIX.md",
+        "docs/01/HANDOFF_TRACE_CURRENT_20261216.json"
+      ],
+      "tech": {
+        "source": "既存MODE_SCOPE.md",
+        "choice": "追加モード非採用",
+        "license": "該当なし",
+        "files": [],
+        "limitations": "非採用機能混入防止。"
+      },
+      "requirements": [
+        "RULE-009",
+        "RULE-010",
+        "UI-018",
+        "AUDIO-029",
+        "IMG-036",
+        "IMG-037"
+      ],
+      "traceTests": [
+        "TC-M01",
+        "TC-M02",
+        "TC-U05",
+        "TC-A12",
+        "TC-I05"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "L",
+      "purpose": "全機能を横断し実環境・性能・障害・回帰の合格を確定する。",
+      "spec": [
+        "TEST_CASES.md",
+        "QUALITY_CRITERIA.md",
+        "COMPATIBILITY_MATRIX.md",
+        "test_data/EXECUTION_CASE_CATALOG.json",
+        "TEST_AND_RELEASE_TEMPLATES.md",
+        "QA_PC_CURRENT_20261216.md"
+      ],
+      "files": [
+        "tests/unit/",
+        "tests/browser/",
+        "docs/02/test-results/",
+        "docs/02/regression/",
+        "docs/02/performance/"
+      ],
+      "uses": "全54ケース・全53素材/UI・実測fixture、WPT/上流テスト原本。",
+      "impl": "Node決定的テストとPlaywright1.57.0、Windows11 Chrome/Edge/Firefox・macOS Safari実機、物理入力/音声、障害注入、全38差し替え・実DB、90画面導線・アクセシビリティ。品質基準の測定条件・回数・閾値をそのまま使用。実装漏れ/不具合は責務ファイルへ戻って限定修正、先行合格を再検査して維持。",
+      "test": "全54 IDのうち02製品/非採用検査を実行、TC-P01ローカル、TC-P02全回帰、P03～P06の準備を検査。公開HTTPS・最終説明/配布物はM/03の条件を区別。",
+      "pass": "必須機能・性能・実機合格、重大/通常必須仕様不具合0、未実施/BLOCKED0（M/03固有の成果・公開検査を除く）、全実測と回帰ログ保存。品質数値を緩和しない。",
+      "fault": "失敗環境・seed/fixture/時刻・実出力・コミットを照合、責務元へ限定修正、影響全テスト＋R01～R14＋既合格全範囲を再実行、FAIL/BLOCKEDのままMへ進まない。",
+      "full": [
+        "TC-P02"
+      ],
+      "partial": [
+        "TC-P01",
+        "TC-P03",
+        "TC-P04",
+        "TC-P05",
+        "TC-P06"
+      ],
+      "id": "02-L",
+      "name": "横断テスト・不具合修正・回帰検証",
+      "dependsOn": [
+        "02-K"
+      ],
+      "specs": [
+        "docs/01/TEST_CASES.md",
+        "docs/01/QUALITY_CRITERIA.md",
+        "docs/01/COMPATIBILITY_MATRIX.md",
+        "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+        "docs/01/QA_PC_CURRENT_20261216.md"
+      ],
+      "tech": {
+        "source": "上記固定版。Node 22.16.0 / Playwright 1.57.0",
+        "choice": "既存期待データ・node:test・Playwright + 上流テスト参照",
+        "license": "Apache-2.0 / MIT",
+        "files": [
+          {
+            "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test01_combo_render.spec.js",
+            "sha": "f45bc4e7e7b11ae027a444bc20f748b516f648d8"
+          },
+          {
+            "path": "docs/01/third_party/puyow-tech-research/LICENSE",
+            "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+          },
+          {
+            "path": "docs/01/third_party/canvas-arcade/tests/games/tetris.test.ts",
+            "sha": "07db77d5197c939b00d342757acd15baa8d99d6e"
+          },
+          {
+            "path": "docs/01/third_party/canvas-arcade/LICENSE",
+            "sha": "d8001093bbe94fe76b9bf839a04a9da3929373a8"
+          },
+          {
+            "path": "docs/01/third_party/jeweled-animation-research/test/animations.test.js",
+            "sha": "8acedd7df2879dfe5edb1e7805f8497a51054e99"
+          },
+          {
+            "path": "docs/01/third_party/jeweled-animation-research/test/particles.test.js",
+            "sha": "95ec71326c4f85ee7952567958092fbb98a7a00d"
+          },
+          {
+            "path": "docs/01/third_party/jeweled-animation-research/LICENSE",
+            "sha": "2ad9dc47466b5eb70e0bad762f34aab385d190e4"
+          },
+          {
+            "path": "docs/01/third_party/idb-migrate-research/test/rollback.test.mjs",
+            "sha": "07c0678ba4a901e702b3162057b7b3e32dae6909"
+          },
+          {
+            "path": "docs/01/third_party/idb-migrate-research/test/backfill.test.mjs",
+            "sha": "58a2cd3e266ca777985f4cb23100c358f9542916"
+          },
+          {
+            "path": "docs/01/third_party/idb-migrate-research/LICENSE",
+            "sha": "025b51f7f4c8e15c0ef0397d531935aaf66e0957"
+          }
+        ],
+        "limitations": "実行は02。WPTは既存参照、権利通知保持。"
+      },
+      "requirements": [
+        "TEST-049",
+        "TEST-050",
+        "TEST-051",
+        "TEST-052",
+        "TEST-053",
+        "TEST-054",
+        "TEST-055"
+      ],
+      "traceTests": [
+        "TC-R01",
+        "TC-R02",
+        "TC-R04",
+        "TC-R05",
+        "TC-R11",
+        "TC-R03",
+        "TC-R06",
+        "TC-R07",
+        "TC-R08",
+        "TC-R09",
+        "TC-R12",
+        "TC-R13",
+        "TC-R14",
+        "TC-U01",
+        "TC-U02",
+        "TC-U03",
+        "TC-A01",
+        "TC-A05",
+        "TC-A08",
+        "TC-A09",
+        "TC-A02",
+        "TC-A03",
+        "TC-A06",
+        "TC-A07",
+        "TC-A10",
+        "TC-A11",
+        "TC-A04",
+        "TC-I01",
+        "TC-I02",
+        "TC-C01",
+        "TC-C04",
+        "TC-G01",
+        "TC-C02",
+        "TC-C03",
+        "TC-C05",
+        "TC-S01",
+        "TC-S02",
+        "TC-S03",
+        "TC-U04",
+        "TC-P01",
+        "TC-P02"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    },
+    {
+      "l": "M",
+      "purpose": "02完了を証拠で確定し03へ検査済み静的成果を渡す。",
+      "spec": [
+        "DEPLOY_PLAN.md",
+        "TEST_AND_RELEASE_TEMPLATES.md",
+        "HANDOFF_TO_02.md",
+        "HANDOFF_TRACE_CURRENT_20261216.json",
+        "QUALITY_CRITERIA.md"
+      ],
+      "files": [
+        "dist/",
+        "docs/02/HANDOFF_TO_03.md",
+        "docs/02/RELEASE_MANIFEST.json",
+        "docs/02/TEST_SUMMARY.md",
+        "docs/02/README.md"
+      ],
+      "uses": "採用素材38枠の標準原本・生成WAV・UI15、選択部品と必須ライセンスのみ。",
+      "impl": "dist/index.html・.nojekyll・404.html・app/・assets/・licenses/・THIRD_PARTY_NOTICES・操作説明/変更履歴を生成。内容ハッシュ/版、SHA256、相対URL、≤32MiB/初回≤3MiB、研究原本・テスト・ユーザーBlob・秘密情報・外部API混入0。gh-pages手動公開用の検査済みdistと復帰手順を渡し、公開操作は03だけ。",
+      "test": "TC-P01のローカル配布検査、P03権利、P04説明だけで全操作、P05無料/サーバ依存、P06全引継ぎ照合、P02回帰。実HTTPSは03で別判定。",
+      "pass": "全54 IDの02該当検査合格・不具合/未決/未実施0、採用環境実機合格、dist内容/権利/容量/パス/説明/版/ログ一致、03実行可能。公開未実施を成功としない。",
+      "fault": "manifest/パス/HAR/権利/再現コマンド/テスト記録で差を特定、該当責務へ限定修正しL全回帰とM再検査。公開ブランチ設定は触らない。",
+      "full": [
+        "TC-P01",
+        "TC-P03",
+        "TC-P04",
+        "TC-P05",
+        "TC-P06"
+      ],
+      "partial": [],
+      "id": "02-M",
+      "name": "03へ渡す公開用成果物と02完了判定",
+      "dependsOn": [
+        "02-L"
+      ],
+      "specs": [
+        "docs/01/DEPLOY_PLAN.md",
+        "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+        "docs/01/HANDOFF_TO_02.md",
+        "docs/01/HANDOFF_TRACE_CURRENT_20261216.json",
+        "docs/01/QUALITY_CRITERIA.md"
+      ],
+      "tech": {
+        "source": "tschaub/gh-pages@48f62a750216e72c5e89058bb61dffdb8450949d",
+        "choice": "静的GitHub Pages手動公開",
+        "license": "MIT",
+        "files": [
+          {
+            "path": "docs/01/third_party/gh-pages-research/lib/index.js",
+            "sha": "7b271753256ca9d73d1c36f5b5f11a108682aea2"
+          },
+          {
+            "path": "docs/01/third_party/gh-pages-research/test/integration/include.spec.js",
+            "sha": "36aa5edfc2142920ab8d443c50025306a2b2132c"
+          },
+          {
+            "path": "docs/01/third_party/gh-pages-research/LICENSE",
+            "sha": "44ab00136002ae4657a47562e98316d3c491fd68"
+          }
+        ],
+        "limitations": "既存HTTP試験6/6の記録。公開・実製品distは02/03。"
+      },
+      "requirements": [
+        "SHIP-056",
+        "SHIP-057",
+        "SHIP-058",
+        "SHIP-059",
+        "PLAN-060",
+        "PLAN-061"
+      ],
+      "traceTests": [
+        "TC-P01",
+        "TC-P03",
+        "TC-P04",
+        "TC-P05",
+        "TC-P06"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。"
+    }
+  ],
+  "owners": {
+    "TC-R01": "02-B",
+    "TC-R02": "02-B",
+    "TC-R03": "02-B",
+    "TC-R04": "02-B",
+    "TC-R05": "02-B",
+    "TC-R06": "02-B",
+    "TC-R07": "02-B",
+    "TC-R08": "02-B",
+    "TC-R09": "02-B",
+    "TC-R11": "02-B",
+    "TC-R12": "02-B",
+    "TC-R10": "02-C",
+    "TC-R13": "02-C",
+    "TC-R14": "02-C",
+    "TC-C03": "02-C",
+    "TC-C05": "02-C",
+    "TC-U02": "02-D",
+    "TC-I04": "02-E",
+    "TC-A01": "02-F",
+    "TC-A02": "02-F",
+    "TC-A03": "02-F",
+    "TC-A08": "02-F",
+    "TC-A10": "02-F",
+    "TC-A09": "02-G",
+    "TC-I03": "02-H",
+    "TC-A04": "02-I",
+    "TC-A07": "02-I",
+    "TC-A11": "02-I",
+    "TC-I01": "02-I",
+    "TC-I02": "02-I",
+    "TC-S01": "02-I",
+    "TC-S04": "02-I",
+    "TC-C01": "02-I",
+    "TC-C02": "02-I",
+    "TC-G01": "02-J",
+    "TC-C04": "02-J",
+    "TC-U01": "02-J",
+    "TC-U03": "02-J",
+    "TC-U04": "02-J",
+    "TC-A05": "02-J",
+    "TC-A06": "02-J",
+    "TC-S02": "02-J",
+    "TC-S03": "02-J",
+    "TC-M01": "02-K",
+    "TC-M02": "02-K",
+    "TC-U05": "02-K",
+    "TC-A12": "02-K",
+    "TC-I05": "02-K",
+    "TC-P02": "02-L",
+    "TC-P01": "02-M",
+    "TC-P03": "02-M",
+    "TC-P04": "02-M",
+    "TC-P05": "02-M",
+    "TC-P06": "02-M"
+  },
+  "counts": {
+    "phases": 13,
+    "features": 61,
+    "tests": 54,
+    "owned": 54,
+    "requiredFeatureRows": 54
+  },
+  "inputs": {
+    "trace": "docs/01/HANDOFF_TRACE_CURRENT_20261216.json",
+    "catalog": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+    "tech": "docs/01/TECH_RESELECTION_FINAL_20261216.json",
+    "manifest": "docs/01/assets/ASSET_MANIFEST.json"
+  },
+  "sources": [
+    "https://nodejs.org/download/release/latest-jod/docs/api/test.html",
+    "https://playwright.dev/python/docs/browsers",
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site"
+  ],
+  "status": "独立照合待ち。02開始禁止。"
+}

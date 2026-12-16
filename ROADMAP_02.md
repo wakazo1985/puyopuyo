@@ -1,172 +1,289 @@
-# ぷよぷよ型ゲーム｜工程02「制作・検証」詳細ロードマップ【01-G成果・暫定版】
-
-**対象範囲の訂正（2026-12-16 ユーザー明示）：PC向けゲームのみ。既存のPCブラウザ方式を維持し、スマートフォン・タブレット・タッチ専用ゲーム操作は非採用・検証対象外。PCキーボード、マウスによるメニュー/設定、PCの表示・アクセシビリティは維持。ゲームパッドはユーザー明示によりPC版の必須機能（キーボード操作も維持）。過去のスマホ関連資料・試験は歴史的証拠として保持し、現行必須条件にしない。**
-
-- 作成日：2026-12-16
-- リポジトリ：`wakazo1985/puyopuyo`
-- **状態：暫定版（01未完了のため02制作の着手許可ではない）**
-- 01完了ゲート：**16/16すべて合格必須**。ROADMAP_01.md、採用技術、確定素材、確定仕様、テスト正解データ、権利・端末・性能基準と照合後に最終版へ改訂。
-- **このファイル自体は02の実装・検証・公開の実行証拠ではない。** 設計された制作手順である。
-
-**全工程共通・毎回の報告義務（2026-12-16登録）**：**各回のユーザー向け回答・進捗報告の冒頭に「現在の工程／今回の作業位置（対象作業IDと正式名称）」を必ず明記し**、成果・実行した検査・合否・残件・GitHub保存確認を記載する。[AGENTS.md](AGENTS.md) と [ROADMAP_01.md](ROADMAP_01.md) の共通ルールを適用する。01完了条件を満たしていない段階で02の実装を実行済み・完了と報告しない。
-
-**報告で省略してはいけない内容**：**毎回**「現在の工程番号＋工程名称」「作業ID＋このロードマップの正式名称」「今回の具体的な実作業」「実行結果・合否・残件」をセットで記載する。複数IDでも**番号のみの列挙は禁止**。計画と実行済みを混同しない。詳細は [AGENTS.md](AGENTS.md)。
-
-## 02の目的と工程境界
-01で収集・調査・確定した技術・素材・仕様を継承し、**ユーザーが色別ぷよ画像、連鎖段階別SE、BGMを設定画面から差し替えられるブラウザ向けぷよぷよ型ゲーム**を制作する。ゲームルール・画面・操作・保存・エラー復旧も制作し、全必須テスト合格まで検証・修正を行う。
-
-02完了後の**03「完成」**で最終公開・最終納品確認を行う。02の途中で勝手にゲーム公開・有料サーバ導入・他プロジェクト変更は行わない。
-
-## 実行上の共通ルール
-- **順序厳守**：02-A→02-B→02-C→02-D→02-E→02-F→02-G→02-H→02-I→02-J→02-K→02-L→02-M。各作業の既存合格条件・検証証拠・GitHub保存・再取得確認がすべて成立してから次に着手する。条件付き作業は確定採否に従い、非採用の根拠を記録して判定する。未合格の飛び越し・並行着手を禁止する。01の完了条件は変更しない。
-1. 01の全必須成果が完了し、ロードマップ・仕様の整合性検査に合格してから02を開始する。
-2. 既存コードを利用する場合、使用版とLICENSEを保持し、公式ゲーム素材・無許諾コードを流用しない。
-3. 各作業は**既存成果確認→実装→単体/統合検証→不合格の原因調査→修正→再検証→回帰検証→証拠保存**を完了単位とする。
-4. 依存する前工程が不合格なら次を合格扱いしない。仕様や合格基準を結果に合わせて緩めない。
-5. 各作業でファイル・コミット・実行コマンド・対象ブラウザ・入力・期待結果・実測結果・合否・ログを残す。
-6. 設定UI・音源/画像保存は、ルール本体に影響しないよう機能を分ける。プレビュー失敗では元の設定を保持。
-7. モード・対戦・追加演出は01で採用確定した範囲だけ実装。未採用機能は無断追加しない。
-8. 追加課金は禁止。GitHub Pagesの静的公開前提を変更する場合は01の採否再検討が必要。
-
+# ぷよぷよ型ゲーム｜工程02「制作・検証」詳細ロードマップ【01-G確定版】
+更新：2026-12-16／wakazo1985/puyopuyo。これは制作手順であり実行結果ではない。**ROADMAP_01.md 16/16合格と保存再取得確認前は02開始禁止。** 工程02の製品テストは未実施。PCブラウザ専用、キーボード・マウスによるメニュー/設定・ゲームパッド必須。スマホ・タブレット・タッチ専用ゲーム操作なし。追加課金禁止。
+## 目的・入力・順序
+[AGENTS.md](AGENTS.md)、[ROADMAP_01.md](ROADMAP_01.md)、[01-F引継ぎ](docs/01/HANDOFF_TO_02.md)、[機能台帳](docs/01/FEATURE_MATRIX.md)、[全61行の照合](docs/01/HANDOFF_TRACE_CURRENT_20261216.json)、[採用技術](docs/01/TECH_RESELECTION_FINAL_20261216.json)、[素材正本](docs/01/assets/ASSET_MANIFEST.json)、[54テスト正本](docs/01/test_data/EXECUTION_CASE_CATALOG.json)、[性能](docs/01/QUALITY_CRITERIA.md)、[検証環境](docs/01/COMPATIBILITY_MATRIX.md)を入力とする。既存01確定仕様・採否・合格閾値を変更しない。
+**02-A→02-B→02-C→02-D→02-E→02-F→02-G→02-H→02-I→02-J→02-K→02-L→02-M**。飛び越し・並行着手禁止。各作業は先行全合格、成果保存・再取得確認が前提。後続機能が必要な統合検査は責任工程で必須。前工程ではその責務のIF・単体・部分動作を実検査し、未実装の後続機能を成功と報告しない。後続に先送りできるのは元から後続が担当する機能のみ、当該工程の不具合は残さない。
+## 共通実行サイクル（13作業すべてに適用）
+既存成果・main/AGENTS/STATUS/当作業正本と固定原本SHA・LICENSE確認→選択部品の再利用と必要最小差分→実装→対象入力・環境・期待値・実測値の検査→失敗時はログ/入力/処理/出力/権限/依存/時刻の比較で原因を特定→該当範囲の実修正→再検査と既合格作業/影響先回帰→実ログ・変更差分・コミット・合否を保存→再取得で証拠確認→次へ。FAIL/BLOCKEDをPASSに変更しない。実環境が確保できない場合は当作業BLOCKED、追加課金・管理者制限回避は禁止。未実施のテストはNOT_RUN。過去の参照実験は実製品検査ではない。
+全作業の証拠: docs/02/evidence/<commit>/<environment>/<testId>/、TEST_AND_RELEASE_TEMPLATESの必須欄（作業/版/環境/入力/操作/期待/実測/合否/ログ/修正/再検査/回帰）。docs/02/STATUS.md を02-Aで作成し毎回更新。毎回回答の冒頭に現在工程・正式作業ID/名・具体作業、末尾に成果・合否・残件・保存確認。仕様・採否・合格条件・作業順を無断変更しない。
+## 単一責務・実装境界
+Bは論理盤面・ルール・乱数・得点、Cは60tick時計・セッション・論理操作/キー入力、Dは画面状態・DOM/焦点、Eは画像レンダラ・演出、FはSEを含む唯一のHowler管理、Gは同管理へのBGM/許可、Hは38枠候補と検証/UI、Iは唯一のIndexedDB保存と確定反映、Jは同論理入力へのパッドとPC視認性、Kは非採用監査、Lは統合実測、Mは配布/引継ぎ。共通IFの所有者を変更する場合は元の責務と回帰を記録。盤面/時計/画面状態/音声/素材管理/DBを二重化しない。原本の全アプリ・他ゲームの画像や固有ルール・別ゲームエンジンを導入しない。
+フォルダ: src/、tests/、scripts/、docs/01/（研究資料）、docs/02/（実行証拠）、dist/（配布候補）。記載ファイル名は02の制作時に用いる配置設計で、現時点では未作成。既存正常ファイルが存在すれば引継ぎ、同名の重複実装を禁止。配布先pathと素材IDはASSET_MANIFESTが正本。srcからdistへ承認済みファイルだけをコピー・変換。詳細な機械可読入力・原本path・各作業のテスト担当は[作業台帳](docs/01/ROADMAP_02_EXECUTION_20261216.json)。
+## 実行環境・コマンド
+Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7.1.4固定参照（実バイナリ版/ビルド/SHAを記録）、既存Howler 2.2.4/idb-keyval 6.3.0。02-Aで実行ファイルを作成する。予定コマンド：`node scripts/build.mjs`、`node --test tests/unit/*.test.mjs`、`python -m http.server 8000 --bind 127.0.0.1 --directory stage`、`python tests/browser/run.py --browser chromium --url http://127.0.0.1:8000/puyopuyo/`（firefox/webkitも同様、Chrome/Edgeは対応channel）。stage/puyopuyoへdistを配置。許可端末のみ。Playwright WebKitと実Safariは別、模擬入力と物理パッドは別。既存4対象実PC（Windows11 Chrome/Edge/Firefox、macOS15.4+/Safari18.4+、各既定最低版）で必要検査。物理PC・実DB・音声・管理者制限は未確認。既存性能/測定条件を維持。出典再確認： https://nodejs.org/download/release/latest-jod/docs/api/test.html 、https://playwright.dev/python/docs/browsers 、https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site （2026-12-16）。
 ## 02の制作・検証順
 
 ### 02-A｜01引継ぎ・技術/素材基盤の固定
 
-- **前提**：ROADMAP_01、確定TECH_DECISION、権利確認済み素材、全テスト仕様
-- **制作内容**：ゲーム制作に使用する既存コードとライブラリを指定版で取得し、起動・ビルド・ライセンス表示・フォルダ設計を確定。最小スモークテストを追加する
-- **成果物**：src/、依存・ビルド構成、THIRD_PARTY_NOTICES、起動手順
-- **必須テスト・証拠**：TC-P01の準備、初期スモーク、ログ
-- **合格条件**：ビルドと起動が対象環境で成功、利用条件が満たされ、既存正常機能が壊れていない
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：固定原本・権利・再現可能な起動環境・単一インターフェースを確立する。
+- **前提・依存**：01-16/16合格・保存確認。
+- **対象機能**：共通基盤（全作業を支援）。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[HANDOFF_TO_02.md](docs/01/HANDOFF_TO_02.md)、[TECH_DEPENDENCIES.md](docs/01/TECH_DEPENDENCIES.md)、[TECH_RESELECTION_FINAL_20261216.json](docs/01/TECH_RESELECTION_FINAL_20261216.json)、[DEPLOY_PLAN.md](docs/01/DEPLOY_PLAN.md)、[COMPATIBILITY_MATRIX.md](docs/01/COMPATIBILITY_MATRIX.md)、[TEST_CASES.md](docs/01/TEST_CASES.md)。
+- **採用コード・版・権利**：Howler 2.2.4 + idb-keyval 6.3.0／goldfire/howler.js@v2.2.4; jakearchibald/idb-keyval@v6.3.0／MIT / Apache-2.0。固定版の通知を保持。実起動・変換は02。 原本path・SHAは作業台帳に固定。
+- **使用素材**：全38枠のmanifest・15 UI制作仕様・全原本は読み取り専用。Aでは標準素材の変換/全コピーはしない。
+- **実装内容**：Howler固定distとidb-keyval固定TSを正式通知付きでローカル利用、TS5.8.3でESM化。Node22.16.0、Python Playwright1.57.0、FFmpeg n7.1.4制作参照版の確認（実バイナリ差は記録）。src/→dist/の静的ビルド、stage/puyopuyo/で相対URL起動、唯一の論理盤面/時計/入力/音声/素材/保存のIF契約を定義。後続の本体ロジックを先行実装しない。
+- **作成・変更ファイル（予定）**：`src/index.html`、`src/app/main.mjs`、`src/app/contracts.mjs`、`src/app/vendor/`、`src/licenses/`、`src/THIRD_PARTY_NOTICES.md`、`scripts/build.mjs`、`tests/unit/smoke.test.mjs`、`tests/browser/run.py`、`README.md`。
+- **検証方法・期待結果**：初期スモーク：固定原本SHA・権利・ESM構文・静的ローカル起動・相対URL・外部通信なし・ビルド再現性。TC-P01/P03/P05の基盤部分のみ。
+- **担当テスト**：当作業完了時の最終担当 基盤スモーク。部分検査 TC-P01、TC-P03、TC-P05。関連機能の横断参照 なし（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：許可された対象開発環境でビルドと起動成功、初期HTTPリクエスト必要ファイル200、エラー0、固定版/通知/ハッシュ台帳一致、研究資料混入0、契約の重複0。未確保環境はBLOCKED。
+- **失敗検知・修正・再検査・回帰**：依存版・import・相対パス・HTTP制限・通知漏れをログと入力SHAで切り分け。基盤の範囲だけ修正しビルド/起動/権利スモークを再実行。 共通サイクルを実行し証拠保存。基盤スモーク。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-B｜盤面・組ぷよ・消去・連鎖・得点のロジック
 
-- **前提**：01-A確定仕様、再現可能テスト盤面、コード再利用の採否
-- **制作内容**：盤面・隠し段、軸子・出現、移動・回転・固定・落下、連結検出、同時消し、重力再評価、連鎖、全消し、得点・敗北を、描画と分離したロジックに反映
-- **成果物**：盤面と状態機械、ルール/得点処理、盤面データとユニットテスト
-- **必須テスト・証拠**：TC-R01～TC-R09＋TC-R11、特にTC-R05の2連鎖とTC-R11の3連鎖
-- **合格条件**：入力盤面に対して消去数・段数・結果が確定期待値と一致し、特殊条件で盤面外参照なし
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：描画に依存しない唯一の盤面・ルール・得点を完成させる。
+- **前提・依存**：02-A合格・保存確認。
+- **対象機能**：RULE-001、RULE-002、RULE-003、RULE-004、RULE-005、RULE-006、TEST-049。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[RULE_SPEC.md](docs/01/RULE_SPEC.md)、[MODE_SCOPE.md](docs/01/MODE_SCOPE.md)、[RULE_FINAL_SCOPE_AUDIT_20261216.md](docs/01/RULE_FINAL_SCOPE_AUDIT_20261216.md)、[final-board-fixtures-20261216.json](docs/01/test_data/final-board-fixtures-20261216.json)、[high-chain-reference-20261216.json](docs/01/test_data/high-chain-reference-20261216.json)、[maximum-score-event-vector-20261216.json](docs/01/test_data/maximum-score-event-vector-20261216.json)、[rotation-contact-input-edge-final-20261216.json](docs/01/test_data/rotation-contact-input-edge-final-20261216.json)。
+- **採用コード・版・権利**：PuyoW連結、PuyoSim重力・得点、puyoai移動・回転・接地／HJOW/puyow@c9779394bdf607d4c8c32136b8dda4111fd9e4f6; puyonexus/puyosim@7f009eb6419bb41be5232e016ca3f59081dffe8a; puyoai/puyoai@575068dffab021cd42b0178699d480a743ca4e1f／Apache-2.0 / MIT / MIT。既存18盤面・係数32一致、PuyoW回転3/6不一致。C++をJSに移植、座標・隠し段・接地を02で検証。 原本path・SHAは作業台帳に固定。
+- **使用素材**：色ID A～E、盤面・係数・シード・正解イベント。画像/SEは論理IDだけ。
+- **実装内容**：PuyoW findExplosionGroupsOnBoard、PuyoSim dropPuyo/clearBonus、puyoai moving stateの選択部品を同一6列×13論理段に適合。表示12段、軸y>=-1、子y>=-2・固定時破棄、4上下左右、重力→再評価、連鎖・全消し、通係数・安全整数飽和、3列目敗北。初手3色集合/5色独立生成、READY60tick完了時の初手/NEXT、軸最深到達段ソフト加点、接地30tick/再接地8回、壁床補正・クイックターン。固定シード/盤面/tick入力アダプタを用い、他エンジン二重導入なし。
+- **作成・変更ファイル（予定）**：`src/app/core/board.mjs`、`src/app/core/pair.mjs`、`src/app/core/rules.mjs`、`src/app/core/random.mjs`、`src/app/core/score.mjs`、`tests/unit/rules.test.mjs`、`tests/unit/score.test.mjs`。
+- **検証方法・期待結果**：node:testで固定盤面、最大得点イベント、19連鎖7盤面、上端・乱数・敗北・回転境界。TC-R01～R09/R11/R12のルール部分。R10/R13/R14の論理境界はCで時計統合。
+- **担当テスト**：当作業完了時の最終担当 TC-R01、TC-R02、TC-R03、TC-R04、TC-R05、TC-R06、TC-R07、TC-R08、TC-R09、TC-R11、TC-R12。部分検査 TC-R10、TC-R13、TC-R14。関連機能の横断参照 TC-R08、TC-R12、TC-R11、TC-R07、TC-R14、TC-R10、TC-R13、TC-R01、TC-R02、TC-R03、TC-R04、TC-R05、TC-R06、TC-R09（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：確定正解の消去数・得点・残盤面・乱数・イベント完全一致、R05=420、R11=1240、19連鎖固定7盤面各175080、盤外/重複LOCKなし。算術上界185500を到達可能盤面としない。
+- **失敗検知・修正・再検査・回帰**：盤面座標変換、探索連結、重力順、係数、乱数消費、固定を個別ログ比較して該当部品を修正。Bの全ルールテスト＋Aスモーク回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-C｜ゲームループ・PC入力・ポーズ・NEXT
 
-- **前提**：02-B合格、CONTROL_SPECと確定速度・キー
-- **制作内容**：描画更新、落下時間、左右移動と左右回転、長押し、ソフトドロップ、NEXT、ポーズ、再開、リトライ、フォーカス管理を反映
-- **成果物**：実行ループ、入力アダプタ、ゲーム状態と操作テスト
-- **必須テスト・証拠**：TC-R07～R10、TC-C01～C03
-- **合格条件**：PC操作が仕様どおりで、ポーズ・タブ移動・キー押下保持でも意図しない進行なし
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：固定tickとPCキーの実入力をルールへ統合する。
+- **前提・依存**：02-B合格・保存確認。
+- **対象機能**：RULE-003、RULE-007、RULE-008、RULE-009、INPUT-038、INPUT-039、INPUT-040、INPUT-041、TEST-053。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[RULE_SPEC.md](docs/01/RULE_SPEC.md)、[CONTROL_SPEC.md](docs/01/CONTROL_SPEC.md)、[MODE_SCOPE.md](docs/01/MODE_SCOPE.md)、[integrated-clock-regression-20261216.json](docs/01/test_data/integrated-clock-regression-20261216.json)、[simultaneous-action-reference-20261216.json](docs/01/test_data/simultaneous-action-reference-20261216.json)、[gravity-clock-recheck-20261216.json](docs/01/test_data/gravity-clock-recheck-20261216.json)。
+- **採用コード・版・権利**：Canvas Arcade入力部品 + 01-A固定整数時計／FabianoArthur/canvas-arcade@40f3707ba4d6fda420d27ee58cf76a0f6977327f／MIT。既存入力研究1009/1009、上流単独の時刻割当て不可。停止・実ブラウザ統合は02。 原本path・SHAは作業台帳に固定。
+- **使用素材**：NEXTと盤面の論理ID、固定seedと操作列。
+- **実装内容**：Canvas Arcade input.tsの押下/解放/clearを利用。固定60tick・36/3tick、DAS10/ARR3、入力優先順、同tickの両方向相殺、短押し取りこぼし防止、READY/消去/重力/ポーズ、250ms超安全停止、復帰解放待ち、NEXT1、リトライ新seed、TITLEへの破棄。ゲーム/メニュー10キーの一元マッピング。変更候補・検証契約のみ、確定保存UIはI、パッドの物理取得はJ。
+- **作成・変更ファイル（予定）**：`src/app/core/clock.mjs`、`src/app/core/session.mjs`、`src/app/input/actions.mjs`、`src/app/input/keyboard.mjs`、`tests/unit/clock.test.mjs`、`tests/browser/keyboard.py`。
+- **検証方法・期待結果**：20/30/60/120/144Hz同一入力再生と停止復帰、実PCキー・フォーカス、TC-R10/R13/R14、TC-C01/C02の入力契約、TC-C03/C05の操作。
+- **担当テスト**：当作業完了時の最終担当 TC-R10、TC-R13、TC-R14、TC-C03、TC-C05。部分検査 TC-C01、TC-C02、TC-M01。関連機能の横断参照 TC-R07、TC-R14、TC-R10、TC-R13、TC-U01、TC-U02、TC-M01、TC-C01、TC-C03、TC-C05、TC-C02、TC-C04、TC-G01（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：全tick/入力/乱数/得点一致、押下0,10,13…、タイマー飛び・保持残留・回転連打暴走0、ポーズ/再開/リトライ仕様一致。保存を伴うC01/C02はIで最終、実機応答はL。
+- **失敗検知・修正・再検査・回帰**：タイムスタンプ/イベント配送/保持集合/時刻基準の差をtick単位で追跡、入力・時計だけ修正。A～B全テストとCを再実行。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-D｜タイトル・プレイ・結果・設定画面の導線
 
-- **前提**：SCREEN_FLOW、UI_WIREFRAMES、採用モード
-- **制作内容**：独自タイトル、ロゴ/背景、メニュー、ヘルプ、プレイ画面、ポーズ、ゲームオーバー、結果、戻る導線とエラー画面を制作
-- **成果物**：UI構造/画面遷移、タイトルと結果画面
-- **必須テスト・証拠**：TC-U01・TC-U02
-- **合格条件**：タイトルからゲーム、ポーズ、結果、設定の遷移と復帰に途切れ・重複処理なし
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：全画面のDOM構造・焦点・単一画面状態の基盤を完成させる。
+- **前提・依存**：02-C合格・保存確認。
+- **対象機能**：RULE-007、RULE-009、UI-011、UI-012、UI-013、UI-014、UI-015、UI-016、UI-017、IMG-034、TEST-050。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[SCREEN_FLOW.md](docs/01/SCREEN_FLOW.md)、[UI_WIREFRAMES.md](docs/01/UI_WIREFRAMES.md)、[UI_FINAL_DESIGN_20261216.md](docs/01/UI_FINAL_DESIGN_20261216.md)、[UI_PC_SUPPLEMENT_20261216.md](docs/01/UI_PC_SUPPLEMENT_20261216.md)、[ui-pc-supplement-20261216.json](docs/01/test_data/ui-pc-supplement-20261216.json)、[MODE_SCOPE.md](docs/01/MODE_SCOPE.md)。
+- **採用コード・版・権利**：DOM画面状態・メニュー、ネイティブdialog／ig7ninja/NEON-RUSH@070d0dfda895d0c56467148df1bd877c0f6ac500; focus-trap/focus-trap@5ee8e85ee800d07865e2a882fb7be04516ac091f; focus-trap/tabbable@777538ca3626f972bb29fdc0792d6716992873b0／MIT。NEON-RUSH固有importは使用しない。dialog基礎4/5の記録、Tab循環・状態統合は02。 原本path・SHAは作業台帳に固定。
+- **使用素材**：ui.logo/titleBackground/boardFrame/boardBackground/nextFrame/scoreDigits/buttons/settings/pause/result/help/font/faviconの制作仕様。音/画像実素材は後続の責務。
+- **実装内容**：NEON-RUSH Menu/GameStateの分岐、focus-trap/tabbable参考とネイティブdialog、Jeweled title/result/sceneCommon原本を用い、BOOT/TITLE/HELP/CREDITS/SETTINGS/PLAY/PAUSE/RESULT・確認/エラーを構成。90状態251経路の構造とコールバック契約を定義、未実装の素材・保存・パッド操作は成功を偽装せず無効/テスト用注入に限定。確定動作はH/I/Jで順次接続。日本語、仮称、公式素材なし。
+- **作成・変更ファイル（予定）**：`src/app/ui/screens.mjs`、`src/app/ui/navigation.mjs`、`src/app/ui/dialog.mjs`、`src/app/ui/help.mjs`、`src/app/style.css`、`tests/browser/navigation.py`。
+- **検証方法・期待結果**：DOM/キーボード・マウス遷移、確認/取消/戻り/焦点、TC-U01/U02/U03/U04/P04のD範囲。状態グラフを仕様と照合し後続経路は責任工程で実動作検査。
+- **担当テスト**：当作業完了時の最終担当 TC-U02。部分検査 TC-U01、TC-U03、TC-U04、TC-P04、TC-M01。関連機能の横断参照 TC-R10、TC-U01、TC-U02、TC-R14、TC-M01、TC-A05、TC-A06、TC-P03、TC-U03、TC-I04、TC-S02、TC-U04、TC-C01、TC-P04、TC-G01、TC-S01（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：D対象実画面と遷移全件一致、旧プレイ残留0、フォーカス復帰/取消/タイトル復帰正常、文言と現在キー同期。未実装機能の成功表示0。全90状態の実連携はJ/L。
+- **失敗検知・修正・再検査・回帰**：状態/イベント/戻り先/焦点/DOM重複を再現。画面責務内修正、A～CとD遷移回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-E｜ぷよ画像・スキン表示と連鎖・消去演出
 
-- **前提**：IMAGE_AND_SKIN_SPEC、権利確認済み画像
-- **制作内容**：盤面データと独立した画像レンダラ、色別ぷよ画像、NEXT・落下・消去・全消しの画像適用、拡縮・透過・例外表示を制作
-- **成果物**：画像IDの解決処理、アニメーション、テーマ切替下地
-- **必須テスト・証拠**：TC-I01～I03、TC-R01～R06回帰
-- **合格条件**：色別画像の変更で得点・当たり判定不変、画面外にはみ出さない
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：色ID画像レンダラと消去・落下等の表示を実装する。
+- **前提・依存**：02-D合格・保存確認。
+- **対象機能**：IMG-030、IMG-031、IMG-032、IMG-033、IMG-034、IMG-035。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[IMAGE_AND_SKIN_SPEC.md](docs/01/IMAGE_AND_SKIN_SPEC.md)、[ASSET_MANIFEST.json](docs/01/assets/ASSET_MANIFEST.json)、[ASSET_PRODUCTION_REFERENCE_20261216.md](docs/01/ASSET_PRODUCTION_REFERENCE_20261216.md)、[RULE_SPEC.md](docs/01/RULE_SPEC.md)、[UI_PC_SUPPLEMENT_20261216.md](docs/01/UI_PC_SUPPLEMENT_20261216.md)。
+- **採用コード・版・権利**：sergiss Canvas描画 + FilePond fitToBounds + Jeweled Tween/粒子／sergiss/puyo-puyo@443137de379cb29f46b3c10c69c7d9f4b0a989e8; pqina/filepond-plugin-image-preview@0c0d97f43385d701253c58864317457abb9a93f4; lucasdaddiego/jeweled@3700742246037b1988023c14236042e58985429c／MIT。負dt/乱数分離/停止・縦横比は02。上流演出未実行。 原本path・SHAは作業台帳に固定。
+- **使用素材**：5色PNG（128×128）、UI15制作仕様の描画部分、同一画像を落下/固定/NEXT/消去/影で共用。
+- **実装内容**：sergiss render、FilePond fitToBounds、Jeweled animations/render選択部品。色IDの解決、標準画像・欠損時Canvas丸、90%contain、平滑化、記号、影alpha0.25とちぎり後位置、READY中NEXT空、12tick消去/6tick重力補間、連鎖/全消し表示、軽減時論理時間不変。候補画像を差し替えられる単一描画IF、ファイル選択/保存はH/I。テーマ機能は非採用。
+- **作成・変更ファイル（予定）**：`src/app/render/board.mjs`、`src/app/render/effects.mjs`、`src/app/assets/resolve.mjs`、`src/assets/puyo/`、`tests/browser/render.py`。
+- **検証方法・期待結果**：実ブラウザで標準5色/欠損/縦横比/透過/論理ID不変・NEXT/影/演出、TC-I04、I01/I03の描画部分、TC-U03。
+- **担当テスト**：当作業完了時の最終担当 TC-I04。部分検査 TC-I01、TC-I03、TC-U03。関連機能の横断参照 TC-I01、TC-I02、TC-I03、TC-S02、TC-I04、TC-U01、TC-U03、TC-P03（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：5色ID一致、画像切れ/盤面外描画0、論理得点/消去時刻/乱数不変、READY/影/全消しの表示期待値一致。
+- **失敗検知・修正・再検査・回帰**：画像デコード・fit・座標/DPR・演出時計・URL参照の差をログ/画像で切り分け、A～D＋R01～R14回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-F｜連鎖段階別SEと効果音マッピング
 
-- **前提**：AUDIO_AND_CHAIN_SPEC、連鎖イベント、権利確認済みSE
-- **制作内容**：1連鎖から定義された高連鎖まで個別SE再生、着地・消去・全消し・UI音、音量分離、同時再生・優先順位、未割当フォールバックを実装
-- **成果物**：audioイベント/再生管理、連鎖SEテスト
-- **必須テスト・証拠**：TC-A01～A04、TC-A07、TC-S01
-- **合格条件**：連鎖Nと音源Nが対応し、未割当・破損・重複再生でも停止しない
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：19段階と11通常SEを単一音声管理に接続する。
+- **前提・依存**：02-E合格・保存確認。
+- **対象機能**：AUDIO-019、AUDIO-020、AUDIO-022、AUDIO-023、AUDIO-026、AUDIO-028、TEST-051。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[AUDIO_AND_CHAIN_SPEC.md](docs/01/AUDIO_AND_CHAIN_SPEC.md)、[ASSET_REPLACEMENT_SPEC.md](docs/01/ASSET_REPLACEMENT_SPEC.md)、[ASSET_MANIFEST.json](docs/01/assets/ASSET_MANIFEST.json)、[ASSET_PRODUCTION_REFERENCE_20261216.md](docs/01/ASSET_PRODUCTION_REFERENCE_20261216.md)、[QUALITY_CRITERIA.md](docs/01/QUALITY_CRITERIA.md)。
+- **採用コード・版・権利**：Howler 2.2.4 + PuyoW音声仕様参照／goldfire/howler.js@v2.2.4; HJOW/puyow@c9779394bdf607d4c8c32136b8dda4111fd9e4f6／MIT / Apache-2.0。既存非再生契約7/7。実音と連鎖同期は02。上流音声資産を使わない。 原本path・SHAは作業台帳に固定。
+- **使用素材**：連鎖19＋通常11、30原本→30 WAV予定パス、FFmpeg固定参照とCC0通知。
+- **実装内容**：Howler固定版とPuyoW音声仕様参照、30 WAV PCM16/44100変換・全復号/峰値、連鎖ERASE1段1要求、通常11イベント、標準/共通/無音/破損代替、最大4SE優先、前段停止、セッション/イベントID重複拒否。Master/SE係数と音声許可の共通IF、BGMはG、差し替えUIはH。
+- **作成・変更ファイル（予定）**：`src/app/audio/manager.mjs`、`src/app/audio/se.mjs`、`src/assets/audio/se/`、`tests/browser/se.py`。
+- **検証方法・期待結果**：全19段の実音・隣接試聴・同期19×5回以上、30音源復号、TC-A01/A02/A03/A08/A09/A10、A04/A07/A11/S01の音声部分。
+- **担当テスト**：当作業完了時の最終担当 TC-A01、TC-A02、TC-A03、TC-A08、TC-A10。部分検査 TC-A04、TC-A07、TC-A09、TC-A11、TC-S01。関連機能の横断参照 TC-A01、TC-A02、TC-A08、TC-A04、TC-A10、TC-A09、TC-A07、TC-S02、TC-A11、TC-S01、TC-A05、TC-A03、TC-A06（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：各段1要求・全30枠、同期p95<=80ms/max<=150ms、SE<=4、音源破損/無音でも論理時間不変、峰値<=1、聴感・段階識別を記録。音の選定変更は権利・ID維持。
+- **失敗検知・修正・再検査・回帰**：イベント時刻、Howlロード/停止、優先キュー、変換ログと波形を比較。SE責務内修正、A～Eと音声/ルール回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-G｜タイトル・プレイ・結果BGMと音声状態管理
 
-- **前提**：BGM採用素材、画面状態、音声再生方式決定
-- **制作内容**：画面別BGM、ループ・音量・ミュート・停止/再開・初回操作時の音声解放、再生失敗UIを実装
-- **成果物**：BGMプレイヤー、画面別設定、音声許可復帰
-- **必須テスト・証拠**：TC-A05～A07
-- **合格条件**：画面遷移時にBGM重複がなく、初回音声拒否から操作で回復
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：画面別BGMと音声許可・音量の統合を完成する。
+- **前提・依存**：02-F合格・保存確認。
+- **対象機能**：AUDIO-024、AUDIO-025、AUDIO-026、AUDIO-027、TEST-051。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[AUDIO_AND_CHAIN_SPEC.md](docs/01/AUDIO_AND_CHAIN_SPEC.md)、[ASSET_MANIFEST.json](docs/01/assets/ASSET_MANIFEST.json)、[ASSET_PRODUCTION_REFERENCE_20261216.md](docs/01/ASSET_PRODUCTION_REFERENCE_20261216.md)、[UI_PC_SUPPLEMENT_20261216.md](docs/01/UI_PC_SUPPLEMENT_20261216.md)、[QUALITY_CRITERIA.md](docs/01/QUALITY_CRITERIA.md)。
+- **採用コード・版・権利**：Howler 2.2.4／goldfire/howler.js@v2.2.4／MIT。実ブラウザ再生・画面遷移は02。NEON-RUSH音生成は比較のみ。 原本path・SHAは作業台帳に固定。
+- **使用素材**：BGM3枠・標準2曲OGG＋2 WAV fallback、title/result標準共有だが保存ID独立。
+- **実装内容**：HowlerのWebAudio/HTML5経路を使用、単一BGM・画面別切替、PAUSE位置保持、GAME_OVER停止、RESULT開始、全体ミュート/3音量、0.35BGM/各0.15SE×Master、4SE+BGM理論0.95。LOCKED/REQUEST/UNLOCKED/SUSPENDED、信頼されたクリック/キー、拒否・遅延・復帰・古いコールバック拒否。パッド許可IFを定義し実物はJ。試聴IFはH。フェード不採用。
+- **作成・変更ファイル（予定）**：`src/app/audio/bgm.mjs`、`src/app/audio/activation.mjs`、`src/app/audio/manager.mjs`、`src/assets/audio/bgm/`、`tests/browser/bgm.py`。
+- **検証方法・期待結果**：TC-A05/A06/A07/A09のBGM/許可/係数部分、2曲各2周の波形/聴感、4SE+BGM実ピーク、WebAudio/HTML5フォールバック。保存と実パッド許可はI/J。
+- **担当テスト**：当作業完了時の最終担当 TC-A09。部分検査 TC-A05、TC-A06、TC-A07。関連機能の横断参照 TC-A05、TC-A11、TC-S02、TC-A07、TC-A06、TC-G01、TC-A01、TC-A08、TC-A09、TC-A02、TC-A03、TC-A10（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：同時BGM<=1・SE<=4、峰値<=1、ループ異常・二重再生0、未許可でもプレイ、現在画面BGMのみ復帰。音量/許可の既存期待値一致。
+- **失敗検知・修正・再検査・回帰**：画面状態、許可Promise/AudioContext、Howlerの停止/再生順・ループ/ゲインを切り分け、F音声とA～E全回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-H｜画像・連鎖SE・BGMの差し替え設定UI
 
-- **前提**：ASSET_REPLACEMENT_SPEC、画像/SE/BGM機能
-- **制作内容**：ファイル選択、内容検証、プレビュー/試聴、個別適用、初期化、エラー通知、設定中止でのロールバックを実装
-- **成果物**：設定UI、差し替えアセットIDの解決
-- **必須テスト・証拠**：TC-A04・TC-I01・TC-I03・TC-S01
-- **合格条件**：対象色/連鎖段階/BGMだけ変更でき、未適用・不正ファイルで旧素材維持
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：全38素材枠の選択・検証・プレビュー・割当てUIを実装する。
+- **前提・依存**：02-G合格・保存確認。
+- **対象機能**：UI-014、UI-016、AUDIO-019、AUDIO-021、AUDIO-025、AUDIO-028、IMG-030、IMG-033、SET-044、TEST-052、TEST-054。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[ASSET_REPLACEMENT_SPEC.md](docs/01/ASSET_REPLACEMENT_SPEC.md)、[IMAGE_AND_SKIN_SPEC.md](docs/01/IMAGE_AND_SKIN_SPEC.md)、[AUDIO_AND_CHAIN_SPEC.md](docs/01/AUDIO_AND_CHAIN_SPEC.md)、[ASSET_MANIFEST.json](docs/01/assets/ASSET_MANIFEST.json)、[SCREEN_FLOW.md](docs/01/SCREEN_FLOW.md)、[EXECUTION_CASE_CATALOG.json](docs/01/test_data/EXECUTION_CASE_CATALOG.json)。
+- **採用コード・版・権利**：標準File/Blob/URL + PNG・WAV・MP3・Oggの選択部品／mattdesl/png-tools@65f34255f7a0ad6afa9be1b5e66394ea9aea0cbd; audiojs/decode@58c36d894fb2f59e0d943d61f1b584d2777db7a2; jmsansan/audiobox@6f89fca7eefb7367738454d64b329c96f4fd81bc; stacksjs/ts-audio@cc4e670c6e92cda56ab2df078d1e304781f6f59d; pqina/filepond-plugin-image-preview@0c0d97f43385d701253c58864317457abb9a93f4／MIT。既存MP3厳格試作11/11・Ogg18/18は履歴。完全検証・URL解放・rollbackは02。file-preview権利通知未確認、codec-parser LGPL、WASM依存未解決、music-metadata部分取得は非採用。 原本path・SHAは作業台帳に固定。
+- **使用素材**：38枠、標準48サンプルから採用原本、権利確認済み生成fixtureと境界データ。
+- **実装内容**：png-tools、audiojs WAV、audiobox MP3 frame、ts-audio Ogg page、FilePond fitToBoundsの選択部品＋ブラウザ完全復号。PNG1～1024px/2MiB、SE5秒/2MiB、BGM180秒/16MiB、1～2ch、合計64MiB。破損/無音/APNG/完全透明/非対応形式拒否、プレビュー/試聴1件、世代token、個別・一括明示ID、重複・未割当て・取消・初期化、候補と確定分離。保存IFに接続、Hのテスト用注入でcommit/abortを検証し実DBはI。製品に模擬成功を残さない。
+- **作成・変更ファイル（予定）**：`src/app/assets/validate.mjs`、`src/app/assets/draft.mjs`、`src/app/ui/asset-editor.mjs`、`src/app/ui/asset-batch.mjs`、`tests/browser/assets.py`。
+- **検証方法・期待結果**：TC-A04/A11/I01/I02/I03/S01/U04の選択/表示/内容検証部分、11実復号＋14境界の参考fixture、38ID個別/一括・取消・標準代替、64MiBと超過。
+- **担当テスト**：当作業完了時の最終担当 TC-I03。部分検査 TC-A04、TC-A11、TC-I01、TC-I02、TC-S01、TC-U04。関連機能の横断参照 TC-U01、TC-U04、TC-S01、TC-S02、TC-A01、TC-A02、TC-A08、TC-A04、TC-A11、TC-A05、TC-I01、TC-I02、TC-I03、TC-A07、TC-C01、TC-G01、TC-S03、TC-P01（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：全38枠の候補/プレビュー・明示割当て・異常拒否、旧値維持、画像/音声が対象IDのみ、URL寿命・後着拒否。実永続化をHで合格扱いしない。
+- **失敗検知・修正・再検査・回帰**：header/decoder/ファイル制限/候補世代/Blob参照/対象IDの差を記録、H限定修正、A～G全回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-I｜ブラウザ設定・カスタム素材の永続保存
 
-- **前提**：SETTINGS_AND_STORAGE_SPEC、対象OS/ブラウザ
-- **制作内容**：軽い設定とバイナリ素材の保存、再起動復元、バージョン移行、容量不足・権限拒否時復旧、初期化を実装
-- **成果物**：設定スキーマ、ストレージ層、破損/移行テスト
-- **必須テスト・証拠**：TC-I02・TC-S02・TC-C01
-- **合格条件**：保存→再読込で画像・SE・BGM・キーが復元、保存失敗でもゲーム継続
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：単一IndexedDBで全設定・素材・記録を原子的に永続化する。
+- **前提・依存**：02-H合格・保存確認。
+- **対象機能**：INPUT-039、SET-044、SET-045、SET-046、SET-047、SET-048、TEST-054。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[SETTINGS_AND_STORAGE_SPEC.md](docs/01/SETTINGS_AND_STORAGE_SPEC.md)、[ASSET_REPLACEMENT_SPEC.md](docs/01/ASSET_REPLACEMENT_SPEC.md)、[CONTROL_SPEC.md](docs/01/CONTROL_SPEC.md)、[UI_PC_SUPPLEMENT_20261216.md](docs/01/UI_PC_SUPPLEMENT_20261216.md)、[QUALITY_CRITERIA.md](docs/01/QUALITY_CRITERIA.md)。
+- **採用コード・版・権利**：idb-keyval 6.3.0 + IndexedDB + idb-migrate移行部品／jakearchibald/idb-keyval@v6.3.0; browser-storage-com/idb-migrate@2e584c83923c367e46d4425a287385aeb70c0461／Apache-2.0 / MIT。既存模擬4/4。実DB未成功。blocked遅延・quota・移行は02。 原本path・SHAは作業台帳に固定。
+- **使用素材**：38 asset:<id>、settings/meta/record、gamepad profileスキーマ。実保存fixture/容量境界。
+- **実装内容**：idb-keyval6.3.0、idb-migrate abort/cursor参照、DB wakazo1985-puyopuyo-v1/store records/version1、revision/epoch・合計64MiB・atomic max、v0既知移行・未知版拒否。復号をtransaction外、complete後のみ反映、2タブ競合、quota/abort/blocked/10秒状態不明、初期化3分類・設定/音量/キー/素材を接続、パッドprofile永続化契約をJへ。Blob URL保存禁止、外部送信なし。
+- **作成・変更ファイル（予定）**：`src/app/storage/store.mjs`、`src/app/storage/schema.mjs`、`src/app/storage/migration.mjs`、`src/app/ui/settings-save.mjs`、`tests/browser/storage.py`。
+- **検証方法・期待結果**：許可されたlocalhostの実IndexedDBで再起動・全38枠・音量/キー・記録・初期化・旧版/将来版・破損・競合・容量・拒否。TC-A04/A07/A11/I01/I02/S01/S02/S03/S04/C01/C02/U04のI範囲。
+- **担当テスト**：当作業完了時の最終担当 TC-A04、TC-A07、TC-A11、TC-I01、TC-I02、TC-S01、TC-S04、TC-C01、TC-C02。部分検査 TC-S02、TC-S03、TC-U04。関連機能の横断参照 TC-C01、TC-C02、TC-I02、TC-S02、TC-A04、TC-A07、TC-G01、TC-U04、TC-S01、TC-S03、TC-S04、TC-P01（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：実DB成功と再読込一致、原子性・旧値保持・revision/epoch/最高点max一致、確定前成功表示0、容量・時限・性能閾値維持、外部送信0。パッド実機と統合導線はJ/L。
+- **失敗検知・修正・再検査・回帰**：IDB request/transaction complete/abort、DB版・キー・実Blobサイズ・revisionと競合再現を採取。制限回避なし。I修正後A～H回帰、物理実DB未確保はBLOCKED。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-J｜PC表示・アクセシビリティとゲームパッド
 
-- **前提**：CONTROL_SPEC、COMPATIBILITY_MATRIX、デバイス採否
-- **制作内容**：PCウィンドウのリサイズ、ズーム、キーボードフォーカス、操作説明更新、色識別を実装。ゲームパッドの接続、十字キー・アナログ・ボタン操作、再割当て、切断時安全停止・再接続を実装
-- **成果物**：PC向け可変ウィンドウUI、操作・視認性テスト
-- **必須テスト・証拠**：TC-C04（非採用確認）・TC-U01・TC-U03、TC-G01
-- **合格条件**：対象PCでキーボード移動/回転/落下、メニュー/設定のマウス操作、画面表示欠け・意図しないスクロールなし。スマホ専用操作を追加しない。対応PCコントローラーでも全ゲーム操作とメニュー操作が可能で、TC-G01必須合格
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：PCコントローラー必須・全画面のアクセシビリティと実機連携を完成する。
+- **前提・依存**：02-I合格・保存確認。
+- **対象機能**：UI-015、UI-017、INPUT-041、INPUT-042、INPUT-043、TEST-053。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[CONTROL_SPEC.md](docs/01/CONTROL_SPEC.md)、[UI_PC_SUPPLEMENT_20261216.md](docs/01/UI_PC_SUPPLEMENT_20261216.md)、[SETTINGS_AND_STORAGE_SPEC.md](docs/01/SETTINGS_AND_STORAGE_SPEC.md)、[COMPATIBILITY_MATRIX.md](docs/01/COMPATIBILITY_MATRIX.md)、[QUALITY_CRITERIA.md](docs/01/QUALITY_CRITERIA.md)、[WPT_GAMEPAD_TEST_REFERENCE_20261216.json](docs/01/WPT_GAMEPAD_TEST_REFERENCE_20261216.json)。
+- **採用コード・版・権利**：Gamepad API + gamepad-manager軸、web-gamepad-starter入力、bind-manager割当、gamepad-rumble-kit中立待ち／gkjohnson/gamepad-manager@f36a0253c5d3e13403000d2b618752936f05ffc3; htlin222/web-gamepad-starter@9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4; materia79/bind-manager@9a7f83522ec683267d915c0fb394b118e9e21972; SpaceChakra/gamepad-rumble-kit@814f9e572eaa38c55c0e67873ac38de8a1e6c505／MIT。全Manager無変更導入不可。例外拒否、切断中立、実機、閾値は01-D/02既存条件維持。API標準mappingはMDN原典。 原本path・SHAは作業台帳に固定。
+- **使用素材**：10操作、標準mapping、profile、全画面UI、90状態251辺。物理パッドとWPT原本（ハーネス参照のみ）。
+- **実装内容**：gamepad-manager _setButton/軸、starter OR/edge、bind-manager割当て、rumble-kit中立待ち。0.1 radial deadzone/0.5押下/<0.4解除、標準初期10操作、1～2 token・重複拒否、非標準手動、複数台選択、切断/再接続/中立・明示再開、同型profile/永続indexなし、キー併用、許可成立/拒否をGのIFへ接続。全画面遷移、フォーカス、PC寸法120～240盤面・48px・8px・320設定・ズーム/文字/コントラスト/軽減、説明の動的同期。仮想タッチパッドなし。
+- **作成・変更ファイル（予定）**：`src/app/input/gamepad.mjs`、`src/app/input/actions.mjs`、`src/app/ui/gamepad-settings.mjs`、`src/app/ui/help.mjs`、`src/app/style.css`、`tests/browser/gamepad.py`、`tests/browser/accessibility.py`。
+- **検証方法・期待結果**：TC-G01実物（対象4実PC）、C04非採用、U01/U03/U04全導線・9サイズ×3倍率/200%/DPR、A06パッド音声許可、S02/S03パッド復元・P04説明、C03/C05再確認。
+- **担当テスト**：当作業完了時の最終担当 TC-G01、TC-C04、TC-U01、TC-U03、TC-U04、TC-A05、TC-A06、TC-S02、TC-S03。部分検査 TC-P04。関連機能の横断参照 TC-C01、TC-P04、TC-G01、TC-U03、TC-U04、TC-C05、TC-C04、TC-A06、TC-S03、TC-C02、TC-C03（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：全10操作・設定・再接続、実機誤入力/保持残留/自動再開0、90状態251経路の適用可能な全経路、視認性・入力応答・保存/音声拒否回復の基準合格。実機なし/DBなしはBLOCKED。
+- **失敗検知・修正・再検査・回帰**：mapping/軸値/配列/選択index/保持入力/許可状態/viewport/焦点を実測で特定し、J責務内修正、A～Iの入力/ルール/音声/保存/UI回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-K｜採用した追加モード・ルールの制作と検証（採否による）
 
-- **前提**：MODE_SCOPEで採用確定した機能のみ。01-Aの決定では追加モードなし。02-Kは不採用理由と混入防止の確認対象（初期基本とことんは02-B/C/D）。
-- **制作内容**：追加採用機能を元の合格条件どおりに実装し、入力・期待結果・再現試験を追加する。未採用の機能は実装しない
-- **成果物**：採用追加機能、対応テスト
-- **必須テスト・証拠**：追加テスト（01で決定）
-- **合格条件**：採用した全追加機能のテスト合格。対象なしの場合は不採用理由を記録
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：確定した非採用範囲の混入を防ぎ、基本一人用だけを確認する。
+- **前提・依存**：02-J合格・保存確認。
+- **対象機能**：RULE-009、RULE-010、UI-018、AUDIO-029、IMG-036、IMG-037。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[MODE_SCOPE.md](docs/01/MODE_SCOPE.md)、[DECISIONS.md](docs/01/DECISIONS.md)、[FEATURE_MATRIX.md](docs/01/FEATURE_MATRIX.md)、[HANDOFF_TRACE_CURRENT_20261216.json](docs/01/HANDOFF_TRACE_CURRENT_20261216.json)。
+- **採用コード・版・権利**：追加モード非採用／既存MODE_SCOPE.md／該当なし。非採用機能混入防止。 原本path・SHAは作業台帳に固定。
+- **使用素材**：既存採否台帳。追加素材・モードなし。
+- **実装内容**：追加モード制作対象なし。既存機能・コード・UI・依存・保存キーを監査し、難易度選択、対戦、AI、オンライン、おじゃま、専用ボイス、多言語、テーマ/背景変更、輸出入、タッチ専用等の非採用を確認。38枠一括割当て、通常/連鎖SE、必須パッドは削らない。
+- **作成・変更ファイル（予定）**：`tests/unit/scope.test.mjs`、`docs/02/scope-audit.md`。
+- **検証方法・期待結果**：TC-M01/M02/U05/A12/I05、C04/S03/P05の非採用範囲。
+- **担当テスト**：当作業完了時の最終担当 TC-M01、TC-M02、TC-U05、TC-A12、TC-I05。部分検査 TC-C04、TC-S03、TC-P05。関連機能の横断参照 TC-M01、TC-M02、TC-U05、TC-A12、TC-I05（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：とことん固定速度のみ、非採用機能混入0、必須機能の欠落0。新規追加実装なし。
+- **失敗検知・修正・再検査・回帰**：混入のコード・UI・依存を根拠台帳と照合して該当箇所のみ除去、A～J回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-L｜横断テスト・不具合修正・回帰検証
 
-- **前提**：全実装とTEST_CASES、QUALITY_CRITERIA
-- **制作内容**：ユニット・統合・システム・端末・例外系テスト、性能実測、不合格の原因究明と修正、変更後の全主要回帰テスト
-- **成果物**：テスト実行ログ、修正コミット、再検証証拠、品質判定
-- **必須テスト・証拠**：TC-R01～TC-P02の全必須＋追加採用分
-- **合格条件**：必須テスト全件合格、重大不具合0、対応環境の必要数値基準に到達、ライセンス/権利違反0
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：全機能を横断し実環境・性能・障害・回帰の合格を確定する。
+- **前提・依存**：02-K合格・保存確認。
+- **対象機能**：TEST-049、TEST-050、TEST-051、TEST-052、TEST-053、TEST-054、TEST-055。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[TEST_CASES.md](docs/01/TEST_CASES.md)、[QUALITY_CRITERIA.md](docs/01/QUALITY_CRITERIA.md)、[COMPATIBILITY_MATRIX.md](docs/01/COMPATIBILITY_MATRIX.md)、[EXECUTION_CASE_CATALOG.json](docs/01/test_data/EXECUTION_CASE_CATALOG.json)、[TEST_AND_RELEASE_TEMPLATES.md](docs/01/TEST_AND_RELEASE_TEMPLATES.md)、[QA_PC_CURRENT_20261216.md](docs/01/QA_PC_CURRENT_20261216.md)。
+- **採用コード・版・権利**：既存期待データ・node:test・Playwright + 上流テスト参照／上記固定版。Node 22.16.0 / Playwright 1.57.0／Apache-2.0 / MIT。実行は02。WPTは既存参照、権利通知保持。 原本path・SHAは作業台帳に固定。
+- **使用素材**：全54ケース・全53素材/UI・実測fixture、WPT/上流テスト原本。
+- **実装内容**：Node決定的テストとPlaywright1.57.0、Windows11 Chrome/Edge/Firefox・macOS Safari実機、物理入力/音声、障害注入、全38差し替え・実DB、90画面導線・アクセシビリティ。品質基準の測定条件・回数・閾値をそのまま使用。実装漏れ/不具合は責務ファイルへ戻って限定修正、先行合格を再検査して維持。
+- **作成・変更ファイル（予定）**：`tests/unit/`、`tests/browser/`、`docs/02/test-results/`、`docs/02/regression/`、`docs/02/performance/`。
+- **検証方法・期待結果**：全54 IDのうち02製品/非採用検査を実行、TC-P01ローカル、TC-P02全回帰、P03～P06の準備を検査。公開HTTPS・最終説明/配布物はM/03の条件を区別。
+- **担当テスト**：当作業完了時の最終担当 TC-P02。部分検査 TC-P01、TC-P03、TC-P04、TC-P05、TC-P06。関連機能の横断参照 TC-R01、TC-R02、TC-R04、TC-R05、TC-R11、TC-R03、TC-R06、TC-R07、TC-R08、TC-R09、TC-R12、TC-R13、TC-R14、TC-U01、TC-U02、TC-U03、TC-A01、TC-A05、TC-A08、TC-A09、TC-A02、TC-A03、TC-A06、TC-A07、TC-A10、TC-A11、TC-A04、TC-I01、TC-I02、TC-C01、TC-C04、TC-G01、TC-C02、TC-C03、TC-C05、TC-S01、TC-S02、TC-S03、TC-U04、TC-P01、TC-P02（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：必須機能・性能・実機合格、重大/通常必須仕様不具合0、未実施/BLOCKED0（M/03固有の成果・公開検査を除く）、全実測と回帰ログ保存。品質数値を緩和しない。
+- **失敗検知・修正・再検査・回帰**：失敗環境・seed/fixture/時刻・実出力・コミットを照合、責務元へ限定修正、影響全テスト＋R01～R14＋既合格全範囲を再実行、FAIL/BLOCKEDのままMへ進まない。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ### 02-M｜03へ渡す公開用成果物と02完了判定
 
-- **前提**：02-L合格、DEPLOY_PLAN、03引継ぎ条件
-- **制作内容**：公開用ビルド・操作手順・権利表示・最終テスト記録・バージョンと公開設定手順をまとめ、02の合否を確定。実公開は03
-- **成果物**：公開アーティファクトとセットアップ/検証手順、HANDOFF_TO_03（後に制作）
-- **必須テスト・証拠**：TC-P01準備、TC-P02回帰、実物照合
-- **合格条件**：02全機能とテスト合格の証拠がそろい、03が公開・最終検査を実行できる
-- **不合格時**：入力・処理・出力・実行ログから原因を特定し、変更範囲を限定して実修正。該当ケースを再実行し、既存正常機能の回帰検証に合格してから完了とする。
+- **目的**：02完了を証拠で確定し03へ検査済み静的成果を渡す。
+- **前提・依存**：02-L合格・保存確認。
+- **対象機能**：SHIP-056、SHIP-057、SHIP-058、SHIP-059、PLAN-060、PLAN-061。対象画面・素材・期待値は対応台帳の各IDを参照。
+- **01仕様・入力**：[DEPLOY_PLAN.md](docs/01/DEPLOY_PLAN.md)、[TEST_AND_RELEASE_TEMPLATES.md](docs/01/TEST_AND_RELEASE_TEMPLATES.md)、[HANDOFF_TO_02.md](docs/01/HANDOFF_TO_02.md)、[HANDOFF_TRACE_CURRENT_20261216.json](docs/01/HANDOFF_TRACE_CURRENT_20261216.json)、[QUALITY_CRITERIA.md](docs/01/QUALITY_CRITERIA.md)。
+- **採用コード・版・権利**：静的GitHub Pages手動公開／tschaub/gh-pages@48f62a750216e72c5e89058bb61dffdb8450949d／MIT。既存HTTP試験6/6の記録。公開・実製品distは02/03。 原本path・SHAは作業台帳に固定。
+- **使用素材**：採用素材38枠の標準原本・生成WAV・UI15、選択部品と必須ライセンスのみ。
+- **実装内容**：dist/index.html・.nojekyll・404.html・app/・assets/・licenses/・THIRD_PARTY_NOTICES・操作説明/変更履歴を生成。内容ハッシュ/版、SHA256、相対URL、≤32MiB/初回≤3MiB、研究原本・テスト・ユーザーBlob・秘密情報・外部API混入0。gh-pages手動公開用の検査済みdistと復帰手順を渡し、公開操作は03だけ。
+- **作成・変更ファイル（予定）**：`dist/`、`docs/02/HANDOFF_TO_03.md`、`docs/02/RELEASE_MANIFEST.json`、`docs/02/TEST_SUMMARY.md`、`docs/02/README.md`。
+- **検証方法・期待結果**：TC-P01のローカル配布検査、P03権利、P04説明だけで全操作、P05無料/サーバ依存、P06全引継ぎ照合、P02回帰。実HTTPSは03で別判定。
+- **担当テスト**：当作業完了時の最終担当 TC-P01、TC-P03、TC-P04、TC-P05、TC-P06。部分検査 なし。関連機能の横断参照 TC-P01、TC-P03、TC-P04、TC-P05、TC-P06（最終担当は下表。前工程の適用部分は必須）。
+- **合格条件**：全54 IDの02該当検査合格・不具合/未決/未実施0、採用環境実機合格、dist内容/権利/容量/パス/説明/版/ログ一致、03実行可能。公開未実施を成功としない。
+- **失敗検知・修正・再検査・回帰**：manifest/パス/HAR/権利/再現コマンド/テスト記録で差を特定、該当責務へ限定修正しL全回帰とM再検査。公開ブランチ設定は触らない。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
+## 全54テストの責任工程（02の適用部分）
+TC-P01の公開HTTPS・03での再検査は別。Lは全適用ケースを横断再検査、Mは配布・引継ぎ最終確認。部分検査で最終合格を代替しない。
 
-## 横断的な02必須チェック
-- [ ] ゲームルール、盤面、消去、連鎖、得点の期待結果がすべて一致
-- [ ] タイトル・ゲーム・結果・設定画面の全導線が正常
-- [ ] 連鎖**各段階**のSEが個別変更でき、プレビュー・保存・復元が正常
-- [ ] 色別ぷよ画像が個別変更でき、NEXT・ゲーム中表示・復元が正常
-- [ ] 画面ごとBGMの差し替え・音量・ループ・停止・復帰が正常
-- [ ] PC操作・キー変更、ゲームパッドが正常
-- [ ] 設定・カスタム素材の保存・復旧・初期化と破損フォールバックが正常
-- [ ] 対象ブラウザと端末での実機試験と性能測定が合格
-- [ ] 重大な不具合0、回帰テスト完了、外部権利表示整合
-- [ ] 03公開準備用の成果物、利用手順、テスト証拠がそろう
+| テストID | 最終担当 | 期待・合否条件の正本 |
+|---|---|---|
+| TC-R01 | 02-B | [3個は消去されない](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R02 | 02-B | [4個は消える](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R03 | 02-B | [斜めは連結されない](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R04 | 02-B | [2組同時消去](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R05 | 02-B | [2連鎖成立](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R06 | 02-B | [全消し](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R07 | 02-B | [固定・壁際回転](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R08 | 02-B | [ゲームオーバー](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R09 | 02-B | [得点期待値](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R10 | 02-C | [時間とポーズ](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R11 | 02-B | [3連鎖（正解盤面あり）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A01 | 02-F | [1連鎖SE](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A02 | 02-F | [2連鎖SE](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A03 | 02-F | [連鎖音未割当て](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A04 | 02-I | [連鎖音差し替え](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A05 | 02-J | [BGM画面遷移](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A06 | 02-J | [自動再生拒否](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A07 | 02-I | [音量設定](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-I01 | 02-I | [色別画像差し替え](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-I02 | 02-I | [画像設定永続化](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-I03 | 02-H | [不正画像入力](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-S01 | 02-I | [音源破損・容量不足](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-S02 | 02-J | [ストレージ無効・破損](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-C01 | 02-I | [キー割当て](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-C02 | 02-I | [重複キー](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-C03 | 02-C | [キー長押しと同時](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-C04 | 02-J | [スマホ専用機能の非採用確認](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-U01 | 02-J | [タイトルと設定導線](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-U02 | 02-D | [結果と再挑戦](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-P01 | 02-M | [GitHub Pages公開物](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-P02 | 02-L | [回帰試験](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R12 | 02-B | [盤面境界・NEXT・乱数](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R13 | 02-C | [速度・固定猶予](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-R14 | 02-C | [移動・回転・固定中の入力](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-M01 | 02-K | [候補モードの採否と切替（条件付）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-M02 | 02-K | [対戦候補の採否・勝敗（条件付）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-U03 | 02-J | [小画面・視認性・演出軽減](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-U04 | 02-J | [設定・エラー導線とフォーカス復旧](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-U05 | 02-K | [日本語以外のUI（採用時のみ）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A08 | 02-F | [高連鎖SEの段階割当て](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A09 | 02-G | [多重再生・優先順位](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A10 | 02-F | [一般SE全イベント](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A11 | 02-I | [音声形式・破損・容量・試聴](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-A12 | 02-K | [ボイス機能（採用時のみ）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-I04 | 02-E | [色別画像と状態別の反映](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-I05 | 02-K | [一括テーマ・ユーザー背景（採用時のみ）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-C05 | 02-C | [フォーカス喪失・入力暴走](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-G01 | 02-J | [PCゲームパッド（必須）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-S03 | 02-J | [保存データ旧版・輸出入（採用時）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-S04 | 02-I | [外部送信・プライバシー](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-P03 | 02-M | [第三者権利とクレジット](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-P04 | 02-M | [操作説明・設定手順の検査](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-P05 | 02-M | [追加費用・サーバ依存の点検](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-P06 | 02-M | [01→02ロードマップ照合監査](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 
-## 01-Gの完成前に**必ず反映する**入力差分
-- 最終採用技術・バージョン・ファイル構成
-- 実際に取得した利用可能な素材・アセットID・音声段階数と上限
-- 得点計算式・固定猶予・隠し段など、01-Aの確定値
-- 対象PCブラウザ・ゲームパッドの対応条件と測定基準
-- FEATURE_MATRIX全61件の最終採否と、具体的な1対1以上のテストID対応
-- TEST_CASESにおける未確定の数値、スコア期待値、保存容量・画像寸法・音源上限
-- 02-A～02-Mの順序・依存関係が最終的な技術・素材構成で成立するかの独立検査
-
-**判定：本暫定版は「02ロードマップの書き起こし」に進捗。01-G「詳細ロードマップ制作・整合性検査合格」は未達。**
+## 02終了・03「完成」への引継ぎ条件
+- [ ] 13作業すべて実装/検査/修正/回帰/保存再取得合格（Kは非採用確認）。
+- [ ] 全54 IDの02適用範囲合格、54必須欄・証拠、FAIL/BLOCKED/NOT_RUNの02必須残り0。全61機能と38差替え枠、15UI制作仕様、90状態を照合。
+- [ ] 画像・19段SE・11通常SE・BGM3・保存/復元/初期化・PCキー/パッド・音声許可・全画面・性能・対象4実PCと低性能基準の実測が既存QUALITY_CRITERIA合格。必須不具合0、権利違反0。
+- [ ] dist実物・SHA256・依存版/権利・操作説明・変更履歴・ログ・実行コマンド・復帰手順をHANDOFF_TO_03へ記録。研究用原本・ユーザー素材・未採用機能・追加費用なし。
+03は検査済みdistのみをgh-pages rootへ、Settings→Pages→Deploy from a branch、.nojekyll、実HTTPS/404/キャッシュ/全素材/操作/音声許可/IDB/実PC再検査・権利/説明・デプロイ成功ログ・公開URL・版・旧版復帰確認後に完成判定。02では公開設定変更や公開成功宣言をしない。
