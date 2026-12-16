@@ -1,0 +1,180 @@
+{
+  "scope": "Unmodified archived codec algorithms executed in V8 through local ESM-to-function loading adapter. No Web Audio decoding/playback or production adoption. MP3 inputs are preexisting research-only files, not licensed standard assets.",
+  "sourceCommit": "8277dbee6d99ac205fb3d236e16ed531fa289b6d",
+  "modules": 29,
+  "loader": "function makeLoader(src){const cache={};function load(p){if(cache[p])return cache[p];if(!(p in src))throw Error(\"Missing module \"+p);const exp=cache[p]={};const resolve=(rel)=>{const a=p.split(\"/\").slice(0,-1);for(const v of rel.split(\"/\")){if(v===\"..\")a.pop();else if(v!==\".\")a.push(v)}return a.join(\"/\")};let s=src[p],ends=[];s=s.replace(/^import\\s+([\\s\\S]*?)\\s+from\\s+[\"']([^\"']+)[\"'];/gm,(_,what,rel)=>{const arg=JSON.stringify(resolve(rel));if(what.startsWith(\"* as \"))return `const ${what.slice(5)}=load(${arg});`;if(what.startsWith(\"{\"))return `const ${what.replace(/\\bas\\b/g,\":\")}=load(${arg});`;return `const ${what}=load(${arg}).default;`});s=s.replace(/^export default class (\\w+)/gm,(_,n)=>{ends.push(`exports.default=${n};`);return \"class \"+n});s=s.replace(/^export default ([^;]+);/gm,(_,v)=>`exports.default=${v};`);s=s.replace(/^export (const|let|var|function|class) (\\w+)/gm,(_,k,n)=>{ends.push(`exports[${JSON.stringify(n)}]=${n};`);return `${k} ${n}`});s=s.replace(/^export\\s*\\{([\\s\\S]*?)\\};/gm,(_,ns)=>{for(const n of ns.split(\",\").map(x=>x.trim()).filter(Boolean)){const [local,alias]=n.split(/\\s+as\\s+/);ends.push(`exports[${JSON.stringify(alias||local)}]=${local};`)}return \"\"});new Function(\"load\",\"exports\",s+\"\\n\"+ends.join(\"\\n\"))(load,exp);return exp;}return load(\"index.js\").default}",
+  "base64Decoder": "function decodeBase64(s){s=s.replace(/\\s/g,\"\");const alphabet=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\",out=new Uint8Array(Math.floor(s.length*3/4)-(s.endsWith(\"==\")?2:s.endsWith(\"=\")?1:0));let j=0;for(let i=0;i<s.length;i+=4){const a=alphabet.indexOf(s[i]),b=alphabet.indexOf(s[i+1]),c=Math.max(0,alphabet.indexOf(s[i+2])),d=Math.max(0,alphabet.indexOf(s[i+3]));out[j++]=(a<<2)|(b>>4);if(j<out.length)out[j++]=(b<<4)|(c>>2);if(j<out.length)out[j++]=(c<<6)|d;}return out}",
+  "harness": "function run(Parser,data){const result=[];for(const x of data){try{const bytes=decodeBase64(x.content);const mp3=x.name.endsWith(\".mp3\");const p=new Parser(mp3?\"audio/mpeg\":\"audio/ogg\");const frames=p.parseAll(bytes);const last=frames[frames.length-1],first=frames[0];const layers=[...new Set(frames.map(y=>y.header?.layer).filter(Boolean))];const rates=[...new Set((mp3?frames:frames.flatMap(y=>y.codecFrames||[])).map(y=>y.header?.sampleRate).filter(Boolean))];const actual={name:x.name,sha:x.sha,bytes:bytes.length,codec:p.codec,frames:frames.length,layers,rates,durationMs:last?.totalDuration,firstHeader:mp3?first?.header:undefined,firstBytes:mp3?Array.from(first?.data?.slice(0,4)||[]):undefined,lastHeader:mp3?last?.header:undefined,parsedBytes:last?.totalBytesOut,lastPage:mp3?undefined:last?.isLastPage};actual.pass=frames.length>0&&Number.isFinite(last?.totalDuration)&&last.totalDuration>0&&(mp3?layers.length===1&&/III|Layer 3/i.test(layers[0]):rates.length>0);result.push(actual);const truncated=bytes.subarray(0,Math.min(bytes.length,16));const t=new Parser(mp3?\"audio/mpeg\":\"audio/ogg\").parseAll(truncated);result.push({name:x.name+\" first 16 bytes\",frames:t.length,pass:t.length===0});}catch(e){result.push({name:x.name,error:String(e),pass:false})}}for(const mime of [\"audio/mpeg\",\"audio/ogg\"]){const frames=new Parser(mime).parseAll(new Uint8Array(1024));result.push({name:mime+\" zero bytes\",frames:frames.length,pass:frames.length===0})}return result}",
+  "checks": [
+    {
+      "name": "bgm-menu-source.mp3",
+      "sha": "fcd031f312755b435d81468e91446a6117f0b0cf",
+      "bytes": 2634971,
+      "codec": "mpeg",
+      "frames": 4201,
+      "layers": [
+        "Layer III"
+      ],
+      "rates": [
+        44100
+      ],
+      "durationMs": 109714.28571428571,
+      "firstHeader": {
+        "bitDepth": 16,
+        "bitrate": 192,
+        "channels": 2,
+        "channelMode": "joint stereo",
+        "sampleRate": 44100,
+        "emphasis": "none",
+        "framePadding": 0,
+        "isCopyrighted": false,
+        "isOriginal": true,
+        "isPrivate": false,
+        "layer": "Layer III",
+        "modeExtension": "Intensity stereo off, MS stereo on",
+        "mpegVersion": "MPEG Version 1 (ISO/IEC 11172-3)",
+        "protection": "none"
+      },
+      "firstBytes": [
+        255,
+        251,
+        176,
+        100
+      ],
+      "lastHeader": {
+        "bitDepth": 16,
+        "bitrate": 192,
+        "channels": 2,
+        "channelMode": "joint stereo",
+        "sampleRate": 44100,
+        "emphasis": "none",
+        "framePadding": 1,
+        "isCopyrighted": false,
+        "isOriginal": true,
+        "isPrivate": false,
+        "layer": "Layer III",
+        "modeExtension": "Intensity stereo off, MS stereo on",
+        "mpegVersion": "MPEG Version 1 (ISO/IEC 11172-3)",
+        "protection": "none"
+      },
+      "parsedBytes": 2633141,
+      "pass": true
+    },
+    {
+      "name": "bgm-menu-source.mp3 first 16 bytes",
+      "frames": 0,
+      "pass": true
+    },
+    {
+      "name": "bgm-level-theme.mp3",
+      "sha": "0f5a91ce3174b553538378ce13575f31902d2c1f",
+      "bytes": 2183627,
+      "codec": "mpeg",
+      "frames": 3483,
+      "layers": [
+        "Layer III"
+      ],
+      "rates": [
+        44100
+      ],
+      "durationMs": 90958.36734693877,
+      "firstHeader": {
+        "bitDepth": 16,
+        "bitrate": 192,
+        "channels": 2,
+        "channelMode": "stereo",
+        "sampleRate": 44100,
+        "emphasis": "none",
+        "framePadding": 0,
+        "isCopyrighted": false,
+        "isOriginal": true,
+        "isPrivate": false,
+        "layer": "Layer III",
+        "modeExtension": "Intensity stereo off, MS stereo off",
+        "mpegVersion": "MPEG Version 1 (ISO/IEC 11172-3)",
+        "protection": "none"
+      },
+      "firstBytes": [
+        255,
+        251,
+        176,
+        4
+      ],
+      "lastHeader": {
+        "bitDepth": 16,
+        "bitrate": 192,
+        "channels": 2,
+        "channelMode": "stereo",
+        "sampleRate": 44100,
+        "emphasis": "none",
+        "framePadding": 1,
+        "isCopyrighted": false,
+        "isOriginal": true,
+        "isPrivate": false,
+        "layer": "Layer III",
+        "modeExtension": "Intensity stereo off, MS stereo off",
+        "mpegVersion": "MPEG Version 1 (ISO/IEC 11172-3)",
+        "protection": "none"
+      },
+      "parsedBytes": 2183000,
+      "pass": true
+    },
+    {
+      "name": "bgm-level-theme.mp3 first 16 bytes",
+      "frames": 1,
+      "pass": false
+    },
+    {
+      "name": "bong_001.ogg",
+      "sha": "562ddb329e06f5913232c866909eecf6ece87f7d",
+      "bytes": 4848,
+      "codec": "",
+      "frames": 3,
+      "layers": [],
+      "rates": [
+        44100
+      ],
+      "durationMs": 122.83446712018142,
+      "parsedBytes": 790,
+      "lastPage": true,
+      "pass": true
+    },
+    {
+      "name": "bong_001.ogg",
+      "error": "RangeError: Offset is outside the bounds of the DataView",
+      "pass": false
+    },
+    {
+      "name": "bgm-qubodup-menu.ogg",
+      "sha": "527d9d0089962c00b94ad241cd24cfa0caee65d7",
+      "bytes": 786754,
+      "codec": "",
+      "frames": 53,
+      "layers": [],
+      "rates": [
+        44100
+      ],
+      "durationMs": 51612.925170068025,
+      "parsedBytes": 776374,
+      "lastPage": true,
+      "pass": true
+    },
+    {
+      "name": "bgm-qubodup-menu.ogg",
+      "error": "RangeError: Offset is outside the bounds of the DataView",
+      "pass": false
+    },
+    {
+      "name": "audio/mpeg zero bytes",
+      "frames": 0,
+      "pass": true
+    },
+    {
+      "name": "audio/ogg zero bytes",
+      "frames": 0,
+      "pass": true
+    }
+  ],
+  "passed": 7,
+  "total": 10
+}
