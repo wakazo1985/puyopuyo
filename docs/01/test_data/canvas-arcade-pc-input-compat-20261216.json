@@ -1,0 +1,124 @@
+{
+  "stage": "01-B",
+  "scope": "Archived Canvas Arcade InputBuffer original class body evaluated in V8 after TypeScript annotation erasure; previous 01-A normalized event allocation and independent oracle reused verbatim except substituting upstream buffer for held/edge sets. Synthetic ordered events and deterministic frame partitions only.",
+  "sourceBlobs": [
+    {
+      "path": "docs/01/third_party/canvas-arcade/src/engine/input.ts",
+      "sha": "941f50ac15dc1a32e999db5a609fcf6e1cfb6882"
+    },
+    {
+      "path": "docs/01/test_data/input-event-cadence-reference-20261216.json",
+      "sha": "af3b8ce1a1dc3b5b13dc0e983e8386ba71271032"
+    }
+  ],
+  "sources": [
+    "https://docs.unity.cn/Packages/com.unity.inputsystem%401.12/manual/timing-optimize-fixed-update.html",
+    "https://github.com/FabianoArthur/canvas-arcade"
+  ],
+  "originalClassChecks": [
+    {
+      "name": "repeat dedup and short tap",
+      "expected": [
+        [
+          "L"
+        ],
+        []
+      ],
+      "actual": [
+        [
+          "L"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "no duplicate next tick",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "1000 accepted presses retained in order",
+      "expected": 1000,
+      "actual": 1000,
+      "pass": true
+    },
+    {
+      "name": "same tick coalesced",
+      "expected": [
+        "CW"
+      ],
+      "actual": [
+        "CW"
+      ],
+      "pass": true
+    },
+    {
+      "name": "blur clear",
+      "expected": [
+        [],
+        []
+      ],
+      "actual": [
+        [],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "unmodified frame-only buffer cannot defer late event to correct tick",
+      "expected": [],
+      "actual": [
+        "L"
+      ],
+      "pass": false
+    }
+  ],
+  "adaptedChecks": {
+    "checks": [
+      {
+        "id": "cadence 20",
+        "pass": true
+      },
+      {
+        "id": "cadence 30",
+        "pass": true
+      },
+      {
+        "id": "cadence 60",
+        "pass": true
+      },
+      {
+        "id": "cadence 120",
+        "pass": true
+      },
+      {
+        "id": "cadence 144",
+        "pass": true
+      },
+      {
+        "id": "two short taps coalesced",
+        "pass": true
+      },
+      {
+        "id": "repeat ignored and down-up within tick",
+        "pass": true
+      },
+      {
+        "id": "same tick opposites",
+        "pass": true
+      },
+      {
+        "id": "soft short tap",
+        "pass": true
+      }
+    ],
+    "generated": 1000,
+    "failed": 0
+  },
+  "adaptedPass": 1009,
+  "adaptedTotal": 1009,
+  "decision": "Use Canvas Arcade press/release/frame/clear subset, no pointer gameplay; timestamp queue from established 01-A reference; do not use Natrix keydown-only adapter or silent-drop queue. Plain buffer cannot assign event time by itself. Native browser event integration and pause/reversal fence with clock remain unverified. Research only.",
+  "firstAttemptPriorTurn": "Natrix keyboard module initialization required default mapper; previous retry injected explicit mapper; not repeated."
+}

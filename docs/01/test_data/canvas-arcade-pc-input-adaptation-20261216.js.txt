@@ -1,0 +1,42 @@
+// Research only. Canvas Arcade MIT original class, type annotations erased. See third_party/canvas-arcade/LICENSE.
+class InputBuffer {
+  held = new Set();
+  pending = [];
+  pointer = null;
+
+  press(action) {
+    if (this.held.has(action)) return; // OS key-repeat
+    this.held.add(action);
+    this.pending.push(action);
+  }
+
+  release(action) {
+    this.held.delete(action);
+  }
+
+  setPointerX(x) {
+    this.pointer = x;
+  }
+
+  clear() {
+    this.held.clear();
+    this.pending = [];
+    this.pointer = null;
+  }
+
+  frame() {
+    const order = this.pending;
+    this.pending = [];
+    return {
+      pressed: new Set(order),
+      order,
+      held: new Set(this.held),
+      pointerX: this.pointer,
+    };
+  }
+}
+
+const sort=a=>[...a].sort();
+function normalized(events,frames){const buffer=new InputBuffer();let pending=[],ticks=[],i=0,next=1;for(const now of frames){while(i<events.length&&events[i].t<=now)pending.push(events[i++]);while(next*1000000<=now*60){while(pending.length&&pending[0].t*60<=next*1000000){const e=pending.shift();if(e.type==='up')buffer.release(e.key);else if(!e.repeat)buffer.press(e.key);}const f=buffer.frame();ticks.push({tick:next,held:sort(f.held),edge:sort(f.pressed)});next++;}}return ticks;}
+function oracle(events,n){const batches=Array.from({length:n+1},()=>[]);for(const e of events){let t=Math.max(1,Math.ceil(e.t*60/1000000));if(t<=n)batches[t].push(e);}let held={};let out=[];for(let t=1;t<=n;t++){let edge={};for(const e of batches[t]){if(e.type==='up')held[e.key]=false;else if(!e.repeat&&!held[e.key]){held[e.key]=true;edge[e.key]=true;}}out.push({tick:t,held:Object.keys(held).filter(k=>held[k]).sort(),edge:Object.keys(edge).sort()});}return out;}
+

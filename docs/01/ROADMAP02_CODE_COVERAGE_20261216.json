@@ -32,7 +32,7 @@
         "docs/01/third_party/canvas-arcade/src/engine/loop.ts",
         "docs/01/third_party/natrix/src/js/runtime/fixed-timestep-loop.js"
       ],
-      "remaining": "Natrix原本の固定時計・入力・キーボードを実行比較。原本は長空白・入力欠落・OS repeat・keyupに不適合。最小時計適合試作は境界・周期で検査済み。イベント時刻割当て・ポーズ/逆行/状態統合は未確定。",
+      "remaining": "Canvas Arcade押下/解放/clear/frameの部分採用候補を01-A時刻割当て参照と組合せ、1009/1009合格。原本単独の時刻割当ては不可。実ブラウザと停止・逆行・ゲーム状態統合は未確認。",
       "status": "partial-reuse-only"
     },
     {
