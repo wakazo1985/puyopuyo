@@ -15,3 +15,26 @@
 - docs/01/test_data/integrated-rule-audit-final-20261216.json: 923612d7c2b78eded4bac99209eb867fab0748cf
 - docs/01/test_data/maximum-score-event-vector-20261216.json: 15d2e2a16b98e0eafe5d9b168625040abbd517da
 - docs/01/test_data/maximum-score-insertion-search-20261216.json: 8c634167d8314d7617f1769ffbc9f80e95ee44c7
+
+## 以前の実行証拠と今回の統合結果の照合
+- 盤面・敗北・回転：一致
+- 落下・複合操作：一致
+- 消去・連鎖：一致
+- 得点・記録：一致
+- 乱数・再現性：一致
+- 速度・再挑戦・中断：一致
+
+再取得した証拠SHA:
+- test_data/gravity-clock-recheck-20261216.json: cd51c8ae2f733acc30a341fc7b2c32ffec95db5a
+- test_data/geometry-settlement-recheck-20261216.json: e1a640a351fd3eafa49d4ca88e0bbf776aee012b
+- test_data/scoring-variant-comparison-20261216.json: b26f3364e798f342bd75d3085ac8d939cac7a404
+- test_data/three-color-opening-seeded-replay-20261216.json: b94b70e97fd74a37cb738482289e0dcd1ef48949
+- test_data/high-chain-placement-replay-20261216.json: f8df07da599707b3a770e624d4a204b281b4f943
+- test_data/opening-lifecycle-timing-20261216.json: bb04f4d61173b233a920f79e230bd68d07d2c589
+- test_data/opening-distribution-record-guard-20261216.json: 7754168a6daa7cfd53f788cd1c08bf69977b7945
+- test_data/opening-draw-lifecycle-20261216.json: 6df122c4176ca82eb1c38053c4d4159bcd8afe12
+- test_data/simultaneous-action-reference-20261216.json: 37acf28983cf3cd5740d0814a7a8bbdbee3bee61
+- test_data/opening-score-boundary-20261216.json: 1e6b69a073a4c42f9899d6fe182e026b461fe2e8
+
+## 原判定への対応
+盤面・組ぷよ・連結消去・得点・難易度/時間/再挑戦・7モード・対戦不採用・乱数/演出/入力の8調査対象について、RULE_SPECとMODE_SCOPEに設計条件と採否理由を記載し、対応する参照実行を確認。必須成果と原判定を維持した。今回の統合・再取得照合7項目と既存実行証拠6項目は13/13一致。01-Aの仕様収集判定は合格。製品実行の合格ではない。01-Bは旧判定撤回済みのため再収集・実物検査を要する。01-C以降は保留。通常seedでの19連鎖および185500点を出す実盤面の探索は未実証であり、独立の追加研究として区別する。ユーザーの指定にない新たな完了条件を設定しない。
