@@ -1,0 +1,13 @@
+{
+  "browser": "144.0.7559.96",
+  "scope": "headless Chromium, synthetic data, opaque origin; no persistent storage or device tests",
+  "results": {
+    "blob_image_draw": true,
+    "audio_resume": true,
+    "wav_decode": true,
+    "multi_source_gain": true,
+    "storage_api_present": true,
+    "pointer_api_present": true,
+    "gamepad_api_present": true
+  }
+}
