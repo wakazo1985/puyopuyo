@@ -1,0 +1,972 @@
+{
+  "scope": "01-E final-rule binding of old candidate fixtures. Independent V8 reference calculation; no product implementation.",
+  "source": "function solve(rows,mode){let b=rows.map(x=>[...x]);let stages=[];function gravity(){for(let x=0;x<6;x++){const vals=b.map(r=>r[x]).filter(c=>c!==\".\");for(let y=0;y<13;y++)b[y][x]=y<13-vals.length?\".\":vals[y-(13-vals.length)]}}if(mode===\"resolve\")gravity();for(let k=1;k<=19;k++){let seen=new Set(),groups=[];for(let y=1;y<13;y++)for(let x=0;x<6;x++){let color=b[y][x],id=y*6+x;if(color===\".\"||seen.has(id))continue;let q=[[x,y]];seen.add(id);for(let i=0;i<q.length;i++){let [u,v]=q[i];for(let [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let X=u+dx,Y=v+dy,key=Y*6+X;if(X>=0&&X<6&&Y>=1&&Y<13&&b[Y][X]===color&&!seen.has(key)){q.push([X,Y]);seen.add(key)}}}if(q.length>=4)groups.push({color,q})}if(!groups.length)break;let colors={};for(let g of groups){colors[g.color]=(colors[g.color]||0)+g.q.length;for(let [x,y] of g.q)b[y][x]=\".\"}let removed=groups.reduce((s,g)=>s+g.q.length,0);let coeff=[0,8,16,32,64,96,128,160,192,224,256,288,320,352,384,416,448,480,512][k-1]+groups.reduce((s,g)=>s+[0,2,3,4,5,6,7,10][Math.min(7,g.q.length-4)],0)+[0,3,6,12,24][Object.keys(colors).length-1];let score=10*removed*Math.max(1,Math.min(999,coeff));stages.push({chain:k,colors,removed,score});if(mode===\"connectivity-only\")break;gravity()}return {stages,remaining:b.flat().filter(c=>c!==\".\").length,score:stages.reduce((n,s)=>n+s.score,0),removed:stages.reduce((n,s)=>n+s.removed,0),rows:b.map(r=>r.join(\"\"))}}",
+  "results": [
+    {
+      "id": "TC-R01",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "AAA..."
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [],
+        "total_removed": 0,
+        "remaining": 3,
+        "tsu_style_score_candidate": 0
+      },
+      "source": "TC-R01.json",
+      "blob": "fe21266a097c2227315859fdf6d82121db968703",
+      "actual": {
+        "stages": [],
+        "remaining": 3,
+        "score": 0,
+        "removed": 0,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "AAA..."
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "TC-R02",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "AAAA.."
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 4
+            },
+            "removed": 4,
+            "score": 40
+          }
+        ],
+        "total_removed": 4,
+        "remaining": 0,
+        "tsu_style_score_candidate": 40
+      },
+      "source": "TC-R02.json",
+      "blob": "7cdb007f692e1a4fc5e86681e14d15e522fad699",
+      "actual": {
+        "stages": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 4
+            },
+            "removed": 4,
+            "score": 40
+          }
+        ],
+        "remaining": 0,
+        "score": 40,
+        "removed": 4,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "TC-R03",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "...A..",
+        "..A...",
+        ".A....",
+        "A....."
+      ],
+      "mode": "connectivity-only",
+      "expected": {
+        "chain_steps": [],
+        "total_removed": 0,
+        "remaining": 4,
+        "tsu_style_score_candidate": 0
+      },
+      "source": "TC-R03.json",
+      "blob": "cfe1b7ef670f9f242c1e7468a06241b4bd1aa5ca",
+      "actual": {
+        "stages": [],
+        "remaining": 4,
+        "score": 0,
+        "removed": 0,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "...A..",
+          "..A...",
+          ".A....",
+          "A....."
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "TC-R04",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "....BB",
+        "AAAABB"
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 4,
+              "B": 4
+            },
+            "removed": 8,
+            "score": 240
+          }
+        ],
+        "total_removed": 8,
+        "remaining": 0,
+        "tsu_style_score_candidate": 240
+      },
+      "source": "TC-R04.json",
+      "blob": "edb21c5077f458b82284c4686f0e2f0e194f7db0",
+      "actual": {
+        "stages": [
+          {
+            "chain": 1,
+            "colors": {
+              "B": 4,
+              "A": 4
+            },
+            "removed": 8,
+            "score": 240
+          }
+        ],
+        "remaining": 0,
+        "score": 240,
+        "removed": 8,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "TC-R05",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "...B..",
+        "BBBA..",
+        "AAAA.."
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 5
+            },
+            "removed": 5,
+            "score": 100
+          },
+          {
+            "chain": 2,
+            "colors": {
+              "B": 4
+            },
+            "removed": 4,
+            "score": 320
+          }
+        ],
+        "total_removed": 9,
+        "remaining": 0,
+        "tsu_style_score_candidate": 420
+      },
+      "source": "TC-R05.json",
+      "blob": "b68fcdf227d2a80d1c7996f223e138e79bd6b713",
+      "actual": {
+        "stages": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 5
+            },
+            "removed": 5,
+            "score": 100
+          },
+          {
+            "chain": 2,
+            "colors": {
+              "B": 4
+            },
+            "removed": 4,
+            "score": 320
+          }
+        ],
+        "remaining": 0,
+        "score": 420,
+        "removed": 9,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "TC-R06",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "AAAA.."
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 4
+            },
+            "removed": 4,
+            "score": 40
+          }
+        ],
+        "total_removed": 4,
+        "remaining": 0,
+        "tsu_style_score_candidate": 40
+      },
+      "source": "TC-R06.json",
+      "blob": "49aacc7dfef8ad364f3b257c4a15570f8ae4301a",
+      "actual": {
+        "stages": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 4
+            },
+            "removed": 4,
+            "score": 40
+          }
+        ],
+        "remaining": 0,
+        "score": 40,
+        "removed": 4,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "TC-R11",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "...C..",
+        "...B..",
+        "CCCB..",
+        "BBBA..",
+        "AAAA.."
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 5
+            },
+            "removed": 5,
+            "score": 100
+          },
+          {
+            "chain": 2,
+            "colors": {
+              "B": 5
+            },
+            "removed": 5,
+            "score": 500
+          },
+          {
+            "chain": 3,
+            "colors": {
+              "C": 4
+            },
+            "removed": 4,
+            "score": 640
+          }
+        ],
+        "total_removed": 14,
+        "remaining": 0,
+        "tsu_style_score_candidate": 1240
+      },
+      "source": "TC-R11.json",
+      "blob": "408a1ab162dabf439230e7602b218bf59a70ea60",
+      "actual": {
+        "stages": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 5
+            },
+            "removed": 5,
+            "score": 100
+          },
+          {
+            "chain": 2,
+            "colors": {
+              "B": 5
+            },
+            "removed": 5,
+            "score": 500
+          },
+          {
+            "chain": 3,
+            "colors": {
+              "C": 4
+            },
+            "removed": 4,
+            "score": 640
+          }
+        ],
+        "remaining": 0,
+        "score": 1240,
+        "removed": 14,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "EDGE-01",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "A.....",
+        "A.....",
+        "AA...."
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 4
+            },
+            "removed": 4,
+            "score": 40
+          }
+        ],
+        "total_removed": 4,
+        "remaining": 0,
+        "tsu_style_score_candidate": 40,
+        "bottom_after": [
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "source": "edge-fixtures.json",
+      "blob": "f9b8999d036684af0a877def318bed2062d95f56",
+      "actual": {
+        "stages": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 4
+            },
+            "removed": 4,
+            "score": 40
+          }
+        ],
+        "remaining": 0,
+        "score": 40,
+        "removed": 4,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "EDGE-02",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        ".....A",
+        ".....A",
+        ".....A",
+        "AAAA.A"
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 8
+            },
+            "removed": 8,
+            "score": 80
+          }
+        ],
+        "total_removed": 8,
+        "remaining": 0,
+        "tsu_style_score_candidate": 80,
+        "bottom_after": [
+          "......",
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "source": "edge-fixtures.json",
+      "blob": "f9b8999d036684af0a877def318bed2062d95f56",
+      "actual": {
+        "stages": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 8
+            },
+            "removed": 8,
+            "score": 80
+          }
+        ],
+        "remaining": 0,
+        "score": 80,
+        "removed": 8,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "EDGE-03",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "AA....",
+        "AAAA.."
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 6
+            },
+            "removed": 6,
+            "score": 180
+          }
+        ],
+        "total_removed": 6,
+        "remaining": 0,
+        "tsu_style_score_candidate": 180,
+        "bottom_after": [
+          "......",
+          "......"
+        ]
+      },
+      "source": "edge-fixtures.json",
+      "blob": "f9b8999d036684af0a877def318bed2062d95f56",
+      "actual": {
+        "stages": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 6
+            },
+            "removed": 6,
+            "score": 180
+          }
+        ],
+        "remaining": 0,
+        "score": 180,
+        "removed": 6,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "EDGE-04",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "AAAA.B"
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 4
+            },
+            "removed": 4,
+            "score": 40
+          }
+        ],
+        "total_removed": 4,
+        "remaining": 1,
+        "tsu_style_score_candidate": 40,
+        "bottom_after": [
+          ".....B"
+        ]
+      },
+      "source": "edge-fixtures.json",
+      "blob": "f9b8999d036684af0a877def318bed2062d95f56",
+      "actual": {
+        "stages": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 4
+            },
+            "removed": 4,
+            "score": 40
+          }
+        ],
+        "remaining": 1,
+        "score": 40,
+        "removed": 4,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          ".....B"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "EDGE-05",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "AAA.BB"
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [],
+        "total_removed": 0,
+        "remaining": 5,
+        "tsu_style_score_candidate": 0,
+        "bottom_after": [
+          "AAA.BB"
+        ]
+      },
+      "source": "edge-fixtures.json",
+      "blob": "f9b8999d036684af0a877def318bed2062d95f56",
+      "actual": {
+        "stages": [],
+        "remaining": 5,
+        "score": 0,
+        "removed": 0,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "AAA.BB"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "EDGE-06",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "B..B..",
+        "AAAA.."
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 4
+            },
+            "removed": 4,
+            "score": 40
+          }
+        ],
+        "total_removed": 4,
+        "remaining": 2,
+        "tsu_style_score_candidate": 40,
+        "bottom_after": [
+          "B..B..",
+          "......"
+        ]
+      },
+      "source": "edge-fixtures.json",
+      "blob": "f9b8999d036684af0a877def318bed2062d95f56",
+      "actual": {
+        "stages": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 4
+            },
+            "removed": 4,
+            "score": 40
+          }
+        ],
+        "remaining": 2,
+        "score": 40,
+        "removed": 4,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "B..B.."
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "EDGE-07",
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "A.....",
+        "AAAAA.",
+        "AAAAA."
+      ],
+      "mode": "resolve",
+      "expected": {
+        "chain_steps": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 11
+            },
+            "removed": 11,
+            "score": 1100
+          }
+        ],
+        "total_removed": 11,
+        "remaining": 0,
+        "tsu_style_score_candidate": 1100,
+        "bottom_after": [
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "source": "edge-fixtures.json",
+      "blob": "f9b8999d036684af0a877def318bed2062d95f56",
+      "actual": {
+        "stages": [
+          {
+            "chain": 1,
+            "colors": {
+              "A": 11
+            },
+            "removed": 11,
+            "score": 1100
+          }
+        ],
+        "remaining": 0,
+        "score": 1100,
+        "removed": 11,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......"
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "pass": 14,
+  "total": 14
+}
