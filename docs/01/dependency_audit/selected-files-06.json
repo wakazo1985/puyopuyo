@@ -1,0 +1,659 @@
+{
+  "batch": 6,
+  "sourceCommit": "fc2e6727e4d1b0c98135364083c85fd57ef39b5a",
+  "method": "saved full text read; lexical import/include and declaration scan, not compilation or full call-graph",
+  "rows": [
+    {
+      "path": "docs/01/third_party/web-gamepad-starter-research/src/input.js",
+      "sha": "e501a1c355ffc3e9bbccbc4a0a04abf41880e575",
+      "match": true,
+      "lines": 384,
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 77,
+          "code": "export function readHat(value) {"
+        },
+        {
+          "line": 101,
+          "code": "const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v)"
+        },
+        {
+          "line": 107,
+          "code": "export function applyRadialDeadzone(x, y, deadzone = 0.12) {"
+        },
+        {
+          "line": 115,
+          "code": "export class InputManager {"
+        },
+        {
+          "line": 122,
+          "code": "constructor({ bindings = DEFAULT_BINDINGS, deadzone = 0.12, triggerThreshold = 0.3 } = {}) {"
+        },
+        {
+          "line": 159,
+          "code": "attach() {"
+        },
+        {
+          "line": 167,
+          "code": "detach() {"
+        },
+        {
+          "line": 175,
+          "code": "poll() {"
+        },
+        {
+          "line": 218,
+          "code": "isDown(action) {"
+        },
+        {
+          "line": 223,
+          "code": "justPressed(action) {"
+        },
+        {
+          "line": 227,
+          "code": "justReleased(action) {"
+        },
+        {
+          "line": 232,
+          "code": "stick(which = 'LEFT') {"
+        },
+        {
+          "line": 240,
+          "code": "trigger(which = 'L2') {"
+        },
+        {
+          "line": 248,
+          "code": "rawButtons() {"
+        },
+        {
+          "line": 256,
+          "code": "rawAxes() {"
+        },
+        {
+          "line": 266,
+          "code": "beginRebind(action) {"
+        },
+        {
+          "line": 274,
+          "code": "cancelRebind() {"
+        },
+        {
+          "line": 281,
+          "code": "_buttonSnapshot() {"
+        },
+        {
+          "line": 285,
+          "code": "_pollRebindFromPad() {"
+        },
+        {
+          "line": 299,
+          "code": "_resolveRebind(binding) {"
+        },
+        {
+          "line": 308,
+          "code": "_readAction(action) {"
+        },
+        {
+          "line": 327,
+          "code": "_resolveButtonIndex(name) {"
+        },
+        {
+          "line": 373,
+          "code": "stopRumble() {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/web-gamepad-starter-research/LICENSE",
+      "sha": "cd97dd13b991aaaad712b7851b36c77d31501699",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-J"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Hsiehting Lin",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
+      "sha": "015017f09b737b77dcd6daba3ccf44ebb63077a9",
+      "match": true,
+      "lines": 340,
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "../input/key-names.js",
+          "resolved": "docs/01/third_party/bind-manager-research/src/input/key-names.js"
+        },
+        {
+          "specifier": "./action-registry.js",
+          "resolved": "docs/01/third_party/bind-manager-research/src/core/action-registry.js"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 7,
+          "code": "export class BindingStore {"
+        },
+        {
+          "line": 9,
+          "code": "constructor(registry) {"
+        },
+        {
+          "line": 34,
+          "code": "init(savedBindings) {"
+        },
+        {
+          "line": 47,
+          "code": "initAction(action) {"
+        },
+        {
+          "line": 72,
+          "code": "get(actionId, device = 'keyboard') {"
+        },
+        {
+          "line": 83,
+          "code": "getAll() {"
+        },
+        {
+          "line": 100,
+          "code": "getAllForStorage() {"
+        },
+        {
+          "line": 109,
+          "code": "clearSaved() {"
+        },
+        {
+          "line": 118,
+          "code": "getSavedEntry(actionId) {"
+        },
+        {
+          "line": 128,
+          "code": "replaceUnregisteredSaved(entries) {"
+        },
+        {
+          "line": 149,
+          "code": "set(actionId, slot, code, device = 'keyboard') {"
+        },
+        {
+          "line": 176,
+          "code": "clear(actionId, slot, device = 'keyboard') {"
+        },
+        {
+          "line": 184,
+          "code": "reset(actionId) {"
+        },
+        {
+          "line": 203,
+          "code": "resetAll() {"
+        },
+        {
+          "line": 216,
+          "code": "batch(fn) {"
+        },
+        {
+          "line": 236,
+          "code": "getActionsByCode(code, device = 'keyboard') {"
+        },
+        {
+          "line": 250,
+          "code": "subscribe(listener) {"
+        },
+        {
+          "line": 261,
+          "code": "onCommit(listener) {"
+        },
+        {
+          "line": 267,
+          "code": "_findConflicts(code, excludeActionId, excludeSlot, device = 'keyboard') {"
+        },
+        {
+          "line": 281,
+          "code": "_emit(event) {"
+        },
+        {
+          "line": 291,
+          "code": "_requestCommit() {"
+        },
+        {
+          "line": 297,
+          "code": "_commit() {"
+        },
+        {
+          "line": 307,
+          "code": "function _defineOwn(obj, key, value) {"
+        },
+        {
+          "line": 321,
+          "code": "function _mergeSlots(count, saved, defaults) {"
+        },
+        {
+          "line": 322,
+          "code": "const def = (i) => (typeof defaults[i] === 'string' ? defaults[i] : null);"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+      "sha": "7cbecfa2e35ce5418cf6e66500325bacf8e75d63",
+      "match": true,
+      "lines": 1253,
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./gamepad-codes.js",
+          "resolved": "docs/01/third_party/bind-manager-research/src/input/gamepad-codes.js"
+        },
+        {
+          "specifier": "./gamepad-profiles.js",
+          "resolved": "docs/01/third_party/bind-manager-research/src/input/gamepad-profiles.js"
+        },
+        {
+          "specifier": "./gamepad-profile-resolver.js",
+          "resolved": "docs/01/third_party/bind-manager-research/src/input/gamepad-profile-resolver.js"
+        },
+        {
+          "specifier": "../core/binding-store.js",
+          "resolved": "docs/01/third_party/bind-manager-research/src/core/binding-store.js"
+        },
+        {
+          "specifier": "../core/action-registry.js",
+          "resolved": "docs/01/third_party/bind-manager-research/src/core/action-registry.js"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 42,
+          "code": "function hatSector(raw, tolerance = HAT_GRID_TOLERANCE) {"
+        },
+        {
+          "line": 56,
+          "code": "export function decodeHatValue(raw) {"
+        },
+        {
+          "line": 75,
+          "code": "export function isHatGridLayout(mapping, axisIndex) {"
+        },
+        {
+          "line": 108,
+          "code": "export function isHatEntryActive(raw, entry, mapping = null) {"
+        },
+        {
+          "line": 132,
+          "code": "export function readMappingEntryMagnitude(gamepad, entry, mapping = null) {"
+        },
+        {
+          "line": 159,
+          "code": "export function isRawButtonPressed(btn) {"
+        },
+        {
+          "line": 165,
+          "code": "function deepClone(value) {"
+        },
+        {
+          "line": 175,
+          "code": "function identityMapping(gamepad) {"
+        },
+        {
+          "line": 193,
+          "code": "function loadProfileOverrides(stored) {"
+        },
+        {
+          "line": 204,
+          "code": "export class GamepadRuntime {"
+        },
+        {
+          "line": 210,
+          "code": "constructor(bindingStore, registry, options = {}) {"
+        },
+        {
+          "line": 252,
+          "code": "start() {"
+        },
+        {
+          "line": 260,
+          "code": "stop() {"
+        },
+        {
+          "line": 285,
+          "code": "setGameplaySuppressed(suppressed) {"
+        },
+        {
+          "line": 301,
+          "code": "startCapture(callback) {"
+        },
+        {
+          "line": 313,
+          "code": "cancelCapture() {"
+        },
+        {
+          "line": 328,
+          "code": "onAction(actionId, listener) {"
+        },
+        {
+          "line": 339,
+          "code": "onAnyAction(listener) {"
+        },
+        {
+          "line": 351,
+          "code": "isPressed(code, gamepadIndex = null) {"
+        },
+        {
+          "line": 377,
+          "code": "getThresholds() {"
+        },
+        {
+          "line": 389,
+          "code": "getLogicalState(gamepadIndex = 0) {"
+        },
+        {
+          "line": 399,
+          "code": "getConnectedGamepads() {"
+        },
+        {
+          "line": 420,
+          "code": "getActiveProfile(gamepadIndex = 0) {"
+        },
+        {
+          "line": 429,
+          "code": "getResolvedProfile(gamepadIndex = 0) {"
+        },
+        {
+          "line": 442,
+          "code": "getLabelForCode(code, gamepadIndex = null) {"
+        },
+        {
+          "line": 452,
+          "code": "_firstConnectedGamepadIndex() {"
+        },
+        {
+          "line": 463,
+          "code": "getAvailableProfileOptions(gamepadIndex = 0) {"
+        },
+        {
+          "line": 473,
+          "code": "getProfileOverride(gamepadIndex = 0) {"
+        },
+        {
+          "line": 484,
+          "code": "setProfileOverride(gamepadIndex = 0, override = null) {"
+        },
+        {
+          "line": 506,
+          "code": "clearProfileOverride(gamepadIndex = 0) {"
+        },
+        {
+          "line": 527,
+          "code": "setProfileMappingEntry(gamepadIndex = 0, code, entry, options = {}) {"
+        },
+        {
+          "line": 588,
+          "code": "removeProfileMappingEntry(gamepadIndex = 0, code) {"
+        },
+        {
+          "line": 597,
+          "code": "resetProfileMapping(gamepadIndex = 0) {"
+        },
+        {
+          "line": 614,
+          "code": "_baseMapping(gamepad) {"
+        },
+        {
+          "line": 621,
+          "code": "_sameMapping(a, b) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/tests/input/gamepad-latch.test.js",
+      "sha": "1a69a53217f0f826fa9bc476bb821e53a2920944",
+      "match": true,
+      "lines": 73,
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "../../src/input/gamepad-runtime.js",
+          "resolved": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js"
+        },
+        {
+          "specifier": "../../src/core/action-registry.js",
+          "resolved": "docs/01/third_party/bind-manager-research/src/core/action-registry.js"
+        },
+        {
+          "specifier": "../../src/core/binding-store.js",
+          "resolved": "docs/01/third_party/bind-manager-research/src/core/binding-store.js"
+        }
+      ],
+      "includes": [],
+      "external": [
+        "vitest"
+      ],
+      "symbols": [
+        {
+          "line": 10,
+          "code": "function pad(pressed = [], axes = [0, 0, 0, 0]) {"
+        },
+        {
+          "line": 21,
+          "code": "function setup() {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/LICENSE.md",
+      "sha": "30e4a730cc0182a93acb46d604a2f9eae0ebeb5a",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-J"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 Bind Manager contributors",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js",
+      "sha": "d0c37ac18d85b42406884b4d7a10d62e3af2ddb7",
+      "match": true,
+      "lines": 232,
+      "work": [
+        "02-J"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./gamepad.js",
+          "resolved": "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js"
+        }
+      ],
+      "includes": [],
+      "external": [],
+      "symbols": [
+        {
+          "line": 41,
+          "code": "export class GamepadInput {"
+        },
+        {
+          "line": 43,
+          "code": "constructor(onEngagedChange) {"
+        },
+        {
+          "line": 86,
+          "code": "suppressUntilNeutral() {"
+        },
+        {
+          "line": 91,
+          "code": "setEngaged(v) {"
+        },
+        {
+          "line": 97,
+          "code": "reset() {"
+        },
+        {
+          "line": 115,
+          "code": "activePad() {"
+        },
+        {
+          "line": 138,
+          "code": "sample() {"
+        },
+        {
+          "line": 180,
+          "code": "pressed(index) { return this.justPressed.has(index); }"
+        },
+        {
+          "line": 181,
+          "code": "released(index) { return this.justReleased.has(index); }"
+        },
+        {
+          "line": 183,
+          "code": "isHeld(index) { return this.held[index] ?? false; }"
+        },
+        {
+          "line": 187,
+          "code": "heldFor(index, ms) {"
+        },
+        {
+          "line": 193,
+          "code": "trigger(index) { return this.sampledPad?.buttons[index]?.value ?? 0; }"
+        },
+        {
+          "line": 216,
+          "code": "menuStep(repeatMs = 180) {"
+        }
+      ]
+    },
+    {
+      "path": "docs/01/third_party/gamepad-rumble-kit-research/LICENSE",
+      "sha": "20eb7871fcde90ff9028d69db6297978dc121dc5",
+      "match": true,
+      "lines": 22,
+      "work": [
+        "02-J"
+      ],
+      "license": [
+        "MIT License",
+        "Copyright (c) 2026 SpaceChakra",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "imports": [],
+      "includes": [],
+      "external": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test01_combo_render.spec.js",
+      "sha": "f45bc4e7e7b11ae027a444bc20f748b516f648d8",
+      "match": true,
+      "lines": 82,
+      "work": [
+        "02-L"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "./common/gamepage.js",
+          "resolved": null
+        },
+        {
+          "specifier": "./common/modulesource.js",
+          "resolved": null
+        }
+      ],
+      "includes": [],
+      "external": [
+        "@playwright/test"
+      ],
+      "symbols": []
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/tests/games/tetris.test.ts",
+      "sha": "07db77d5197c939b00d342757acd15baa8d99d6e",
+      "match": true,
+      "lines": 238,
+      "work": [
+        "02-L"
+      ],
+      "license": null,
+      "imports": [
+        {
+          "specifier": "../../src/engine/rng",
+          "resolved": "docs/01/third_party/canvas-arcade/src/engine/rng.ts"
+        },
+        {
+          "specifier": "../../src/games/tetris/logic",
+          "resolved": "docs/01/third_party/canvas-arcade/src/games/tetris/logic.ts"
+        },
+        {
+          "specifier": "../helpers",
+          "resolved": "docs/01/third_party/canvas-arcade/tests/helpers.ts"
+        }
+      ],
+      "includes": [],
+      "external": [
+        "vitest"
+      ],
+      "symbols": [
+        {
+          "line": 18,
+          "code": "const rng = () => createRng(11);"
+        },
+        {
+          "line": 20,
+          "code": "function place(s: TetrisState, type: PieceType, x: number, y: number, rot = 0): void {"
+        },
+        {
+          "line": 26,
+          "code": "function fillRow(s: TetrisState, row: number, except: number[] = []): void {"
+        },
+        {
+          "line": 30,
+          "code": "const cellSet = (s: TetrisState) =>"
+        },
+        {
+          "line": 218,
+          "code": "function dropDistanceScore(y0: number, y1: number): number {"
+        }
+      ]
+    }
+  ]
+}
