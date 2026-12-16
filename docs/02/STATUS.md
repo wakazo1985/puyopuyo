@@ -78,3 +78,5 @@ TC-R14再検査252/252、旧17不合格解消。[証拠](02-C_R14_RECHECK_202612
 
 ## 2026-12-17 ロードマップ責務訂正
 01-G監査の環境責務重複を修正。F/G/Jの物理デバイス依存検査を既存Lの最終ゲートに明記、I実ブラウザDBを維持。13工程順、54テスト担当、既存機能・依存・閾値・試験回数・最終合格条件は維持。自動検査を物理検査合格に変更しない。Fは既存CI 49849160959の実装・自動検査合格、L物理検査NOT_RUN。GはCI 49850837789検査中。過去の未合格記録は履歴として残す。[照合記録](ROADMAP_ENVIRONMENT_CORRECTION_20261217.json)。
+
+02-G 非同期競合の修正：遅延onplay後のpending解除、pause中OGG失敗→WAV準備、停止時タイマー解除、10秒ロード/許可タイムアウト、旧許可Promiseの拒否を検査。決定的異常系5件と実ブラウザOGG遮断/WAV代替・HTML5・4SE+BGMピーク/ミュート検査を追加。初回CI 49850837789は未確定、修正後CI未確定。根拠 Howler 2.2.4固定ソース、https://github.com/goldfire/howler.js/ 、https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay 、https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/resume 。

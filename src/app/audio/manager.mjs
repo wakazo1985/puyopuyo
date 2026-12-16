@@ -22,8 +22,8 @@ export class AudioManager{
  }
  async unlock(){
   const token=++this.activation;this.setState('REQUEST');
-  try{const ctx=this.Howler.ctx;if(!this.html5&&ctx&&ctx.state!=='running')await ctx.resume();if(!this.html5&&ctx&&ctx.state!=='running')throw Error('context not running');if(token!==this.activation)return false;this.setState('UNLOCKED');if(this.music){this.music.hold=this.music.scene==='PAUSE'||!!this.music.previewSlot;this.music.reconcile();}return true;}
-  catch(e){if(token!==this.activation)return false;this.setState('LOCKED');this.warn('音声を有効にできません。再試行してください。');return false;}
+  let timer;try{const ctx=this.Howler.ctx;if(!this.html5&&ctx&&ctx.state!=='running')await Promise.race([ctx.resume(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('audio activation timeout')),10000);})]);if(!this.html5&&ctx&&ctx.state!=='running')throw Error('context not running');if(token!==this.activation)return false;this.setState('UNLOCKED');if(this.music){this.music.hold=this.music.scene==='PAUSE'||!!this.music.previewSlot;this.music.reconcile();}return true;}
+  catch(e){if(token!==this.activation)return false;this.setState('LOCKED');this.warn('音声を有効にできません。再試行してください。');return false;}finally{clearTimeout(timer);}
  }
  stopVoice(v){this.active.delete(v.key);try{v.h.off('play',v.onplay,v.id);v.h.off('end',v.end,v.id);v.h.off('playerror',v.error,v.id);v.h.stop(v.id);}catch{}}
  stopAll(){this.epoch++;for(const v of [...this.active.values()])this.stopVoice(v);this.preview=null;}

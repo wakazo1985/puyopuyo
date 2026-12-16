@@ -61,3 +61,5 @@ jobs:
           python tests/browser/se_realtime.py
 
           python tests/browser/bgm.py
+
+          python tests/browser/bgm_fallback.py

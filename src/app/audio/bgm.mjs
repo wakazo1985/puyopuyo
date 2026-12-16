@@ -19,8 +19,8 @@ export class BGMController{
  note(type,extra={}){this.owner.note({type:'bgm.'+type,slot:this.slot,...extra});this.owner.onBGM?.(this.info());}
  info(){const v=this.voice;return {slot:this.slot,playing:!!(v?.id!=null&&v.h.playing(v.id)),position:v?.id!=null?Number(v.h.seek(v.id))||0:0,state:this.owner.state,paused:this.hold};}
  volume(){if(this.voice)this.voice.h.volume(.35*this.owner.bgm);}
- stop(){this.token++;const v=this.voice;this.voice=null;this.slot=null;if(v){v.h.stop();v.h.unload();}this.note('stop');}
- pause(){this.hold=true;const v=this.voice;if(v?.id!=null)v.h.pause(v.id);this.note('pause');}
+ stop(){this.token++;const v=this.voice;this.voice=null;this.slot=null;if(v){clearTimeout(v.timer);v.pending=false;v.h.stop();v.h.unload();}this.note('stop');}
+ pause(){this.hold=true;const v=this.voice;if(v?.id!=null){v.pending=false;v.h.pause(v.id);}this.note('pause');}
  sceneChanged(scene,{fresh=false}={}){
   this.scene=scene;
   if(scene==='PAUSE'){this.pause();return;}
@@ -43,14 +43,14 @@ export class BGMController{
   const choice=choices[index];if(!choice){this.owner.warn('BGMを再生できません：'+this.slot);return;}
   const token=++this.token;const v={h:null,id:null,loaded:false,pending:false,token,choices,index};
   const current=()=>this.voice===v&&this.token===token;
-  const fail=(message)=>{if(!current())return;v.h?.stop();v.h?.unload();this.voice=null;this.owner.warn(message);if(this.owner.state==='UNLOCKED'&&!this.hold)this.loadChoice(choices,index+1);};
+  const fail=(message)=>{if(!current())return;clearTimeout(v.timer);this.voice=null;v.h?.stop();v.h?.unload();this.owner.warn(message);this.loadChoice(choices,index+1);};
   v.h=new this.owner.Howl({src:[choice.url],format:[choice.format],html5:this.owner.html5,preload:false,loop:true,volume:.35*this.owner.bgm,
-   onload:()=>{if(current()){v.loaded=true;this.note('load',{format:choice.format});if(!this.hold&&this.owner.state==='UNLOCKED')this.play(v);}},
+   onload:()=>{if(current()){clearTimeout(v.timer);v.loaded=true;this.note('load',{format:choice.format});if(!this.hold&&this.owner.state==='UNLOCKED')this.play(v);}},
    onloaderror:()=>fail('BGM読込失敗：'+this.slot),
    onplayerror:()=>{if(!current())return;v.pending=false;this.owner.setState('LOCKED');this.pause();this.owner.warn('音声を有効にするには再試行してください。');},
-   onplay:id=>{if(!current()||this.hold||this.owner.state!=='UNLOCKED'){v.h.pause(id);return;}v.id=id;v.pending=false;this.note('play',{format:choice.format});},
+   onplay:id=>{if(!current())return;v.id=id;v.pending=false;if(this.hold||this.owner.state!=='UNLOCKED'){v.h.pause(id);return;}this.note('play',{format:choice.format});},
    onend:()=>{if(current())this.note('loop');}});
-  this.voice=v;v.h.load();
+  this.voice=v;v.timer=setTimeout(()=>fail('BGM読込タイムアウト：'+this.slot),10000);v.h.load();
  }
  play(v){if(v.pending||this.hold||this.owner.state!=='UNLOCKED')return;v.pending=true;try{v.id=v.id==null?v.h.play():v.h.play(v.id);if(typeof v.id!=='number')throw Error('BGM play');}catch(e){v.pending=false;this.owner.setState('LOCKED');this.owner.warn(String(e));}}
  setMode(slot,mode,source){if(!Object.hasOwn(BGM,slot)||!['standard','custom','silent'].includes(mode)||mode==='custom'&&(!source?.url||!source?.format))throw Error('BGM mode');this.settings.set(slot,{mode,source});if(slot===this.slot){this.stop();this.reconcile();}}
