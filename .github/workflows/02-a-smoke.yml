@@ -41,3 +41,5 @@ jobs:
           python tests/browser/navigation.py
 
           python tests/browser/render.py
+
+          python tests/browser/se.py

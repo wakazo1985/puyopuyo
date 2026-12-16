@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {produceSE} from './produce-se.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = (...p) => join(root, ...p);
@@ -24,6 +25,40 @@ const pins = Object.freeze([
   { from: 'docs/01/third_party/puyow-tech-research/LICENSE', sha: '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64', to: 'licenses/Apache-2.0.txt' },
 ]);
 const expected = Object.freeze([
+  'app/audio/se.mjs',
+  'app/audio/manager.mjs',
+  'se-production.json',
+  'assets/audio/se/chain-01.wav',
+  'assets/audio/se/chain-02.wav',
+  'assets/audio/se/chain-03.wav',
+  'assets/audio/se/chain-04.wav',
+  'assets/audio/se/chain-05.wav',
+  'assets/audio/se/chain-06.wav',
+  'assets/audio/se/chain-07.wav',
+  'assets/audio/se/chain-08.wav',
+  'assets/audio/se/chain-09.wav',
+  'assets/audio/se/chain-10.wav',
+  'assets/audio/se/chain-11.wav',
+  'assets/audio/se/chain-12.wav',
+  'assets/audio/se/chain-13.wav',
+  'assets/audio/se/chain-14.wav',
+  'assets/audio/se/chain-15.wav',
+  'assets/audio/se/chain-16.wav',
+  'assets/audio/se/chain-17.wav',
+  'assets/audio/se/chain-18.wav',
+  'assets/audio/se/chain-19.wav',
+  'assets/audio/se/land.wav',
+  'assets/audio/se/clear.wav',
+  'assets/audio/se/allclear.wav',
+  'assets/audio/se/rotate.wav',
+  'assets/audio/se/menu-select.wav',
+  'assets/audio/se/menu-cancel.wav',
+  'assets/audio/se/game-start.wav',
+  'assets/audio/se/game-over.wav',
+  'assets/audio/se/game-result.wav',
+  'assets/audio/se/warning.wav',
+  'assets/audio/se/pause.wav',
+
   'app/assets/resolve.mjs',
   'app/render/effects.mjs',
   'app/render/board.mjs',
@@ -124,6 +159,8 @@ for (const [from, to] of [
   ['src/app/render/effects.mjs', 'app/render/effects.mjs'],
   ['src/app/render/board.mjs', 'app/render/board.mjs'],
   ['src/app/render/fitToBounds.mjs', 'app/render/fitToBounds.mjs'],
+  ['src/app/audio/se.mjs','app/audio/se.mjs'],
+  ['src/app/audio/manager.mjs','app/audio/manager.mjs'],
   ...pins.filter((pin) => pin.to).map((pin) => [pin.from, pin.to]),
 ]) {
   await mkdir(dirname(output(to)), { recursive: true });
@@ -140,6 +177,7 @@ const emitted = await readFile(output('app/vendor/index.js'), 'utf8');
 if (!emitted.includes('export function createStore') || !emitted.includes('export function setMany')) {
   throw new Error('Unexpected idb-keyval TypeScript emitted exports');
 }
+await produceSE(root,output());
 const outputs = {};
 for (const item of expected.filter((item) => item !== 'build-provenance.json')) {
   outputs[item] = sha256(await readFile(output(item)));

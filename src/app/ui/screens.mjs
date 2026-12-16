@@ -14,7 +14,7 @@ const future='<p class="pending">この機能は後続工程で実装します�
 const categories={SETTINGS:[['audio','音声'],['images','画像'],['controls','操作'],['display','表示'],['storage','保存']],AUDIO:[['volume','音量'],['chain','連鎖SE（19種類）'],['normal','通常SE（11種類）'],['bgm','BGM（3種類）']]};
 const section=(id,body)=>'<section class="screen" id="screen-'+id+'" hidden aria-labelledby="heading-'+id+'"><h1 id="heading-'+id+'">'+labels[id]+'</h1>'+body+'</section>';
 const listSlots=(prefix)=>SLOTS.filter(s=>s.id.startsWith(prefix)).map(s=>'<li><span>'+s.id+' — '+s.role+'</span> '+btn('select','変更',true)+'</li>').join('');
-export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
+export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio}={}){
  let current='BOOT',best=0,last=null;const dialog=document.querySelector('#modal');
  root.innerHTML=section('TITLE','<p>最高点 <output data-best>0</output></p><div class="menu">'+btn('start','ゲーム開始')+btn('help','遊び方')+btn('settings','設定')+btn('credits','クレジット')+'</div>')+
  section('HELP','<p>同じ色のぷよを上下左右に4個以上つなげると消えます。消去後の落下で続けて消えると連鎖します。</p><p>軸ぷよを中心に子ぷよが回転します。3列目の出現位置がふさがるとゲームオーバーです。</p><p data-keys></p><p>コントローラー・素材差し替え・保存は後続実装です。</p>'+back)+
@@ -49,7 +49,7 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
   if(s.state==='TITLE'&&['HELP','CREDITS','SETTINGS','AUDIO','IMAGES','CHAIN','NORMAL','BGM','VOLUME','CONTROLS','DISPLAY','STORAGE'].includes(current))return;
   if(current!==target)show(target,{focus:!preserveFocus&&!(current==='READY'&&target==='PLAY')});
  }
- function error(){modal(dialog,{title:'開始できません',message:'乱数シードの取得に失敗しました。現在の状態を維持します。',onlyClose:true});}
+ function error(){audio?.playSE('se.warning');modal(dialog,{title:'開始できません',message:'乱数シードの取得に失敗しました。現在の状態を維持します。',onlyClose:true});}
  function layoutOK(){
  // HUD and board share a measured content width, not the expanded grid track.
  // Probe at 120px first, measure fixed overhead, then enlarge up to 240px.
@@ -84,7 +84,7 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
   if(wasHidden){play.hidden=true;if(savedStyle===null)play.removeAttribute('style');else play.setAttribute('style',savedStyle);}
  }
  }
- function layoutError(){modal(dialog,{title:'ウィンドウを広げてください',message:'盤面と操作情報を表示できる大きさに調整してから開始・再開してください。',onlyClose:true});}
+ function layoutError(){audio?.playSE('se.warning');modal(dialog,{title:'ウィンドウを広げてください',message:'盤面と操作情報を表示できる大きさに調整してから開始・再開してください。',onlyClose:true});}
  function start(){if(!layoutOK()){layoutError();return;}if(!rt.start())error();}
  function action(a){
   if(dialog.open)return;
@@ -95,7 +95,7 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
   }
   if(current==='RESULT'&&a==='retry'){start();return;}if(current==='RESULT'&&a==='title'){rt.title();return;}
   if(current==='TITLE'&&a==='start'){start();return;}
-  const to=FLOW[current]?.[a];if(to&&root.querySelector('#screen-'+to))show(destination(current,a));
+  const to=FLOW[current]?.[a];if(to&&root.querySelector('#screen-'+to)){audio?.playSE(a==='back'?'se.menu.cancel':'se.menu.select');show(destination(current,a));}
  }
  root.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(el&&!el.disabled)action(el.dataset.action);});
  bindMenu(root,rt.mapping,()=>!dialog.open&&!ACTIVE.has(rt.session.state),()=>{if(current==='PAUSE')action('resume');else action('back');});

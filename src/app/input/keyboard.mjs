@@ -2,12 +2,12 @@
 import {DEFAULTS,validateMapping,InputBuffer} from './actions.mjs';
 import {Clock} from '../core/clock.mjs';
 import {Session,ACTIVE} from '../core/session.mjs';
-export function runtime({mapping=DEFAULTS,now=()=>Math.round(performance.now()*1000),seedSource,onChange=()=>{},onResult}={}){
+export function runtime({mapping=DEFAULTS,now=()=>Math.round(performance.now()*1000),seedSource,onChange=()=>{},onResult,onSE}={}){
  if(!validateMapping(mapping))throw Error('invalid mapping');
  const clock=new Clock(),input=new InputBuffer();
- const session=new Session({seedSource,onResult,onFence:()=>input.blockHeld()});
+ const session=new Session({seedSource,onResult,onSE,onFence:()=>input.blockHeld()});
  function start(seed){if(!session.start(seed))return false;input.clear();clock.reset(now());clock.resume(now());onChange(session.snapshot());return true;}
- function pause(forget=false,meta={}){if(session.pause()){clock.pause();input.clear({forget});onChange(session.snapshot(),meta);return true;}input.clear({forget});return false;}
+ function pause(forget=false,meta={}){if(session.pause(forget)){clock.pause();input.clear({forget});onChange(session.snapshot(),meta);return true;}input.clear({forget});return false;}
  function resume(){if(!session.resume())return false;input.clear();clock.resume(now());onChange(session.snapshot());return true;}
  function title(){if(!session.title())return false;clock.reset(now());input.clear();onChange(session.snapshot());return true;}
  function frame(t=now()){

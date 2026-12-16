@@ -25,3 +25,6 @@ Full notices in licenses/neon-rush-research-LICENSE.txt, focus-trap-research-LIC
 - sergiss/puyo-puyo (MIT), grid and pair Canvas drawing adapted to the product rules. licenses/sergiss-LICENSE.txt.
 - FilePond image-preview fitToBounds (MIT), pinned original copied by build. licenses/filepond-image-preview-LICENSE.txt.
 - Jeweled (MIT), DPR and transform / Tween interpolation adapted to the fixed logical clock. Existing Jeweled license.
+
+## 02-F
+30 SE slots use the CC0 source files fixed in 01-C ASSET_MANIFEST, Kenney Interface Sounds and Soundza Interface Sounds (see source provenance). PCM16 WAV conversion at build time, FFmpeg not shipped. Howler 2.2.4 MIT and PuyoW Sound.en.md Apache-2.0 mapping reference. No proprietary Puyo Puyo audio.
