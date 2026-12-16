@@ -1,0 +1,1158 @@
+{
+  "stage": "01-F",
+  "date": "2026-12-16",
+  "auditedBase": "8a0c5bf7e6ed9ffdfd6acb428ad2913a882d2d12",
+  "method": "同一main treeから台帳の実pathとgit blob SHAを照合。21台帳を2回に分けて全件取得、path/destinationとsha/blob/blobSHA/hash/blobSha形式を抽出。重複保存・複数用途参照を独立原本数として合算しない。",
+  "collectionLedgers": [
+    {
+      "path": "docs/01/ADDITIONAL_CODE_COLLECTION_20261216.json",
+      "sha": "f033b214803a630d2cb422b6a000166e4733a032",
+      "records": 44,
+      "matched": 44
+    },
+    {
+      "path": "docs/01/ADDITIONAL_CODE_COLLECTION_BATCH2_20261216.json",
+      "sha": "45ea8bc4214269d2ea480d6ba7df518ccbc777dc",
+      "records": 39,
+      "matched": 39
+    },
+    {
+      "path": "docs/01/ANIMATION_CODE_COLLECTION_20261216.json",
+      "sha": "ecafce96ac3ffe425adaa6eed21e5eb4639c9c8a",
+      "records": 11,
+      "matched": 11
+    },
+    {
+      "path": "docs/01/ASSET_PREVIEW_CODE_COLLECTION_20261216.json",
+      "sha": "2f4019027896dc7a940e3f049ddc72b3fe6ba860",
+      "records": 12,
+      "matched": 12
+    },
+    {
+      "path": "docs/01/AUDIO_PREFLIGHT_COLLECTION_20261216.json",
+      "sha": "45bc546ab88039bfbd62ca58cf4f16f1acb2de83",
+      "records": 5,
+      "matched": 5
+    },
+    {
+      "path": "docs/01/CODEC_PARSER_COLLECTION_20261216.json",
+      "sha": "558f39d5af7d0cf09d988cf14daadc8724dca48e",
+      "records": 46,
+      "matched": 46
+    },
+    {
+      "path": "docs/01/COMPRESSED_AUDIO_COLLECTION_20261216.json",
+      "sha": "9b357054af6e27eedada396d62e708c4beb7dbf2",
+      "records": 15,
+      "matched": 15
+    },
+    {
+      "path": "docs/01/DEPLOY_CODE_COLLECTION_20261216.json",
+      "sha": "d5b84a3191fd180db05ad394dff57dcef6eb987e",
+      "records": 8,
+      "matched": 8
+    },
+    {
+      "path": "docs/01/FFMPEG_REFERENCE_COLLECTION_20261216.json",
+      "sha": "d39225e74bdbdb93b11d5aecfe926bc602d6d92a",
+      "records": 6,
+      "matched": 6
+    },
+    {
+      "path": "docs/01/FOCUS_CODE_COLLECTION_20261216.json",
+      "sha": "10490db14b60ea03257326d16311002bf7bb6c63",
+      "records": 10,
+      "matched": 10
+    },
+    {
+      "path": "docs/01/GAMEPAD_BINDING_COLLECTION_20261216.json",
+      "sha": "63af89f2cc500086422cdb2567deffc24f8095cf",
+      "records": 11,
+      "matched": 11
+    },
+    {
+      "path": "docs/01/GAMEPAD_CODE_COLLECTION_20261216.json",
+      "sha": "7d2bdcc89e3ce1fb567afc685f3b3b1c881eb5b4",
+      "records": 11,
+      "matched": 11
+    },
+    {
+      "path": "docs/01/GAMEPAD_HYSTERESIS_COLLECTION_20261216.json",
+      "sha": "9a33d9ab857aec476a1fce921fdb95fbab3926bc",
+      "records": 10,
+      "matched": 10
+    },
+    {
+      "path": "docs/01/GAMEPAD_PROFILE_COLLECTION_20261216.json",
+      "sha": "2213e90644794ab91013d4c69f2203fef2555435",
+      "records": 9,
+      "matched": 9
+    },
+    {
+      "path": "docs/01/JEWELED_UI_REFERENCE_COLLECTION_20261216.json",
+      "sha": "1c99d0c044f7d4c3ac0f0bbc8744d60175475cf0",
+      "records": 6,
+      "matched": 6
+    },
+    {
+      "path": "docs/01/PC_GAME_UI_CODE_COLLECTION_20261216.json",
+      "sha": "c98723632a76e48096319bd6679d8e6827b8a67d",
+      "records": 12,
+      "matched": 12
+    },
+    {
+      "path": "docs/01/STORAGE_MIGRATION_COLLECTION_20261216.json",
+      "sha": "46c331ee5fe87e7ec45ddff329c7d2a02bc548e6",
+      "records": 11,
+      "matched": 11
+    },
+    {
+      "path": "docs/01/WASM_SOURCE_COLLECTION_20261216.json",
+      "sha": "c8b549190edc5a3f896fa14ff1be93858ca8cd03",
+      "records": 11,
+      "matched": 11
+    },
+    {
+      "path": "docs/01/WAV_DECODER_COLLECTION_20261216.json",
+      "sha": "fd80753fc013a6d99be45def7409074a53bcf1aa",
+      "records": 8,
+      "matched": 8
+    },
+    {
+      "path": "docs/01/WPT_GAMEPAD_TEST_REFERENCE_20261216.json",
+      "sha": "89a7fcc220c50e207f03c0484cba6d5a8925d952",
+      "records": 7,
+      "matched": 7
+    },
+    {
+      "path": "docs/01/WPT_IDB_COLLECTION_20261216.json",
+      "sha": "387f2e5426fc7174a4a4a2d75ebcd2e8356532ea",
+      "records": 10,
+      "matched": 10
+    }
+  ],
+  "counts": {
+    "collectionLedgers": 21,
+    "recordMatches": 302,
+    "records": 302,
+    "selectedReferenceMatches": 79,
+    "selectedReferenceEntries": 79,
+    "uniqueSelectedPaths": 66,
+    "licensePaths": 22,
+    "assetFiles": 48,
+    "assetMatches": 48,
+    "qaReferences": 47,
+    "features": 61,
+    "required": 52,
+    "adopted": 2,
+    "excluded": 7,
+    "undecided": 0,
+    "assets": 38,
+    "uiAssets": 15,
+    "screens": 90,
+    "tests": 54,
+    "selectedCodeRefs": 79,
+    "uniqueSelectedCodePaths": 66,
+    "productPass": 0
+  },
+  "selectedReferences": [
+    {
+      "path": "docs/01/third_party/howler-2.2.4/dist/howler.core.min.js",
+      "sha": "3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31",
+      "work": "02-A"
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/LICENSE.md",
+      "sha": "29686f511f6fbe01c49365d7cea7469180fe89b3",
+      "work": "02-A"
+    },
+    {
+      "path": "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
+      "sha": "229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084",
+      "work": "02-A"
+    },
+    {
+      "path": "docs/01/third_party/idb-keyval-6.3.0/LICENCE",
+      "sha": "e234988309ac5645fdf88a85156381bbb6820dbe",
+      "work": "02-A"
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/src/js/puyow.js",
+      "sha": "f5bc31531bf6b895b9a89de2a3e460600e6d378f",
+      "work": "02-B"
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/LICENSE",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "work": "02-B"
+    },
+    {
+      "path": "docs/01/third_party/puyosim-tech-research/resources/scripts/simulator.js",
+      "sha": "e999e6d54716a89e5bd00665faae9dcdba96afbe",
+      "work": "02-B"
+    },
+    {
+      "path": "docs/01/third_party/puyosim-tech-research/LICENSE",
+      "sha": "eeaf22f20477939325b8a516d93f567f79d66dd0",
+      "work": "02-B"
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state.cc",
+      "sha": "f14f1a8a76cad57c47300b097a91d460b72c1ca0",
+      "work": "02-B"
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/src/core/kumipuyo_moving_state_test.cc",
+      "sha": "628f4869746268d43a449c708c57b4749ed647e8",
+      "work": "02-B"
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/LICENSE",
+      "sha": "754e255d5fa206d2be5ed2846643bac50534e6df",
+      "work": "02-B"
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/src/engine/input.ts",
+      "sha": "941f50ac15dc1a32e999db5a609fcf6e1cfb6882",
+      "work": "02-C"
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/tests/engine/input.test.ts",
+      "sha": "324566cb052b3c3099a11aada9db7cb52b7935bb",
+      "work": "02-C"
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/LICENSE",
+      "sha": "d8001093bbe94fe76b9bf839a04a9da3929373a8",
+      "work": "02-C"
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/src/ui/Menu.js",
+      "sha": "7333bdc446b689322c3927062241d01060a6a5c5",
+      "work": "02-D"
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/src/core/GameState.js",
+      "sha": "0383e9e7472816fcbd039481d3b3b79731783c23",
+      "work": "02-D"
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/LICENSE",
+      "sha": "06f706e74cbf5c9532ac2e47ab1e891e60eae6ec",
+      "work": "02-D"
+    },
+    {
+      "path": "docs/01/third_party/focus-trap-research/index.js",
+      "sha": "345429e4369e393431871cb8ec7f4883cc158f26",
+      "work": "02-D"
+    },
+    {
+      "path": "docs/01/third_party/focus-trap-research/LICENSE",
+      "sha": "693c454faf5c8cbb3a74d50e462167827fcc0e71",
+      "work": "02-D"
+    },
+    {
+      "path": "docs/01/third_party/tabbable-research/src/index.js",
+      "sha": "42b2052b9172ab68042145908893619dc2e964cd",
+      "work": "02-D"
+    },
+    {
+      "path": "docs/01/third_party/tabbable-research/LICENSE",
+      "sha": "6d347c0662da9206da1e92cc6dc452bf4765c230",
+      "work": "02-D"
+    },
+    {
+      "path": "docs/01/third_party/sergiss-grid/reference/resources/js/game.js",
+      "sha": "ddf61b0b349a87bd658890c6a7c9c33c236a57cc",
+      "work": "02-E"
+    },
+    {
+      "path": "docs/01/third_party/sergiss-grid/LICENSE",
+      "sha": "1ce519014e671f40a8340886e3cfc7f2fd8196f2",
+      "work": "02-E"
+    },
+    {
+      "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js",
+      "sha": "e6eca4d3f97e50f997c11597cf9746d1f331e075",
+      "work": "02-E"
+    },
+    {
+      "path": "docs/01/third_party/filepond-image-preview-research/LICENSE",
+      "sha": "ac1473d8c383f654bc2740212709625c5643156e",
+      "work": "02-E"
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/src/animations.js",
+      "sha": "f6411ad0a7e150d8a4f85b10481b523056bc98a3",
+      "work": "02-E"
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/src/particles.js",
+      "sha": "5b7a43651e8b34c4ff691066695485e9485a55e0",
+      "work": "02-E"
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/src/config.js",
+      "sha": "93bc61259f704e45d28cdd9ffe2d852f0e6d914d",
+      "work": "02-E"
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/LICENSE",
+      "sha": "2ad9dc47466b5eb70e0bad762f34aab385d190e4",
+      "work": "02-E"
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/src/howler.core.js",
+      "sha": "5198bdfcd09ee0cf8ae7135c9e455cc493873fc3",
+      "work": "02-F"
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/LICENSE.md",
+      "sha": "29686f511f6fbe01c49365d7cea7469180fe89b3",
+      "work": "02-F"
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/docs/Sound.en.md",
+      "sha": "6f8a7f24dd733bd8d3f204b1161a900641a2bb70",
+      "work": "02-F"
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/LICENSE",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "work": "02-F"
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/src/howler.core.js",
+      "sha": "5198bdfcd09ee0cf8ae7135c9e455cc493873fc3",
+      "work": "02-G"
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/tests/js/core.webaudio.js",
+      "sha": "f669031015d1adc4566ed8dd9a4dc5744ecb5f44",
+      "work": "02-G"
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/tests/js/core.html5audio.js",
+      "sha": "cd546ef7d358a57503b7171b0f085540132143ce",
+      "work": "02-G"
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/LICENSE.md",
+      "sha": "29686f511f6fbe01c49365d7cea7469180fe89b3",
+      "work": "02-G"
+    },
+    {
+      "path": "docs/01/third_party/png-tools/src/decode.js",
+      "sha": "f27a2413041c0b6df1fe8ab32315c99dd2e5ca9b",
+      "work": "02-H"
+    },
+    {
+      "path": "docs/01/third_party/png-tools/src/crc32.js",
+      "sha": "42a1b0f81da9014ca949abf79fae456f6f820b90",
+      "work": "02-H"
+    },
+    {
+      "path": "docs/01/third_party/png-tools/LICENSE.md",
+      "sha": "8bda602af22ef719d0731d4bff9e83dd8dccc426",
+      "work": "02-H"
+    },
+    {
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/decode-wav.js",
+      "sha": "9f375e3bd5e13fad21b2e4899a60d942cb7e4eda",
+      "work": "02-H"
+    },
+    {
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/LICENSE",
+      "sha": "3d158609af2c6b3ee6849062f669b82e2d347023",
+      "work": "02-H"
+    },
+    {
+      "path": "docs/01/third_party/audiobox/src/mp3/frame.ts",
+      "sha": "87abb26af59dc0c1c29f17ba6e9aeed2616afb04",
+      "work": "02-H"
+    },
+    {
+      "path": "docs/01/third_party/audiobox/LICENSE",
+      "sha": "bc5d45ad4c986a36f1f5dcf72cc564eeb479ce88",
+      "work": "02-H"
+    },
+    {
+      "path": "docs/01/third_party/ts-audio/packages/ogg/src/ogg-page.ts",
+      "sha": "14149368f53aeb8e0fd77060455b9d5e01b5e2fa",
+      "work": "02-H"
+    },
+    {
+      "path": "docs/01/third_party/ts-audio/LICENSE.md",
+      "sha": "1aef080d1ae7a2ab737dd918ecdab340fffd263c",
+      "work": "02-H"
+    },
+    {
+      "path": "docs/01/third_party/filepond-image-preview-research/src/js/utils/fitToBounds.js",
+      "sha": "e6eca4d3f97e50f997c11597cf9746d1f331e075",
+      "work": "02-H"
+    },
+    {
+      "path": "docs/01/third_party/filepond-image-preview-research/LICENSE",
+      "sha": "ac1473d8c383f654bc2740212709625c5643156e",
+      "work": "02-H"
+    },
+    {
+      "path": "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
+      "sha": "229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084",
+      "work": "02-I"
+    },
+    {
+      "path": "docs/01/third_party/idb-keyval-6.3.0/LICENCE",
+      "sha": "e234988309ac5645fdf88a85156381bbb6820dbe",
+      "work": "02-I"
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/src/migrate.ts",
+      "sha": "042d35a0f53337c2ac3863365342c9a8cc46f217",
+      "work": "02-I"
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/src/context.ts",
+      "sha": "445e668c2085e24d3bd636535dcb58fa8067001a",
+      "work": "02-I"
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/LICENSE",
+      "sha": "025b51f7f4c8e15c0ef0397d531935aaf66e0957",
+      "work": "02-I"
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/test/rollback.test.mjs",
+      "sha": "07c0678ba4a901e702b3162057b7b3e32dae6909",
+      "work": "02-I"
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/Controller.js",
+      "sha": "206367fac0dc034f87add3df2508f4b2d6f6b358",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/GamepadController.js",
+      "sha": "a4eeaf02ea2ab8aa2c1d3578876a60c033d78c7e",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/src/core/EventDispatcher.js",
+      "sha": "b1687e07e2c3b6b96f96862460861752b8d571af",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/LICENSE",
+      "sha": "1c0020ceeb7a982d14fcbb566a316295ce5fe0ab",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/web-gamepad-starter-research/src/input.js",
+      "sha": "e501a1c355ffc3e9bbccbc4a0a04abf41880e575",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/web-gamepad-starter-research/LICENSE",
+      "sha": "cd97dd13b991aaaad712b7851b36c77d31501699",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/core/binding-store.js",
+      "sha": "015017f09b737b77dcd6daba3ccf44ebb63077a9",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js",
+      "sha": "7cbecfa2e35ce5418cf6e66500325bacf8e75d63",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/tests/input/gamepad-latch.test.js",
+      "sha": "1a69a53217f0f826fa9bc476bb821e53a2920944",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/LICENSE.md",
+      "sha": "30e4a730cc0182a93acb46d604a2f9eae0ebeb5a",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/gamepad-rumble-kit-research/gamepad.js",
+      "sha": "d0c37ac18d85b42406884b4d7a10d62e3af2ddb7",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/gamepad-rumble-kit-research/LICENSE",
+      "sha": "20eb7871fcde90ff9028d69db6297978dc121dc5",
+      "work": "02-J"
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/upstream/tests/test01_combo_render.spec.js",
+      "sha": "f45bc4e7e7b11ae027a444bc20f748b516f648d8",
+      "work": "02-L"
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/LICENSE",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "work": "02-L"
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/tests/games/tetris.test.ts",
+      "sha": "07db77d5197c939b00d342757acd15baa8d99d6e",
+      "work": "02-L"
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/LICENSE",
+      "sha": "d8001093bbe94fe76b9bf839a04a9da3929373a8",
+      "work": "02-L"
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/test/animations.test.js",
+      "sha": "8acedd7df2879dfe5edb1e7805f8497a51054e99",
+      "work": "02-L"
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/test/particles.test.js",
+      "sha": "95ec71326c4f85ee7952567958092fbb98a7a00d",
+      "work": "02-L"
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/LICENSE",
+      "sha": "2ad9dc47466b5eb70e0bad762f34aab385d190e4",
+      "work": "02-L"
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/test/rollback.test.mjs",
+      "sha": "07c0678ba4a901e702b3162057b7b3e32dae6909",
+      "work": "02-L"
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/test/backfill.test.mjs",
+      "sha": "58a2cd3e266ca777985f4cb23100c358f9542916",
+      "work": "02-L"
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/LICENSE",
+      "sha": "025b51f7f4c8e15c0ef0397d531935aaf66e0957",
+      "work": "02-L"
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/lib/index.js",
+      "sha": "7b271753256ca9d73d1c36f5b5f11a108682aea2",
+      "work": "02-M"
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/test/integration/include.spec.js",
+      "sha": "36aa5edfc2142920ab8d443c50025306a2b2132c",
+      "work": "02-M"
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/LICENSE",
+      "sha": "44ab00136002ae4657a47562e98316d3c491fd68",
+      "work": "02-M"
+    }
+  ],
+  "licensePaths": [
+    {
+      "path": "docs/01/third_party/howler-2.2.4/LICENSE.md",
+      "sha": "29686f511f6fbe01c49365d7cea7469180fe89b3"
+    },
+    {
+      "path": "docs/01/third_party/idb-keyval-6.3.0/LICENCE",
+      "sha": "e234988309ac5645fdf88a85156381bbb6820dbe"
+    },
+    {
+      "path": "docs/01/third_party/puyow-tech-research/LICENSE",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    {
+      "path": "docs/01/third_party/puyosim-tech-research/LICENSE",
+      "sha": "eeaf22f20477939325b8a516d93f567f79d66dd0"
+    },
+    {
+      "path": "docs/01/third_party/puyoai-rule-research/LICENSE",
+      "sha": "754e255d5fa206d2be5ed2846643bac50534e6df"
+    },
+    {
+      "path": "docs/01/third_party/canvas-arcade/LICENSE",
+      "sha": "d8001093bbe94fe76b9bf839a04a9da3929373a8"
+    },
+    {
+      "path": "docs/01/third_party/neon-rush-research/LICENSE",
+      "sha": "06f706e74cbf5c9532ac2e47ab1e891e60eae6ec"
+    },
+    {
+      "path": "docs/01/third_party/focus-trap-research/LICENSE",
+      "sha": "693c454faf5c8cbb3a74d50e462167827fcc0e71"
+    },
+    {
+      "path": "docs/01/third_party/tabbable-research/LICENSE",
+      "sha": "6d347c0662da9206da1e92cc6dc452bf4765c230"
+    },
+    {
+      "path": "docs/01/third_party/sergiss-grid/LICENSE",
+      "sha": "1ce519014e671f40a8340886e3cfc7f2fd8196f2"
+    },
+    {
+      "path": "docs/01/third_party/filepond-image-preview-research/LICENSE",
+      "sha": "ac1473d8c383f654bc2740212709625c5643156e"
+    },
+    {
+      "path": "docs/01/third_party/jeweled-animation-research/LICENSE",
+      "sha": "2ad9dc47466b5eb70e0bad762f34aab385d190e4"
+    },
+    {
+      "path": "docs/01/third_party/png-tools/LICENSE.md",
+      "sha": "8bda602af22ef719d0731d4bff9e83dd8dccc426"
+    },
+    {
+      "path": "docs/01/third_party/audiojs-decode-wav-2.0.1/LICENSE",
+      "sha": "3d158609af2c6b3ee6849062f669b82e2d347023"
+    },
+    {
+      "path": "docs/01/third_party/audiobox/LICENSE",
+      "sha": "bc5d45ad4c986a36f1f5dcf72cc564eeb479ce88"
+    },
+    {
+      "path": "docs/01/third_party/ts-audio/LICENSE.md",
+      "sha": "1aef080d1ae7a2ab737dd918ecdab340fffd263c"
+    },
+    {
+      "path": "docs/01/third_party/idb-migrate-research/LICENSE",
+      "sha": "025b51f7f4c8e15c0ef0397d531935aaf66e0957"
+    },
+    {
+      "path": "docs/01/third_party/gamepad-manager-research/LICENSE",
+      "sha": "1c0020ceeb7a982d14fcbb566a316295ce5fe0ab"
+    },
+    {
+      "path": "docs/01/third_party/web-gamepad-starter-research/LICENSE",
+      "sha": "cd97dd13b991aaaad712b7851b36c77d31501699"
+    },
+    {
+      "path": "docs/01/third_party/bind-manager-research/LICENSE.md",
+      "sha": "30e4a730cc0182a93acb46d604a2f9eae0ebeb5a"
+    },
+    {
+      "path": "docs/01/third_party/gamepad-rumble-kit-research/LICENSE",
+      "sha": "20eb7871fcde90ff9028d69db6297978dc121dc5"
+    },
+    {
+      "path": "docs/01/third_party/gh-pages-research/LICENSE",
+      "sha": "44ab00136002ae4657a47562e98316d3c491fd68"
+    }
+  ],
+  "assetChecks": [
+    {
+      "path": "docs/01/assets/samples/puyo-blue.png",
+      "sha": "b1414b789a86008d27c87a386ae28a363756318c",
+      "bytes": 878,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/puyo-yellow.png",
+      "sha": "0ac4064be30e8d150b47ead455a3661e3cd2aecf",
+      "bytes": 878,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/puyo-grey.png",
+      "sha": "2ecc6e96c1a609377a957c89018b040fe36f109b",
+      "bytes": 878,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/puyo-black.png",
+      "sha": "dae52606ecd1bbcfb97d98001bd9fa4c597ef2c2",
+      "bytes": 878,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/polygon-red.png",
+      "sha": "f9688ddb4506f260891ea931cfb97878bf56582f",
+      "bytes": 1474,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/polygon-green.png",
+      "sha": "d3bbd1cf5670347ae52d92ce15977d21cf1fc9c6",
+      "bytes": 1503,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/polygon-blue.png",
+      "sha": "c2a85639cf03c885732ab29c02828f73385bdbb0",
+      "bytes": 1514,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/polygon-yellow.png",
+      "sha": "a70514a48d4c987925ebe63ed8cc096b1cd2a909",
+      "bytes": 1522,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/polygon-purple.png",
+      "sha": "69d92c8afdfd8fe1a274f62c5c1f8b585bb64948",
+      "bytes": 1466,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/click_001.ogg",
+      "sha": "7ca77c7186126ce177640aad0c7ccc4c59bf4446",
+      "bytes": 4876,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/confirmation_001.ogg",
+      "sha": "78f119c626bd8e9c18a19c0c9175d3e37d3a7a22",
+      "bytes": 8968,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/drop_001.ogg",
+      "sha": "091750a730dafb33f7aefd781af78ea9633b08d9",
+      "bytes": 5859,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/bong_001.ogg",
+      "sha": "562ddb329e06f5913232c866909eecf6ece87f7d",
+      "bytes": 4848,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/maximize_001.ogg",
+      "sha": "c0a359bd3f298731a4b29af5d2be4fb1e460aed2",
+      "bytes": 12111,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/maximize_002.ogg",
+      "sha": "9284ec2eacc4421c6ac4d4c3fb23721550973511",
+      "bytes": 9915,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/maximize_003.ogg",
+      "sha": "3b65187239b99e18f8ac658358ff4da7e3539f2e",
+      "bytes": 11748,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/maximize_004.ogg",
+      "sha": "0250b1bb720ea7ea8c2c3f708466f9fb6d56a32b",
+      "bytes": 17723,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/maximize_005.ogg",
+      "sha": "0d32c25504200f3e501dfef55e4dad68cf16286f",
+      "bytes": 20900,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/bgm-menu-source.mp3",
+      "sha": "fcd031f312755b435d81468e91446a6117f0b0cf",
+      "bytes": 2634971,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/bgm-level-theme.mp3",
+      "sha": "0f5a91ce3174b553538378ce13575f31902d2c1f",
+      "bytes": 2183627,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/round-red-prototype.png",
+      "sha": "0bd5d17e283e21bc252c326e2898c058568caba5",
+      "bytes": 878,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/round-green-prototype.png",
+      "sha": "e0d2c411931b4490130a2c2366ee805b79d570d5",
+      "bytes": 878,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/round-blue-prototype.png",
+      "sha": "b2259e7e37dedc67c40c15c67a3b27858e146811",
+      "bytes": 878,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/round-yellow-prototype.png",
+      "sha": "b420f88621ffa7be169d5b602caf6379cd76063e",
+      "bytes": 878,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/round-purple-prototype.png",
+      "sha": "aa0cdb918d2a7bf8169d1047121489a600c228a1",
+      "bytes": 878,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/bgm-qubodup-menu.ogg",
+      "sha": "527d9d0089962c00b94ad241cd24cfa0caee65d7",
+      "bytes": 786754,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/bgm-qubodup-play.ogg",
+      "sha": "fd6998c8c1aeee30cf21e013b706c0a60c421cb5",
+      "bytes": 708976,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/maximize_006.ogg",
+      "sha": "7bac35d78c8e1fca5766433ffcf4f4873755a118",
+      "bytes": 11618,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/maximize_007.ogg",
+      "sha": "123a76c34835bd67551e9c02dbe7b122846d0368",
+      "bytes": 8097,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/maximize_008.ogg",
+      "sha": "2ad6ab820920ec0a0591487764f71d85dbf4b123",
+      "bytes": 9085,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/maximize_009.ogg",
+      "sha": "ea3425b25e9a52ca3e6aeb61fe0a0d081c72cff8",
+      "bytes": 7650,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/confirmation_002.ogg",
+      "sha": "4e01396f1e0f5e247848bfceb8c6a05a780ef3a3",
+      "bytes": 14169,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/confirmation_003.ogg",
+      "sha": "673b0a04c1abd661f72c2403ee8e86f6af4f89b6",
+      "bytes": 9535,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/confirmation_004.ogg",
+      "sha": "1586187af48e23a69bcb54f52a12ed7a43a4c30d",
+      "bytes": 12391,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/pluck_001.ogg",
+      "sha": "106118c380a40b890f51fde97bd9467f392cf037",
+      "bytes": 6317,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/pluck_002.ogg",
+      "sha": "40e135d5187b1c8973e602b1d8bb9cc6827805ff",
+      "bytes": 6941,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/glass_001.ogg",
+      "sha": "fe0a11eb2c3f427e528239776352f552c1944ca6",
+      "bytes": 6103,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/glass_002.ogg",
+      "sha": "2b0df026005235eb69207e1fe77dcfacbf29c387",
+      "bytes": 4917,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/glass_003.ogg",
+      "sha": "ba812ed0d8f19347a28c123a9cb71759bc270eee",
+      "bytes": 5732,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/glass_005.ogg",
+      "sha": "c5f7b9ded3359776faefbb08a06b957ec738913c",
+      "bytes": 6206,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/glass_006.ogg",
+      "sha": "3a4cfa9b536e9c112a5c25e3ad485730092f37bc",
+      "bytes": 6956,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/back_002.ogg",
+      "sha": "79ecd8ca4bf5d07e041bfcac2523301e79f37ac1",
+      "bytes": 7029,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/error_003.ogg",
+      "sha": "f7e413727d47a67a9b025e7ba828319140bc593b",
+      "bytes": 12256,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/toggle_004.ogg",
+      "sha": "c744f1b5f856c29a2ecae8b58fa2f9bd37f8665c",
+      "bytes": 6695,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/open_001.ogg",
+      "sha": "699b498488d18c97987680c723a7c289a2c9624a",
+      "bytes": 9834,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/close_001.ogg",
+      "sha": "b2545e717336d5fdb7a6f87d048eb950b7fca212",
+      "bytes": 9915,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/question_001.ogg",
+      "sha": "10697e40751f8f90349942d5ad26d750db951041",
+      "bytes": 11700,
+      "pass": true
+    },
+    {
+      "path": "docs/01/assets/samples/select_001.ogg",
+      "sha": "0f81a639ca63328d5c065b27d4000cbabc22065d",
+      "bytes": 5468,
+      "pass": true
+    }
+  ],
+  "qaReferences": [
+    {
+      "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+      "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+    },
+    {
+      "path": "docs/01/test_data/high-chain-reference-20261216.json",
+      "sha": "17964d51f02b1e86b695eeca1da0ec61c0678f35"
+    },
+    {
+      "path": "docs/01/test_data/geometry-settlement-recheck-20261216.json",
+      "sha": "e1a640a351fd3eafa49d4ca88e0bbf776aee012b"
+    },
+    {
+      "path": "docs/01/test_data/rotation-contact-input-edge-final-20261216.json",
+      "sha": "8a3f36a664bd99bec16435a24535f5c1d99e0b38"
+    },
+    {
+      "path": "docs/01/RULE_SPEC.md",
+      "sha": "ef00402d23dfb9ab747195c8c4158b888c3cd9ae"
+    },
+    {
+      "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+      "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+    },
+    {
+      "path": "docs/01/test_data/maximum-score-event-vector-20261216.json",
+      "sha": "15d2e2a16b98e0eafe5d9b168625040abbd517da"
+    },
+    {
+      "path": "docs/01/test_data/upper-row-drop-bonus-research-20261216.json",
+      "sha": "8cd3afe35343b102e3a654da1a785fe8734ef5ac"
+    },
+    {
+      "path": "docs/01/test_data/external-rule-oracle-execution-20261216.json",
+      "sha": "f7d5de8df39aea81fa8df7040d57068eaf6f3f69"
+    },
+    {
+      "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+      "sha": "77c773ce3470d6ea589cc70392f46e0a4501d9de"
+    },
+    {
+      "path": "docs/01/assets/ASSET_MANIFEST.json",
+      "sha": "5feff7c6c6dc3fb770a0cb1670676d8bf1ce5fa6"
+    },
+    {
+      "path": "docs/01/ASSET_PRODUCTION_REFERENCE_20261216.json",
+      "sha": "4d2dc5f89ae30ac916e3bdd3972d3bb0c55f0968"
+    },
+    {
+      "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+      "sha": "33b5bb1dbd7102268e081c138ddbeb26e4bd1240"
+    },
+    {
+      "path": "docs/01/test_data/fixture_probe.py",
+      "sha": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14"
+    },
+    {
+      "path": "docs/01/test_data/ui-control-storage-design-20261216.json",
+      "sha": "c2fb5fae3b0e95e0ef513caf43a5a7d6557b275f"
+    },
+    {
+      "path": "docs/01/SCREEN_FLOW.md",
+      "sha": "b541b93e7a6399322cc6d3ad1203cb7a840c45ef"
+    },
+    {
+      "path": "docs/01/ASSET_PRODUCTION_REFERENCE_20261216.md",
+      "sha": "14d245c976cd704e9e99516e607a4ac003b23e1a"
+    },
+    {
+      "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+      "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+    },
+    {
+      "path": "docs/01/WPT_GAMEPAD_TEST_REFERENCE_20261216.json",
+      "sha": "89a7fcc220c50e207f03c0484cba6d5a8925d952"
+    },
+    {
+      "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+      "sha": "ea5aa88631372be4f81226b2eae66af95a620a62"
+    },
+    {
+      "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+      "sha": "103193b287f8f7ec0f7e9f1d910a96915a65ede9"
+    },
+    {
+      "path": "docs/01/test_data/boundary_fixture_probe.py",
+      "sha": "253fb5a8a6079f8fd335fcadc4deee9826634ff8"
+    },
+    {
+      "path": "docs/01/test_data/boundary-fixture-results-20261216.json",
+      "sha": "dc56184ef20be99b27d1d09456e3b70e3bb37bab"
+    },
+    {
+      "path": "docs/01/test_data/fixture-probe-results-20261216.json",
+      "sha": "2a1c6f4682e64d1756d55bbc8459f5aa4f6fcd4f"
+    },
+    {
+      "path": "docs/01/test_data/ui-pc-supplement-20261216.json",
+      "sha": "c6efe4008278cfc973047bb4b6fbfc27541fc458"
+    },
+    {
+      "path": "docs/01/CONTROL_SPEC.md",
+      "sha": "5fbad2088a0d63fabde4ad4c00a9f8524aa8e9b4"
+    },
+    {
+      "path": "docs/01/COMPATIBILITY_MATRIX.md",
+      "sha": "9ee8c8570faac811038ea0a683a42ff00c71b8cb"
+    },
+    {
+      "path": "docs/01/UI_WIREFRAMES.md",
+      "sha": "55c8b16a4be4ee79ce63f6aa070ba8dd3f0e11bb"
+    },
+    {
+      "path": "docs/01/DEPLOY_PLAN.md",
+      "sha": "67c754b4176a8a2d26b508305fec54f85d1e03c0"
+    },
+    {
+      "path": "docs/01/QUALITY_CRITERIA.md",
+      "sha": "4fcb5310a9f6ba8be5a417db94e81c99335f5c0e"
+    },
+    {
+      "path": "docs/01/test_data/three-color-opening-seeded-replay-20261216.json",
+      "sha": "b94b70e97fd74a37cb738482289e0dcd1ef48949"
+    },
+    {
+      "path": "docs/01/test_data/opening-draw-lifecycle-20261216.json",
+      "sha": "6df122c4176ca82eb1c38053c4d4159bcd8afe12"
+    },
+    {
+      "path": "docs/01/test_data/gravity-clock-recheck-20261216.json",
+      "sha": "cd51c8ae2f733acc30a341fc7b2c32ffec95db5a"
+    },
+    {
+      "path": "docs/01/test_data/simultaneous-action-reference-20261216.json",
+      "sha": "37acf28983cf3cd5740d0814a7a8bbdbee3bee61"
+    },
+    {
+      "path": "docs/01/MODE_SCOPE.md",
+      "sha": "668ba98954dfbebdf582f607957b3b934608dc3d"
+    },
+    {
+      "path": "docs/01/test_data/layout-threshold-results-20261216.json",
+      "sha": "3e65f4855d900eb643236a551c87a6a7d4e99e26"
+    },
+    {
+      "path": "docs/01/test_data/layout_threshold_probe.py",
+      "sha": "30bd953739e38d1eddc3648846289c4e8045b1a0"
+    },
+    {
+      "path": "docs/01/test_data/ui-pc-design-recheck-20261216.json",
+      "sha": "21fa0a6d307ae9de9c3485a989e055d8d32a93f7"
+    },
+    {
+      "path": "docs/01/GAMEPAD_HYSTERESIS_COLLECTION_20261216.json",
+      "sha": "9a33d9ab857aec476a1fce921fdb95fbab3926bc"
+    },
+    {
+      "path": "docs/01/GAMEPAD_PROFILE_COLLECTION_20261216.json",
+      "sha": "2213e90644794ab91013d4c69f2203fef2555435"
+    },
+    {
+      "path": "docs/01/TECH_DEPENDENCIES.md",
+      "sha": "18d243bba62272594d31f1462543661f86d8e805"
+    },
+    {
+      "path": "docs/01/ASSET_REGISTER.md",
+      "sha": "bc5afbb04dd25777b6cfc60564f07b1453120982"
+    },
+    {
+      "path": "docs/01/assets/PROVENANCE.md",
+      "sha": "32f5b60093b5ddc7d437f4f3d6a41e95b6a13503"
+    },
+    {
+      "path": "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+      "sha": "806d3d582dc9e5171db0b51377a9b170619355be"
+    },
+    {
+      "path": "ROADMAP_02.md",
+      "sha": "bb7058712079a874e9676b304fabfcd0c662f3df"
+    },
+    {
+      "path": "docs/01/FEATURE_MATRIX.md",
+      "sha": "f86d9763f6b57632424c80f2408d0baca673b6d0"
+    },
+    {
+      "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
+      "sha": "4501a796f1f5a08746ce23d70c9983aa9818995f"
+    }
+  ],
+  "extraLicense": {
+    "path": "docs/01/third_party/bind-manager-research/LICENSE.md",
+    "sha": "30e4a730cc0182a93acb46d604a2f9eae0ebeb5a",
+    "expected": "30e4a730cc0182a93acb46d604a2f9eae0ebeb5a"
+  },
+  "sourceRecheck": [
+    {
+      "url": "https://github.com/goldfire/howler.js/releases",
+      "fact": "Howler v2.2.4, autoplay unlock修正"
+    },
+    {
+      "url": "https://github.com/jakearchibald/idb-keyval/blob/main/LICENCE",
+      "fact": "Apache-2.0"
+    },
+    {
+      "url": "https://github.com/jakearchibald/idb-keyval/blob/main/package.json",
+      "fact": "6.3.0"
+    },
+    {
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "fact": "CC0公式検索結果、ページ本文アクセス制限。既存原典・同梱権利証拠を維持"
+    },
+    {
+      "url": "https://kenney.nl/support",
+      "fact": "Kenney game assets CC0"
+    },
+    {
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site",
+      "fact": "公開repoのFree利用・branch公開"
+    }
+  ],
+  "historicalCounters": "旧累計288と機械照合283の差5は以前の集計定義が異なり原本総数として使用しない。現行21台帳の302明示path/SHA記録を正本。旧70参照表記は現行79延べ/66固有パスに訂正。別欄のbind-managerライセンスは別途確認。比較原本を製品採用としない。",
+  "limits": "過去の研究試験・資料・原本の照合。全上流ネットワーク再取得・全原本実行・実機/IDB/音声変換/公開なし。01-Gは未実施。"
+}
