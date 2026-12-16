@@ -80,5 +80,9 @@ def run():
         b.close()
     report=json.loads((root/"dist/se-production.json").read_text())
     assert len(report["files"])==30 and len({x["sha256"] for x in report["files"]})==30
+    for x in report["files"]:
+        assert 0 < x["gain"] <= 1 and x["peak"] <= 1, x
+        assert abs(x["peak"]-x["sourcePeak"]*x["gain"]) <= 2/32768,x
+        if x["sourcePeak"] > 1: assert x["gain"] < 1,x
     print(json.dumps({"stage":"02-F","production":report["files"],"ffmpeg":report["ffmpeg"]},ensure_ascii=False))
 if __name__=="__main__":run()
