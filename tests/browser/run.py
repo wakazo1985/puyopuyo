@@ -37,7 +37,7 @@ def run(url: str, browser_name: str) -> None:
             assert response is not None and response.status == 200
             page.wait_for_function("document.body.dataset.stage !== '02-A-loading'")
             assert page.locator("body").get_attribute("data-stage") == "02-A-ready"
-            assert "ゲーム本体は未実装" in page.locator("#status").inner_text()
+            assert "固定ライブラリと共通契約の読み込みが完了" in page.locator("#status").inner_text()
             assert not errors, errors
         finally:
             browser.close()

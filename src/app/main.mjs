@@ -15,7 +15,7 @@ const ready = Boolean(
 document.body.dataset.stage = ready ? '02-A-ready' : '02-A-error';
 if (status) {
   status.textContent = ready
-    ? '工程02-A：固定ライブラリと共通契約の読み込みが完了しました。ゲーム本体は未実装です。'
+    ? '工程02-A：固定ライブラリと共通契約の読み込みが完了しました。ゲーム進行・入力の統合検査中です。'
     : '工程02-A：基盤の読込に失敗しました。';
 }
 if (!ready) throw new Error('02-A bootstrap contract validation failed');
