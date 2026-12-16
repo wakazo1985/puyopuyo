@@ -1,0 +1,117 @@
+{
+  "stage": "01-C",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "source": "LICENSE",
+      "sha": "2ad9dc47466b5eb70e0bad762f34aab385d190e4",
+      "path": "docs/01/third_party/jeweled-ui-reference/LICENSE",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "repository": "lucasdaddiego/jeweled"
+    },
+    {
+      "source": "src/scenes/title.js",
+      "sha": "bc348ae2af79ec18f9ce82252203c553948f0558",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/scenes/title.js",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "repository": "lucasdaddiego/jeweled"
+    },
+    {
+      "source": "src/scenes/result.js",
+      "sha": "31e26db221045f17348cae2cf4943b93a7d7ce62",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/scenes/result.js",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "repository": "lucasdaddiego/jeweled"
+    },
+    {
+      "source": "src/scenes/sceneCommon.js",
+      "sha": "6eb51df2c07c91ef7aa52cad4dedcebb551044b1",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/scenes/sceneCommon.js",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "repository": "lucasdaddiego/jeweled"
+    },
+    {
+      "source": "src/render.js",
+      "sha": "6205efbad1b8630f84308c8cb92ad2ebf5fb9757",
+      "path": "docs/01/third_party/jeweled-ui-reference/src/render.js",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "repository": "lucasdaddiego/jeweled"
+    },
+    {
+      "source": "test/sceneCommon.test.js",
+      "sha": "6bdafa30ba7d77f0dc2151f537275aee0038df08",
+      "path": "docs/01/third_party/jeweled-ui-reference/test/sceneCommon.test.js",
+      "ref": "3700742246037b1988023c14236042e58985429c",
+      "repository": "lucasdaddiego/jeweled"
+    }
+  ],
+  "symbols": {
+    "docs/01/third_party/jeweled-ui-reference/LICENSE": [],
+    "docs/01/third_party/jeweled-ui-reference/src/scenes/title.js": [
+      "export const isStatic = true;",
+      "export function enter() {",
+      "export function exit() {",
+      "export function update(dt) {",
+      "export function draw() {",
+      "function drawBrandTitle(text, cx, y, fontPx) {",
+      "function drawHitButton(x, y, w, h, label, onClick, opts = {}) {",
+      "function drawHeatmap(history, x, y, weeks, days, cell = 14, gap = 3) {",
+      "function drawSettingsOverlay() {",
+      "function drawGemStyleRow(x, y, w, settings) {",
+      "function drawLanguageRow(x, y, w) {",
+      "function drawToggle(x, y, w, label, value, onClick) {",
+      "export function onPointer(evt) {",
+      "export function onMove(x, y) {"
+    ],
+    "docs/01/third_party/jeweled-ui-reference/src/scenes/result.js": [
+      "export const isStatic = true;",
+      "export function enter(a = {}) {",
+      "export function exit() {}",
+      "export function update(dt) {}",
+      "export function draw() {",
+      "export function computeResultLayout({",
+      "function drawLeaderboard(w, y, rowStep) {",
+      "function drawHitButton(x, y, w, h, label, onClick, opts) {",
+      "export function onPointer(evt) {",
+      "export function onMove(x, y) { cursorX = x; cursorY = y; }"
+    ],
+    "docs/01/third_party/jeweled-ui-reference/src/scenes/sceneCommon.js": [
+      "export function tickEffects(dt) {",
+      "export function clearEffects() {",
+      "export function wireCascadePresentation(cascade, opts = {}) {",
+      "export const HINT_BUTTON_W = 42;",
+      "export function drawHintButton(x, y, cascade, grid, setHint, buttons, cursorX, cursorY, h = 32) {",
+      "export function tickHint(cascade, grid, hint) {"
+    ],
+    "docs/01/third_party/jeweled-ui-reference/src/render.js": [
+      "export const layout = {",
+      "export const GEM_COLORS = ['#e94560', '#5468ff', '#5fd068', '#ffd166', '#b14aed', '#dddddd', '#444444'];",
+      "export const GEM_PARTICLE_PALETTES = GEM_COLORS.map(hex => [",
+      "export function setupCanvas() {",
+      "export function resize() {",
+      "export function setPanelWidth(px) {",
+      "function drawMoonToken(actx, slotPx, slotIndex) {",
+      "function drawEmojiFallback(actx, slotPx, slotIndex, emoji) {",
+      "export function setGemStyle(style) {",
+      "export function buildAtlas() {",
+      "function drawFluentIntoSlot(actx, slotPx, slotIndex, img) {",
+      "export function getCellSize() { return layout.cellSize; }",
+      "export function clearFrame() {",
+      "export function ctxRef() { return ctx; }",
+      "export function hitButtons() { return frameButtons; }",
+      "export function clearHitButtons() { frameButtons = null; }",
+      "export function setKeyboardCursor(cursor) { keyboardCursor = cursor; }",
+      "export function screenToCell(x, y) {",
+      "export function drawBoardBg() {",
+      "export function drawBoard(grid, opts = {}) {",
+      "function drawVignette() {",
+      "function drawGemAt(ctx, type, x, y, size) {",
+      "function drawGemWithEffects(ctx, cell, x, y, size) {",
+      "function drawFlash(ctx, x, y, size, alpha) {"
+    ],
+    "docs/01/third_party/jeweled-ui-reference/test/sceneCommon.test.js": [
+      "  function drawAt(clock, cascade) {"
+    ]
+  },
+  "scope": "MIT画面・演出設計参照のみ。ゲーム固有ルール・付属素材・全体導入は非採用。原本実行なし。"
+}
