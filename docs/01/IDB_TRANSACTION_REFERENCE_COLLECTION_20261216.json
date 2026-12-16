@@ -1,0 +1,202 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-16",
+  "originals": [
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "LICENSE",
+      "path": "docs/01/third_party/idb-transaction-reference/LICENSE",
+      "sha": "f8b22cee1143cb62423718deeddc4ed898d08d8a",
+      "bytes": 776
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "src/entry.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/src/entry.ts",
+      "sha": "2538d6acc5c64eea629622d30bdb435d98c72033",
+      "bytes": 35100
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "src/wrap-idb-value.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/src/wrap-idb-value.ts",
+      "sha": "d977a5f24b0f4f92f6ef237922b964a1a1b07c94",
+      "bytes": 7477
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "src/database-extras.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/src/database-extras.ts",
+      "sha": "62961f51df86faae46f110f2e68f5280d2494af2",
+      "bytes": 2138
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "test/open.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/test/open.ts",
+      "sha": "1370c7a97521a7cdc4de0c05252798b8f4adeff2",
+      "bytes": 7987
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "test/main.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/test/main.ts",
+      "sha": "bf6ca45ae192e3073c5f27f83013711f460f379c",
+      "bytes": 62472
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "test/index.ts",
+      "path": "docs/01/third_party/idb-transaction-reference/test/index.ts",
+      "sha": "36dcfab4b06e54166b3861d3342bb29842848e0e",
+      "bytes": 875
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "test/index.html",
+      "path": "docs/01/third_party/idb-transaction-reference/test/index.html",
+      "sha": "ce4630ef6ebc7efda6e1260bee7440804432d5b6",
+      "bytes": 154
+    },
+    {
+      "repository": "jakearchibald/idb",
+      "ref": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "source": "package.json",
+      "path": "docs/01/third_party/idb-transaction-reference/package.json",
+      "sha": "220ec3cb00237916f846a58d8128834853c05213",
+      "bytes": 1478
+    }
+  ],
+  "findings": [
+    {
+      "path": "docs/01/third_party/idb-transaction-reference/LICENSE",
+      "imports": [],
+      "lines": []
+    },
+    {
+      "path": "docs/01/third_party/idb-transaction-reference/src/entry.ts",
+      "imports": [
+        "./wrap-idb-value.js",
+        "./wrap-idb-value.js"
+      ],
+      "lines": [
+        "   * @param currentVersion Version of the database that's blocking this one.",
+        "   * Called if this connection is blocking a future version of the database from opening.",
+        "  blocking?(",
+        "  terminated?(): void;",
+        "  { blocked, upgrade, blocking, terminated }: OpenDBCallbacks<DBTypes> = {},",
+        "    request.addEventListener('blocked', (event) =>",
+        "      if (terminated) db.addEventListener('close', () => terminated());",
+        "      if (blocking) {",
+        "        db.addEventListener('versionchange', (event) =>",
+        "          blocking(event.oldVersion, event.newVersion, event),",
+        "   * @param currentVersion Version of the database that's blocking the delete operation.",
+        "    request.addEventListener('blocked', (event) =>"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/idb-transaction-reference/src/wrap-idb-value.ts",
+      "imports": [
+        "./entry.js",
+        "./util.js"
+      ],
+      "lines": [
+        "    request.addEventListener('error', error);",
+        "function cacheDonePromiseForTransaction(tx: IDBTransaction): void {",
+        "    tx.addEventListener('complete', complete);",
+        "    tx.addEventListener('error', error);",
+        "    tx.addEventListener('abort', error);",
+        "  if (value instanceof IDBTransaction) cacheDonePromiseForTransaction(value);"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/idb-transaction-reference/src/database-extras.ts",
+      "imports": [
+        "./util.js",
+        "./wrap-idb-value.js",
+        "./entry.js"
+      ],
+      "lines": [
+        "    // If it's a write operation, must reject if tx.done rejects.",
+        "        isWrite && tx.done,"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/idb-transaction-reference/test/open.ts",
+      "imports": [
+        "../src/",
+        "./utils"
+      ],
+      "lines": [
+        "  test('upgrade', async () => {",
+        "  test('open without version - upgrade should not run', async () => {",
+        "  test('open without version - database never existed', async () => {",
+        "  test('open with undefined version - database never existed', async () => {",
+        "  test('open without version - database previously created', async () => {",
+        "  test('open with undefined version - database previously created', async () => {",
+        "  test('upgrade - schemaless', async () => {",
+        "  test('blocked and blocking', async () => {",
+        "    let blockingCalled = false;",
+        "      blocking(currentVersion, blockedVersion, event) {",
+        "        blockingCalled = true;",
+        "        // 'blocked' isn't called if older databases close once blocking fires.",
+        "    assert.isFalse(blockingCalled);",
+        "      blocking() {",
+        "    assert.isTrue(blockingCalled);",
+        "  test('wrap', async () => {"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/idb-transaction-reference/test/main.ts",
+      "imports": [
+        "../src",
+        "./utils"
+      ],
+      "lines": [
+        "  test('objectStoreNames', async () => {",
+        "  test('createObjectStore', async () => {",
+        "  test('deleteObjectStore', async () => {",
+        "  test('transaction', async () => {",
+        "  test('transaction - all stores', async () => {",
+        "  test('get', async () => {",
+        "  test('get - NaN', async () => {",
+        "  test('getFromIndex', async () => {",
+        "  test('getKey', async function () {",
+        "  test('getKeyFromIndex', async function () {",
+        "  test('getAll', async function () {",
+        "  test('getAllFromIndex', async function () {",
+        "  test('getAllKeys', async function () {",
+        "  test('getAllKeysFromIndex', async function () {",
+        "  test('count', async () => {",
+        "  test('countFromIndex', async () => {"
+      ]
+    },
+    {
+      "path": "docs/01/third_party/idb-transaction-reference/test/index.ts",
+      "imports": [
+        "./utils"
+      ],
+      "lines": []
+    },
+    {
+      "path": "docs/01/third_party/idb-transaction-reference/test/index.html",
+      "imports": [],
+      "lines": []
+    },
+    {
+      "path": "docs/01/third_party/idb-transaction-reference/package.json",
+      "imports": [],
+      "lines": []
+    }
+  ],
+  "scope": "02-I/Lのtransaction complete/abort/error、blocked/versionchangeの実装と上流ブラウザ試験の補助参考。idb-keyval 6.3.0を維持し、idbを追加ランタイム依存にしない。上流テスト未実行。",
+  "license": "ISC (LICENSE原本同梱)"
+}
