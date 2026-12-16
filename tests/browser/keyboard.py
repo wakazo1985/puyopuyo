@@ -11,7 +11,7 @@ def run():
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto("http://127.0.0.1:8000/puyopuyo/")
         region=page.locator("#game-input")
-        start=page.locator("#start-test")
+        start=page.locator("#screen-TITLE [data-action=start]")
         def state(s):
             page.wait_for_function("(s)=>document.querySelector('#game-input').dataset.state===s",arg=s)
         def pose():
@@ -20,7 +20,10 @@ def run():
             target=int(region.get_attribute("data-tick"))+n
             page.wait_for_function("(n)=>Number(document.querySelector('#game-input').dataset.tick)>=n",arg=target)
         def begin():
-            start.click()
+            if page.locator("#screen-PAUSE").is_visible():
+                page.locator("#screen-PAUSE [data-action=resume]").click()
+            else:
+                start.click()
             state("FALLING")
         begin()
         page.keyboard.press("ArrowLeft")

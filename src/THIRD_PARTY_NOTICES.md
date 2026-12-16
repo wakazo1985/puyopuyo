@@ -13,3 +13,9 @@ The retained originals and Git blob hashes are recorded in docs/01/ROADMAP_02_EX
 
 ## 02-C adapted source
 - Canvas Arcade (Fabiano Arthur, MIT), input.ts InputBuffer and loop.ts FixedStepper; integer timing and PC input adapted to RULE_SPEC. licenses/canvas-arcade-LICENSE.txt.
+
+## 02-D adapted source
+- NEON-RUSH Menu.js (MIT), single screen, delegated action and focus selection.
+- focus-trap and tabbable (MIT), native dialog focus boundary and enabled visible candidates.
+- Jeweled (MIT), centered title/result action layout; no branding or ranking.
+Full notices in licenses/neon-rush-research-LICENSE.txt, focus-trap-research-LICENSE.txt, tabbable-research-LICENSE.txt, jeweled-ui-reference-LICENSE.txt.

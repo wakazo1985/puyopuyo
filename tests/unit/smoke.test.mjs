@@ -24,12 +24,12 @@ test('single contract per runtime responsibility, no game logic shipped', () => 
 
 test('fixed originals, full notices and only approved static dist files', async () => {
   const built = runBuild();
-  assert.equal(built.built, 23);
-  assert.equal(built.staged, 23);
+  assert.equal(built.built, 33);
+  assert.equal(built.staged, 33);
   assert.equal(built.inputs, 5);
   const meta = JSON.parse(await readFile(join(root, 'dist/build-provenance.json'), 'utf8'));
   assert.equal(meta.inputs.length, 5);
-  assert.equal(Object.keys(meta.outputs).length, 22);
+  assert.equal(Object.keys(meta.outputs).length, 32);
   for (const [path, digest] of Object.entries(meta.outputs)) {
     assert.equal(hash(await readFile(join(root, 'dist', path))), digest, path);
     assert.equal(hash(await readFile(join(root, 'stage/puyopuyo', path))), digest, 'stage/' + path);

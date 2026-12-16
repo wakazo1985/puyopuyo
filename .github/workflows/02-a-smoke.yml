@@ -37,3 +37,5 @@ jobs:
           python tests/browser/run.py --browser chromium --url http://127.0.0.1:8000/puyopuyo/
 
           python tests/browser/keyboard.py
+
+          python tests/browser/navigation.py

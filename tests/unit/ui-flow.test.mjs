@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {FLOW,SLOTS,destination} from '../../src/app/ui/flow.mjs';
+const load=p=>JSON.parse(readFileSync(new URL('../../docs/01/'+p,import.meta.url),'utf8'));
+test('01-D all 90 states and 251 transition contracts retained',()=>{const ref=load('test_data/ui-pc-supplement-20261216.json');assert.deepEqual(FLOW,ref.screens);assert.equal(Object.keys(FLOW).length,90);assert.equal(Object.values(FLOW).reduce((n,x)=>n+Object.keys(x).length,0),251);for(const [s,edges] of Object.entries(FLOW))for(const [a,to] of Object.entries(edges)){assert.equal(destination(s,a),to);assert.ok(FLOW[to]);}assert.throws(()=>destination('TITLE','unsupported'));});
+test('all 38 asset slots retained without claiming saved content',()=>{assert.deepEqual(SLOTS,load('assets/ASSET_MANIFEST.json').assetSlots.map(({id,role})=>({id,role})));assert.equal(SLOTS.length,38);});

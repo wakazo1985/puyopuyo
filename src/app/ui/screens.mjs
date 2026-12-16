@@ -1,0 +1,67 @@
+// Adapted NEON-RUSH Menu.show/hideAll/delegation; one visible DOM screen.
+// Jeweled title/result centered action layout, no upstream branding or leaderboard.
+import {FLOW,SLOTS,destination} from './flow.mjs';
+import {initialFocus,bindMenu} from './navigation.mjs';
+import {modal} from './dialog.mjs';
+import {keyText,keyRows} from './help.mjs';
+import {ACTIVE} from '../core/session.mjs';
+import {cells} from '../core/pair.mjs';
+const labels={TITLE:'連鎖パズル',HELP:'遊び方',CREDITS:'クレジット',SETTINGS:'設定',AUDIO:'音声',IMAGES:'画像',CONTROLS:'操作',DISPLAY:'表示',STORAGE:'保存',CHAIN:'連鎖SE',NORMAL:'通常SE',BGM:'BGM',VOLUME:'音量',PAUSE:'ポーズ',RESULT:'ゲームオーバー'};
+const btn=(id,label,disabled=false)=>'<button type="button" data-action="'+id+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
+const back=btn('back','戻る');
+const future='<p class="pending">この機能は後続工程で実装します。現在は変更・保存できません。</p>';
+const categories={SETTINGS:[['audio','音声'],['images','画像'],['controls','操作'],['display','表示'],['storage','保存']],AUDIO:[['volume','音量'],['chain','連鎖SE（19種類）'],['normal','通常SE（11種類）'],['bgm','BGM（3種類）']]};
+const section=(id,body)=>'<section class="screen" id="screen-'+id+'" hidden aria-labelledby="heading-'+id+'"><h1 id="heading-'+id+'">'+labels[id]+'</h1>'+body+'</section>';
+const listSlots=(prefix)=>SLOTS.filter(s=>s.id.startsWith(prefix)).map(s=>'<li><span>'+s.id+' — '+s.role+'</span> '+btn('select','変更',true)+'</li>').join('');
+export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md'}={}){
+ let current='BOOT',best=0,last=null;const dialog=document.querySelector('#modal');
+ root.innerHTML=section('TITLE','<p>最高点 <output data-best>0</output></p><div class="menu">'+btn('start','ゲーム開始')+btn('help','遊び方')+btn('settings','設定')+btn('credits','クレジット')+'</div>')+
+ section('HELP','<p>同じ色のぷよを上下左右に4個以上つなげると消えます。消去後の落下で続けて消えると連鎖します。</p><p>軸ぷよを中心に子ぷよが回転します。3列目の出現位置がふさがるとゲームオーバーです。</p><p data-keys></p><p>コントローラー・素材差し替え・保存は後続実装です。</p>'+back)+
+ section('CREDITS','<p>連鎖パズル（仮称）／独自制作。公式ゲーム素材は使用しません。</p><p><a href="'+notices+'" target="_blank" rel="noopener">使用コード・ライセンス全文</a></p>'+back)+
+ Object.entries(categories).map(([id,items])=>section(id,'<div class="menu">'+items.map(([a,l])=>btn(a,l)).join('')+back+'</div>')).join('')+
+ [['IMAGES','puyo.color.'],['CHAIN','chain.'],['NORMAL','se.'],['BGM','bgm.']].map(([id,prefix])=>section(id,future+'<ul class="slot-list">'+listSlots(prefix)+'</ul>'+btn('batch','一括割当て',true)+back)).join('')+
+ section('VOLUME',future+'<p>全体／BGM／SE 音量、ミュート</p>'+btn('apply','適用（保存）',true)+back)+
+ section('CONTROLS',future+'<div id="key-list"></div>'+btn('pad','コントローラー設定',true)+btn('reset','キー初期化',true)+back)+
+ section('DISPLAY',future+'<p>色識別記号／演出軽減／文字倍率 100・125・150%</p>'+btn('apply','適用（保存）',true)+back)+
+ section('STORAGE',future+'<p>使用量：未取得（上限64 MiB）。ブラウザ内保存・別端末非同期。</p><p>ブラウザデータの削除で失われます。バックアップは後続の説明を参照。</p>'+btn('resetAssets','素材全初期化',true)+btn('resetSettings','設定全初期化',true)+btn('resetRecord','記録初期化',true)+back)+
+ '<section class="screen play" id="screen-PLAY" hidden aria-label="プレイ"><div id="game-input" tabindex="0" aria-label="ゲーム入力領域"><div class="hud"><div>得点 <output id="score">0</output></div><div>最高点 <output data-best>0</output></div><div>NEXT <span id="next">—</span></div><div>連鎖 <output id="chain">0</output></div></div><div id="board" role="img" aria-label="6列12段の盤面"></div><div id="ready-message"></div></div><button id="pause-button" data-action="pause">ポーズ</button><p data-keys></p></section>'+
+ section('PAUSE','<p id="pause-reason">ゲームを停止しています。</p><div class="menu">'+btn('resume','再開')+btn('retry','再挑戦')+btn('title','タイトルへ')+btn('pad','使用機器を選ぶ',true)+'</div>')+
+ section('RESULT','<p>得点 <output id="result-score">0</output></p><p>最高点 <output data-best>0</output></p><p>記録の永続保存は未実装です。</p><div class="menu">'+btn('retry','再挑戦')+btn('title','タイトルへ戻る')+'</div>');
+ const board=root.querySelector('#board');for(let i=0;i<72;i++){const el=document.createElement('span');el.className='cell';board.append(el);}
+ function updateKeys(){for(const el of root.querySelectorAll('[data-keys]'))el.textContent=keyText(rt.mapping);root.querySelector('#key-list').replaceChildren(...keyRows(rt.mapping).map(r=>{const el=document.createElement('p');el.textContent=r.label+'：'+r.code;return el;}));}
+ function show(name,{focus=true}={}){
+  const target=name==='READY'?'PLAY':name;const section=root.querySelector('#screen-'+target);if(!section)throw Error('screen unavailable '+name);
+  // Mark state before changing focus to avoid a false play focus-loss pause.
+  current=name;root.dataset.screen=name;
+  for(const el of root.querySelectorAll('.screen'))el.hidden=el!==section;
+  if(focus){if(target==='PLAY')root.querySelector('#game-input').focus();else initialFocus(section);}
+ }
+ function sync(s){last=s;const target=ACTIVE.has(s.state)?(s.state==='READY'?'READY':'PLAY'):s.state;
+  if(s.state==='RESULT')best=Math.max(best,s.score);
+  for(const el of root.querySelectorAll('[data-best]'))el.textContent=String(best);
+  if(ACTIVE.has(s.state)){
+   const input=root.querySelector('#game-input');input.dataset.state=s.state;input.dataset.tick=String(s.tick);input.dataset.pose=s.pair?[s.pair.x,s.pair.y,s.pair.r].join(','):'';
+   root.querySelector('#score').textContent=String(s.score);root.querySelector('#next').textContent=s.next??'—';root.querySelector('#chain').textContent=String(s.chain);root.querySelector('#ready-message').textContent=s.state==='READY'?'準備中':'';
+   const rows=s.rows.slice(1).map(r=>[...r]);if(s.pair)cells(s.pair).forEach(([x,y],i)=>{if(y>=0&&y<12)rows[y][x]=s.pair.colors[i];});rows.flat().forEach((c,i)=>{const el=board.children[i];el.dataset.color=c;el.textContent=c==='.'?'':c;});
+  }
+  if(s.state==='RESULT')root.querySelector('#result-score').textContent=String(s.score);
+  if(s.state==='TITLE'&&['HELP','CREDITS','SETTINGS','AUDIO','IMAGES','CHAIN','NORMAL','BGM','VOLUME','CONTROLS','DISPLAY','STORAGE'].includes(current))return;
+  if(current!==target)show(target,{focus:!(current==='READY'&&target==='PLAY')});
+ }
+ function error(){modal(dialog,{title:'開始できません',message:'乱数シードの取得に失敗しました。現在の状態を維持します。',onlyClose:true});}
+ function start(){if(!rt.start())error();}
+ function action(a){
+  if(dialog.open)return;
+  if(a==='pause'&&['READY','PLAY'].includes(current)){rt.pause();return;}
+  if(current==='PAUSE'){
+   if(a==='resume'){rt.resume();return;}
+   if(a==='retry'||a==='title'){modal(dialog,{title:a==='retry'?'再挑戦しますか？':'タイトルへ戻りますか？',message:'現在のプレイ内容は破棄されます。',confirm:a==='retry'?'再挑戦':'タイトルへ',onConfirm:()=>a==='retry'?start():rt.title()});return;}
+  }
+  if(current==='RESULT'&&a==='retry'){start();return;}if(current==='RESULT'&&a==='title'){rt.title();return;}
+  if(current==='TITLE'&&a==='start'){start();return;}
+  const to=FLOW[current]?.[a];if(to&&root.querySelector('#screen-'+to))show(destination(current,a));
+ }
+ root.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(el&&!el.disabled)action(el.dataset.action);});
+ bindMenu(root,rt.mapping,()=>!dialog.open&&!ACTIVE.has(rt.session.state),()=>{if(current==='PAUSE')action('resume');else action('back');});
+ updateKeys();show('TITLE');return {sync,action,show,get current(){return current;},updateKeys};
+}

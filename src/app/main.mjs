@@ -21,10 +21,10 @@ if (status) {
 if (!ready) throw new Error('02-A bootstrap contract validation failed');
 
 import {runtime,bindKeyboard} from './input/keyboard.mjs';
-const region=document.querySelector('#game-input');
-const startButton=document.querySelector('#start-test');
-const rt=runtime({onChange:s=>{startButton.disabled=['READY','FALLING','ERASE','GRAVITY'].includes(s.state);region.dataset.state=s.state;region.dataset.tick=String(s.tick);region.dataset.pose=s.pair?[s.pair.x,s.pair.y,s.pair.r].join(','):'';region.textContent=s.state+' / '+s.score+' / NEXT '+(s.next??'—');}});
-bindKeyboard(rt,region,{onMenu:a=>{if(a==='confirm'){if(rt.session.state==='PAUSE')rt.resume();else rt.start();}else if(a==='back'&&rt.session.state==='PAUSE')rt.resume();}});
-document.querySelector('#start-test').addEventListener('click',()=>{if(rt.session.state==='PAUSE')rt.resume();else rt.start();region.focus();});
+import {mountScreens} from './ui/screens.mjs';
+let ui;const rt=runtime({onChange:s=>ui?.sync(s)});
+ui=mountScreens(document.querySelector('#screens'),rt);
+bindKeyboard(rt,document.querySelector('#game-input'));
+// UI focus transitions are handled by native controls; gameplay clock remains sole owner.
 function draw(t){rt.frame(Math.round(t*1000));requestAnimationFrame(draw);}
 requestAnimationFrame(draw);

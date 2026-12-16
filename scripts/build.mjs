@@ -15,6 +15,17 @@ const pins = Object.freeze([
   { from: 'docs/01/third_party/puyow-tech-research/LICENSE', sha: '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64', to: 'licenses/Apache-2.0.txt' },
 ]);
 const expected = Object.freeze([
+  'app/ui/flow.mjs',
+  'app/ui/navigation.mjs',
+  'app/ui/dialog.mjs',
+  'app/ui/help.mjs',
+  'app/ui/screens.mjs',
+  'app/style.css',
+  'licenses/neon-rush-research-LICENSE.txt',
+  'licenses/focus-trap-research-LICENSE.txt',
+  'licenses/tabbable-research-LICENSE.txt',
+  'licenses/jeweled-ui-reference-LICENSE.txt',
+
   'app/core/clock.mjs',
   'app/input/actions.mjs',
   'app/core/session.mjs',
@@ -78,6 +89,16 @@ for (const [from, to] of [
   ['src/app/core/session.mjs', 'app/core/session.mjs'],
   ['src/app/input/keyboard.mjs', 'app/input/keyboard.mjs'],
   ['src/licenses/canvas-arcade-LICENSE.txt', 'licenses/canvas-arcade-LICENSE.txt'],
+  ['src/app/ui/flow.mjs', 'app/ui/flow.mjs'],
+  ['src/app/ui/navigation.mjs', 'app/ui/navigation.mjs'],
+  ['src/app/ui/dialog.mjs', 'app/ui/dialog.mjs'],
+  ['src/app/ui/help.mjs', 'app/ui/help.mjs'],
+  ['src/app/ui/screens.mjs', 'app/ui/screens.mjs'],
+  ['src/app/style.css', 'app/style.css'],
+  ['src/licenses/neon-rush-research-LICENSE.txt', 'licenses/neon-rush-research-LICENSE.txt'],
+  ['src/licenses/focus-trap-research-LICENSE.txt', 'licenses/focus-trap-research-LICENSE.txt'],
+  ['src/licenses/tabbable-research-LICENSE.txt', 'licenses/tabbable-research-LICENSE.txt'],
+  ['src/licenses/jeweled-ui-reference-LICENSE.txt', 'licenses/jeweled-ui-reference-LICENSE.txt'],
   ...pins.filter((pin) => pin.to).map((pin) => [pin.from, pin.to]),
 ]) {
   await mkdir(dirname(output(to)), { recursive: true });
