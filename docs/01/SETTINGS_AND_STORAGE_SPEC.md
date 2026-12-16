@@ -1,16 +1,18 @@
 # 01-D 設定保存・ローカル素材保存確定仕様（2026-12-16）
 
+**対象範囲の訂正（2026-12-16 ユーザー明示）：PC向けゲームのみ。既存のPCブラウザ方式を維持し、スマートフォン・タブレット・タッチ専用ゲーム操作は非採用・検証対象外。PCキーボード、マウスによるメニュー/設定、PCの表示・アクセシビリティは維持。ゲームパッドは従来どおり初期非採用。過去のスマホ関連資料・試験は歴史的証拠として保持し、現行必須条件にしない。**
+
 ## 技術選定
 01-Bのidb-keyval 6.3.0（固定版・Apache-2.0）を維持し、軽い設定・38素材・最高記録とも**同一専用IndexedDB**に統合する。localStorageとの二重管理は不採用（同期/容量/原子的な複数レコード更新の不整合）。OPFS/Cache Storageは今回は不要、外部API/サーバ/アカウントなし。DB名 wakazo1985-puyopuyo-v1、store records、IDB物理version 1。GitHub Pagesの同一origin別プロジェクトとキーを分離。ストレージ削除・ブラウザ別・private modeでは永続性を保証しない。originを変えた場合は別データになる。参考 https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API 、https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction 、https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria 、https://web.dev/articles/storage-for-the-web 。
 
 | キー | 値・初期値 |
 |---|---|
 | meta | {schema:1,revision:0,totalBytes:0,slotBytes:{}}、レコード更新順序と容量の台帳 |
-| settings | {version:1,master:80,bgm:70,se:80,mute:false,keys:CONTROL_SPECのgame/menu初期10枠,touchMode:"auto",touchAlign:"center",symbols:true,reducedMotion:"system",textScale:100} |
+| settings | {version:1,master:80,bgm:70,se:80,mute:false,keys:CONTROL_SPECのgame/menu初期10枠,symbols:true,reducedMotion:"system",textScale:100} |
 | asset:<id> | 01-Cの38 ID別 v1 {mode,displayName,mime,blob,bytes,width,height,duration,channels,version}、初期はstandard、Blobなし。未保存キーはstandardと解釈。 |
 | record | {version:1,epoch:0,score:0}。安全整数0～Number.MAX_SAFE_INTEGER。単一ルールの最高点のみ。 |
 
-表示設定：symbols true/false、reducedMotion system/on/off（systemはprefers-reduced-motionに従う、論理時間不変）、textScale 100/125/150%。タッチ表示auto/always、配置left/center/right。難易度・言語・対戦は不採用、UIは日本語。音量数値は整数0～100。BGM/SE個別無音は01-Cのmodeを使用。
+表示設定：symbols true/false、reducedMotion system/on/off（systemはprefers-reduced-motionに従う、論理時間不変）、textScale 100/125/150%。スマホ専用設定キーは非採用。旧研究用データのtouchMode/touchAlignは未知項目としてUIへ反映しない。難易度・言語・対戦は不採用、UIは日本語。音量数値は整数0～100。BGM/SE個別無音は01-Cのmodeを使用。
 
 ## 読込・検証・適用・競合
 起動時にmeta/settings/record/既知38キーを読み、保存データ型と各IDの許可mode・実Blob.size・形式/寸法/時間・デコードを検証。未指定や不正値は項目単位で既定値。健全な項目まで消さない。未知キーは描画/再生/設定へ取り込まない。旧未適用プレビューを復元しない。長期読込で操作を塞がないよう保存先未応答を10秒で警告・標準でTITLEへ（遅延応答はgeneration tokenで無効化）。書込み可否確認までは保存操作を無効表示、音声/プレイは継続。
@@ -41,7 +43,7 @@
 | 区分 | 値 | 候補保存先 | 必須動作 |
 |---|---|---|---|
 | 音量 | master/BGM/SE・mute | localStorage（案） | タイトル/ゲームで反映・再起動後復元 |
-| 操作 | アクション→キー割当て・タッチボタン設定 | localStorage（案） | 変更→重複検査→保存→復元・初期化 |
+| 操作 | アクション→キー割当て | localStorage（案） | 変更→重複検査→保存→復元・初期化 |
 | 個別素材の設定 | 論理IDと対応レコード、更新版 | localStorage + IndexedDB（案） | 画像・音源割当て・標準復元 |
 | カスタム画像/音声 | File/Blob、名称、mime、容量、更新日 | IndexedDB（案） | 再起動後もデータが残り、プレビューできる |
 | 記録 | ハイスコア等 | localStorage（案） | 意図しない初期化をしない |

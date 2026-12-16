@@ -1,5 +1,7 @@
 # 01-E 対象環境・ブラウザ・検証マトリクス（2026-12-16確定設計）
 
+**対象範囲の訂正（2026-12-16 ユーザー明示）：PC向けゲームのみ。既存のPCブラウザ方式を維持し、スマートフォン・タブレット・タッチ専用ゲーム操作は非採用・検証対象外。PCキーボード、マウスによるメニュー/設定、PCの表示・アクセシビリティは維持。ゲームパッドは従来どおり初期非採用。過去のスマホ関連資料・試験は歴史的証拠として保持し、現行必須条件にしない。**
+
 **サポート対象として試験する環境の定義であり、実機合格済みサポート表ではない。** 対象版は検証最低版（または同等以上の安定版）。02では使用した実際の版をログに固定し、03公開時の最新セキュリティ更新版も再検査する。古い版の利用を推奨しない。
 
 | 対象OS/ブラウザ | 最低検証版・物理端末条件 | 必須試験 |
@@ -8,18 +10,16 @@
 | Windows 11 Edge | 144以上、同条件 | Chrome同等、ブランド固有設定・保存拒否も独立 |
 | Windows 11 Firefox | 140以上、同条件 | Geckoのキー/復号・IDB・Canvas・focusと全UI |
 | macOS Safari | macOS 15.4以上/Safari18.4以上、60Hz、RAM4GiB以上 | WebKitの実音声unlock、Ogg+WAV、File、IDB、キー、200%ズーム |
-| Android Chrome | Android 12以上、Chrome144以上、RAM4GiB以上、縦320×568 CSS px以上/横568×320以上 | 実指2点入力・長押し・スクロール/回転・背景停止、File、音声、IDB、保存容量、性能 |
-| iOS Safari | iOS18.4以上、Safari18.4以上、RAM4GiBクラス、縦横同等 | 実Safari・安全領域・dvh/回転・タッチ・ファイル選択・unlock・IDB、WAV代替、性能 |
-| 追加診断 | Linux Chromium144.0.7559.96（今回実在）、Playwright 1.57.0 + headless Chromium/Firefox/WebKit、DPR1/2/3 | 自動基礎/回帰・機能・レイアウト。Linux/エミュレーションでWindows/Mac/iOS/Android実機合格とはしない |
+| 追加診断 | Linux Chromium144.0.7559.96（今回実在）、Playwright 1.57.0 + headless Chromium/Firefox/WebKit、DPR1/2/3 | 自動基礎/回帰・機能・レイアウト。Linux/エミュレーションでWindows/Mac実機合格とはしない |
 
-スマホ外付けキーボードは接続可能な対象機種で同じ入力契約を点検。タブレットは768×1024等の試作表示対象、専用ネイティブアプリなし。最小実表示はセーフエリア・ブラウザUIを引いたCSS viewport。ゲーム盤面120×240 CSS px以上・ボタン48 CSS px、設定は320 CSS px幅でスクロール可。9寸法: 320×568、360×640、390×844、768×1024、1280×720、1920×1080、568×320、844×390、640×360。設定文字100/125/150%、ブラウザ200%ズーム、縦横、システム文字拡大・DPR差を点検。小さすぎる場合は調整案内と安全停止。具体基準はQUALITY_CRITERIA。ゲームパッド・多言語・設定輸出入・追加モードは初期不採用。
+PCのウィンドウ寸法・ブラウザ表示領域を検査する。ゲーム盤面120×240 CSS px以上・ボタン48 CSS px、設定は320 CSS px幅でスクロール可。既存9寸法はPCウィンドウの縮小・ズーム境界試験として維持：320×568、360×640、390×844、768×1024、1280×720、1920×1080、568×320、844×390、640×360。設定文字100/125/150%、ブラウザ200%ズーム、システム文字拡大・DPR差を点検。小さすぎる場合は調整案内と安全停止。スマホ実機・タッチゲーム操作は対象外。ゲームパッド・多言語・設定輸出入・追加モードは初期不採用。
 
 ## ブラウザ機能・代替
-- Canvas 2D/Blob/File/Pointer Events/KeyboardEvent.code/rAF/IndexedDB/crypto.getRandomValues。標準音声はPCM16 WAVとOgg Vorbis、ユーザーMP3も実復号。WebKit公式は18.4でOgg Vorbis/Opusコンテナ対応追加（macOS15.4/iOS18.4等）。古い環境を含め標準WAV経路は維持。Howler WebAudio/HTML5 Audioフォールバックとユーザー操作解除を検査する。canPlayTypeだけで合格にしない。
+- Canvas 2D/Blob/File/Pointer Events/KeyboardEvent.code/rAF/IndexedDB/crypto.getRandomValues。標準音声はPCM16 WAVとOgg Vorbis、ユーザーMP3も実復号。WebKit公式は18.4でOgg Vorbis/Opusコンテナ対応追加（macOS15.4等）。古い環境を含め標準WAV経路は維持。Howler WebAudio/HTML5 Audioフォールバックとユーザー操作解除を検査する。canPlayTypeだけで合格にしない。
 - ストレージはorigin/ブラウザごと、quota/eviction/private modeは別。IDB拒否・削除時は標準と警告でプレイ継続、実書込み合格とは別。暗号用途でない乱数でもcrypto API失敗は既存シード失敗仕様。HTTPS公開、許可されたlocalhostでの検証。ブラウザのバック/ズーム/OSショートカットを奪わない。
 
 ## 実在する検証環境と制約
-2026-12-16 container: Debian13 Linux、AMD EPYC 9V74、5 visible CPUs、RAM5947MiB、Node22.16.0、Python3.13.5、Pillow12.3.0、TypeScript5.8.3、ffmpeg7.1.5、Playwright1.57.0、/usr/bin/chromium 144.0.7559.96。Playwright bundled Chromium/Firefox/WebKit実行ファイルは存在しない。Chromiumだけ実際に起動し、画像/音声fixture11/11、合成描画、静的layout27/27を測定。過去のfile/HTTP遷移はERR_BLOCKED_BY_ADMINISTRATOR、about:blank IndexedDB SecurityError。現時点で実IDB成功0。対象6環境は実機未検査、物理端末/実Firefox/WebKitの利用権限・現物は未確認。エミュレーションを実機と称さない。02の各対象検査は許可された開発PC/実端末で実施する。対象環境を確保できなければ該当の02合格は保留、購入/クラウド有料契約/管理者制限回避はしない。
+2026-12-16 container: Debian13 Linux、AMD EPYC 9V74、5 visible CPUs、RAM5947MiB、Node22.16.0、Python3.13.5、Pillow12.3.0、TypeScript5.8.3、ffmpeg7.1.5、Playwright1.57.0、/usr/bin/chromium 144.0.7559.96。Playwright bundled Chromium/Firefox/WebKit実行ファイルは存在しない。Chromiumだけ実際に起動し、画像/音声fixture11/11、合成描画、静的layout27/27を測定。過去のfile/HTTP遷移はERR_BLOCKED_BY_ADMINISTRATOR、about:blank IndexedDB SecurityError。現時点で実IDB成功0。対象PC4環境は実機未検査、物理端末/実Firefox/WebKitの利用権限・現物は未確認。エミュレーションを実機と称さない。02の各対象検査は許可された開発PC/実端末で実施する。対象環境を確保できなければ該当の02合格は保留、購入/クラウド有料契約/管理者制限回避はしない。
 
 根拠（2026-12-16確認）：[Playwright browsers](https://playwright.dev/docs/browsers)、[emulation](https://playwright.dev/docs/emulation)、[WebKit Safari 18.4](https://webkit.org/blog/16574/webkit-features-in-safari-18-4/)、[MDN containers](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers)、[Storage quotas](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)、[WCAG 2.2](https://www.w3.org/TR/wcag/)。版の選定は本作の検査設計であり各版での実動作保証ではない。
 
@@ -32,16 +32,14 @@
 
 状態：**全環境未検証**。この表は確認対象候補であり正式サポート表ではない。
 
-| 対象候補 | ルール/Canvas | キー操作 | タッチ | SE/BGM | File選択 | IndexedDB | 実機試験 |
-|---|---|---|---|---|---|---|---|
-| Windows 11 / Chrome | 未 | 未 | 対象外 | 未 | 未 | 未 | 未 |
-| Windows 11 / Edge | 未 | 未 | 対象外 | 未 | 未 | 未 | 未 |
-| Windows 11 / Firefox | 未 | 未 | 対象外 | 未 | 未 | 未 | 未 |
-| macOS / Safari | 未 | 未 | 対象外 | 未 | 未 | 未 | 未 |
-| Android / Chrome | 未 | 外付け時確認 | 未 | 未 | 未 | 未 | 未 |
-| iOS / Safari | 未 | 外付け時確認 | 未 | 未 | 未 | 未 | 未 |
+| 対象候補 | ルール/Canvas | キー操作 | SE/BGM | File選択 | IndexedDB | 実機試験 |
+|---|---|---|---|---|---|---|
+| Windows 11 / Chrome | 未 | 未 | 未 | 未 | 未 | 未 |
+| Windows 11 / Edge | 未 | 未 | 未 | 未 | 未 | 未 |
+| Windows 11 / Firefox | 未 | 未 | 未 | 未 | 未 | 未 |
+| macOS / Safari | 未 | 未 | 未 | 未 | 未 | 未 |
 
-**調査対象**：音声の自動再生ポリシー、コーデック互換、ストレージの上限・消去、モバイルの画面向き、バックグラウンド停止、キー・ゲームパッドの差。最終サポート環境と版は01で確定する。
+**調査対象**：音声の自動再生ポリシー、コーデック互換、ストレージの上限・消去、PCのウィンドウリサイズ、バックグラウンド停止、キー・ゲームパッドの差。最終サポート環境と版は01で確定する。
 
 資料：
 - https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay
