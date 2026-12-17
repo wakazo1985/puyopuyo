@@ -59,6 +59,42 @@ def run():
         page.locator(".screen:visible [data-editor=reset]").click();page.locator("#modal [data-yes]").click();screen("IMAGES")
         reset=snapshot();assert len(reset["assets"])==37 and "asset:puyo.color.1" not in reset["assets"]
         assert all(reset["assets"][k]==v for k,v in before["assets"].items() if k!="asset:puyo.color.1")
+        # Each slot must also work individually, not just in the four batch editors.
+        # Compare actual DB state before/after cancellation, replacement and reset.
+        click("back")
+        individual={"cancel":0,"replace":0,"reset":0}
+        current=snapshot()
+        for group,prefix in [("IMAGES","puyo.color."),("CHAIN","chain."),("NORMAL","se."),("BGM","bgm.")]:
+            if group=="CHAIN":click("audio")
+            click(group.lower());screen(group)
+            for slot,path in slots.items():
+                if not slot.startswith(prefix):continue
+                body=page.request.get(BASE+path).body()
+                name="individual-"+slot+Path(path).suffix
+                payload={"name":name,"mimeType":"application/octet-stream","buffer":body}
+                def select():
+                    page.locator('[data-slot="'+slot+'"]').click()
+                    page.locator(".screen:visible [data-file]").set_input_files(payload)
+                    page.wait_for_function("(name)=>document.querySelector('.screen:not([hidden]) [data-meta]')?.textContent.includes(name)",arg=name)
+                select()
+                page.locator(".screen:visible [data-editor=cancel]").click();screen(group)
+                assert snapshot()==current,("cancel changed DB",slot)
+                individual["cancel"]+=1
+                select()
+                page.locator(".screen:visible [data-editor=apply]").click();screen(group)
+                changed=snapshot();key="asset:"+slot
+                assert changed["assets"][key]["name"]==name and changed["assets"][key]["hash"]==before["assets"][key]["hash"]
+                assert changed["meta"]["revision"]==current["meta"]["revision"]+1
+                assert {k:v for k,v in changed["assets"].items() if k!=key}=={k:v for k,v in current["assets"].items() if k!=key}
+                individual["replace"]+=1
+                page.locator('[data-slot="'+slot+'"]').click()
+                page.locator(".screen:visible [data-editor=reset]").click();page.locator("#modal [data-yes]").click();screen(group)
+                current=snapshot()
+                assert key not in current["assets"] and current["assets"]=={k:v for k,v in changed["assets"].items() if k!=key}
+                assert current["meta"]["totalBytes"]==sum(v["bytes"] for v in current["assets"].values())
+                individual["reset"]+=1
+            click("back")
+        assert individual=={"cancel":38,"replace":38,"reset":38} and not current["assets"]
         special=page.evaluate("""async()=>{
           const {Storage}=await import('./app/storage/store.mjs');
           const {defaultSettings,assetKey}=await import('./app/storage/schema.mjs');
@@ -80,6 +116,6 @@ def run():
           s.close();return checks;
         }""")
         assert not errors,errors
-        print(json.dumps({"stage":"02-I","acceptance":{"all38":len(before["assets"]),"restartHashesMatch":before==after,"bytes":before["meta"]["totalBytes"],"individualResetPreserved":len(reset["assets"]),"checks":special},"errors":errors},ensure_ascii=False))
+        print(json.dumps({"stage":"02-I","acceptance":{"all38":len(before["assets"]),"restartHashesMatch":before==after,"bytes":before["meta"]["totalBytes"],"individualResetPreserved":len(reset["assets"]),"individualUI":individual,"checks":special},"errors":errors},ensure_ascii=False))
         ctx.close()
 if __name__=="__main__":run()
