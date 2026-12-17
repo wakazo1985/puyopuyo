@@ -2,7 +2,9 @@
 
 現在の作業位置：**02-J｜PC表示・アクセシビリティとゲームパッド（実ブラウザ検査継続、9/13合格）**。
 
-**02-J 最新の実行判定（実行中）：** commit 896d6b913e9b5b31a3f313542c7c5256eca45842、run [49959078237](https://github.com/wakazo1985/puyopuyo/actions/runs/49959078237)、job 153989567286。厳格ビルド・unit・JブラウザステップSUCCESS（先頭navigationで乱数失敗3状態・焦点、パッド17項目を含む全Jブラウザ試験）。A～I回帰ステップ実行中で全CI未確定、9/13。物理パッド/物理PCはL。未実行を合格扱いしない。
+**02-J 全CI成功（2026-12-17 JST）：** commit 896d6b913e9b5b31a3f313542c7c5256eca45842、run [49959078237](https://github.com/wakazo1985/puyopuyo/actions/runs/49959078237) SUCCESS、job 153989567286。unit293/293、ゲームパッド17/17・設定11/11、90状態251辺契約、27条件×14画面=378、実200%ズーム、入力200/200、実DB保存6分類の10秒ロック/abort/旧値保持/焦点/再試行、実素材異常/容量エラーと回復、乱数失敗3状態、A～I回帰全成功。前run [49958388426](https://github.com/wakazo1985/puyopuyo/actions/runs/49958388426) もSUCCESS。証拠：[02-J_FINAL_CI_20261217.json](02-J_FINAL_CI_20261217.json)。J最終照合中、9/13維持。物理パッド・PCはL。
+
+**02-J 旧実行判定（当時実行中）：** commit 896d6b913e9b5b31a3f313542c7c5256eca45842、run [49959078237](https://github.com/wakazo1985/puyopuyo/actions/runs/49959078237)、job 153989567286。厳格ビルド・unit・JブラウザステップSUCCESS（先頭navigationで乱数失敗3状態・焦点、パッド17項目を含む全Jブラウザ試験）。A～I回帰ステップ実行中で全CI未確定、9/13。物理パッド/物理PCはL。未実行を合格扱いしない。
 
 **02-J ダイアログ閉鎖・焦点競合修正：** run [49958130482](https://github.com/wakazo1985/puyopuyo/actions/runs/49958130482) JブラウザSUCCESS、A～I navigation.py:51 HELP遷移30秒待ちでFAIL（TITLE乱数エラー・tick比較は通過）。旧実装はdialog.close()直後ではなく遅延closeイベントで起点へ再focusするため、閉鎖直後の次操作の焦点を奪い得る。閉鎖と同期して一度だけ焦点復帰・確定/取消を実施し、遅延イベントで新規ダイアログを誤閉鎖しない。遅延callback模擬Node 2/2、新規ブラウザの起点復帰を明示検査。ローカルChromium実行ファイル未装備により実ブラウザはCIで再検査。失敗検知短縮のためnavigation.pyを先頭ブラウザ試験に移動（全既存試験・条件維持）。証拠：[02-J_DIALOG_CI_20261217.json](02-J_DIALOG_CI_20261217.json)。実CI未確定、9/13維持。
 
