@@ -2,6 +2,8 @@
 
 現在の作業位置：**02-J｜PC表示・アクセシビリティとゲームパッド（実ブラウザ検査継続、9/13合格）**。
 
+**02-J 最新の実行判定（実行中）：** commit 896d6b913e9b5b31a3f313542c7c5256eca45842、run [49959078237](https://github.com/wakazo1985/puyopuyo/actions/runs/49959078237)、job 153989567286。厳格ビルド・unit・JブラウザステップSUCCESS（先頭navigationで乱数失敗3状態・焦点、パッド17項目を含む全Jブラウザ試験）。A～I回帰ステップ実行中で全CI未確定、9/13。物理パッド/物理PCはL。未実行を合格扱いしない。
+
 **02-J ダイアログ閉鎖・焦点競合修正：** run [49958130482](https://github.com/wakazo1985/puyopuyo/actions/runs/49958130482) JブラウザSUCCESS、A～I navigation.py:51 HELP遷移30秒待ちでFAIL（TITLE乱数エラー・tick比較は通過）。旧実装はdialog.close()直後ではなく遅延closeイベントで起点へ再focusするため、閉鎖直後の次操作の焦点を奪い得る。閉鎖と同期して一度だけ焦点復帰・確定/取消を実施し、遅延イベントで新規ダイアログを誤閉鎖しない。遅延callback模擬Node 2/2、新規ブラウザの起点復帰を明示検査。ローカルChromium実行ファイル未装備により実ブラウザはCIで再検査。失敗検知短縮のためnavigation.pyを先頭ブラウザ試験に移動（全既存試験・条件維持）。証拠：[02-J_DIALOG_CI_20261217.json](02-J_DIALOG_CI_20261217.json)。実CI未確定、9/13維持。
 
 **02-J 実ブラウザ残存経路・保存通知修正：** 追加のnative quota UI回帰試験でも新しいエラーダイアログを閉じ、適用ボタンへの焦点復帰を検査してから真正な再保存成功を確認するよう調整（既存のDB/候補比較維持、構文1/1）。 run [49957300964](https://github.com/wakazo1985/puyopuyo/actions/runs/49957300964) はJブラウザステップSUCCESS（パッド17/17・非標準11/11・視認性/遅延/画像統合も成功）、A～I回帰navigation.py:39 TITLE乱数失敗時tick比較でFAIL。初回showとruntime初回frameが別でtick未設定を読み得るため、対象状態の実frame初期化待ち・前後値を出すassertへ修正。証拠：[02-J_ROUTE_CI_20261217.json](02-J_ROUTE_CI_20261217.json)。さらにU04とUI_PC_SUPPLEMENTの確認で、保存中断後の状態不明通知残留・非パッド保存操作中のフォームの再入力・素材エラーがダイアログでない不足を修正した。実transaction abort/complete通知、保存中操作ロックと焦点復帰、画像/音素材のエラーダイアログ・候補/旧素材維持。実Native DBの6分類全てで10秒ロック→状態不明→中断→旧データ一致→再試行を検査、既存パッドも中断通知を検査。JS4/Python7構文合格、全CI未確定。9/13維持。根拠 https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/abort_event 、https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/complete_event 、https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled 。
