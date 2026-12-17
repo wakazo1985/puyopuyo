@@ -6,19 +6,36 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from gamepad import BASE
 
+# Dedicated public manifest key for this disposable test extension. No private
+# key is required or distributed; the fixed ID permits direct page navigation.
+PUBLIC_KEY="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkDtVJJNomzmRmcV8LxAtrf7IpqDz1VJtddc3gGaZRZsUf4QPlHsn7ObNyd98JOQBWj4TZvfWVcvQK9WCVLlJl1uRUoPd6zzEmWHtoS4HgNvxDwSuPVwy9zGCIc1yepEvcNPxTjEpmCozZlZjjRjFxPuWNYW2A5ghSt6Tz68yMBrkAEu0dG0gCIwk/FmZONR/plRnCn/wG2W8WEOZFdqntmRrXHim5+QVSTnHe5F5UxZ7uNr8JC69LafIwJMIgg565otx/bF2mkDNACAohQtOYcW2alB1CXAAegImYksqIRBaDadwbJ5CJNWTup0SFLB9YYSU73/5IdxZWSKsOPtPfwIDAQAB"
+EXTENSION_ID="addbdnchpdnfkhiakencikphkhadfjfo"
+
+def open_control(ctx):
+    control=ctx.new_page()
+    control.goto(f"chrome-extension://{EXTENSION_ID}/control.html",wait_until="domcontentloaded")
+    control.wait_for_function("(id)=>chrome.runtime?.id===id&&typeof chrome.tabs?.setZoom==='function'&&typeof chrome.tabs?.getZoom==='function'",arg=EXTENSION_ID)
+    return control
+
 def run():
     with tempfile.TemporaryDirectory() as temp,sync_playwright() as p:
         root=Path(temp);ext=root/"zoom";ext.mkdir()
-        (ext/"manifest.json").write_text(json.dumps({"manifest_version":3,"name":"Test browser zoom","version":"1.0.0","permissions":["tabs"],"background":{"service_worker":"worker.js"}}))
-        (ext/"worker.js").write_text("chrome.runtime.onInstalled.addListener(()=>{});")
+        (ext/"manifest.json").write_text(json.dumps({"manifest_version":3,"name":"Test browser zoom","version":"1.0.0","permissions":["tabs"],"key":PUBLIC_KEY,"action":{"default_popup":"control.html"}}))
+        (ext/"control.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Local test zoom control</title></html>')
         ctx=p.chromium.launch_persistent_context(str(root/"profile"),channel="chromium",headless=True,no_viewport=True,args=[f"--disable-extensions-except={ext}",f"--load-extension={ext}","--window-size=1280,900"])
-        worker=ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event("serviceworker")
         page=ctx.pages[0] if ctx.pages else ctx.new_page()
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(BASE);page.locator('#storage-notice[data-ready=true]').wait_for(state='attached')
+        # MV3 extension page is an explicit, persistent API caller. It does not
+        # depend on a one-shot onInstalled event or background worker startup.
+        control=open_control(ctx)
+        control.on("pageerror",lambda e:errors.append(str(e)))
+        page.bring_to_front()
+        page.wait_for_function("document.visibilityState==='visible'&&document.hasFocus()")
         initial=page.evaluate("()=>({w:innerWidth,h:innerHeight,dpr:devicePixelRatio})")
+        target=control.evaluate("""async(base)=>{const tabs=(await chrome.tabs.query({})).filter(t=>t.url===base);if(tabs.length!==1)throw Error('expected one product tab, got '+tabs.length);return tabs[0].id;}""",BASE)
         def set_zoom(scale):
-            actual=worker.evaluate("""async(z)=>{const tabs=await chrome.tabs.query({});const t=tabs.find(t=>t.url?.startsWith('http://127.0.0.1:8000/puyopuyo/'));if(!t)throw Error('test tab missing');await chrome.tabs.setZoom(t.id,z);return await chrome.tabs.getZoom(t.id);}""",scale)
+            actual=control.evaluate("""async({id,z})=>{await chrome.tabs.setZoom(id,z);return await chrome.tabs.getZoom(id);}""",{"id":target,"z":scale})
             assert actual==scale,actual
         set_zoom(2)
         page.wait_for_function("(v)=>Math.abs(devicePixelRatio/v.dpr-2)<.05&&Math.abs(innerWidth*v.dpr*2/(v.w*v.dpr)-1)<.06",arg=initial)
@@ -39,6 +56,6 @@ def run():
         click("start");page.wait_for_function("document.querySelector('#screens').dataset.screen==='PLAY'")
         set_zoom(2);page.wait_for_function("document.querySelector('#screens').dataset.screen==='PAUSE'")
         assert not errors,errors
-        print(json.dumps({"stage":"02-J","actualBrowserZoom":{"initial":initial,"zoomed":current,"factor":2,"checked":checked,"zoomDuringPlayPaused":True,"errors":errors}}))
+        print(json.dumps({"stage":"02-J","actualBrowserZoom":{"apiCaller":"extension page","extensionId":EXTENSION_ID,"initial":initial,"zoomed":current,"factor":2,"checked":checked,"zoomDuringPlayPaused":True,"errors":errors}}))
         ctx.close()
 if __name__=="__main__":run()
