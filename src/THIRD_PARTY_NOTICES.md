@@ -34,3 +34,9 @@ BGM: qubodup, Two Simple Game Music Loops (CC0-1.0), https://opengameart.org/con
 
 ## 02-H selected parser components
 png-tools CRC32 (101arrowz MIT), audiobox frame.ts and ts-audio ogg-page.ts (fixed 01 originals, selected function slices), audiojs decode-wav header scan reference (no WASM). License notices: licenses/audiobox-LICENSE.txt, licenses/audiojs-decode-wav-2.0.1-LICENSE.txt, licenses/png-tools-LICENSE.txt, licenses/ts-audio-LICENSE.txt. Original paths and SHA in build-provenance.
+
+## Gamepad input (02-J)
+- gamepad-manager (Garrett Johnson, MIT), fixed f36a0253c5d3e13403000d2b618752936f05ffc3; radial deadzone, thresholds and edge state. licenses/gamepad-manager-research-LICENSE.txt.
+- web-gamepad-starter (Hsiehting Lin, MIT), fixed 9a7e7c54da2e4c3004ee979b0fa3fb31e2fcfcc4; source union and edge reference. licenses/web-gamepad-starter-research-LICENSE.txt.
+- bind-manager (Bind Manager contributors, MIT), fixed 9a7f83522ec683267d915c0fb394b118e9e21972; binding and profile reference. licenses/bind-manager-research-LICENSE.txt.
+- gamepad-rumble-kit (SpaceChakra, MIT), fixed 814f9e572eaa38c55c0e67873ac38de8a1e6c505; neutral fence reference. licenses/gamepad-rumble-kit-research-LICENSE.txt.

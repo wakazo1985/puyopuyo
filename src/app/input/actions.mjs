@@ -12,13 +12,18 @@ export function validateMapping(mapping){
 export function remap(mapping,ctx,action,code){if(!Object.hasOwn(DEFAULTS[ctx]||{},action))throw Error('unknown action');const next={game:{...mapping.game},menu:{...mapping.menu}};next[ctx][action]=code;if(!validateMapping(next))throw Error('invalid or duplicate key');return next;}
 // Adapted from Canvas Arcade InputBuffer (MIT); timestamp queue, release fence.
 export class InputBuffer {
- constructor(){this.physical=new Set();this.held=new Set();this.blocked=new Set();this.pending=[];this.seq=0;this.direction=null;this.age=0;}
- offer(key,down,t,repeat=false){
+ constructor(){this.sources=new Map();this.physical=new Set();this.held=new Set();this.blocked=new Set();this.pending=[];this.seq=0;this.direction=null;this.age=0;}
+ // Fold inputs from independent devices into one logical OR before the existing
+ // timestamp queue (web-gamepad-starter physical-key/edge reference).
+ offer(key,down,t,repeat=false,source='keyboard'){
   if(!Number.isSafeInteger(t))throw Error('input timestamp');
-  if(down){if(repeat||this.physical.has(key))return;this.physical.add(key);}else this.physical.delete(key);
+  let sources=this.sources.get(key);
+  if(down){if(repeat||sources?.has(source))return;if(!sources){sources=new Set();this.sources.set(key,sources);}sources.add(source);if(this.physical.has(key))return;this.physical.add(key);}
+  else{if(!sources?.delete(source))return;if(sources.size)return;this.sources.delete(key);this.physical.delete(key);}
   this.pending.push({key,down,t,seq:this.seq++});
  }
- clear({forget=false}={}){if(forget)this.physical.clear();this.pending=[];this.held=new Set(this.physical);this.blocked=new Set(this.held);this.direction=null;this.age=0;}
+ releaseSource(source,t){for(const key of [...this.sources.keys()])if(this.sources.get(key).has(source))this.offer(key,false,t,false,source);}
+ clear({forget=false}={}){if(forget){this.physical.clear();this.sources.clear();}this.pending=[];this.held=new Set(this.physical);this.blocked=new Set(this.held);this.direction=null;this.age=0;}
  blockHeld(){this.blocked=new Set(this.held);this.direction=null;this.age=0;}
  frame(boundary){
   const pressed=new Set(),released=new Set();this.pending.sort((a,b)=>a.t-b.t||a.seq-b.seq);

@@ -10,6 +10,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = (...p) => join(root, ...p);
 const output = (...p) => join(root, 'dist', ...p);
 const pins = Object.freeze([
+  {"from":"docs/01/third_party/gamepad-manager-research/LICENSE","sha":"1c0020ceeb7a982d14fcbb566a316295ce5fe0ab","to":"licenses/gamepad-manager-research-LICENSE.txt"},
+  {"from":"docs/01/third_party/web-gamepad-starter-research/LICENSE","sha":"cd97dd13b991aaaad712b7851b36c77d31501699","to":"licenses/web-gamepad-starter-research-LICENSE.txt"},
+  {"from":"docs/01/third_party/bind-manager-research/LICENSE.md","sha":"30e4a730cc0182a93acb46d604a2f9eae0ebeb5a","to":"licenses/bind-manager-research-LICENSE.txt"},
+  {"from":"docs/01/third_party/gamepad-rumble-kit-research/LICENSE","sha":"20eb7871fcde90ff9028d69db6297978dc121dc5","to":"licenses/gamepad-rumble-kit-research-LICENSE.txt"},
+  {"from":"docs/01/third_party/gamepad-manager-research/src/core/Controller.js","sha":"206367fac0dc034f87add3df2508f4b2d6f6b358","to":null},
+  {"from":"docs/01/third_party/gamepad-manager-research/src/core/GamepadController.js","sha":"a4eeaf02ea2ab8aa2c1d3578876a60c033d78c7e","to":null},
+  {"from":"docs/01/third_party/web-gamepad-starter-research/src/input.js","sha":"e501a1c355ffc3e9bbccbc4a0a04abf41880e575","to":null},
+  {"from":"docs/01/third_party/bind-manager-research/src/core/binding-store.js","sha":"015017f09b737b77dcd6daba3ccf44ebb63077a9","to":null},
+  {"from":"docs/01/third_party/bind-manager-research/src/input/gamepad-runtime.js","sha":"7cbecfa2e35ce5418cf6e66500325bacf8e75d63","to":null},
+  {"from":"docs/01/third_party/gamepad-rumble-kit-research/gamepad.js","sha":"d0c37ac18d85b42406884b4d7a10d62e3af2ddb7","to":null},
   {"from":"docs/01/third_party/png-tools/src/crc32.js","sha":"42a1b0f81da9014ca949abf79fae456f6f820b90","to":null},
   {"from":"docs/01/third_party/png-tools/src/decode.js","sha":"f27a2413041c0b6df1fe8ab32315c99dd2e5ca9b","to":null},
   {"from":"docs/01/third_party/audiojs-decode-wav-2.0.1/decode-wav.js","sha":"9f375e3bd5e13fad21b2e4899a60d942cb7e4eda","to":null},
@@ -36,6 +46,12 @@ const pins = Object.freeze([
   { from: 'docs/01/third_party/puyow-tech-research/LICENSE', sha: '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64', to: 'licenses/Apache-2.0.txt' },
 ]);
 const expected = Object.freeze([
+  'app/input/gamepad.mjs',
+  'app/input/gamepad-profile.mjs',
+  'licenses/gamepad-manager-research-LICENSE.txt',
+  'licenses/web-gamepad-starter-research-LICENSE.txt',
+  'licenses/bind-manager-research-LICENSE.txt',
+  'licenses/gamepad-rumble-kit-research-LICENSE.txt',
   'app/ui/settings-save.mjs',
   'app/storage/schema.mjs',
   'app/storage/migration.mjs',

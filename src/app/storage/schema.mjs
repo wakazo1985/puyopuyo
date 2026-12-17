@@ -1,4 +1,6 @@
 import {DEFAULTS,validateMapping} from '../input/actions.mjs';
+import {validProfile,signatureKey,cleanProfile} from '../input/gamepad-profile.mjs';
+export {validProfile} from '../input/gamepad-profile.mjs';
 import {IDS,standard,modeRecord} from '../assets/draft.mjs';
 import {MiB,typeOf,validateFile} from '../assets/validate.mjs';
 export const DB_NAME='wakazo1985-puyopuyo-v1',STORE='records',VERSION=1,LIMIT=64*MiB;
@@ -8,14 +10,6 @@ export const defaultRecord=()=>({version:1,epoch:0,score:0});
 export const defaultSettings=()=>({version:1,master:80,bgm:70,se:80,mute:false,keys:structuredClone(DEFAULTS),gamepad:{version:1,profiles:[]},symbols:true,reducedMotion:'system',textScale:100});
 export const safeInt=v=>Number.isSafeInteger(v)&&v>=0;
 const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
-export function validProfile(p){
- if(!plain(p)||!plain(p.signature))return false;
- const s=p.signature;if(typeof s.id!=='string'||typeof s.mapping!=='string'||!safeInt(s.buttonCount)||!safeInt(s.axisCount))return false;
- for(const ctx of ['game','menu']){const m=p[ctx],keys=Object.keys(DEFAULTS[ctx]);if(!plain(m)||Object.keys(m).length!==keys.length)return false;const used=new Set();
- for(const k of keys){const a=m[k];if(!Array.isArray(a)||a.length<1||a.length>2)return false;for(const t of a){if(!plain(t)||!safeInt(t.index)||!['button','axis'].includes(t.kind))return false;
- if(t.kind==='button'&&t.index>=s.buttonCount||t.kind==='axis'&&(t.index>=s.axisCount||![-1,1].includes(t.direction)))return false;
- const token=t.kind+':'+t.index+(t.kind==='axis'?':'+t.direction:'');if(used.has(token))return false;used.add(token);}}}return true;
-}
 export function settingsOf(raw){
  const d=defaultSettings(),warnings=[];
  if(raw===undefined)return {value:d,warnings};
@@ -25,7 +19,7 @@ export function settingsOf(raw){
  if(['system','on','off'].includes(raw.reducedMotion))d.reducedMotion=raw.reducedMotion;else if(raw.reducedMotion!==undefined)warnings.push('演出設定不正');
  if([100,125,150].includes(raw.textScale))d.textScale=raw.textScale;else if(raw.textScale!==undefined)warnings.push('文字倍率不正');
  if(validateMapping(raw.keys))d.keys=structuredClone(raw.keys);else if(raw.keys!==undefined)warnings.push('キー割当て不正');
- if(raw.gamepad?.version===1&&Array.isArray(raw.gamepad.profiles)){const seen=new Set();for(const p of raw.gamepad.profiles){const sig=JSON.stringify(p?.signature);if(validProfile(p)&&!seen.has(sig)){d.gamepad.profiles.push(structuredClone(p));seen.add(sig);}else warnings.push('パッド設定不正');}}
+ if(raw.gamepad?.version===1&&Array.isArray(raw.gamepad.profiles)){const seen=new Set();for(const p of raw.gamepad.profiles){const sig=signatureKey(p?.signature);if(validProfile(p)&&!seen.has(sig)){d.gamepad.profiles.push(cleanProfile(p));seen.add(sig);}else warnings.push('パッド設定不正');}}
  else if(raw.gamepad!==undefined)warnings.push('パッド設定不正');
  return {value:d,warnings};
 }
