@@ -1,0 +1,1266 @@
+{
+  "collected_date_jst": "2026-12-17",
+  "stage": "01-A CPU/versus rule-source evidence, not 01-B selection or 02 implementation",
+  "scope": "offline CPU vs human, local-only rules, legal actions including original ability/fusion, attack queue and deterministic verification; no online transport/client/server code collected",
+  "counts": {
+    "total": 117,
+    "bytes": 791355,
+    "filesByCategory": {
+      "code": 55,
+      "test": 32,
+      "license": 7,
+      "other": 23
+    },
+    "previous_tree_verified": {
+      "matches": 117,
+      "total": 117,
+      "oldMatches": 1064,
+      "oldTotal": 1064,
+      "truncated": false
+    }
+  },
+  "repositories": [
+    {
+      "repo": "panel-attack/panel-game",
+      "commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "role": "local match responsibilities, staged/delayed outgoing queue and delivery, incoming/telegraph state, replay/queue rollback tests",
+      "license": "zlib (COPYING identifies contributors and full licence; assets not collected)",
+      "version": "beta fixed commit",
+      "dependencies": "Lua/LuaJIT/love runtime and project-specific Stack/SimulatedStack/consts/etc; selected engine queue, match and helpers only; not full dependency tree; no network client/server/transport sources or assets",
+      "tests": "GarbageQueueTests, GarbageQueueRollbackTests, AttackEngineAttackSentTests, ComboGarbageLinesTests and helper — queue history/ordering/delivery/rollback definitions, not executed",
+      "decision": "reference only. Do not copy title, rule-specific timings/shapes, network rollback, scoring or game assets. Local match and separate queue architecture compared; cancellation/attack counts require our own approved rules."
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "role": "enumerate legal actions, seeded bots and MCTS/random candidate comparison, state reducer and active players, bot objectives",
+      "license": "MIT",
+      "version": "0.50.2 pinned HEAD source",
+      "dependencies": "selected AI and core modules/plugins; source imports setimmediate, redux/immer etc; complete runtime graph not acquired; root package also declares network deps, excludes network source/installation; no full framework adoption",
+      "tests": "ai.test.ts: empty actions, multiple bots, activePlayers, RNG, MCTS vs random, objectives and async mode; flow/reducer/plugin tests; not run",
+      "decision": "reference/candidate for AI method and action enumeration, not turn-based engine or network; no Math.random fallback allowed; fixed iteration budget, use existing pair/ability rules and observed information."
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "role": "generic BFS, Queue, graph adjacency, linked list/hash table/comparator; actual legal transition graph as adapter",
+      "license": "MIT",
+      "version": "package 0.0.4",
+      "dependencies": "selected pure JS algorithm and data structure files; Babel/Jest test/build not executed",
+      "tests": "BFS directed/undirected graph traversal and data-structure tests; note source uses visited default and previous visitation, not predecessor path",
+      "decision": "reference candidate. Default BFS does not pre-mark start visited; previousVertex not actual per-node parent. For legal input reconstruction explicitly store predecessor and full time-dependent state; avoid using as-is."
+    },
+    {
+      "repo": "mourner/tinyqueue",
+      "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+      "role": "priority ordering of search frontier, bounded best-first/beam candidate queues and scheduled events",
+      "license": "ISC",
+      "version": "3.0.0",
+      "dependencies": "no runtime deps declared, JS and types; node --test upstream",
+      "tests": "maintains queue, constructor heap, few/empty elements; not executed",
+      "decision": "candidate. Explicit stable tie key (priority,tick,canonical action order/path); heap equal priority does not guarantee stable insertion order; not attack rules."
+    },
+    {
+      "repo": "sindresorhus/yocto-queue",
+      "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+      "role": "FIFO legal-state frontier and committed attack queue, clear/size/peek/drain",
+      "license": "MIT",
+      "version": "1.2.2",
+      "dependencies": "no runtime deps declared, ESM; AVA/tsd test tooling not executed",
+      "tests": "enqueue/dequeue/peek/clear/size/iterable/drain, type test; not executed",
+      "decision": "candidate; FIFO only, incoming partial cancellation and simultaneous commit need explicit match-level rules."
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "role": "C++ pathfinder actual reachable path candidates, greedy BFS multi-step candidate evaluation and priority queue",
+      "license": "MIT",
+      "version": "fixed source (no release asserted)",
+      "dependencies": "C++ STL, TetrisBoard, Move, Timer, other title-specific shape/rules. Headers and related implementation archived; not Electron module; no assets/game executable",
+      "tests": "no explicit upstream unit test files in tree; static inspection only",
+      "decision": "reference only. Different piece geometry, rotation and evaluation; do not transfer original game's rule values, artwork or exact mechanics. Evaluate reachable inputs before heuristic, not as-is adoption."
+    },
+    {
+      "repo": "glideapps/determined",
+      "commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "role": "test-only deterministic scheduling, entropy replay, virtual-time and trace; interleaving/reversal/replay verification",
+      "license": "MIT",
+      "version": "0.4.1",
+      "dependencies": "TS Node, @glideapps/ts-necessities ^2.4.0, neverthrow ^8.2.0; direct/transitive deps not acquired; no runtime adoption",
+      "tests": "simulation/scenario/entropy/trace/time/etc. retry/shutdown replay, scheduling tests; not executed",
+      "decision": "test-method reference only. Our single-threaded common tick deterministic ordering is not async scheduling; compare later and no extra runtime dependency."
+    }
+  ],
+  "files": [
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "COPYING",
+      "sha": "f7cad76ecb5b6e241e20a653ca1d45dd6d2d7f35",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/COPYING",
+      "mode": "100644",
+      "bytes": 3154,
+      "category": "license"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "docs/GarbageQueue.md",
+      "sha": "60f6b8a888fe22ccaa1adeb9a6fcefa2742fc300",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/docs/GarbageQueue.md",
+      "mode": "100644",
+      "bytes": 3032,
+      "category": "other"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "docs/Understanding the Codebase.md",
+      "sha": "d9d6e58d30ef902d2bab93a568bb57f9c2bdbd1f",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/docs/Understanding the Codebase.md",
+      "mode": "100644",
+      "bytes": 33474,
+      "category": "other"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/engine/GarbageQueue.lua",
+      "sha": "9a529bd917f277506f13de9cfbb72a4578133d4c",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/engine/GarbageQueue.lua",
+      "mode": "100644",
+      "bytes": 17270,
+      "category": "code"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/engine/AttackEngine.lua",
+      "sha": "7c31b125b04b860b0029375260256c84bdf83a8d",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/engine/AttackEngine.lua",
+      "mode": "100644",
+      "bytes": 10307,
+      "category": "code"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/engine/Match.lua",
+      "sha": "44864124253f68416726e49e77a003e2d470b54c",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/engine/Match.lua",
+      "mode": "100644",
+      "bytes": 25006,
+      "category": "code"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/lib/Queue.lua",
+      "sha": "d57bacad368e27a1b58e000bc258f3bfca8ef700",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/lib/Queue.lua",
+      "mode": "100644",
+      "bytes": 1670,
+      "category": "code"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/lib/class.lua",
+      "sha": "71eb8223eae405dff54d76e19916e94e9e691ae2",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/lib/class.lua",
+      "mode": "100644",
+      "bytes": 2301,
+      "category": "code"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/lib/signal.lua",
+      "sha": "c5dd88a744205e4c4cc49b5efd517bf1a5fd6855",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/lib/signal.lua",
+      "mode": "100644",
+      "bytes": 5046,
+      "category": "code"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/lib/tableUtils.lua",
+      "sha": "37d0874f511059162476fa219fd4fb612546963a",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/lib/tableUtils.lua",
+      "mode": "100644",
+      "bytes": 7988,
+      "category": "code"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/lib/logger.lua",
+      "sha": "5d1a20b12904309b7ff05806f3f35080e1c24e82",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/lib/logger.lua",
+      "mode": "100644",
+      "bytes": 2406,
+      "category": "code"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/tests/engine/AttackEngineAttackSentTests.lua",
+      "sha": "76163528cb0ea93484f92706e95ddd2f01b6a9e1",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/tests/engine/AttackEngineAttackSentTests.lua",
+      "mode": "100644",
+      "bytes": 3927,
+      "category": "test"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/tests/engine/ComboGarbageLinesTests.lua",
+      "sha": "a9b0eebc073aaeeab5ac0523444eee021a84c060",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/tests/engine/ComboGarbageLinesTests.lua",
+      "mode": "100644",
+      "bytes": 1083,
+      "category": "test"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/tests/engine/GarbageQueueTests.lua",
+      "sha": "6eba34ba0c54616b1be8e4909ff3526412414aa0",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/tests/engine/GarbageQueueTests.lua",
+      "mode": "100644",
+      "bytes": 1770,
+      "category": "test"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/tests/engine/GarbageQueueTestingUtils.lua",
+      "sha": "94492147bb8681d89f04a72d52e0985a272d58bd",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/tests/engine/GarbageQueueTestingUtils.lua",
+      "mode": "100644",
+      "bytes": 3844,
+      "category": "test"
+    },
+    {
+      "repo": "panel-attack/panel-game",
+      "upstream_commit": "f069c68c2a466cb8a5f0c86652bf83899171f0e3",
+      "upstream_path": "common/tests/engine/GarbageQueueRollbackTests.lua",
+      "sha": "b19325f2d774addaa23fcd92ce279409f40d48d2",
+      "path": "docs/01/third_party/cpu-versus-rule-research/panel-attack/panel-game/common/tests/engine/GarbageQueueRollbackTests.lua",
+      "mode": "100644",
+      "bytes": 1101,
+      "category": "test"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "LICENSE",
+      "sha": "73286ca8024e1227fc045294fdc1022e449fcb25",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/LICENSE",
+      "mode": "100644",
+      "bytes": 1082,
+      "category": "license"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "package.json",
+      "sha": "8db9a7628391e1e5dd341562ce72270e760151d2",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/package.json",
+      "mode": "100644",
+      "bytes": 9863,
+      "category": "other"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "README.md",
+      "sha": "c58742c439b1cffae1dcc5887a86a47a12041a30",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/README.md",
+      "mode": "100644",
+      "bytes": 4019,
+      "category": "other"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/ai/ai.ts",
+      "sha": "f879c30e6374c8ad75078acb1373e26ad37e59d1",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/ai/ai.ts",
+      "mode": "100644",
+      "bytes": 1954,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/ai/ai.test.ts",
+      "sha": "f141f84cf6cb86cb1274c40ddd94151de9974c2d",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/ai/ai.test.ts",
+      "mode": "100644",
+      "bytes": 11052,
+      "category": "test"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/ai/bot.ts",
+      "sha": "60f1d01c01ae1808d540ae45fcd597ca51805558",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/ai/bot.ts",
+      "mode": "100644",
+      "bytes": 2638,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/ai/mcts-bot.ts",
+      "sha": "4d28be0aa94bd1952013a09169db5effc1dcf805",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/ai/mcts-bot.ts",
+      "mode": "100644",
+      "bytes": 8547,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/ai/random-bot.ts",
+      "sha": "745fa522144edb3a0e9d03d1a85d180827418201",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/ai/random-bot.ts",
+      "mode": "100644",
+      "bytes": 542,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/flow.ts",
+      "sha": "56ac9c86563b54f7bbee2a65b8d81a4403d3b64a",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/flow.ts",
+      "mode": "100644",
+      "bytes": 24519,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/flow.test.ts",
+      "sha": "e39d13de606eb7165fe996919b07ce98f87c308e",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/flow.test.ts",
+      "mode": "100644",
+      "bytes": 73891,
+      "category": "test"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/reducer.ts",
+      "sha": "f1b1600d1d1a3cb2bbadaa71a1ea1a5fb3ada196",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/reducer.ts",
+      "mode": "100644",
+      "bytes": 20367,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/reducer.test.ts",
+      "sha": "2628cf89c68b6c9920715e1665524f233dace76b",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/reducer.test.ts",
+      "mode": "100644",
+      "bytes": 34814,
+      "category": "test"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/game.ts",
+      "sha": "e20eed6908e40c87d70266a63976ce8752fc9f8c",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/game.ts",
+      "mode": "100644",
+      "bytes": 3848,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/initialize.ts",
+      "sha": "f7d93beb712979f0021217c437a720dc9613d661",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/initialize.ts",
+      "mode": "100644",
+      "bytes": 1749,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/action-creators.ts",
+      "sha": "33d2b69fc1c0266ace492c2c1c1ae2ce7774fa77",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/action-creators.ts",
+      "mode": "100644",
+      "bytes": 4821,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/action-types.ts",
+      "sha": "36ad7926bf77043628f450b01627d0d481a3b2f5",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/action-types.ts",
+      "mode": "100644",
+      "bytes": 585,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/game-methods.ts",
+      "sha": "1757edf3a11b22cc331d21d18ddc2af757eced31",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/game-methods.ts",
+      "mode": "100644",
+      "bytes": 293,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/constants.ts",
+      "sha": "2032b16f31f3c3130cbdf4d0d5956b58d7efb503",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/constants.ts",
+      "mode": "100644",
+      "bytes": 191,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/backwards-compatibility.ts",
+      "sha": "b510f95e608b18096d1e483a98cdee5190f1ad4c",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/backwards-compatibility.ts",
+      "mode": "100644",
+      "bytes": 628,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/core/logger.ts",
+      "sha": "109411e651af5c2af09eca024410a9786f727af9",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/core/logger.ts",
+      "mode": "100644",
+      "bytes": 516,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/types.ts",
+      "sha": "8691e1c8bec62fda8bced953b3c8688e4e2a5c65",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/types.ts",
+      "mode": "100644",
+      "bytes": 14673,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/plugins/main.ts",
+      "sha": "250a6814fb0a5e2b7ff58051afdacd6548a45c03",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/plugins/main.ts",
+      "mode": "100644",
+      "bytes": 8507,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/plugins/random/random.alea.ts",
+      "sha": "f4c05aed43944db53cc73974fac38d426c761dbc",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/plugins/random/random.alea.ts",
+      "mode": "100644",
+      "bytes": 2902,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/plugins/random/random.test.ts",
+      "sha": "46e8059849a88125f78ebc7d8e97e6c99eac9af6",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/plugins/random/random.test.ts",
+      "mode": "100644",
+      "bytes": 4598,
+      "category": "test"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/plugins/random/random.ts",
+      "sha": "6dde08b2e6f6a4ec2caf8886730e0055d46a3766",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/plugins/random/random.ts",
+      "mode": "100644",
+      "bytes": 5036,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/plugins/events/events.ts",
+      "sha": "34c6fbccb4c785b7fcdc9e33a75aba2ec13307b6",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/plugins/events/events.ts",
+      "mode": "100644",
+      "bytes": 7450,
+      "category": "code"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "src/plugins/events/events.test.ts",
+      "sha": "56fc8b78508e3a5fc6b555f105917bb99e06a23f",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/src/plugins/events/events.test.ts",
+      "mode": "100644",
+      "bytes": 2566,
+      "category": "test"
+    },
+    {
+      "repo": "boardgameio/boardgame.io",
+      "upstream_commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "upstream_path": "docs/documentation/tutorial.md",
+      "sha": "5cfc059aaf4b55bd43caf24a61ebeb1716406b72",
+      "path": "docs/01/third_party/cpu-versus-rule-research/boardgameio/boardgame.io/docs/documentation/tutorial.md",
+      "mode": "100644",
+      "bytes": 18835,
+      "category": "other"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "LICENSE",
+      "sha": "e7885bd74b46f9e23f1ad796fdc1d89250a99fe4",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/LICENSE",
+      "mode": "100644",
+      "bytes": 1083,
+      "category": "license"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "package.json",
+      "sha": "2086e447a3e488c729134a57102297a9d0781a6f",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/package.json",
+      "mode": "100644",
+      "bytes": 1408,
+      "category": "other"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/algorithms/graph/breadth-first-search/README.md",
+      "sha": "06073abd8b5b5983dad3e06373281063c8bfdf01",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/README.md",
+      "mode": "100644",
+      "bytes": 799,
+      "category": "other"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js",
+      "sha": "c9bff22fb06bdf9fd3f447c60b5e3892bb4cfe82",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js",
+      "mode": "100644",
+      "bytes": 6958,
+      "category": "test"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/algorithms/graph/breadth-first-search/breadthFirstSearch.js",
+      "sha": "d4b955ece6fb939ba319d15c80962612c9aa655b",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/breadthFirstSearch.js",
+      "mode": "100644",
+      "bytes": 2225,
+      "category": "code"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/graph/Graph.js",
+      "sha": "e0219688062ed9a8ddfd01ea7a0b2cc35b4f74d7",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/graph/Graph.js",
+      "mode": "100644",
+      "bytes": 4812,
+      "category": "code"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/graph/GraphEdge.js",
+      "sha": "76eb9dc019802c5b06cc271df1b13a2776204c47",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/graph/GraphEdge.js",
+      "mode": "100644",
+      "bytes": 1270,
+      "category": "code"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/graph/GraphVertex.js",
+      "sha": "f3514d44e165b5fc690000fccf21a55c13d740f3",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/graph/GraphVertex.js",
+      "mode": "100644",
+      "bytes": 2819,
+      "category": "code"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/graph/README.md",
+      "sha": "790602b536f56a159752f9aa25b81e4eae8f85a7",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/graph/README.md",
+      "mode": "100644",
+      "bytes": 1349,
+      "category": "other"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/graph/__test__/Graph.test.js",
+      "sha": "11c7a6c31dbd2c273e4db3322634a13fe5993aa7",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/graph/__test__/Graph.test.js",
+      "mode": "100644",
+      "bytes": 14045,
+      "category": "test"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/graph/__test__/GraphEdge.test.js",
+      "sha": "893e5209ba59b3b33e519454c4deace0f541b53f",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/graph/__test__/GraphEdge.test.js",
+      "mode": "100644",
+      "bytes": 2660,
+      "category": "test"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/graph/__test__/GraphVertex.test.js",
+      "sha": "3fc2110d573082e9ab902e61f9766d968f9f7132",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/graph/__test__/GraphVertex.test.js",
+      "mode": "100644",
+      "bytes": 5990,
+      "category": "test"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/hash-table/HashTable.js",
+      "sha": "b8b523ea8533e247c5c131f3ac0ce8e3b21bf6a2",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/hash-table/HashTable.js",
+      "mode": "100644",
+      "bytes": 3261,
+      "category": "code"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/hash-table/README.ja-JP.md",
+      "sha": "d71cb273b92ab823660b4112341db0befa176b53",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/hash-table/README.ja-JP.md",
+      "mode": "100644",
+      "bytes": 1198,
+      "category": "other"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/hash-table/README.md",
+      "sha": "f0d0c9932df9a21602b36e944bc32ebe732c6b7e",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/hash-table/README.md",
+      "mode": "100644",
+      "bytes": 1238,
+      "category": "other"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/hash-table/__test__/HashTable.test.js",
+      "sha": "86bbf3adbd676df7e1ed0e619dc1babcb6c2c141",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/hash-table/__test__/HashTable.test.js",
+      "mode": "100644",
+      "bytes": 3608,
+      "category": "test"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/linked-list/LinkedList.js",
+      "sha": "ba7d0e3ee1c05c071013e90a3563fa32addb0090",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/linked-list/LinkedList.js",
+      "mode": "100644",
+      "bytes": 5839,
+      "category": "code"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/linked-list/LinkedListNode.js",
+      "sha": "d136e863ff7e5c337dace863acf1d1514cfd18e8",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/linked-list/LinkedListNode.js",
+      "mode": "100644",
+      "bytes": 216,
+      "category": "code"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/linked-list/README.ja-JP.md",
+      "sha": "c78997042bf743c24b346123f2222ec169996811",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/linked-list/README.ja-JP.md",
+      "mode": "100644",
+      "bytes": 3802,
+      "category": "other"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/linked-list/README.md",
+      "sha": "825a0272f4ae5a1441fd32b36318cc5a5157353f",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/linked-list/README.md",
+      "mode": "100644",
+      "bytes": 3832,
+      "category": "other"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/linked-list/__test__/LinkedList.test.js",
+      "sha": "6ac41ddf058732135d31e4868d32e2225a728302",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/linked-list/__test__/LinkedList.test.js",
+      "mode": "100644",
+      "bytes": 8032,
+      "category": "test"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/linked-list/__test__/LinkedListNode.test.js",
+      "sha": "71b2d284b53a1cc6ced133c06ec31229599fb883",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/linked-list/__test__/LinkedListNode.test.js",
+      "mode": "100644",
+      "bytes": 1366,
+      "category": "test"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/queue/Queue.js",
+      "sha": "64e646fc00aec9827a9d614829a092ad890b8562",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/queue/Queue.js",
+      "mode": "100644",
+      "bytes": 1444,
+      "category": "code"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/queue/README.ja-JP.md",
+      "sha": "1ffa9c1a68896f0c4c3241b4135d2985d1e84f9d",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/queue/README.ja-JP.md",
+      "mode": "100644",
+      "bytes": 1425,
+      "category": "other"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/queue/README.md",
+      "sha": "d8e0288b427f23a732faafe2e3da3e6dfa21d63f",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/queue/README.md",
+      "mode": "100644",
+      "bytes": 1502,
+      "category": "other"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/data-structures/queue/__test__/Queue.test.js",
+      "sha": "a0b2cd5b2ba65af7d99e59c8255cb6f5cf1db2fe",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/data-structures/queue/__test__/Queue.test.js",
+      "mode": "100644",
+      "bytes": 1551,
+      "category": "test"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/utils/comparator/Comparator.js",
+      "sha": "f5c41b5c18e6d88f5c1c3fe09b33767f7b79df18",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/utils/comparator/Comparator.js",
+      "mode": "100644",
+      "bytes": 1748,
+      "category": "code"
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "upstream_commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+      "upstream_path": "src/utils/comparator/__test__/Comparator.test.js",
+      "sha": "33cecc210f452582ce72ff68a4e5ae2e05a84a06",
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/utils/comparator/__test__/Comparator.test.js",
+      "mode": "100644",
+      "bytes": 2029,
+      "category": "test"
+    },
+    {
+      "repo": "mourner/tinyqueue",
+      "upstream_commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+      "upstream_path": "LICENSE",
+      "sha": "2b7cd9d34ce49efe275c407edad891f7db085052",
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/LICENSE",
+      "mode": "100644",
+      "bytes": 750,
+      "category": "license"
+    },
+    {
+      "repo": "mourner/tinyqueue",
+      "upstream_commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+      "upstream_path": "README.md",
+      "sha": "0416a450ab1d9b165ea8a8f91ff7ee2f71c8909c",
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/README.md",
+      "mode": "100644",
+      "bytes": 1268,
+      "category": "other"
+    },
+    {
+      "repo": "mourner/tinyqueue",
+      "upstream_commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+      "upstream_path": "package.json",
+      "sha": "b283506ecd425a5c7476033700dded7e7655c536",
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/package.json",
+      "mode": "100644",
+      "bytes": 856,
+      "category": "other"
+    },
+    {
+      "repo": "mourner/tinyqueue",
+      "upstream_commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+      "upstream_path": "index.js",
+      "sha": "813c9eb8539fcc78918e0835c852153a4a159478",
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/index.js",
+      "mode": "100644",
+      "bytes": 1692,
+      "category": "code"
+    },
+    {
+      "repo": "mourner/tinyqueue",
+      "upstream_commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+      "upstream_path": "index.d.ts",
+      "sha": "7385b3dd82600f23fe4204eda4a2dc7d01ed9292",
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/index.d.ts",
+      "mode": "100644",
+      "bytes": 280,
+      "category": "other"
+    },
+    {
+      "repo": "mourner/tinyqueue",
+      "upstream_commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+      "upstream_path": "test.js",
+      "sha": "cca97a32907dadace151774d4f8bce279356f9ca",
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/test.js",
+      "mode": "100644",
+      "bytes": 1233,
+      "category": "test"
+    },
+    {
+      "repo": "sindresorhus/yocto-queue",
+      "upstream_commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+      "upstream_path": "license",
+      "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/license",
+      "mode": "100644",
+      "bytes": 1117,
+      "category": "license"
+    },
+    {
+      "repo": "sindresorhus/yocto-queue",
+      "upstream_commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+      "upstream_path": "readme.md",
+      "sha": "f94f98ef865f793b8e09c28e9d1a862fd088ae34",
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/readme.md",
+      "mode": "100644",
+      "bytes": 2573,
+      "category": "other"
+    },
+    {
+      "repo": "sindresorhus/yocto-queue",
+      "upstream_commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+      "upstream_path": "package.json",
+      "sha": "e9963ac06226563b55c958f9b925c996502771a9",
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/package.json",
+      "mode": "100644",
+      "bytes": 849,
+      "category": "other"
+    },
+    {
+      "repo": "sindresorhus/yocto-queue",
+      "upstream_commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+      "upstream_path": "index.js",
+      "sha": "627ed535f3163b37f2e3b208a23788fd0a715eba",
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/index.js",
+      "mode": "100644",
+      "bytes": 1587,
+      "category": "code"
+    },
+    {
+      "repo": "sindresorhus/yocto-queue",
+      "upstream_commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+      "upstream_path": "index.d.ts",
+      "sha": "0475d9853a37ea304cac34ad41b1ac3736447ff3",
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/index.d.ts",
+      "mode": "100644",
+      "bytes": 1991,
+      "category": "other"
+    },
+    {
+      "repo": "sindresorhus/yocto-queue",
+      "upstream_commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+      "upstream_path": "test.js",
+      "sha": "1ed25bfc91dc47f148a57838fd814bf790f3e007",
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/test.js",
+      "mode": "100644",
+      "bytes": 1744,
+      "category": "test"
+    },
+    {
+      "repo": "sindresorhus/yocto-queue",
+      "upstream_commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+      "upstream_path": "index.test-d.ts",
+      "sha": "7f413f89fc5f1710b2715df9f57bcf65974fe28d",
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/index.test-d.ts",
+      "mode": "100644",
+      "bytes": 173,
+      "category": "test"
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "upstream_commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "upstream_path": "LICENSE",
+      "sha": "f3e4618e9b7bffaf83ed3c0b726b8332876dd2db",
+      "path": "docs/01/third_party/cpu-versus-rule-research/ezhao1/Guideline-Tetris-AI/LICENSE",
+      "mode": "100644",
+      "bytes": 1063,
+      "category": "license"
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "upstream_commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "upstream_path": "README.md",
+      "sha": "7f5400c647cc20b9669cd579b53770e80ee5bc34",
+      "path": "docs/01/third_party/cpu-versus-rule-research/ezhao1/Guideline-Tetris-AI/README.md",
+      "mode": "100644",
+      "bytes": 2976,
+      "category": "other"
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "upstream_commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "upstream_path": "AI.cpp",
+      "sha": "74707c2fed7cae9b5616d1cf90f0f23f0cc94293",
+      "path": "docs/01/third_party/cpu-versus-rule-research/ezhao1/Guideline-Tetris-AI/AI.cpp",
+      "mode": "100644",
+      "bytes": 18144,
+      "category": "code"
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "upstream_commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "upstream_path": "AI.h",
+      "sha": "fd2f7185b5777c92bc9e06dce65e1fd98f7059c5",
+      "path": "docs/01/third_party/cpu-versus-rule-research/ezhao1/Guideline-Tetris-AI/AI.h",
+      "mode": "100644",
+      "bytes": 803,
+      "category": "code"
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "upstream_commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "upstream_path": "SRSPathfinder.cpp",
+      "sha": "be19c381a8351f1a2bb1d42fe527c1aca10f1540",
+      "path": "docs/01/third_party/cpu-versus-rule-research/ezhao1/Guideline-Tetris-AI/SRSPathfinder.cpp",
+      "mode": "100644",
+      "bytes": 13975,
+      "category": "code"
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "upstream_commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "upstream_path": "SRSPathfinder.h",
+      "sha": "147700595fd3caf8cae2e2f78cd04b4f3078cdc3",
+      "path": "docs/01/third_party/cpu-versus-rule-research/ezhao1/Guideline-Tetris-AI/SRSPathfinder.h",
+      "mode": "100644",
+      "bytes": 3929,
+      "category": "code"
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "upstream_commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "upstream_path": "Move.cpp",
+      "sha": "ec81c52536a06db0d8e8668fbfcd65393743118a",
+      "path": "docs/01/third_party/cpu-versus-rule-research/ezhao1/Guideline-Tetris-AI/Move.cpp",
+      "mode": "100644",
+      "bytes": 1486,
+      "category": "code"
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "upstream_commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "upstream_path": "Move.h",
+      "sha": "d46d6a43d3d0167d1d4d2f9f454805f7b4fa04ad",
+      "path": "docs/01/third_party/cpu-versus-rule-research/ezhao1/Guideline-Tetris-AI/Move.h",
+      "mode": "100644",
+      "bytes": 1144,
+      "category": "code"
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "upstream_commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "upstream_path": "TetrisBoard.cpp",
+      "sha": "e5c3a1ae65b04c2936f51092a901b26b5a1ac04e",
+      "path": "docs/01/third_party/cpu-versus-rule-research/ezhao1/Guideline-Tetris-AI/TetrisBoard.cpp",
+      "mode": "100644",
+      "bytes": 2225,
+      "category": "code"
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "upstream_commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "upstream_path": "TetrisBoard.h",
+      "sha": "2567a1106e33a26d07e340a407512942898fbe9f",
+      "path": "docs/01/third_party/cpu-versus-rule-research/ezhao1/Guideline-Tetris-AI/TetrisBoard.h",
+      "mode": "100644",
+      "bytes": 1263,
+      "category": "code"
+    },
+    {
+      "repo": "ezhao1/Guideline-Tetris-AI",
+      "upstream_commit": "d105c553924cebb464f9e54ef04ce24bdc17d784",
+      "upstream_path": "Timer.h",
+      "sha": "71c266dea55231c2fd9d5a4224f536c3798d9196",
+      "path": "docs/01/third_party/cpu-versus-rule-research/ezhao1/Guideline-Tetris-AI/Timer.h",
+      "mode": "100644",
+      "bytes": 522,
+      "category": "code"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "LICENSE",
+      "sha": "faeeb1615a88c663c3fb4a3d27de606ed5f11b29",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/LICENSE",
+      "mode": "100644",
+      "bytes": 1068,
+      "category": "license"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "README.md",
+      "sha": "f5d1d7d0972ab3cd18fc84c6102ba6dec29b3e66",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/README.md",
+      "mode": "100644",
+      "bytes": 23217,
+      "category": "other"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "package.json",
+      "sha": "3ac8483c7db7e65fcbee667f8785542172915722",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/package.json",
+      "mode": "100644",
+      "bytes": 1118,
+      "category": "other"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "abort-signal.test.ts",
+      "sha": "ea6302ce53d113f83d33a56ba7496afa0ad419c3",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/abort-signal.test.ts",
+      "mode": "100644",
+      "bytes": 8443,
+      "category": "test"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "abort-signal.ts",
+      "sha": "6f7cd97aa1360fcc986c059f3d636f13c5b542cc",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/abort-signal.ts",
+      "mode": "100644",
+      "bytes": 4495,
+      "category": "code"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "condition-variable.test.ts",
+      "sha": "ca29c27a4d24434dfc6a977483dd6cddacdafe58",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/condition-variable.test.ts",
+      "mode": "100644",
+      "bytes": 7486,
+      "category": "test"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "condition-variable.ts",
+      "sha": "2b94f140884ba6d70938d2003dab6f51a21a2280",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/condition-variable.ts",
+      "mode": "100644",
+      "bytes": 946,
+      "category": "code"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "entropy.test.ts",
+      "sha": "9887f2d3504a49b1ae981884f88fcb066fe9d9fb",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/entropy.test.ts",
+      "mode": "100644",
+      "bytes": 6478,
+      "category": "test"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "entropy.ts",
+      "sha": "affad9045a4e1491f3661eea4a78bbee74a29453",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/entropy.ts",
+      "mode": "100644",
+      "bytes": 1843,
+      "category": "code"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "errors.test.ts",
+      "sha": "be8a81eda5bfa7f77c8c9a242e7840b5cc4c5d95",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/errors.test.ts",
+      "mode": "100644",
+      "bytes": 4008,
+      "category": "test"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "errors.ts",
+      "sha": "5c04dbda88510707edad842d879bdbc4dc67c525",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/errors.ts",
+      "mode": "100644",
+      "bytes": 1993,
+      "category": "code"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "index.ts",
+      "sha": "378cc4d3e1e34606742c81dd1f121e1534c1b564",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/index.ts",
+      "mode": "100644",
+      "bytes": 722,
+      "category": "code"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "mutex.test.ts",
+      "sha": "43889f4e0ae8e4a3482e397dbb02b8abf0b98385",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/mutex.test.ts",
+      "mode": "100644",
+      "bytes": 5375,
+      "category": "test"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "mutex.ts",
+      "sha": "5424e667fc9fe1646a0b2c2e60818a0db0688465",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/mutex.ts",
+      "mode": "100644",
+      "bytes": 2009,
+      "category": "code"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "scenario.test.ts",
+      "sha": "2ed6c94d7b618e44467747e7ada9e1847ab2c793",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/scenario.test.ts",
+      "mode": "100644",
+      "bytes": 5684,
+      "category": "test"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "simulation.test.ts",
+      "sha": "e7bfa1b3f414239332c7989fb12a48bc1bee0569",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/simulation.test.ts",
+      "mode": "100644",
+      "bytes": 34961,
+      "category": "test"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "simulation.ts",
+      "sha": "c4cbc9afff628317289ea9c6bfcdef5893a8aa14",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/simulation.ts",
+      "mode": "100644",
+      "bytes": 45381,
+      "category": "code"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "test-helpers.ts",
+      "sha": "2ed4a37d759b84489b295471ae299c2a7c5fcb6c",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/test-helpers.ts",
+      "mode": "100644",
+      "bytes": 2364,
+      "category": "test"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "time.test.ts",
+      "sha": "4a9aa29629ec132342d72391ff8d74139abef633",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/time.test.ts",
+      "mode": "100644",
+      "bytes": 72959,
+      "category": "test"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "trace.test.ts",
+      "sha": "198913fa77b1bdc563239e6bcd0992bd9fd969fb",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/trace.test.ts",
+      "mode": "100644",
+      "bytes": 8432,
+      "category": "test"
+    },
+    {
+      "repo": "glideapps/determined",
+      "upstream_commit": "3f0cfd987b547d47006e70000a46bfedf2c7c722",
+      "upstream_path": "trace.ts",
+      "sha": "ac72a21e21c878fd2f60121ff48ed25a8b99f91b",
+      "path": "docs/01/third_party/cpu-versus-rule-research/glideapps/determined/trace.ts",
+      "mode": "100644",
+      "bytes": 7356,
+      "category": "code"
+    }
+  ]
+}
