@@ -44,6 +44,7 @@ def run():
             page.locator("#modal").wait_for(state="hidden")
             page.evaluate("window.seedDenied=false")
             screen(expected)
+            page.wait_for_function("(a)=>document.activeElement.dataset.action===a",arg=action)
         seed_error("start","TITLE")
         page.keyboard.press("ArrowDown")
         assert page.evaluate("document.activeElement.dataset.action")=="help"
