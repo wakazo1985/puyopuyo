@@ -11,14 +11,19 @@ const binary=await readFile(exe);
 assert.equal(binary.toString('ascii',0,2),'MZ');
 assert.equal(createHash('sha256').update(binary).digest('hex'),summary.exeSha256);
 const profile=await mkdtemp(join(tmpdir(),'chain-puzzle-desktop-'));
-let proc;const checks=[],errors=[],external=[];
+let proc,lastPage;const checks=[],errors=[],external=[],consoleErrors=[],failedRequests=[];
 const origin='chainpuzzle://local';
 async function launch(){
  proc=await electron.launch({executablePath:exe,args:[`--user-data-dir=${profile}`],timeout:60000});
- const page=await proc.firstWindow({timeout:60000});
+ const page=await proc.firstWindow({timeout:60000});lastPage=page;
  page.on('pageerror',e=>errors.push(String(e)));
+ page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});
+ page.on('requestfailed',r=>failedRequests.push({url:r.url(),failure:r.failure()}));
  page.on('request',r=>{const u=r.url();if(!u.startsWith(origin+'/')&&!u.startsWith('blob:')&&!u.startsWith('data:'))external.push(u);});
- await page.locator('#storage-notice[data-ready=true]').waitFor({timeout:30000});
+ // As in existing storage_ui.py: the successful status paragraph is empty
+ // and can have no visible rectangle. Wait for completion, then assert ready.
+ await page.locator('#storage-notice[data-loaded=true]').waitFor({state:'attached',timeout:30000});
+ assert.equal(await page.locator('#storage-notice').getAttribute('data-ready'),'true',await page.locator('#storage-notice').textContent());
  await page.locator('#screen-TITLE').waitFor({state:'visible'});
  assert.equal(page.url(),origin+'/puyopuyo/');
  assert.equal(await page.evaluate(()=>isSecureContext&&typeof require==='undefined'&&typeof process==='undefined'),true);
@@ -32,6 +37,7 @@ const click=(page,a)=>page.locator(`.screen:visible [data-action="${a}"]`).click
 try{
  let page=await launch();
  checks.push('actual Windows packaged exe and sandboxed secure origin');
+ console.log(JSON.stringify({stage:'02-L',completed:checks.at(-1)}));
  const resources=await page.evaluate(async()=>{
   const list=['app/main.mjs','assets/puyo/A.png','assets/audio/se/chain-03.wav','assets/audio/bgm/menu.ogg'];const result=[];
   for(const path of list){const r=await fetch(path);result.push({path,status:r.status,bytes:(await r.arrayBuffer()).byteLength});}
@@ -73,6 +79,10 @@ try{
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  checks.push('Gamepad API present; no uncaught renderer error or external request observed');
  console.log(JSON.stringify({stage:'02-L',scope:'Windows runner actual packaged EXE; not physical PC',checks,resources,physical:'NOT_RUN',errors,external}));
+}catch(error){
+ let state;try{state=await lastPage?.evaluate(()=>({url:location.href,stage:document.body.dataset.stage,screen:document.querySelector('#screens')?.dataset.screen,notice:document.querySelector('#storage-notice')?.outerHTML,audio:document.querySelector('#audio-notice')?.outerHTML,status:document.querySelector('#status')?.textContent}));}catch(e){state={stateReadError:String(e)};}
+ console.error(JSON.stringify({stage:'02-L',failure:String(error),checks,state,errors,consoleErrors,failedRequests,external}));
+ throw error;
 }finally{
  if(proc)await proc.close();
  await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});

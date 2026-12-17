@@ -1,0 +1,39 @@
+{
+  "stage": "02-L",
+  "commit": "ec1d7b8c315b68a188b22fac4b3eed437862a8e1",
+  "run": 49997541570,
+  "package": {
+    "job": 154115674776,
+    "result": "PASS",
+    "proof": {
+      "target": "Windows x64 desktop",
+      "electron": "45.8.0",
+      "packager": "20.3.1",
+      "exe": "ChainPuzzle.exe",
+      "exeSha256": "73db51b76bbe79b524a020093842457e6725bae7c1a46e09e983f7a3eea4dbd4",
+      "gameFiles": 106,
+      "gameBytes": 18887654,
+      "licenses": {
+        "electron": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+        "chromium": "438eec3367c72097014af514ec0b7ddb3c8cc0830f7f699ab396931ed96ee888"
+      },
+      "sourceGame": "identical to verified dist",
+      "runtimeBytesSeparate": true,
+      "publication": "NOT_PUBLISHED"
+    },
+    "artifact": {
+      "id": 17089102934,
+      "bytes": 178401214,
+      "retentionDays": 1
+    }
+  },
+  "windows": {
+    "job": 154116169729,
+    "result": "FAIL",
+    "error": "locator.waitFor: Timeout 30000ms exceeded waiting for locator('#storage-notice[data-ready=true]') to be visible",
+    "cause": "default waitFor visible inappropriate for empty success paragraph; exact actual DB status not logged, not proven",
+    "repair": "match existing tests/browser/storage_ui.py: wait for data-loaded=true attached, assert data-ready=true, record page state, console errors, failed requests, page errors. JS syntax pass, actual retest required"
+  },
+  "physical": "NOT_RUN",
+  "gate": "11/13, 02-L remains unpassed"
+}
