@@ -7,7 +7,7 @@ def run():
         page=b.new_page(viewport={"width":1280,"height":720})
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
-        page.add_init_script("Object.defineProperty(crypto, 'getRandomValues', {value: a => {a.fill(1); return a;}})")
+        page.add_init_script("Object.defineProperty(crypto, 'getRandomValues', {value: a => {if(window.seedDenied)throw new DOMException('seed unavailable','OperationError');a.fill(1); return a;}})")
         # Count real record writes without changing native request/transaction behavior.
         page.add_init_script("""(()=>{
           window.recordPuts=0;window.recordCompletes=0;
@@ -29,6 +29,19 @@ def run():
         def click(a):
             page.locator(".screen:visible button[data-action="+a+"]").click()
         screen("TITLE")
+        def seed_error(action,expected,confirm=False):
+            before=page.locator("#game-input").get_attribute("data-tick")
+            page.evaluate("window.seedDenied=true")
+            click(action)
+            if confirm:page.locator("#modal [data-yes]").click()
+            page.wait_for_function("document.querySelector('#dialog-title').textContent==='開始できません'")
+            screen(expected)
+            assert page.locator("#game-input").get_attribute("data-tick")==before
+            page.locator("#modal [data-no]").click()
+            page.locator("#modal").wait_for(state="hidden")
+            page.evaluate("window.seedDenied=false")
+            screen(expected)
+        seed_error("start","TITLE")
         page.keyboard.press("ArrowDown")
         assert page.evaluate("document.activeElement.dataset.action")=="help"
         page.keyboard.press("Enter")
@@ -49,6 +62,7 @@ def run():
         click("back");screen("TITLE")
         click("start");screen("READY");screen("PLAY")
         page.keyboard.press("Escape");screen("PAUSE")
+        seed_error("retry","PAUSE",True)
         click("retry")
         assert page.locator("#modal").is_visible()
         assert page.evaluate("document.activeElement.hasAttribute('data-no')")
@@ -87,6 +101,7 @@ def run():
           const {Storage}=await import('./app/storage/store.mjs');const s=new Storage();const r=(await s.rows()).get('record');s.close();return {r,puts:window.recordPuts,completes:window.recordCompletes};
         }""")
         assert actual["r"]["score"]==score and actual["r"]["epoch"]==0 and actual["puts"]==actual["completes"]==1,actual
+        seed_error("retry","RESULT")
         click("retry");screen("READY")
         assert page.locator("#score").inner_text()=="0"
         assert page.locator("#next").inner_text()=="—"
@@ -129,6 +144,6 @@ def run():
         denied.wait_for_function("document.querySelector('#screens').dataset.screen==='PLAY'")
         assert not errors,errors
         b.close()
-    print(json.dumps({"stage":"02-D","navigation":"PASS","errors":errors}))
+    print(json.dumps({"stage":"02-D","navigation":"PASS","seedFailurePaths":["TITLE","PAUSE","RESULT"],"errors":errors}))
     print(json.dumps({"stage":"02-I","actualResult":actual,"reloadScore":score,"denialSimulation":"play continues with writes disabled","errors":errors}))
 if __name__=="__main__":run()
