@@ -1,0 +1,471 @@
+{
+  "stage": "02-L",
+  "date": "2026-12-17 JST",
+  "inputCommit": "5ad8b944119594d3e64fcd2b223dd779926255f7",
+  "failedRun": 49982857061,
+  "chromiumRegression": {
+    "run": 49982857085,
+    "job": 154067840694,
+    "conclusion": "success"
+  },
+  "engines": [
+    {
+      "stage": "02-L",
+      "crossEngine": {
+        "engine": "firefox",
+        "browserVersion": "144.0.2",
+        "playwright": "1.57.0",
+        "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "scope": "Linux/headless actual engine; not a physical PC or controller"
+      },
+      "results": [
+        {
+          "test": "run.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "navigation.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "keyboard.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "render.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "se_integration.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "se_signal.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "se_realtime.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "bgm.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "bgm_fallback.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "assets.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "asset_ui.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "asset_acceptance.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage_ui.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage_acceptance.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage_route_errors.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "route_closure.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "gamepad.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "gamepad_settings.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "accessibility.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "input_latency.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "image_display_integration.py",
+          "exitCode": 0,
+          "result": "PASS"
+        }
+      ],
+      "pass": 13,
+      "fail": 10,
+      "chromiumOnly": [
+        "browser_zoom.py",
+        "storage_capacity.py"
+      ],
+      "physical": "NOT_RUN",
+      "job": 154067840947,
+      "failures": [
+        {
+          "name": "se.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/se.py\", line 39, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/se.py\", line 15, in run",
+            "    page.wait_for_function(\"testAudio.state==='UNLOCKED'\")",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+          ]
+        },
+        {
+          "name": "se_integration.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/se_integration.py\", line 89, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/se_integration.py\", line 19, in run",
+            "    page.wait_for_function(\"testSE.state==='UNLOCKED'\")",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+          ]
+        },
+        {
+          "name": "se_signal.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/se_signal.py\", line 64, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/se_signal.py\", line 15, in run",
+            "    page.wait_for_function(\"signalAudio.state==='UNLOCKED'\")",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+          ]
+        },
+        {
+          "name": "se_realtime.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/se_realtime.py\", line 87, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/se_realtime.py\", line 19, in run",
+            "    page.wait_for_function(\"realSE.state==='UNLOCKED'\")",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+          ]
+        },
+        {
+          "name": "bgm.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/bgm.py\", line 95, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/bgm.py\", line 17, in run",
+            "    page.wait_for_function(\"document.querySelector('#audio-notice').dataset.bgm==='bgm.title'&&document.querySelector('#audio-notice').dataset.bgmPlaying==='true'\")",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+          ]
+        },
+        {
+          "name": "bgm_fallback.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/bgm_fallback.py\", line 41, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/bgm_fallback.py\", line 17, in run",
+            "    page.wait_for_function(\"fallbackAudio.music.info().playing&&fallbackAudio.trace.some(e=>e.type==='bgm.play'&&e.format==='wav')\",timeout=20000)",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded."
+          ]
+        },
+        {
+          "name": "asset_ui.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/asset_ui.py\", line 86, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/asset_ui.py\", line 60, in run",
+            "    page.wait_for_function(\"previewOrder.some(x=>x[0]==='load')\")",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+          ]
+        },
+        {
+          "name": "route_closure.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/route_closure.py\", line 175, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/route_closure.py\", line 109, in run",
+            "    batch_valid();preview();ed(\"cancel\").click();screen(group)",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/route_closure.py\", line 104, in preview",
+            "    page.wait_for_function(\"(()=>{const m=document.querySelector('.screen:not([hidden]) [data-message]')?.textContent;return m==='試聴中'||m==='試聴終了'})()\")",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+          ]
+        },
+        {
+          "name": "gamepad.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/gamepad.py\", line 169, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/gamepad.py\", line 95, in run",
+            "    page.wait_for_function(\"document.querySelector('#audio-notice').dataset.state==='UNLOCKED'\")",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+          ]
+        },
+        {
+          "name": "accessibility.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/accessibility.py\", line 94, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/accessibility.py\", line 53, in run",
+            "    click(\"back\");click(\"chain\");check(\"CHAIN\",seen);click(\"back\");click(\"normal\");check(\"NORMAL\",seen);click(\"back\");click(\"bgm\");check(\"BGM\",seen);click(\"back\");click(\"back\")",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/accessibility.py\", line 16, in click",
+            "    def click(a):page.locator(\".screen:visible [data-action=\"+a+\"]\").click()",
+            "    return await self._frame._click(self._selector, strict=True, **params)",
+            "playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.",
+            "  - waiting for locator(\".screen:visible [data-action=chain]\")"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "02-L",
+      "crossEngine": {
+        "engine": "webkit",
+        "browserVersion": "26.0",
+        "playwright": "1.57.0",
+        "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "scope": "Linux/headless actual engine; not a physical PC or controller"
+      },
+      "results": [
+        {
+          "test": "run.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "navigation.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "keyboard.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "render.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se_integration.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se_signal.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se_realtime.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "bgm.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "bgm_fallback.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "assets.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "asset_ui.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "asset_acceptance.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "storage_ui.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "storage_acceptance.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage_route_errors.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "route_closure.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "gamepad.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "gamepad_settings.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "accessibility.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "input_latency.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "image_display_integration.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        }
+      ],
+      "pass": 17,
+      "fail": 6,
+      "chromiumOnly": [
+        "browser_zoom.py",
+        "storage_capacity.py"
+      ],
+      "physical": "NOT_RUN",
+      "job": 154067842170,
+      "failures": [
+        {
+          "name": "se_realtime.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/se_realtime.py\", line 87, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/se_realtime.py\", line 83, in run",
+            "    assert result[key][\"n\"]==95 and result[key][\"p95\"]<=80 and result[key][\"max\"]<=150,result[key]",
+            "AssertionError: {'n': 95, 'p95': 35712.902494764174, 'max': 37211.902494594106}"
+          ]
+        },
+        {
+          "name": "storage.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/storage.py\", line 58, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/storage.py\", line 11, in run",
+            "playwright._impl._errors.Error: Page.evaluate: UnknownError: Error preparing Blob/File data to be stored in object store"
+          ]
+        },
+        {
+          "name": "storage_ui.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/storage_ui.py\", line 167, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/storage_ui.py\", line 36, in run",
+            "    page.locator(\".screen:visible [data-editor=apply]\").click();screen(\"IMAGES\")",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/storage_ui.py\", line 15, in screen",
+            "    def screen(s):page.wait_for_function(\"(s)=>document.querySelector('#screens').dataset.screen===s\",arg=s)",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+          ]
+        },
+        {
+          "name": "storage_route_errors.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/storage_route_errors.py\", line 166, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/storage_route_errors.py\", line 120, in run",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/storage_route_errors.py\", line 69, in seed",
+            "playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.",
+            "  - waiting for locator(\"#screen-IMAGES\") to be visible"
+          ]
+        },
+        {
+          "name": "route_closure.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/route_closure.py\", line 175, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/route_closure.py\", line 82, in run",
+            "    ed(\"apply\").click();screen(group);act(\"back\")",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/route_closure.py\", line 19, in screen",
+            "    def screen(s):page.wait_for_function(\"(s)=>document.querySelector('#screens').dataset.screen===s\",arg=s)",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+          ]
+        },
+        {
+          "name": "image_display_integration.py",
+          "trace": [
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/image_display_integration.py\", line 75, in <module>",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/image_display_integration.py\", line 55, in run",
+            "    page.locator(\".screen:visible [data-editor=apply]\").click();screen(\"IMAGES\")",
+            "  File \"/home/runner/work/puyopuyo/puyopuyo/tests/browser/image_display_integration.py\", line 38, in screen",
+            "    def screen(s):page.wait_for_function(\"(s)=>document.querySelector('#screens').dataset.screen===s\",arg=s)",
+            "    return await self._main_frame.wait_for_function(**locals_to_params(locals()))",
+            "playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+          ]
+        }
+      ]
+    }
+  ],
+  "localChecks": {
+    "python": "10/10",
+    "jsSyntax": "PASS",
+    "yamlShell": "PASS",
+    "profileAdapterMock": "PASS (all 3 engines; isolated profiles; cleanup)",
+    "nativeBlobJsSyntax": "PASS"
+  },
+  "scope": "Linux headless only; physical PC/audio/controller NOT_RUN",
+  "repair": {
+    "firefox": "Add PulseAudio real virtual sink, no autoplay bypass or fake timestamps; native audio probe records clock samples. Audio backend hypothesis, outcome unverified.",
+    "webkit": "Native Blob write UnknownError in ephemeral context; persistent storage_acceptance.py PASS in same job. Preserve documented Blob schema; rerun 5 affected storage/asset tests in clean persistent normal profile; separate ephemeral native Blob and app fallback probe. Confirmation pending.",
+    "latency": "WebKit p95 35712.902494764174 max 37211.902494594106, preserve thresholds, log original clock values and run on actual virtual sink.",
+    "navigation": "Firefox locator chain timeout after VOLUME back; add screen check and diagnostic, not confirmed corrected."
+  }
+}

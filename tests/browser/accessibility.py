@@ -13,7 +13,13 @@ def run():
         page=b.new_page(viewport={"width":1280,"height":720})
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(BASE);page.locator('#storage-notice[data-ready=true]').wait_for(state='attached')
-        def click(a):page.locator(".screen:visible [data-action="+a+"]").click()
+        def click(a):
+            try:
+                page.locator(".screen:visible [data-action="+a+"]").click()
+            except Exception:
+                diagnostic=page.evaluate("""()=>({screen:document.querySelector('#screens').dataset.screen,saving:document.querySelector('#screens').dataset.saving,modal:document.querySelector('#modal').open,dialogTitle:document.querySelector('#dialog-title').textContent,active:document.activeElement?.outerHTML?.slice(0,300),audio:document.querySelector('#audio-notice').dataset.state,storage:document.querySelector('#storage-notice').textContent})""")
+                print(json.dumps({"stage":"02-J","action":a,"diagnostic":diagnostic,"errors":errors},ensure_ascii=False),flush=True)
+                raise
         def screen(s):page.wait_for_function("(s)=>document.querySelector('#screens').dataset.screen===s",arg=s)
         def geometry():
             return page.evaluate("""()=>{
@@ -50,7 +56,7 @@ def run():
                 page.locator('[data-setting-step=master][data-step="-1"]').click()
                 assert int(page.locator('[data-setting=master]').input_value())==max(0,int(original)-1)
                 page.locator('[data-setting-step=master][data-step="1"]').click()
-                click("back");click("chain");check("CHAIN",seen);click("back");click("normal");check("NORMAL",seen);click("back");click("bgm");check("BGM",seen);click("back");click("back")
+                click("back");screen("AUDIO");click("chain");check("CHAIN",seen);click("back");click("normal");check("NORMAL",seen);click("back");click("bgm");check("BGM",seen);click("back");click("back")
                 click("images");check("IMAGES",seen);page.locator('[data-slot="puyo.color.1"]').click();check("EDIT_IMAGE",seen)
                 page.locator(".screen:visible [data-editor=cancel]").click();screen("IMAGES");click("back")
                 click("controls");check("CONTROLS",seen);click("pad");check("PAD_SELECT",seen);click("back");click("back")

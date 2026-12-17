@@ -1,10 +1,10 @@
 """Real Chromium IndexedDB transaction tests; no fake-indexeddb."""
 import json
 from playwright.sync_api import sync_playwright
-from browser_backend import selected_engine
+from browser_backend import normal_storage_browser
 def run():
     with sync_playwright() as p:
-        b=selected_engine(p).launch()
+        b=normal_storage_browser(p)
         context=b.new_context()
         page=context.new_page()
         page.goto("http://127.0.0.1:8000/puyopuyo/")

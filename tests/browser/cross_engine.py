@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 BASE = "http://127.0.0.1:8000/puyopuyo/"
 CASES = [
+    "environment_probe.py",
     "run.py",
     "navigation.py",
     "keyboard.py",

@@ -5,12 +5,12 @@ the JS clock; no fabricated successful persistence or physical-controller claim.
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from browser_backend import selected_engine
+from browser_backend import normal_storage_browser
 BASE="http://127.0.0.1:8000/puyopuyo/"
 
 def run():
     with sync_playwright() as p:
-        b=selected_engine(p).launch()
+        b=normal_storage_browser(p)
         page=b.new_page(viewport={"width":1280,"height":900})
         errors=[]; checks=[]
         page.on("pageerror",lambda e:errors.append(str(e)))

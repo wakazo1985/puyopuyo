@@ -69,7 +69,7 @@ def run():
                 const request=a.trace.slice(r.from).filter(x=>x.type==='request'&&x.id===slot);
                 const play=a.trace.slice(r.from).find(x=>x.type==='play'&&x.id===slot);
                 if(r.chain!==i+1||request.length!==1||!play||play.outputEstimate===null)throw Error('missing/duplicate stage '+c.id+' '+slot);
-                samples.push({board:c.id,chain:r.chain,tick:r.tick,eventToPlay:play.at-r.at,drawToPlay:Math.abs(r.drawAt-play.at),drawToOutputEstimate:Math.abs(r.drawAt-play.outputEstimate)});
+                samples.push({board:c.id,chain:r.chain,tick:r.tick,eventToPlay:play.at-r.at,drawToPlay:Math.abs(r.drawAt-play.at),drawToOutputEstimate:Math.abs(r.drawAt-play.outputEstimate),outputClock:play.outputClock,drawAt:r.drawAt,playAt:play.at});
               }
               if(Math.abs(elapsed-rt.clock.processed*1000/60)>100)throw Error('clock elapsed mismatch '+c.id);
               boards.push({id:c.id,score:rt.session.score,stages:records.length,ticks:rt.clock.processed,elapsedMs:elapsed});
@@ -79,6 +79,7 @@ def run():
           const stat=k=>{const v=samples.map(x=>x[k]).sort((a,b)=>a-b);return {n:v.length,p95:v[Math.ceil(v.length*.95)-1],max:v.at(-1)};};
           return {boards,samples,event:stat('eventToPlay'),draw:stat('drawToPlay'),outputEstimate:stat('drawToOutputEstimate')};
         }""",cases)
+        print(json.dumps({"stage":"02-F","realtimeBeforeAssertions":result,"errors":errors},ensure_ascii=False),flush=True)
         for key in ("event","draw","outputEstimate"):
             assert result[key]["n"]==95 and result[key]["p95"]<=80 and result[key]["max"]<=150,result[key]
         assert not errors,errors

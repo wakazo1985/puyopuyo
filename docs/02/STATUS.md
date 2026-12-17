@@ -2,6 +2,8 @@
 
 現在の作業位置：**02-L｜横断テスト・不具合修正・回帰検証（02-K合格、11/13合格）**。
 
+**02-L 横断検査初回FAIL・修正（2026-12-17 JST）：** [run 49982857061](https://github.com/wakazo1985/puyopuyo/actions/runs/49982857061) Firefox13/23、WebKit17/23、計30/46合格・16不合格。Chromium全回帰 [49982857085](https://github.com/wakazo1985/puyopuyo/actions/runs/49982857085) SUCCESS。Firefox音声解除/試聴9件、導線1件、WebKit native IDB Blob保存関連5件とSE同期1件。実ログWebKit UnknownError（Blob/File）、既存persistent保存検査成功。通常プロファイルに保存関連5本を切替（Blob仕様・上述検査条件維持）、プライベートDB実挙動/拒否時UI復旧検査を別途追加、LinuxにPulseAudio仮想出力追加（実機ではない）、SEのraw clock計測・導線失敗ログ追加。測定閾値/既存テスト削減なし。構文Python10/10、JS/YAML/shell、profile mock合格。新CIで実検査、原因仮説の確定・実修正有効性・物理検査は未確定。11/13維持。[実ログ抜粋と修正](test-results/02-L_CROSS_ENGINE_FAILURE_20261217.json)。
+
 **02-L 横断ブラウザ診断準備（2026-12-17 JST）：** 既存22本のブラウザ起動だけを共通化（元へ逆変換22/22一致）、既存run.pyを含む23本×Firefox/WebKit=46本の実エンジン診断CIを追加。Python構文25/25、セレクタ5/5、既存23本、YAML/shell構文、ランナー模擬2/2合格。実ブラウザ結果は新CIのログ待ち、物理PC/パッド/音声/性能は未実施。既存Chromium全CI・閾値・製品本体を維持。11/13、L未合格。[今回の証拠](test-results/02-L_CROSS_ENGINE_PREPARATION_20261217.md)。
 
 **02-K 合格（2026-12-17 JST）：** commit 168eb849eefaf8719609b38bcb59600ff23f3a0c、[run 49966811322](https://github.com/wakazo1985/puyopuyo/actions/runs/49966811322) SUCCESS、job 154015126314。unit302/302（K scope9/9）、実ズーム2倍（1280×813/DPR1→640×406/DPR2、15画面・プレイ中安全停止）、保存異常7/7、追加経路8/8、パッド18/18、設定11/11、全ブラウザJとA～I回帰成功。38 JSONレコード：[証拠](02-K_COMPLETE_CI_20261217.json)。非採用7件、既存38素材・PC入力維持、追加本体変更0。K全ゲート合格。次は02-L、物理PC/パッド/音声実測はLで未実施。

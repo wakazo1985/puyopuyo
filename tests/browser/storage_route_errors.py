@@ -7,7 +7,7 @@ Record reset has its own epoch contract, not a settings revision precondition.
 """
 import json
 from playwright.sync_api import sync_playwright
-from browser_backend import selected_engine
+from browser_backend import normal_storage_browser
 from gamepad import BASE, INIT
 
 CASES = {
@@ -22,7 +22,7 @@ CASES = {
 
 def run():
     with sync_playwright() as p:
-        browser = selected_engine(p).launch()
+        browser = normal_storage_browser(p)
         results = []
         for name, (action, target, confirmed) in CASES.items():
             context = browser.new_context(viewport={"width": 1280, "height": 900})

@@ -2,7 +2,7 @@
 import io,json
 from PIL import Image
 from playwright.sync_api import sync_playwright
-from browser_backend import selected_engine
+from browser_backend import normal_storage_browser
 from gamepad import BASE
 
 INIT="""(()=>{
@@ -31,7 +31,7 @@ INIT="""(()=>{
 })()"""
 def run():
     with sync_playwright() as p:
-        b=selected_engine(p).launch();page=b.new_page(viewport={"width":1280,"height":900})
+        b=normal_storage_browser(p);page=b.new_page(viewport={"width":1280,"height":900})
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         page.add_init_script(INIT);page.clock.install();page.goto(BASE)
         page.locator('#storage-notice[data-ready=true]').wait_for(state='attached')

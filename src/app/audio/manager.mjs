@@ -46,7 +46,7 @@ export class AudioManager{
     const ctx=this.Howler.ctx;const stamp=ctx?.getOutputTimestamp?.();const contextTime=ctx?.currentTime;const estimate=stamp&&stamp.performanceTime>0&&Number.isFinite(contextTime)?stamp.performanceTime+(contextTime-stamp.contextTime)*1000:null;
     const sound=h.play();if(typeof sound!=='number')throw Error('no sound ID');
     const v={key,h,id:sound,slot:id,chain,priority:p};
-    v.onplay=()=>{if(this.active.get(key)!==v||token!==this.epoch){h.stop(sound);return;}this.note({type:'play',id,at:this.now(),latency:this.now()-at,voices:this.active.size,outputEstimate:estimate,source:[...this.stock.entries()].find(([,value])=>value===h)?.[0]??'custom'});};
+    v.onplay=()=>{if(this.active.get(key)!==v||token!==this.epoch){h.stop(sound);return;}this.note({type:'play',id,at:this.now(),latency:this.now()-at,voices:this.active.size,outputEstimate:estimate,outputClock:stamp?{contextTime:stamp.contextTime,performanceTime:stamp.performanceTime,currentTime:contextTime}:null,source:[...this.stock.entries()].find(([,value])=>value===h)?.[0]??'custom'});};
     v.end=()=>{if(this.active.get(key)===v){this.active.delete(key);h.off('play',v.onplay,sound);h.off('playerror',v.error,sound);h.off('end',v.end,sound);}};
     v.error=()=>{if(this.active.get(key)!==v)return;this.stopVoice(v);this.warn(id+' 再生失敗');if(index+1<list.length)tryNext(index+1);};
     this.active.set(key,v);h.on('play',v.onplay,sound);h.on('end',v.end,sound);h.on('playerror',v.error,sound);return true;
