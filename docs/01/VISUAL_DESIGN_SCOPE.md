@@ -45,3 +45,6 @@
 - Godot Multiple resolutions：デスクトップ表示とアセット解像度の比較資料 https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html
 - Unity Canvas Scaler：基準解像度とアスペクト対応の比較資料 https://docs.unity3d.com/ja/2022.2/Manual/script-CanvasScaler.html
 比較資料は現行Electron方式を変更する根拠ではない。01-A/B/C/Dで必要な実ソース・デザイン参考・合法素材の原本を追加取得する。
+
+## 2026-12-17 具体的な比較案の保存
+[採否・仕様具体化案 第4〜6節](SCOPE_DECISION_PROPOSAL_20261217.md) に、独自世界観3候補（空中の工房都市/紙とインクの絵本庭園/未来の光彩アーケード）、6キャラの個性・戦術・48状態、タイトル/画面/対戦の演出12群、背景8画面群、素材条件と復号メモリの比較計算を保存。これは01-Aの設計・調査案であり、世界観・実画像・素材/最終デザインは未確定。既存32MiB/3MiB/64MiBと視認性/性能基準を無断変更しない。01-C/Dのムードボード・制作仕様・承認・素材選定を代替するものではない。
