@@ -2,6 +2,8 @@
 
 現在の作業位置：**02-L｜横断テスト・不具合修正・回帰検証（02-K合格、11/13合格）**。
 
+**02-L 横断ブラウザ診断準備（2026-12-17 JST）：** 既存22本のブラウザ起動だけを共通化（元へ逆変換22/22一致）、既存run.pyを含む23本×Firefox/WebKit=46本の実エンジン診断CIを追加。Python構文25/25、セレクタ5/5、既存23本、YAML/shell構文、ランナー模擬2/2合格。実ブラウザ結果は新CIのログ待ち、物理PC/パッド/音声/性能は未実施。既存Chromium全CI・閾値・製品本体を維持。11/13、L未合格。[今回の証拠](test-results/02-L_CROSS_ENGINE_PREPARATION_20261217.md)。
+
 **02-K 合格（2026-12-17 JST）：** commit 168eb849eefaf8719609b38bcb59600ff23f3a0c、[run 49966811322](https://github.com/wakazo1985/puyopuyo/actions/runs/49966811322) SUCCESS、job 154015126314。unit302/302（K scope9/9）、実ズーム2倍（1280×813/DPR1→640×406/DPR2、15画面・プレイ中安全停止）、保存異常7/7、追加経路8/8、パッド18/18、設定11/11、全ブラウザJとA～I回帰成功。38 JSONレコード：[証拠](02-K_COMPLETE_CI_20261217.json)。非採用7件、既存38素材・PC入力維持、追加本体変更0。K全ゲート合格。次は02-L、物理PC/パッド/音声実測はLで未実施。
 
 **02-K 回帰検査エラー修正（2026-12-17 JST）：** commit 745d7404b14364d4b1599c91ded0e9f96a8e316a、[run 49965857222](https://github.com/wakazo1985/puyopuyo/actions/runs/49965857222) FAILURE、job 154011988997。unit302/302（K新規9/9を含む）、保存7/7・経路8/8・パッド18/18・設定11/11・視認性27条件・入力200/200は成功。browser_zoom.py:15でserviceworkerイベント待ち30秒timeout。新規拡張ページ方式で起動イベント依存を除去、公開manifest keyの固定ID・実API準備確認・対象タブ指定・chrome.tabs.setZoom/getZoom実行、既存DPR/幅/15画面/プレイ中停止の判定維持。ズームを最初のJブラウザ検査に移し、既存試験は削除しない。Python構文・key→ID照合合格。ローカルChromium実行ファイルなし、実ブラウザは新CIで再検査。エラー後の画像統合・A～I回帰は未実施でK合格保留。[失敗実ログと修正](02-K_ZOOM_CI_FAILURE_20261217.json)。10/13維持。

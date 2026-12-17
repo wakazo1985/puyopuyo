@@ -3,11 +3,12 @@ Gamepad snapshots/permission rejection injected at browser API boundary; actual 
 """
 import json
 from playwright.sync_api import sync_playwright
+from browser_backend import selected_engine
 from gamepad import INIT,BASE
 
 def run():
     with sync_playwright() as p:
-        browser=p.chromium.launch()
+        browser=selected_engine(p).launch()
         page=browser.new_page(viewport={"width":1280,"height":900})
         errors=[];checks=[]
         page.on("pageerror",lambda e:errors.append(str(e)))

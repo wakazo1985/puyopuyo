@@ -1,9 +1,10 @@
 """Real browser Ogg failure, WAV fallback, HTML5 path and mixed Web Audio output."""
 import json
 from playwright.sync_api import sync_playwright
+from browser_backend import selected_engine
 def run():
     with sync_playwright() as p:
-        b=p.chromium.launch()
+        b=selected_engine(p).launch()
         results=[]
         for html5 in (False,True):
             page=b.new_page()

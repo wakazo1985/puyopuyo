@@ -4,6 +4,7 @@ No real IndexedDB success is claimed here; that is 02-I.
 import json, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from browser_backend import selected_engine
 
 ROOT=Path(__file__).resolve().parents[2]
 BASE="http://127.0.0.1:8000/puyopuyo/"
@@ -11,7 +12,7 @@ def run():
     with tempfile.TemporaryDirectory() as td, sync_playwright() as p:
         folder=Path(td)
         generated=json.loads(subprocess.check_output([sys.executable,str(ROOT/"docs/01/test_data/boundary_fixture_probe.py"),td],text=True))
-        browser=p.chromium.launch()
+        browser=selected_engine(p).launch()
         page=browser.new_page(viewport={"width":1280,"height":720})
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))

@@ -1,9 +1,10 @@
 """Production settings UI and real database across reload."""
 import json
 from playwright.sync_api import sync_playwright
+from browser_backend import selected_engine
 def run():
     with sync_playwright() as p:
-        b=p.chromium.launch()
+        b=selected_engine(p).launch()
         page=b.new_page(viewport={"width":1280,"height":720})
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))

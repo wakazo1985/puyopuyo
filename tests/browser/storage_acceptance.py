@@ -4,10 +4,11 @@ No persistence mocks. A fresh process reopens the same profile.
 import json, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from browser_backend import selected_engine
 BASE="http://127.0.0.1:8000/puyopuyo/"
 def run():
     with tempfile.TemporaryDirectory() as td, sync_playwright() as p:
-        ctx=p.chromium.launch_persistent_context(str(Path(td)/"profile"),headless=True,viewport={"width":1280,"height":900})
+        ctx=selected_engine(p).launch_persistent_context(str(Path(td)/"profile"),headless=True,viewport={"width":1280,"height":900})
         page=ctx.pages[0]
         errors=[]
         network={"http":0,"external":[],"writeRequests":[],"webSockets":[]}
@@ -57,7 +58,7 @@ def run():
         before=snapshot()
         assert len(before["assets"])==38 and before["meta"]["totalBytes"]==sum(r["bytes"] for r in before["assets"].values())
         ctx.close()
-        ctx=p.chromium.launch_persistent_context(str(Path(td)/"profile"),headless=True,viewport={"width":1280,"height":900})
+        ctx=selected_engine(p).launch_persistent_context(str(Path(td)/"profile"),headless=True,viewport={"width":1280,"height":900})
         ctx.on("request",request)
         page=ctx.pages[0];page.on("pageerror",lambda e:errors.append(str(e)));page.on("websocket",lambda ws:network["webSockets"].append(ws.url));page.goto(BASE)
         page.locator('#storage-notice[data-ready=true]').wait_for(state='attached')

@@ -2,9 +2,10 @@
 Not a physical speaker/microphone or a human listening assessment."""
 import json
 from playwright.sync_api import sync_playwright
+from browser_backend import selected_engine
 def run():
     with sync_playwright() as p:
-        b=p.chromium.launch()
+        b=selected_engine(p).launch()
         page=b.new_page()
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))

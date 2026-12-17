@@ -3,6 +3,7 @@ No physical controller claim. Real settings DB and actual game input/render path
 """
 import json
 from playwright.sync_api import sync_playwright
+from browser_backend import selected_engine
 BASE="http://127.0.0.1:8000/puyopuyo/"
 INIT="""(()=>{
  const pad=(index)=>({index,id:'Test standard controller',mapping:'standard',connected:true,buttons:Array.from({length:16},()=>({value:0,pressed:false})),axes:[0,0,0,0]});
@@ -13,7 +14,7 @@ INIT="""(()=>{
 })()"""
 def run():
     with sync_playwright() as p:
-        browser=p.chromium.launch()
+        browser=selected_engine(p).launch()
         page=browser.new_page(viewport={"width":1280,"height":900})
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))

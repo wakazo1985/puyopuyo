@@ -3,12 +3,13 @@ DPR is emulated; 200% text scale is not a physical browser zoom measurement.
 """
 import json
 from playwright.sync_api import sync_playwright
+from browser_backend import selected_engine
 BASE="http://127.0.0.1:8000/puyopuyo/"
 SIZES=[(320,568),(360,640),(390,844),(768,1024),(1280,720),(1920,1080),(568,320),(844,390),(640,360)]
 def run():
     results=[];errors=[];dpr=[]
     with sync_playwright() as p:
-        b=p.chromium.launch()
+        b=selected_engine(p).launch()
         page=b.new_page(viewport={"width":1280,"height":720})
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(BASE);page.locator('#storage-notice[data-ready=true]').wait_for(state='attached')

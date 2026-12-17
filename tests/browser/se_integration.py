@@ -2,13 +2,14 @@
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from browser_backend import selected_engine
 def run():
     root=Path(__file__).resolve().parents[2]
     fixture=json.loads((root/"docs/01/test_data/high-chain-reference-20261216.json").read_text())
     cases=[{"id":x["id"],"rows":x["rows"]} for x in fixture["results"][:5]]
     two=json.loads((root/"docs/01/test_data/TC-R05-two-chain.json").read_text())
     with sync_playwright() as p:
-        b=p.chromium.launch()
+        b=selected_engine(p).launch()
         page=b.new_page(viewport={"width":1280,"height":720})
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))

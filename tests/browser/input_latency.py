@@ -3,6 +3,7 @@ Actual Chromium product event/pose/render path, 100 samples per keyboard and inj
 """
 import json,math
 from playwright.sync_api import sync_playwright
+from browser_backend import selected_engine
 from gamepad import INIT,BASE
 
 PROBE="""async(source)=>{
@@ -53,7 +54,7 @@ def summarize(source,samples):
 
 def run():
     with sync_playwright() as p:
-        b=p.chromium.launch()
+        b=selected_engine(p).launch()
         page=b.new_page(viewport={"width":1280,"height":900})
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))

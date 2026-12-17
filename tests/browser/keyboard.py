@@ -1,10 +1,11 @@
 """02-C Chromium keyboard event dispatch; not physical hardware latency."""
 import json
 from playwright.sync_api import sync_playwright
+from browser_backend import selected_engine
 
 def run():
     with sync_playwright() as p:
-        browser=p.chromium.launch()
+        browser=selected_engine(p).launch()
         page=browser.new_page(viewport={"width":1000,"height":720})
         errors=[]
         checks=[]
