@@ -30,13 +30,16 @@ def run():
             page.locator(".screen:visible button[data-action="+a+"]").click()
         screen("TITLE")
         def seed_error(action,expected,confirm=False):
+            # The TITLE screen can appear before its first runtime frame.
+            page.wait_for_function("(s)=>{const e=document.querySelector('#game-input');return e.dataset.state===s&&e.dataset.tick!==undefined}",arg=expected)
             before=page.locator("#game-input").get_attribute("data-tick")
             page.evaluate("window.seedDenied=true")
             click(action)
             if confirm:page.locator("#modal [data-yes]").click()
             page.wait_for_function("document.querySelector('#dialog-title').textContent==='開始できません'")
             screen(expected)
-            assert page.locator("#game-input").get_attribute("data-tick")==before
+            after=page.locator("#game-input").get_attribute("data-tick")
+            assert after==before,(expected,before,after)
             page.locator("#modal [data-no]").click()
             page.locator("#modal").wait_for(state="hidden")
             page.evaluate("window.seedDenied=false")

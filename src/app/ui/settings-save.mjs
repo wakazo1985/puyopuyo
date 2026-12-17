@@ -30,7 +30,18 @@ export function mountSettings(root,service,{confirm,show,updateKeys,onError=()=>
   controls().querySelectorAll('[data-key-action]').forEach(b=>{b.textContent=service.settings.keys[b.dataset.ctx][b.dataset.keyAction];b.disabled=!service.writable;});
  };
  const cancel=()=>{capturing=null;keys=null;controls().querySelector('[data-capture]').textContent='';controls().querySelector('[data-cancel-key]').hidden=true;controls().querySelector('[data-save-keys]').hidden=true;refresh();};
- async function run(fn){if(saving)return;saving=true;root.dataset.saving='true';try{await fn();refresh();}catch(e){onError(e.message);}finally{saving=false;delete root.dataset.saving;}}
+ async function run(fn){
+  if(saving)return;const section=root.querySelector('.screen:not([hidden])'),origin=document.activeElement;
+  const controls=Array.from(section.querySelectorAll('button,input,select')).map(el=>[el,el.disabled]);let failed=null;
+  saving=true;root.dataset.saving='true';for(const [el] of controls)el.disabled=true;
+  try{await fn();}catch(e){failed=e;}finally{
+   for(const [el,disabled] of controls)if(el.isConnected)el.disabled=disabled;
+   saving=false;delete root.dataset.saving;if(!failed)refresh();
+   if(origin?.isConnected&&!origin.disabled&&!origin.closest('[hidden]'))origin.focus();
+   else section.querySelector('button:not([disabled]):not([hidden])')?.focus();
+  }
+  if(failed)onError(failed.message);
+ }
  function handle(a,el,screen){
   if(!service)return false;
   if(saving)return true;

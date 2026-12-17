@@ -71,14 +71,16 @@ def run():
           await new Promise((resolve,reject)=>{const next=()=>{const r=store.get('meta');r.onsuccess=()=>{resolve();if(window.holdPadStore)next();};r.onerror=()=>reject(r.error);};next();});
           tx.oncomplete=()=>s.close();tx.onabort=()=>s.close();
         }""")
+        page.evaluate("""()=>{window.padWarnings=[];new MutationObserver(()=>padWarnings.push(document.querySelector('#storage-notice').textContent)).observe(document.querySelector('#storage-notice'),{childList:true,subtree:true,characterData:true});}""")
         click("padApply")
         assert "保存中" in page.locator("[data-pad-detail]").inner_text()
         assert page.locator(".screen:visible [data-action=padApply]").is_disabled()
         assert page.locator(".screen:visible [data-action=back]").is_disabled()
         assert field("game","left").is_disabled()
-        page.wait_for_function("document.querySelector('#storage-notice').textContent.includes('保存状態不明')",timeout=15000)
+        page.wait_for_function("padWarnings.some(x=>x.includes('保存状態不明'))",timeout=15000)
         page.evaluate("window.holdPadStore=false")
         close_error()
+        page.wait_for_function("document.querySelector('#storage-notice').textContent.includes('保存中断を確認')")
         assert settings()==standard and "軸 0" in field("game","left",1).inner_text()
         page.wait_for_function("document.activeElement===document.querySelector('#screen-PAD_EDIT [data-action=padApply]')")
         click("padApply");saved();both=settings();assert len(both["gamepad"]["profiles"])==2

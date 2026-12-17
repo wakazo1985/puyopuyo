@@ -73,6 +73,8 @@ def run():
             page.wait_for_function("(pattern)=>new RegExp(pattern).test(document.querySelector('.screen:not([hidden]) [data-message]')?.textContent||'')",arg=pattern)
             assert page.locator(".screen:visible [data-editor=apply]").is_disabled()
             assert snapshot()==before
+            page.locator("#modal [data-no]").click()
+            page.wait_for_function("document.activeElement===document.querySelector('.screen:not([hidden]) [data-file]')")
             page.locator(".screen:visible [data-editor=cancel]").click();screen(group)
             rejected.append(payload["name"])
         reject("puyo.color.1","IMAGES",{"name":"broken.png","mimeType":"image/png","buffer":b"broken png"},"PNG形式")

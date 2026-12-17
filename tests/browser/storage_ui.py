@@ -75,30 +75,59 @@ def run():
         # trigger the product's actual ten-second deadline, without mocking IDB.
         page.locator('[data-setting=master]').fill("43")
         before=rows()
-        page.evaluate("""async()=>{
-          const {Storage}=await import('./app/storage/store.mjs');const s=new Storage();const db=await s.open();
-          window.holdStorage=true;const tx=db.transaction('records','readwrite');const store=tx.objectStore('records');
-          await new Promise((resolve,reject)=>{
-            const next=()=>{const r=store.get('meta');r.onsuccess=()=>{resolve();if(window.holdStorage)next();};r.onerror=()=>reject(r.error);};next();
-          });tx.oncomplete=()=>s.close();tx.onabort=()=>s.close();
-        }""")
-        click("apply")
-        page.wait_for_function("document.querySelector('#storage-notice').textContent.includes('保存状態不明')",timeout=15000)
-        page.evaluate("window.holdStorage=false")
-        close_error()
+        def hold():
+            page.evaluate("""()=>{window.storageWarnings=[];window.warningObserver?.disconnect();window.warningObserver=new MutationObserver(()=>storageWarnings.push(document.querySelector('#storage-notice').textContent));warningObserver.observe(document.querySelector('#storage-notice'),{childList:true,characterData:true,subtree:true});}""")
+            page.evaluate("""async()=>{
+              const {Storage}=await import('./app/storage/store.mjs');const s=new Storage();const db=await s.open();
+              window.holdStorage=true;const tx=db.transaction('records','readwrite');const store=tx.objectStore('records');
+              await new Promise((resolve,reject)=>{
+                const next=()=>{const r=store.get('meta');r.onsuccess=()=>{resolve();if(window.holdStorage)next();};r.onerror=()=>reject(r.error);};next();
+              });tx.oncomplete=()=>s.close();tx.onabort=()=>s.close();
+            }""")
+    
+        def delayed(action,expected,confirm=False):
+            original=rows()
+            hold()
+            click(action)
+            if confirm:page.locator("#modal [data-yes]").click()
+            page.wait_for_function("document.querySelector('#screens').dataset.saving==='true'")
+            assert page.locator(".screen:visible [data-action=back]").is_disabled()
+            page.wait_for_function("storageWarnings.some(x=>x.includes('保存状態不明'))",timeout=15000)
+            page.evaluate("window.holdStorage=false")
+            close_error()
+            page.wait_for_function("document.querySelector('#storage-notice').textContent.includes('保存中断を確認')")
+            page.wait_for_function("!document.querySelector('#screens').dataset.saving&&!document.querySelector('#modal').open")
+            assert rows()==original,(action,"old data changed")
+            screen(expected)
+            page.wait_for_function("(a)=>document.activeElement.dataset.action===a",arg=action)
+        delayed("apply","VOLUME")
         assert page.locator('[data-setting=master]').input_value()=="43" and rows()==before
         click("apply")
         page.wait_for_function("document.querySelector('#screen-VOLUME [data-value=master]').textContent==='43%'&&!document.querySelector('#screens').dataset.saving")
         assert rows()["settings"]["master"]==43
-        click("back");click("back");click("storage")
+        page.wait_for_function("document.querySelector('#storage-notice').textContent.includes('保存完了を確認')")
+        click("back");click("back");click("display")
+        page.locator('[data-setting=textScale]').select_option("150")
+        delayed("apply","DISPLAY")
+        assert page.locator('[data-setting=textScale]').input_value()=="150"
+        click("apply");page.wait_for_function("document.documentElement.style.fontSize==='24px'&&!document.querySelector('#screens').dataset.saving")
+        click("back");click("controls")
+        page.locator('[data-key-action=cw]').click();page.keyboard.press("KeyB")
+        delayed("saveKeys","CONTROLS")
+        assert "KeyB" in page.locator("[data-capture]").inner_text()
+        click("saveKeys");page.wait_for_function("document.querySelector('[data-key-action=cw]').textContent==='KeyB'")
+        click("back");click("storage")
         click("resetSettings");page.locator("#modal [data-no]").click()
         assert rows()["settings"]["master"]==43
+        delayed("resetSettings","STORAGE",True)
         click("resetSettings");page.locator("#modal [data-yes]").click()
         page.wait_for_function("document.documentElement.style.fontSize==='16px'")
         after=rows();assert after["settings"]["master"]==80 and after["record"]["score"]==123 and after["custom"]==before["custom"]
+        delayed("resetAssets","STORAGE",True)
         click("resetAssets");page.locator("#modal [data-yes]").click()
         page.wait_for_function("document.querySelector('[data-storage-size]').textContent.includes('0 bytes')")
         after=rows();assert not after["custom"] and after["record"]["score"]==123 and after["settings"]["master"]==80
+        delayed("resetRecord","STORAGE",True)
         click("resetRecord");page.locator("#modal [data-yes]").click()
         page.wait_for_function("""async()=>{
           const {Storage}=await import('./app/storage/store.mjs');const s=new Storage();const r=(await s.rows()).get('record');s.close();return r?.score===0&&r?.epoch===1;
@@ -132,6 +161,6 @@ def run():
         page.locator('#storage-notice[data-ready=true]').wait_for(state='attached');screen("TITLE")
         assert rows()["settings"] is None and rows()["record"] is None and not rows()["custom"]
         assert not errors,errors
-        print(json.dumps({"stage":"02-I","UI":"PASS","checks":["volume","allVolumeFieldsRestore","duplicateKeyRejected","key","display","asset","reload","revisionConflict","native10sTimeoutRetry","resetSettings","resetAssets","resetRecord","unknownVersionDisabledRecovery"],"errors":errors}))
+        print(json.dumps({"stage":"02-I","UI":"PASS","checks":["volume","allVolumeFieldsRestore","duplicateKeyRejected","key","display","asset","reload","revisionConflict","native10sTimeoutRetry","all six save classes native lock/abort/old data/focus/retry","resetSettings","resetAssets","resetRecord","unknownVersionDisabledRecovery"],"errors":errors}))
         b.close()
 if __name__=="__main__":run()

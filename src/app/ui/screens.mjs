@@ -120,7 +120,12 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
   if(GROUPS[current]&&a==='select'&&el?.dataset.slot){editor.open(current,el.dataset.slot);return;}
   if(GROUPS[current]&&a==='batch'){editor.open(current);return;}
   if(GROUPS[current]&&a==='resetGroup'){const g=current;editor.open(g);editor.reset(SLOTS.filter(x=>x.id.startsWith(GROUPS[g])).map(x=>x.id));return;}
-  if(current==='STORAGE'&&a==='resetAssets'){modal(dialog,{title:'全素材を標準へ戻しますか？',message:'他の設定や最高点は変更しません。',onConfirm:async()=>{try{editor.draft.modes(SLOTS.map(s=>s.id),'standard');await editor.draft.apply();editor.updateLists();refreshStorage();}catch(e){modal(dialog,{title:'保存できません',message:e.message,onlyClose:true});}}});return;}
+  if(current==='STORAGE'&&a==='resetAssets'){modal(dialog,{title:'全素材を標準へ戻しますか？',message:'他の設定や最高点は変更しません。',onConfirm:async()=>{
+    const controls=[...root.querySelectorAll('#screen-STORAGE button')].map(b=>[b,b.disabled]);let failure=null;
+    root.dataset.saving='true';for(const [b] of controls)b.disabled=true;
+    try{editor.draft.modes(SLOTS.map(s=>s.id),'standard');await editor.draft.apply();editor.updateLists();}catch(e){failure=e;}finally{for(const [b,disabled] of controls)b.disabled=disabled;delete root.dataset.saving;refreshStorage();el?.focus();}
+    if(failure)modal(dialog,{title:'保存できません',message:failure.message,onlyClose:true});
+  }});return;}
   if(a==='pause'&&['READY','PLAY'].includes(current)){rt.pause();return;}
   if(current==='PAUSE'){
    if(a==='resume'){window.scrollTo(0,0);if(!layoutOK()){layoutError();return;}rt.resume();audio?.playSE('se.menu.select');return;}

@@ -55,11 +55,13 @@ export function mountAssetEditor(root,{audio,images,show,confirm,commit=null,can
  const draft=new AssetDraft({commit,prepare:e=>runtime.prepare(e),discard:x=>runtime.discard(x),onCommitted:(e,x)=>runtime.activate(e,x)});
  let section=null,group=null,id=null,batch=false,assignment=()=>[],generation=0,preview=null,previewURL=null,previewKind=null,previewAbort=null;
  function msg(m){if(section)text(section.querySelector('[data-message]'),m);}
+ function failure(error,target){if(!section)return;const message=String(error?.message??error);msg(message);update();const origin=section.querySelector(target);if(origin&&!origin.disabled)origin.focus();confirm({title:'素材を反映できません',message:message+'。保存済みの素材は変更していません。',onlyClose:true});}
  function stop(){generation++;previewAbort?.abort();previewAbort=null;if(preview){preview.stop();preview.unload();preview=null;}if(previewURL){if(section)section.querySelector('[data-image]').removeAttribute('src');URL.revokeObjectURL(previewURL);previewURL=null;}if(previewKind==='bgm')audio.music?.endPreview();previewKind=null;if(section)section.querySelector('[data-image]').hidden=true;}
  function leave(){if(draft.busy)return false;stop();draft.cancel();section=null;return true;}
  function update(){if(!section)return;const selected=batch?section.querySelector('[data-preview-id]').value:id,r=draft.pending.get(selected);
-  text(section.querySelector('[data-meta]'),r?r.displayName+' / '+r.mode+(r.bytes?' / '+r.bytes+' bytes':''):'候補なし');section.querySelector('[data-editor=apply]').disabled=!draft.pending.size||draft.busy||!canCommit();section.querySelector('[data-editor=reset]').disabled=!canCommit();
+  text(section.querySelector('[data-meta]'),r?r.displayName+' / '+r.mode+(r.bytes?' / '+r.bytes+' bytes':''):'候補なし');section.querySelector('[data-editor=apply]').disabled=!draft.pending.size||draft.busy||!canCommit();section.querySelector('[data-editor=reset]').disabled=draft.busy||!canCommit();
   section.querySelector('[data-editor=preview]').disabled=!selected||draft.busy;
+  section.querySelectorAll('[data-file],[data-mode],[data-preview-id],[data-rows] select,[data-editor=validate],[data-editor=stop],[data-editor=cancel]').forEach(el=>el.disabled=draft.busy);
  }
  function updateLists(){for(const li of root.querySelectorAll('[data-slot-row]')){const r=draft.current.get(li.dataset.slotRow)??standard();text(li.querySelector('[data-asset-state]'),r.displayName+'（'+r.mode+'）');}}
  function open(g,slot=null){
@@ -75,9 +77,9 @@ export function mountAssetEditor(root,{audio,images,show,confirm,commit=null,can
   if(!section||draft.busy)return;stop();draft.cancel();update();const token=generation;
   try{if(batch){assignment=batchRows(section.querySelector('[data-rows]'),files,IDS.filter(x=>x.startsWith(GROUPS[group])),()=>{stop();draft.cancel();update();});msg('対象IDを選択後、割当てを検証してください。');}
    else if(files[0]){section.querySelector('[data-mode]').value='custom';msg('検証中');if(await draft.select(id,files[0])&&token===generation)msg('候補の検証が完了しました。');}
-  }catch(e){if(token===generation)msg(String(e.message??e));}if(token===generation)update();
+  }catch(e){if(token===generation)failure(e,'[data-file]');}if(token===generation)update();
  }
- async function validateBatch(){stop();draft.cancel();update();const token=generation;try{msg('検証中');if(await draft.batch(assignment())&&token===generation)msg('全候補を検証しました。');}catch(e){if(token===generation)msg(e.message);}if(token===generation)update();}
+ async function validateBatch(){stop();draft.cancel();update();const token=generation;try{msg('検証中');if(await draft.batch(assignment())&&token===generation)msg('全候補を検証しました。');}catch(e){if(token===generation)failure(e,'[data-editor=validate]');}if(token===generation)update();}
  async function audition(){
   if(!section)return;stop();const token=generation,slot=batch?section.querySelector('[data-preview-id]').value:id,r=draft.pending.get(slot)??draft.current.get(slot)??standard(),kind=typeOf(slot);
   if(r.mode==='silent'){msg('無音設定');return;}
@@ -88,11 +90,11 @@ export function mountAssetEditor(root,{audio,images,show,confirm,commit=null,can
   try{if(audio.state!=='UNLOCKED'&&!await audio.unlock())throw Error('音声許可を再試行してください');if(token!==generation)return;
    let h;try{h=await loadHowl(audio,url,format,(kind==='bgm'?.35*audio.bgm:.15*audio.se)/Math.max(1,r.peak||1),controller.signal);}
    catch(e){if(r.mode!=='custom'&&kind==='bgm'&&token===generation)h=await loadHowl(audio,urlFor(BGM[slot][1]),'wav',.35*audio.bgm,controller.signal);else throw e;}
-   if(token!==generation){h?.unload();return;}previewAbort=null;preview=h;h.once('end',()=>{if(token===generation){stop();msg('試聴終了');}});h.once('playerror',()=>{if(token===generation){stop();msg('試聴できません。再試行してください。');}});h.play();msg('試聴中');
-  }catch(e){if(token===generation){stop();msg(e.message);}}
+   if(token!==generation){h?.unload();return;}previewAbort=null;preview=h;h.once('end',()=>{if(token===generation){stop();msg('試聴終了');}});h.once('playerror',()=>{if(token===generation){stop();failure('試聴できません。再試行してください。','[data-editor=preview]');}});h.play();msg('試聴中');
+  }catch(e){if(token===generation){stop();failure(e,'[data-editor=preview]');}}
  }
- async function apply(){if(!section)return;stop();try{msg('保存処理中');update();if(await draft.apply()){updateLists();const g=group;leave();show(g);}}catch(e){msg(e.message);update();}}
- function reset(ids){confirm({title:'標準素材へ戻しますか？',message:'指定した素材だけを標準へ戻します。',onConfirm:()=>{stop();draft.modes(ids,'standard');update();apply();}});}
+ async function apply(action='apply'){if(!section)return;stop();try{msg('保存処理中');const pending=draft.apply();update();if(await pending){updateLists();const g=group;leave();show(g);}}catch(e){failure(e,'[data-editor='+action+']');}}
+ function reset(ids){confirm({title:'標準素材へ戻しますか？',message:'指定した素材だけを標準へ戻します。',onConfirm:()=>{stop();draft.modes(ids,'standard');update();apply('reset');}});}
  root.addEventListener('change',e=>{if(!section||draft.busy||!section.contains(e.target))return;if(e.target.matches('[data-file]'))selectFiles([...e.target.files]);else if(e.target.matches('[data-mode]')){stop();draft.cancel();if(e.target.value!=='custom')draft.modes([id],e.target.value);update();}else if(e.target.matches('[data-preview-id]'))stop();});
  root.addEventListener('dragover',e=>{if(section&&e.target.closest('[data-drop]'))e.preventDefault();});
  root.addEventListener('drop',e=>{if(section&&e.target.closest('[data-drop]')){e.preventDefault();selectFiles([...e.dataTransfer.files]);}});

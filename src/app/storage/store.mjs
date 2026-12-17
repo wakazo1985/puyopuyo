@@ -9,7 +9,7 @@ const error=(message,code='storage')=>Object.assign(Error(message),{code});
 // Preserve the actual error type/cause while making the failure actionable.
 const storageError=e=>e?.name==='QuotaExceededError'?Object.assign(error('ブラウザの保存容量が不足しています。不要な保存データを整理して再試行してください。','quota'),{name:e.name,cause:e}):e;
 export class Storage{
- constructor({name=DB_NAME,timeout=10000,onWarning=()=>{}}={}){this.name=name;this.timeout=timeout;this.onWarning=onWarning;this.db=null;this.opening=null;this.generation=0;this.revision=0;this.readOnly=false;this.available=false;this.pending=false;this.useStore=async(mode,callback)=>{const db=await this.open();return callback(db.transaction(STORE,mode).objectStore(STORE));};}
+ constructor({name=DB_NAME,timeout=10000,onWarning=()=>{}}={}){this.name=name;this.timeout=timeout;this.onWarning=onWarning;this.db=null;this.opening=null;this.generation=0;this.revision=0;this.readOnly=false;this.available=false;this.pending=false;this.timeoutNotice=false;this.useStore=async(mode,callback)=>{const db=await this.open();return callback(db.transaction(STORE,mode).objectStore(STORE));};}
  open(){
   if(this.db)return Promise.resolve(this.db);if(this.opening)return this.opening;
   const generation=++this.generation;
@@ -33,10 +33,10 @@ export class Storage{
   if(this.pending)throw error('保存処理中','busy');this.pending=true;
   try{const db=await this.open();return await new Promise((resolve,reject)=>{
    const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE),rows=new Map();let cause=null,value,expired=false;
-   const timer=setTimeout(()=>{expired=true;this.onWarning('保存状態不明：完了または中断を確認中');try{tx.abort();}catch{}},this.timeout);
+   const timer=setTimeout(()=>{expired=true;this.timeoutNotice=true;this.onWarning('保存状態不明：完了または中断を確認中');try{tx.abort();}catch{}},this.timeout);
    const abort=e=>{cause=e;try{tx.abort();}catch{}};
-   tx.oncomplete=()=>{clearTimeout(timer);resolve(value);};
-   tx.onabort=()=>{clearTimeout(timer);reject(storageError(cause??tx.error??error(expired?'保存時間超過・中断確認':'保存中断','abort')));};
+   tx.oncomplete=()=>{clearTimeout(timer);if(this.timeoutNotice){this.timeoutNotice=false;this.onWarning('保存完了を確認しました。');}resolve(value);};
+   tx.onabort=()=>{clearTimeout(timer);if(expired)this.onWarning('保存中断を確認しました。保存済みデータは維持されています。');reject(storageError(cause??tx.error??error(expired?'保存時間超過・中断確認':'保存中断','abort')));};
    tx.onerror=e=>{cause??=e.target?.error??tx.error;};
    const request=store.openCursor();request.onerror=()=>abort(request.error);
    request.onsuccess=()=>{const cursor=request.result;if(cursor){rows.set(cursor.key,cursor.value);cursor.continue();return;}

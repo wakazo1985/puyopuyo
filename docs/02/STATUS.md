@@ -2,6 +2,8 @@
 
 現在の作業位置：**02-J｜PC表示・アクセシビリティとゲームパッド（実ブラウザ検査継続、9/13合格）**。
 
+**02-J 実ブラウザ残存経路・保存通知修正：** run [49957300964](https://github.com/wakazo1985/puyopuyo/actions/runs/49957300964) はJブラウザステップSUCCESS（パッド17/17・非標準11/11・視認性/遅延/画像統合も成功）、A～I回帰navigation.py:39 TITLE乱数失敗時tick比較でFAIL。初回showとruntime初回frameが別でtick未設定を読み得るため、対象状態の実frame初期化待ち・前後値を出すassertへ修正。証拠：[02-J_ROUTE_CI_20261217.json](02-J_ROUTE_CI_20261217.json)。さらにU04とUI_PC_SUPPLEMENTの確認で、保存中断後の状態不明通知残留・非パッド保存操作中のフォームの再入力・素材エラーがダイアログでない不足を修正した。実transaction abort/complete通知、保存中操作ロックと焦点復帰、画像/音素材のエラーダイアログ・候補/旧素材維持。実Native DBの6分類全てで10秒ロック→状態不明→中断→旧データ一致→再試行を検査、既存パッドも中断通知を検査。JS4/Python7構文合格、全CI未確定。9/13維持。根拠 https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/abort_event 、https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/complete_event 、https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled 。
+
 **02-J 準備中・再接続・乱数失敗の残存導線追加検査：** PAUSE↔機器選択戻り、入力保持中の中立待ち取消→明示再開→保持遮断→解除後入力復帰、中立待ち中の切断→再選択、READYの停止/blur/resize/切断・明示再開、TITLE/PAUSE/RESULTの乱数API失敗・閉じる・状態維持を実画面テストに追加。構文2/2合格、実CI未確定。9/13維持。
 
 **02-J 最新全CI成功（2026-12-17 JST）：** commit 0f47ff203e20911b73a5f57c99b9bd282d252346、run [49951862475](https://github.com/wakazo1985/puyopuyo/actions/runs/49951862475) SUCCESS、job 153965472635。unit291/291、J新規ブラウザ+全A～I回帰SUCCESS。API注入パッド13/13、非標準/実DB保存異常経路11/11、27寸法倍率×14画面378/378（48px、8px、4.5:1、3:1、横溢れ/重なり/エラーなし）、DPR3/3、実ブラウザ200%ズーム・15画面遷移・プレイ中安全停止、画像/記号/軽減/mute統合合格（実得点60）。200入力ソフトウェア応答失敗0：キー非soft80 p95 16.9ms/max17.0、soft20 p95 50.1ms、パッド非soft80 p95 33.5ms/max33.8、soft20 p95 66.6ms、全閾値以内。全ログ抽出：[02-J_LATEST_CI_20261217.json](02-J_LATEST_CI_20261217.json)。90状態251辺の構造試験合格、実導線の全適用経路の最終照合を継続（9/13）。物理パッド・物理PC/実画面応答はL。
