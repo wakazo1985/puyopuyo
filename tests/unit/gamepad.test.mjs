@@ -18,3 +18,25 @@ test('disconnect does not switch to same model and reconnect needs explicit sele
 test('permission error, bad axis, physical signature change release selected machine',()=>{for(const corrupt of [({state})=>state.fail=true,({p})=>p.axes[0]=NaN,({p})=>p.id='changed']){const r=rig();r.tick(1);press(r.p,9);r.tick(2);corrupt(r);r.tick(3);assert.equal(r.a.selected,null);assert.deepEqual(r.state.events.at(-1),['pause',false,3]);assert.equal(r.state.lost.length,1);}});
 test('keyboard and pad OR, unrelated source release does not clear hold',()=>{const b=new InputBuffer();b.offer('soft',true,0);b.offer('soft',true,1,false,'pad');assert.equal(b.frame(100).soft,true);b.offer('soft',false,2);assert.equal(b.frame(200).soft,true);b.releaseSource('pad',3);assert.equal(b.frame(300).soft,false);});
 test('same logical action pressed once then both sources release, fence survives held pad',()=>{const b=new InputBuffer();b.offer('cw',true,0);b.offer('cw',true,1,false,'pad');assert(b.frame(100).cw);b.offer('cw',false,2);assert(!b.frame(200).cw);b.clear();assert(!b.frame(300).cw);b.releaseSource('pad',3);b.offer('cw',true,4,false,'pad');assert(b.frame(400).cw);});
+
+test('every standard operation emits its own edge, release and context fence',()=>{
+ const {p,tick,state}=rig();let t=0;
+ const game={left:14,right:15,cw:0,ccw:2,soft:13,pause:9};
+ tick(++t,'game');
+ for(const [k,b] of Object.entries(game)){
+  const before=state.events.length;press(p,b);tick(++t,'game');tick(++t,'game');press(p,b,0);tick(++t,'game');
+  assert.deepEqual(state.events.slice(before).map(([key,down])=>[key,down]),[[k,true],[k,false]],k);
+ }
+ const menu={previous:12,next:13,confirm:0,back:1};tick(++t,'menu');
+ for(const [k,b] of Object.entries(menu)){
+  const before=state.menus.length;press(p,b);tick(++t,'menu');tick(++t,'menu');press(p,b,0);tick(++t,'menu');
+  assert.deepEqual(state.menus.slice(before),[k],k);
+ }
+});
+test('simultaneous opposing and rotating/soft signals delivered independently; off fences every held action',()=>{
+ const {p,tick,state}=rig();tick(1);for(const b of [14,15,0,2,13])press(p,b);tick(2);
+ assert.deepEqual(state.events.filter(x=>x[1]).map(x=>x[0]).sort(),['ccw','cw','left','right','soft']);
+ tick(3,'off');assert.deepEqual(state.events.filter(x=>!x[1]).map(x=>x[0]).sort(),['ccw','cw','left','right','soft']);
+ tick(4,'game');assert.equal(state.events.length,10);
+ for(const b of [14,15,0,2,13])press(p,b,0);tick(5,'game');press(p,15);tick(6,'game');assert.deepEqual(state.events.at(-1),['right',true,6]);
+});

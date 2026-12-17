@@ -29,7 +29,7 @@ export function mountGamepadSettings(root,pad,service,{show,current,confirm,upda
   }
  }
  function renderEdit(){
-  if(!draft)return;const section=node('PAD_EDIT'),target=section.querySelector('[data-pad-bindings]');target.replaceChildren();
+  if(!draft)return;const prior=document.activeElement?.dataset;const restore=prior?.ctx&&prior?.key&&prior?.slot!==undefined?{action:prior.action,ctx:prior.ctx,key:prior.key,slot:prior.slot}:null;const section=node('PAD_EDIT'),target=section.querySelector('[data-pad-bindings]');target.replaceChildren();
   for(const ctx of ['game','menu']){
    const h=document.createElement('h2');h.textContent=ctx==='game'?'ゲーム操作':'メニュー操作';target.append(h);
    for(const k of Object.keys(DEFAULTS[ctx])){
@@ -43,7 +43,9 @@ export function mountGamepadSettings(root,pad,service,{show,current,confirm,upda
   section.querySelector('[data-pad-detail]').textContent=detail||draft.signature.id+'：'+(draft.signature.mapping||'非標準')+'／'+(validProfile(draft)?'10操作設定済み':'未設定操作があります');
   section.querySelector('[data-action=padApply]').disabled=busy||!validProfile(draft)||!service?.writable;
   section.querySelector('[data-action=padReset]').disabled=busy||!service?.writable;
+  if(restore&&!section.hidden)[...target.querySelectorAll('button')].find(b=>Object.entries(restore).every(([k,v])=>b.dataset[k]===v))?.focus();
  }
+ function focusBinding(c){if(c)[...node('PAD_EDIT').querySelectorAll('[data-action=padCapture]')].find(b=>b.dataset.ctx===c.ctx&&b.dataset.key===c.key&&Number(b.dataset.slot)===c.slot)?.focus();}
  function refresh(){renderStatus();renderDevices();}
  function open(paused=false){draft=null;capture=null;detail='';refresh();show(paused?'PAD_PAUSE_SELECT':'PAD_SELECT');}
  async function save(reset=false){
@@ -70,7 +72,7 @@ export function mountGamepadSettings(root,pad,service,{show,current,confirm,upda
    if(a==='back'){const leave=()=>{draft=null;show('PAD_SELECT');};if(JSON.stringify(draft)!==saved)confirm({title:'未保存の変更を破棄しますか？',message:'保存済みの割当ては維持します。',onConfirm:leave});else leave();return true;}
   }
   if(a==='back'){
-   if(screen==='PAD_CAPTURE'){capture=null;renderEdit();show('PAD_EDIT');}
+   if(screen==='PAD_CAPTURE'){const previous=capture;capture=null;renderEdit();show('PAD_EDIT');focusBinding(previous);}
    else if(screen==='PAD_SELECT')show('CONTROLS');
    else if(screen==='PAD_PAUSE_SELECT'||screen==='PAD_PAUSE_NEUTRAL')show('PAUSE');
    return true;
@@ -88,7 +90,7 @@ export function mountGamepadSettings(root,pad,service,{show,current,confirm,upda
   const fresh=[...pad.values].filter(([,v])=>v>=PRESS);
   if(!fresh.length)return;
   if(fresh.length!==1){capture.waiting=true;msg.textContent='複数入力です。すべて解除して、1つだけ入力してください。';return;}
-  try{const [kind,i,d]=fresh[0][0].split(':');const token=kind==='button'?button(Number(i)):axis(Number(i),Number(d));draft=editBinding(draft,capture.ctx,capture.key,capture.slot,token);capture=null;detail='未保存の候補です。';renderEdit();show('PAD_EDIT');}
+  try{const [kind,i,d]=fresh[0][0].split(':');const token=kind==='button'?button(Number(i)):axis(Number(i),Number(d));draft=editBinding(draft,capture.ctx,capture.key,capture.slot,token);const previous=capture;capture=null;detail='未保存の候補です。';renderEdit();show('PAD_EDIT');focusBinding(previous);}
   catch(e){capture.waiting=true;msg.textContent=e.message+'。解除して再入力してください。';}
  }
  return {open,handle,refresh,frame,get busy(){return busy;},get capturing(){return !!capture;}};

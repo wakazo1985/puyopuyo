@@ -124,7 +124,8 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
   const to=FLOW[current]?.[a];if(to&&root.querySelector('#screen-'+to)){audio?.playSE(a==='back'?'se.menu.cancel':'se.menu.select');show(destination(current,a));}
  }
  root.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(el&&!el.disabled)action(el.dataset.action,el);});
- bindMenu(root,rt.mapping,()=>!dialog.open&&!settingUI.capturing&&!settingUI.saving&&!ACTIVE.has(rt.session.state),()=>{if(current==='PAUSE')action('resume');else action('back');});
+ window.addEventListener('keydown',e=>{if(current==='PAD_CAPTURE'&&!dialog.open&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();action('back');}},true);
+ bindMenu(root,rt.mapping,()=>!dialog.open&&!settingUI.capturing&&!settingUI.saving&&!padUI.capturing&&!ACTIVE.has(rt.session.state),()=>{if(current==='PAUSE')action('resume');else action('back');});
  window.addEventListener('resize',()=>{if(ACTIVE.has(rt.session.state)&&!layoutOK())rt.pause(true);});
  function padContext(){if(root.inert||settingUI.saving||editor.draft.busy||padUI.busy||settingUI.capturing||padUI.capturing||current==='PAD_PAUSE_NEUTRAL')return 'off';return ACTIVE.has(rt.session.state)?'game':'menu';}
  function padMenu(a){const target=dialog.open?dialog:root;if(a==='previous'||a==='next'){moveFocus(target,a==='previous'?-1:1);return;}if(a==='back'&&dialog.open){dialog.querySelector('[data-no]')?.click();return;}if(a==='back'){action(current==='PAUSE'?'resume':'back');return;}if(a==='confirm'&&target.contains(document.activeElement))document.activeElement.click();}
