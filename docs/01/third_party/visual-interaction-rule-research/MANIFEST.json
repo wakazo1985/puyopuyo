@@ -1,0 +1,1060 @@
+{
+  "collection_date_jst": "2026-12-17",
+  "stage": "01-A rule/presentation requirement evidence; 01-B implementation adoption not started",
+  "scope": "character selection and reactions, title animation, visual joins and deformation, background layers and fit; no assets or third-party game recreation",
+  "acquisition": "upstream tree and original content via GitHub; before commit prospective tree checked 98/98 exact Git blob SHA; no source edits or executions",
+  "counts": {
+    "total": 98,
+    "filesByCategory": {
+      "code": 54,
+      "test": 19,
+      "license": 6,
+      "other": 19
+    },
+    "originalFitFixtures": 2880
+  },
+  "repositories": [
+    {
+      "repo": "tweenjs/tween.js",
+      "commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "role": "タイトルタイムライン、ロゴ緩急、ピースの伸縮/弾み、停止/再入場、画面切替",
+      "version": "package.json 25.0.0 (固定コミットソース。公開npm版との同一性は未検査)",
+      "license": "MIT; Robert Penner easing copyright retained; metadata NOASSERTION but original LICENSE and package license MIT verified",
+      "deps": "runtime dependencies {}; TS/Rollup/nodeunit/Playwright build/test tools not executed",
+      "tests": "src/tests.ts and runner: stop, pause/resume, group/timeline not restart stopped tweens, repeat and yoyo; not executed",
+      "decision": "client rendering candidate; feed visual time explicitly; no change to game tick, no animation blocking UI"
+    },
+    {
+      "repo": "straker/kontra",
+      "commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "role": "キャラクターSpriteSheet/Animation、独立コピー、Scene.show/hide、描画順/イベント、背景とUIの描画層",
+      "version": "10.0.2",
+      "license": "MIT",
+      "deps": "Canvas/DOM, internal gameObject/updatable/vector/events/core/helpers/utils, preprocessor-based build. Selected files include relevant modules, but complete engine, integration fixtures and full build deps are not collected.",
+      "tests": "saved unit/integration test definitions cover sprite animation clone, frame corruption, scene/show/hide/game loop, grid and events; not run",
+      "decision": "reference/partial candidate only; keep current canvas and DOM, no wholesale engine replacement"
+    },
+    {
+      "repo": "syropian/autotile",
+      "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "role": "色別4方向16マスク・接続画像の決定、同グループのみ連結・局所更新・画像不足の処理",
+      "version": "1.0.1",
+      "license": "MIT",
+      "deps": "TypeScript source, no runtime dependencies declared; direct internal modules copied. TS build and test deps not executed; adapter from board color rows needed.",
+      "tests": "test/autotile.test.ts: 16 masks, group by pathType, missing theme policy, idempotent, local edits, no input mutation; 17 it definitions",
+      "decision": "strong candidate; group key=color, visible fixed cells only; code never writes game rules, upstream path art not reused"
+    },
+    {
+      "repo": "jakelazaroff/roving-tabindex",
+      "commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+      "role": "複数キャラ選択の2Dフォーカス、押下とフォーカス分離、無効項目スキップ",
+      "version": "0.3.3",
+      "license": "MIT",
+      "deps": "ES module, Web Components, DOM; no runtime deps declared; browser Vitest test config included; gamepad adapter not upstream",
+      "tests": "roving-tabindex.test.js: row/column, skips disabled, wrap, focus mutation; not executed",
+      "decision": "candidate; use existing bindMenu and pad mapping, avoid duplicate key input; test keyboard, pad, mouse and cancel separately"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "role": "スカラー場から補間付き輪郭生成。ゼリー状輪郭/スムーズな接続表現の比較",
+      "version": "4.0.3",
+      "license": "ISC",
+      "deps": "d3-array ^3.2.4 not archived from upstream; internal source files included; rendering adapter and threshold/pixel budget not determined",
+      "tests": "test/contours-test.js: empty polygon, simple polygon, smoothing switch, thresholds; not run",
+      "decision": "reference/candidate for optional visual contour only; diagonal bridges between distinct logical groups and masking user art must be prevented; not logical fusion"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "role": "背景のcover/contain・トリミング座標・アンカー、画像差替プレビュー",
+      "version": "1.0.0",
+      "license": "MIT",
+      "deps": "pure math TypeScript + upstream dist JS/typings; no runtime dependencies declared; source/test fixture preserved; test harness uses Node; reject zero/NaN dimensions at adapter; old transform-point dist not proven current",
+      "tests": "src/test/index.ts checks exact x/y/width/height; original fixtures.json 2,880 entries; no test execution",
+      "decision": "candidate compare existing fitToBounds (contain), use cover only for background; portraits/board/piece stay contain; no changing user images"
+    }
+  ],
+  "files": [
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "LICENSE",
+      "sha": "0de4f0b667617bcd4a7619c1a0c6b29a8d229442",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/LICENSE",
+      "mode": "100644",
+      "bytes": 1166,
+      "category": "license"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "package.json",
+      "sha": "b1a32c7cabbdf0176b83e013200ee8245e87fafa",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/package.json",
+      "mode": "100644",
+      "bytes": 2324,
+      "category": "other"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "README.md",
+      "sha": "030e17838009b779ce44f3e97c6ab1cfae780e55",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/README.md",
+      "mode": "100644",
+      "bytes": 15598,
+      "category": "other"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "docs/user_guide.md",
+      "sha": "44343f922d55b47b7f7b17543022af8b930fdbea",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/docs/user_guide.md",
+      "mode": "100644",
+      "bytes": 35374,
+      "category": "other"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "dist/tween.esm.js",
+      "sha": "62b641f51dc9dc8c2baa0ec909c471c14eca34d7",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/dist/tween.esm.js",
+      "mode": "100644",
+      "bytes": 100077,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "dist/tween.d.ts",
+      "sha": "391aae82dc19653808495bed129ece105872725e",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/dist/tween.d.ts",
+      "mode": "100644",
+      "bytes": 41785,
+      "category": "other"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/Curve.ts",
+      "sha": "8ecc692c7ab4cbffc83d85660da0dfd29d52712a",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/Curve.ts",
+      "mode": "100644",
+      "bytes": 18797,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/Easing.ts",
+      "sha": "e9ed93bc12d3d66a9e4e0bf59dfda00507aab840",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/Easing.ts",
+      "mode": "100644",
+      "bytes": 5887,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/Group.ts",
+      "sha": "a35f14e398b7d518d6d7fa5f81bc9cacd767026b",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/Group.ts",
+      "mode": "100644",
+      "bytes": 2923,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/Index.ts",
+      "sha": "379b96bc873d2435327f37ed97b5faa9a4c1f554",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/Index.ts",
+      "mode": "100644",
+      "bytes": 10998,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/Interpolation.ts",
+      "sha": "d1b801e5b70663c659ea98876716aa2775c0147b",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/Interpolation.ts",
+      "mode": "100644",
+      "bytes": 2138,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/Now.ts",
+      "sha": "c3b4c390c62dae8bed4a45be31ed4aee29d4612b",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/Now.ts",
+      "mode": "100644",
+      "bytes": 194,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/Sequence.ts",
+      "sha": "a66c6aab34f55d6fae0cee3da90cc07bb08e123e",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/Sequence.ts",
+      "mode": "100644",
+      "bytes": 138,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/TimeScaler.ts",
+      "sha": "1400ddd7b0b2254e77b883b740109b4c68dc8ae1",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/TimeScaler.ts",
+      "mode": "100644",
+      "bytes": 3497,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/Timeline.ts",
+      "sha": "c0c5603eb5addc058fef5b70f5385d51d661a9a1",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/Timeline.ts",
+      "mode": "100644",
+      "bytes": 22076,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/Tween.ts",
+      "sha": "5c831bb1844f485262a7f56c86d68fa1ffeb9810",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/Tween.ts",
+      "mode": "100644",
+      "bytes": 19828,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/Version.ts",
+      "sha": "741344665d0e56424160b6a2b1db4eee65c9596d",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/Version.ts",
+      "mode": "100644",
+      "bytes": 48,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/mainGroup.ts",
+      "sha": "eb6c1597154befecf2b03571257981160b8816f2",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/mainGroup.ts",
+      "mode": "100644",
+      "bytes": 66,
+      "category": "code"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "src/tests.ts",
+      "sha": "7302e32365cd134dff10af400886c5a209e7df12",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/tests.ts",
+      "mode": "100644",
+      "bytes": 97170,
+      "category": "test"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "test/unit/nodeunitheadless.cjs",
+      "sha": "d5dff2a84894319891018898ec6f0c29d6a4b609",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/test/unit/nodeunitheadless.cjs",
+      "mode": "100644",
+      "bytes": 206,
+      "category": "test"
+    },
+    {
+      "repo": "tweenjs/tween.js",
+      "upstream_commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "upstream_path": "tsconfig.json",
+      "sha": "afa8da175680c647441a093f98c8e42894e0e982",
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/tsconfig.json",
+      "mode": "100644",
+      "bytes": 478,
+      "category": "other"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "LICENSE",
+      "sha": "bc52cc950f940eed5b2d01d49989e25380a28286",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/LICENSE",
+      "mode": "100644",
+      "bytes": 1080,
+      "category": "license"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "package.json",
+      "sha": "f6b20d8f44dffda9f6e97b965bb5246bf47d6314",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/package.json",
+      "mode": "100644",
+      "bytes": 2339,
+      "category": "other"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "README.md",
+      "sha": "5bfebac246f08fe4d2ccfb457033cea0db42232f",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/README.md",
+      "mode": "100644",
+      "bytes": 1200,
+      "category": "other"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/animation.js",
+      "sha": "b15e31190db755568ab71526fc49d27d7199d973",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/animation.js",
+      "mode": "100644",
+      "bytes": 7094,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/sprite.js",
+      "sha": "c28cf3d2b9a98589cf5264bf56db01649afbfa8f",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/sprite.js",
+      "mode": "100644",
+      "bytes": 5675,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/spriteSheet.js",
+      "sha": "625f7460fba80de656a26719e5adcf897fd95401",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/spriteSheet.js",
+      "mode": "100644",
+      "bytes": 7531,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/scene.js",
+      "sha": "2610900a9deab7de3c4b36265be65e82204d7496",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/scene.js",
+      "mode": "100644",
+      "bytes": 11942,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/gameObject.js",
+      "sha": "c7948ad6befc6c6936df2f6387fd76c348baae0d",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/gameObject.js",
+      "mode": "100644",
+      "bytes": 21029,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/updatable.js",
+      "sha": "49c8ead7d79ac83b1155b76d9fd03d0f7eba8992",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/updatable.js",
+      "mode": "100644",
+      "bytes": 5713,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/gameLoop.js",
+      "sha": "2be28cae03dbb3f1ad204469bfc38230b26299c9",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/gameLoop.js",
+      "mode": "100644",
+      "bytes": 5314,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/events.js",
+      "sha": "21299a72aaf886ba19a77eaf7b3dd38fa1a952e9",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/events.js",
+      "mode": "100644",
+      "bytes": 2122,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/utils.js",
+      "sha": "1b96928ff67ee4bf272401e8242396b1fb3391bd",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/utils.js",
+      "mode": "100644",
+      "bytes": 2013,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/helpers.js",
+      "sha": "30b365003ed1350a9843d8a20be356a2d8013eec",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/helpers.js",
+      "mode": "100644",
+      "bytes": 9957,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/core.js",
+      "sha": "558f32671b3eb645adddc94b429856f0771af23d",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/core.js",
+      "mode": "100644",
+      "bytes": 3006,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/vector.js",
+      "sha": "eafbce830f76c088c30cfcf19309d801e42dbefa",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/vector.js",
+      "mode": "100644",
+      "bytes": 6368,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/kontra.defaults.js",
+      "sha": "41782ab02a6f50e49af483ee235501b82d2da6b8",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/kontra.defaults.js",
+      "mode": "100644",
+      "bytes": 3038,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/assets.js",
+      "sha": "ae3b3176d934d159341c94abd0fb6e9589542ec1",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/assets.js",
+      "mode": "100644",
+      "bytes": 13403,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "src/grid.js",
+      "sha": "ee10297e38b2e69619af1071f39931d6db5b3252",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/src/grid.js",
+      "mode": "100644",
+      "bytes": 11527,
+      "category": "code"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "test/unit/animation.spec.js",
+      "sha": "a62724d4e86962c6f64e0eddf10a33229986f835",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/test/unit/animation.spec.js",
+      "mode": "100644",
+      "bytes": 7638,
+      "category": "test"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "test/unit/sprite.spec.js",
+      "sha": "1a3f187be529401577009bb1c3e46114b2332f90",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/test/unit/sprite.spec.js",
+      "mode": "100644",
+      "bytes": 7484,
+      "category": "test"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "test/unit/spriteSheet.spec.js",
+      "sha": "e005bd42626bbbcf6f5f53765b9905de91286797",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/test/unit/spriteSheet.spec.js",
+      "mode": "100644",
+      "bytes": 4470,
+      "category": "test"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "test/unit/scene.spec.js",
+      "sha": "09495acbc19a52d65110dd8bc709b55e02df87f6",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/test/unit/scene.spec.js",
+      "mode": "100644",
+      "bytes": 18169,
+      "category": "test"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "test/unit/gameObject.spec.js",
+      "sha": "311e241f91047d79cb1ef6612faff95bbbe310fb",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/test/unit/gameObject.spec.js",
+      "mode": "100644",
+      "bytes": 33016,
+      "category": "test"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "test/unit/gameLoop.spec.js",
+      "sha": "cbc5f9c9f76902c23152ce10d8ecddba1bc70f16",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/test/unit/gameLoop.spec.js",
+      "mode": "100644",
+      "bytes": 7310,
+      "category": "test"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "test/unit/grid.spec.js",
+      "sha": "6d0832e18d38c8db7dadee660fef85283f14236e",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/test/unit/grid.spec.js",
+      "mode": "100644",
+      "bytes": 22284,
+      "category": "test"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "test/unit/events.spec.js",
+      "sha": "a546c4a089975d09d97ff918c1c50f6d35f0ba08",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/test/unit/events.spec.js",
+      "mode": "100644",
+      "bytes": 3438,
+      "category": "test"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "test/integration/scene.spec.js",
+      "sha": "74e2b691efaf914351d015f18eaa580a2f2435d0",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/test/integration/scene.spec.js",
+      "mode": "100644",
+      "bytes": 2298,
+      "category": "test"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "test/integration/sprite.spec.js",
+      "sha": "f7dc86c4165bbf93976c64f5afca198895ec20e2",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/test/integration/sprite.spec.js",
+      "mode": "100644",
+      "bytes": 2492,
+      "category": "test"
+    },
+    {
+      "repo": "straker/kontra",
+      "upstream_commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "upstream_path": "test/setup.js",
+      "sha": "6c255b0242944d862ef4ad43d6820e81e7b77ed5",
+      "path": "docs/01/third_party/visual-interaction-rule-research/straker/kontra/test/setup.js",
+      "mode": "100644",
+      "bytes": 1035,
+      "category": "test"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "LICENSE",
+      "sha": "34176c0d0de33fe21d5950e486cff919b4eb1d20",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/LICENSE",
+      "mode": "100644",
+      "bytes": 1073,
+      "category": "license"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "package.json",
+      "sha": "79e70f57ddbf7cf2fd591075fe6451e87e781d47",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/package.json",
+      "mode": "100644",
+      "bytes": 2643,
+      "category": "other"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "README.md",
+      "sha": "30308cf8f022f67825f63a2a093dfa571aa18f65",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/README.md",
+      "mode": "100644",
+      "bytes": 6362,
+      "category": "other"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "src/core/autotile.ts",
+      "sha": "19b48b7b4e27b9b32ecb28ddd6ea276f31a91f02",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/autotile.ts",
+      "mode": "100644",
+      "bytes": 3140,
+      "category": "code"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "src/core/bitmask.ts",
+      "sha": "38e3153a0bf41503da39a0931f3182db0f036e61",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/bitmask.ts",
+      "mode": "100644",
+      "bytes": 520,
+      "category": "code"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "src/core/types.ts",
+      "sha": "ab7d9e2eb20a5b754403aacfc2e3c879a743500a",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/types.ts",
+      "mode": "100644",
+      "bytes": 1535,
+      "category": "code"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "src/debug/mask-lookup.ts",
+      "sha": "bc42aa69e51c49b0479f7d1dccc8b514c76fe3ce",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/debug/mask-lookup.ts",
+      "mode": "100644",
+      "bytes": 1412,
+      "category": "code"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "src/profiles/path-fourWay.ts",
+      "sha": "29f477603e32a2445b2b0b2732b7bd8cdbe570c6",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/profiles/path-fourWay.ts",
+      "mode": "100644",
+      "bytes": 6363,
+      "category": "code"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "src/validation/theme.ts",
+      "sha": "1f27c0f4087bcd865e89faf86651a3cca0acd95e",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/validation/theme.ts",
+      "mode": "100644",
+      "bytes": 2520,
+      "category": "code"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "test/autotile.test.ts",
+      "sha": "96a5d932240c5ddef2714efda0f7df051a60d529",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/test/autotile.test.ts",
+      "mode": "100644",
+      "bytes": 15053,
+      "category": "test"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "tsconfig.esm.json",
+      "sha": "0839197afdb80d7fb9f3de18ab289ada12b3c594",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/tsconfig.esm.json",
+      "mode": "100644",
+      "bytes": 117,
+      "category": "other"
+    },
+    {
+      "repo": "syropian/autotile",
+      "upstream_commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+      "upstream_path": "tsconfig.types.json",
+      "sha": "6095610551bb85ca7039c01bad09f73c4ac717c9",
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/tsconfig.types.json",
+      "mode": "100644",
+      "bytes": 182,
+      "category": "other"
+    },
+    {
+      "repo": "jakelazaroff/roving-tabindex",
+      "upstream_commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+      "upstream_path": "LICENSE",
+      "sha": "7a84cbf3b53fcf9493fc8fa0c799981153922067",
+      "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/LICENSE",
+      "mode": "100644",
+      "bytes": 1070,
+      "category": "license"
+    },
+    {
+      "repo": "jakelazaroff/roving-tabindex",
+      "upstream_commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+      "upstream_path": "package.json",
+      "sha": "d1fa945838549d030696d301ffc5bd811e0a5a41",
+      "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/package.json",
+      "mode": "100644",
+      "bytes": 858,
+      "category": "other"
+    },
+    {
+      "repo": "jakelazaroff/roving-tabindex",
+      "upstream_commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+      "upstream_path": "README.md",
+      "sha": "e28d03e361a014207300a33d70e71c787a863d44",
+      "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/README.md",
+      "mode": "100644",
+      "bytes": 5541,
+      "category": "other"
+    },
+    {
+      "repo": "jakelazaroff/roving-tabindex",
+      "upstream_commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+      "upstream_path": "roving-tabindex.js",
+      "sha": "e429dfc281cbe89f9b3a741d9ab2d39c8ddf7420",
+      "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/roving-tabindex.js",
+      "mode": "100644",
+      "bytes": 7420,
+      "category": "code"
+    },
+    {
+      "repo": "jakelazaroff/roving-tabindex",
+      "upstream_commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+      "upstream_path": "roving-tabindex.test.js",
+      "sha": "172593ef5dcf29f3127c62e00c0442018b006ff9",
+      "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/roving-tabindex.test.js",
+      "mode": "100644",
+      "bytes": 13929,
+      "category": "test"
+    },
+    {
+      "repo": "jakelazaroff/roving-tabindex",
+      "upstream_commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+      "upstream_path": "vitest.config.js",
+      "sha": "413192b0a7c6697d48cd65d16550986862b1d9df",
+      "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/vitest.config.js",
+      "mode": "100644",
+      "bytes": 246,
+      "category": "other"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "LICENSE",
+      "sha": "010e0ca60ab78dcd3d0ce05f22a23ba70347ad2a",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/LICENSE",
+      "mode": "100644",
+      "bytes": 731,
+      "category": "license"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "package.json",
+      "sha": "b0ad61403b2b54d75b190d82dbf9257451007180",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/package.json",
+      "mode": "100644",
+      "bytes": 1487,
+      "category": "other"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "README.md",
+      "sha": "8ba5ad873fb018a987edc876dbc91f1cde7b9fe5",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/README.md",
+      "mode": "100644",
+      "bytes": 527,
+      "category": "other"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "src/area.js",
+      "sha": "2157a7efc0315c7856556420dae502960e2883a8",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/src/area.js",
+      "mode": "100644",
+      "bytes": 230,
+      "category": "code"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "src/ascending.js",
+      "sha": "8939af70dc3f84e032d5d37adfda27ba9d1427a1",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/src/ascending.js",
+      "mode": "100644",
+      "bytes": 50,
+      "category": "code"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "src/constant.js",
+      "sha": "3487c0ddfaabca50218341abd733df08493b568c",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/src/constant.js",
+      "mode": "100644",
+      "bytes": 29,
+      "category": "code"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "src/contains.js",
+      "sha": "f364b354459966a950954c4adacdb5b78f35ec4a",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/src/contains.js",
+      "mode": "100644",
+      "bytes": 871,
+      "category": "code"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "src/contours.js",
+      "sha": "90faf82048bf0f1d3f17e5eadd2a9027cd45f556",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/src/contours.js",
+      "mode": "100644",
+      "bytes": 6973,
+      "category": "code"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "test/contours-test.js",
+      "sha": "a0ae09ff1de97e378a9cc6597954f3c432eafd88",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/test/contours-test.js",
+      "mode": "100644",
+      "bytes": 11325,
+      "category": "test"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "test/asserts.js",
+      "sha": "eddf2d1d3e8cd81731ea389acd5a30be79aec498",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/test/asserts.js",
+      "mode": "100644",
+      "bytes": 630,
+      "category": "test"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "src/array.js",
+      "sha": "d2361352433e0bf183766f6c66d398891208e13d",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/src/array.js",
+      "mode": "100644",
+      "bytes": 62,
+      "category": "code"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "src/noop.js",
+      "sha": "6ab80bc8d76f773adb2ad898b2ebf98afca9e6f0",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/src/noop.js",
+      "mode": "100644",
+      "bytes": 29,
+      "category": "code"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "src/index.js",
+      "sha": "8e6b5f0de7769338715b3bcc137d341575f81c0f",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/src/index.js",
+      "mode": "100644",
+      "bytes": 107,
+      "category": "code"
+    },
+    {
+      "repo": "d3/d3-contour",
+      "upstream_commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "upstream_path": "src/density.js",
+      "sha": "6d6b86be6943044b3bfa60bd526430db8a8688c4",
+      "path": "docs/01/third_party/visual-interaction-rule-research/d3/d3-contour/src/density.js",
+      "mode": "100644",
+      "bytes": 4185,
+      "category": "code"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "LICENSE",
+      "sha": "59e78a9c80712f62bece70f1dccac82bd0784277",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/LICENSE",
+      "mode": "100644",
+      "bytes": 1069,
+      "category": "license"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "package.json",
+      "sha": "8550f7709fcca412b437527ec4a4f644e5806b86",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/package.json",
+      "mode": "100644",
+      "bytes": 1098,
+      "category": "other"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "README.md",
+      "sha": "5b76ef32eb2901c2ddcf4938495179230c7cafb8",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/README.md",
+      "mode": "100644",
+      "bytes": 5247,
+      "category": "other"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "src/fitter.ts",
+      "sha": "b44cdba05aa202480770184a7d3ef18aabb76e3d",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/fitter.ts",
+      "mode": "100644",
+      "bytes": 1559,
+      "category": "code"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "src/index.ts",
+      "sha": "aabeba79b1aadb1224e4c8c3209476f496003c3a",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/index.ts",
+      "mode": "100644",
+      "bytes": 160,
+      "category": "code"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "src/predicates.ts",
+      "sha": "c931cfdee112b12775f3ad8a9ba750350276bd68",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/predicates.ts",
+      "mode": "100644",
+      "bytes": 213,
+      "category": "code"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "src/transform-fitted-point.ts",
+      "sha": "1ec0affe3e0f0a3eaaae8c6c4373e83e94a37174",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/transform-fitted-point.ts",
+      "mode": "100644",
+      "bytes": 653,
+      "category": "code"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "src/types.ts",
+      "sha": "fccaf78e72e830b0738b046ff5602adf55d33ef2",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/types.ts",
+      "mode": "100644",
+      "bytes": 208,
+      "category": "code"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "src/test/index.ts",
+      "sha": "25d45a31e0597c444e1347df562aca02f691dafe",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/test/index.ts",
+      "mode": "100644",
+      "bytes": 719,
+      "category": "test"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "src/test/fixtures.json",
+      "sha": "3bf198b11b7fdc502e736fd96613b09050db9b0c",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/test/fixtures.json",
+      "mode": "100644",
+      "bytes": 950750,
+      "category": "test"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "dist/fitter.js",
+      "sha": "243622c85373113f3487894bc8343b2b95f02012",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/dist/fitter.js",
+      "mode": "100644",
+      "bytes": 1585,
+      "category": "code"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "dist/index.js",
+      "sha": "675343bf68e4eea7f6bb257ed435714fc9625084",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/dist/index.js",
+      "mode": "100644",
+      "bytes": 488,
+      "category": "code"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "dist/predicates.js",
+      "sha": "0accb123381227855e1e7fce9af5b270217ed59b",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/dist/predicates.js",
+      "mode": "100644",
+      "bytes": 274,
+      "category": "code"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "dist/transform-fitted-point.js",
+      "sha": "9bf2110963216f0aa05ddb433c27df8599e07688",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/dist/transform-fitted-point.js",
+      "mode": "100644",
+      "bytes": 685,
+      "category": "code"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "dist/transform-point.js",
+      "sha": "acb486a88edd3c90b9e0d7a5b765e229e23ade27",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/dist/transform-point.js",
+      "mode": "100644",
+      "bytes": 685,
+      "category": "code"
+    },
+    {
+      "repo": "nrkn/object-fit-math",
+      "upstream_commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+      "upstream_path": "tsconfig.json",
+      "sha": "0811102355237a6dea0a600152ee5efab4589811",
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/tsconfig.json",
+      "mode": "100644",
+      "bytes": 4733,
+      "category": "other"
+    }
+  ]
+}
