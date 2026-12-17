@@ -18,11 +18,25 @@ def run():
             return page.evaluate("""()=>{
               const root=document.querySelector('.screen:not([hidden])'),w=innerWidth;
               const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
-              const targets=[...root.querySelectorAll('button:not([hidden])')].filter(visible).map(e=>{const r=e.getBoundingClientRect();return {text:e.textContent,w:r.width,h:r.height,x:r.left,right:r.right};});
-              return {screen:document.querySelector('#screens').dataset.screen,overflow:document.documentElement.scrollWidth>w+1||root.scrollWidth>root.clientWidth+1,minWidth:Math.min(...targets.map(t=>t.w)),minHeight:Math.min(...targets.map(t=>t.h)),outside:targets.filter(t=>t.x<-.5||t.right>w+.5).map(t=>t.text)};
+              const targets=[...root.querySelectorAll('button:not([hidden])')].filter(visible).map(e=>{const r=e.getBoundingClientRect();return {text:e.textContent,w:r.width,h:r.height,x:r.left,right:r.right,y:r.top,bottom:r.bottom};});
+              const shortGaps=[];
+              for(let i=0;i<targets.length;i++)for(let j=i+1;j<targets.length;j++){
+                const a=targets[i],b=targets[j],dx=Math.max(0,a.x-b.right,b.x-a.right),dy=Math.max(0,a.y-b.bottom,b.y-a.bottom);
+                if(Math.hypot(dx,dy)<7.9)shortGaps.push([a.text,b.text,dx,dy]);
+              }
+              const rgb=s=>(s.match(/[\\d.]+/g)||[]).map(Number);
+              const opaque=(e)=>{for(let n=e;n;n=n.parentElement){const c=rgb(getComputedStyle(n).backgroundColor);if(c.length===3||c.length===4&&c[3]>=.99)return c.slice(0,3);}return [255,255,255];};
+              const luminance=c=>c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+              const ratio=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+              const lowText=[],lowBoundary=[];
+              const controls=[root,...root.querySelectorAll('button:not(:disabled),a,select:not(:disabled),label,h1,h2,p')].filter(visible);
+              for(const e of controls){const css=getComputedStyle(e),foreground=rgb(css.color),background=opaque(e),r=ratio(foreground,background);if(r<4.5)lowText.push([e.textContent.slice(0,60),r]);
+                if(e.matches('button,select')&&css.borderTopStyle!=='none'){const c=ratio(rgb(css.borderTopColor),opaque(e.parentElement));if(c<3)lowBoundary.push([e.textContent.slice(0,60),c]);}
+              }
+              return {screen:document.querySelector('#screens').dataset.screen,overflow:document.documentElement.scrollWidth>w+1||root.scrollWidth>root.clientWidth+1,minWidth:Math.min(...targets.map(t=>t.w)),minHeight:Math.min(...targets.map(t=>t.h)),outside:targets.filter(t=>t.x<-.5||t.right>w+.5).map(t=>t.text),shortGaps,lowText,lowBoundary};
             }""")
         def check(s,seen):
-            screen(s);m=geometry();assert not m["overflow"] and not m["outside"] and m["minWidth"]>=47.9 and m["minHeight"]>=47.9,m;seen.append(m)
+            screen(s);m=geometry();assert not m["overflow"] and not m["outside"] and m["minWidth"]>=47.9 and m["minHeight"]>=47.9 and not m["shortGaps"] and not m["lowText"] and not m["lowBoundary"],m;seen.append(m)
         for w,h in SIZES:
             for scale in [100,125,150]:
                 page.set_viewport_size({"width":w,"height":h})
