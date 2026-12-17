@@ -1,4 +1,4 @@
-# ぷよぷよ型ゲーム｜工程02「制作・検証」詳細ロードマップ【01-G確定版】
+# オリジナル落ち物連鎖パズル｜工程02「制作・検証」詳細ロードマップ【01-G再確定待ち】
 
 **現行対象の変更（2026-12-17・ユーザー確認済み）：Windows 11 x64用デスクトップ `.exe`。外部ブラウザ（Safari/WebKit・Chrome/Edge/Firefox）とMacは製品対応・必須検証対象外。既存のゲーム本体と固定素材・保存・操作をElectron同梱Chromiumで利用する。旧PCブラウザ/GitHub Pagesの採用記録・実行証拠は履歴として保持し、現行配布/検査の指示として使用しない。現行仕様は [WINDOWS_DESKTOP_TARGET](docs/02/WINDOWS_DESKTOP_TARGET.md) を優先。**
 更新：2026-12-16／wakazo1985/puyopuyo。これは制作手順であり実行結果ではない。**ROADMAP_01.md 16/16合格と保存再取得確認前は02開始禁止。** 製品試験の進捗はdocs/02/STATUS.mdを正本とする。Windowsデスクトップ専用、キーボード・マウスによるメニュー/設定・ゲームパッド必須。スマホ・タブレット・タッチ専用ゲーム操作なし。追加課金禁止。
@@ -15,7 +15,7 @@
 [選択部品・依存関係の確定](docs/01/CODE_DEPENDENCY_FINAL_20261216.md)と[参照台帳](docs/01/CODE_DEPENDENCY_FINAL_20261216.json)を各制作作業の追加入力にする。79参照、66ファイル、59直接依存辺、追加114原本の照合。01の16/16再確定・保存確認前は02開始禁止。
 
 ## 単一責務・実装境界
-Bは論理盤面・ルール・乱数・得点、Cは60tick時計・セッション・論理操作/キー入力、Dは画面状態・DOM/焦点、Eは画像レンダラ・演出、FはSEを含む唯一のHowler管理、Gは同管理へのBGM/許可、Hは38枠候補と検証/UI、Iは唯一のIndexedDB保存と確定反映、Jは同論理入力へのパッドとPC視認性、Kは非採用監査、Lは統合実測、Mは配布/引継ぎ。共通IFの所有者を変更する場合は元の責務と回帰を記録。盤面/時計/画面状態/音声/素材管理/DBを二重化しない。原本の全アプリ・他ゲームの画像や固有ルール・別ゲームエンジンを導入しない。
+Bは論理盤面・ルール・乱数・得点、Cは60tick時計・セッション・論理操作/キー入力、Dは画面状態・DOM/焦点、Eは画像レンダラ・演出、FはSEを含む唯一のHowler管理、Gは同管理へのBGM/許可、Hは38枠候補と検証/UI、Iは唯一のIndexedDB保存と確定反映、Jは同論理入力へのパッドとPC視認性、Kは採用モード・キャラクター選択・CPU対戦の統合検査、Lは統合実測、Mは配布/引継ぎ。共通IFの所有者を変更する場合は元の責務と回帰を記録。盤面/時計/画面状態/音声/素材管理/DBを二重化しない。原本の全アプリ・他ゲームの画像や固有ルール・別ゲームエンジンを導入しない。
 フォルダ: src/、tests/、scripts/、docs/01/（研究資料）、docs/02/（実行証拠）、dist/（配布候補）。記載ファイル名は02の制作時に用いる配置設計で、現時点では未作成。既存正常ファイルが存在すれば引継ぎ、同名の重複実装を禁止。配布先pathと素材IDはASSET_MANIFESTが正本。srcからdistへ承認済みファイルだけをコピー・変換。詳細な機械可読入力・原本path・各作業のテスト担当は[作業台帳](docs/01/ROADMAP_02_EXECUTION_20261216.json)。
 ## 実行環境・コマンド
 Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7.1.4固定参照（実バイナリ版/ビルド/SHAを記録）、既存Howler 2.2.4/idb-keyval 6.3.0。02-Aで実行ファイルを作成する。予定コマンド：`node scripts/build.mjs`、`node --test tests/unit/*.test.mjs`、`python -m http.server 8000 --bind 127.0.0.1 --directory stage`、`python tests/browser/run.py --browser chromium --url http://127.0.0.1:8000/puyopuyo/`（旧ブラウザ向けではなく既存内部Chromium回帰として維持）。stage/puyopuyoへdistを配置。新規 `node scripts/package-desktop.mjs` によりElectron45.8.0・Packager20.3.1固定のWindows x64 exeを生成。Windowsランナーで実exe起動、Windows11 x64実PCの物理パッド・実出力・性能を別途検査。物理PC・実DB・音声・管理者制限は未確認。既存性能/測定条件を維持。出典再確認： https://nodejs.org/download/release/latest-jod/docs/api/test.html 、https://playwright.dev/python/docs/browsers 、https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site （2026-12-16）。
@@ -183,19 +183,14 @@ Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7
 
 ### 02-K｜採用した追加モード・ルールの制作と検証（採否による）
 
-- **目的**：確定した非採用範囲の混入を防ぎ、基本一人用だけを確認する。
-- **前提・依存**：02-J合格・保存確認。
-- **対象機能**：RULE-009、RULE-010、UI-018、AUDIO-029、IMG-036、IMG-037。対象画面・素材・期待値は対応台帳の各IDを参照。
-- **01仕様・入力**：[MODE_SCOPE.md](docs/01/MODE_SCOPE.md)、[DECISIONS.md](docs/01/DECISIONS.md)、[FEATURE_MATRIX.md](docs/01/FEATURE_MATRIX.md)、[HANDOFF_TRACE_CURRENT_20261216.json](docs/01/HANDOFF_TRACE_CURRENT_20261216.json)。
-- **採用コード・版・権利**：追加モード非採用／既存MODE_SCOPE.md／該当なし。非採用機能混入防止。 原本path・SHAは作業台帳に固定。
-- **使用素材**：既存採否台帳。追加素材・モードなし。
-- **実装内容**：追加モード制作対象なし。既存機能・コード・UI・依存・保存キーを監査し、難易度選択、対戦、AI、オンライン、おじゃま、専用ボイス、多言語、テーマ/背景変更、輸出入、タッチ専用等の非採用を確認。38枠一括割当て、通常/連鎖SE、必須パッドは削らない。
-- **作成・変更ファイル（予定）**：`tests/unit/scope.test.mjs`、`docs/02/scope-audit.md`。
-- **検証方法・期待結果**：TC-M01/M02/U05/A12/I05、C04/S03/P05の非採用範囲。
-- **担当テスト**：当作業完了時の最終担当 TC-M01、TC-M02、TC-U05、TC-A12、TC-I05。部分検査 TC-C04、TC-S03、TC-P05。関連機能の横断参照 TC-M01、TC-M02、TC-U05、TC-A12、TC-I05（最終担当は下表。前工程の適用部分は必須）。
-- **合格条件**：とことん固定速度のみ、非採用機能混入0、必須機能の欠落0。新規追加実装なし。
-- **失敗検知・修正・再検査・回帰**：混入のコード・UI・依存を根拠台帳と照合して該当箇所のみ除去、A～J回帰。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
-- **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
+- **目的**：必須のCPU対戦、キャラクター選択と01で採用した追加モード・ルールが開始から勝敗、再戦まで成立すること。既存一人用を維持する。
+- **前提**：01-A～G再合格・全入力確定・02-A～Jの再評価と差分制作/検査合格。
+- **対象機能**：旧RULE-009、RULE-010、UI-018、AUDIO-029、IMG-036、IMG-037および01で追加する全関連機能。採否・責任・詳細テストIDは01-G確定。
+- **採用コード・版・権利／使用素材**：01-B/Cの固定版原本・依存・ライセンス、独自キャラクター、対戦用画像・音源、UI・保存資料・期待値。未収集/権利未確認・仕様未確定のまま02に入らない。
+- **実装**：02-B～Jの単一所有部品を組み合わせ、モード・CPU・キャラ選択、決定、対戦、攻撃/勝敗、結果、再戦、中断・復帰を接続。採用追加モードも同じ契約で接続する。38枠、通常/連鎖SE・BGM、PC入力・保存を維持し、不要な全体作り直しを行わない。
+- **検証**：CPUの合法入力・難易度・負荷・両者盤面と勝敗、キャラ選択／取消／変更／表示／復元、例外・対戦再開、既存一人用回帰を実行。TC-M01/M02/U05/A12/I05、C04/S03/P05および01-Eの追加試験を採用条件に対応付けて検査する。旧TC-M02の不存在期待は現行では使わない。
+- **合格**：必須CPU対戦・キャラ選択・全採用追加モードの機能検査100%合格、既存製品機能/テストの欠落なし、未解決の当作業不具合0。非採用は現行で承認された範囲のみ検査。
+- **失敗時**：該当責務のコード/素材/画面/入力/保存を修正し、影響テスト・A～J回帰を再実行。実検査証拠をGitHubへ保存・再取得してからLへ。旧02-K合格のログは履歴。
 
 ### 02-L｜横断テスト・不具合修正・回帰検証
 
@@ -269,7 +264,7 @@ TC-P01の03配布再取得・クリーン起動再検査は別。Lは全適用�
 | TC-R13 | 02-C | [速度・固定猶予](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 | TC-R14 | 02-C | [移動・回転・固定中の入力](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 | TC-M01 | 02-K | [候補モードの採否と切替（条件付）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
-| TC-M02 | 02-K | [対戦候補の採否・勝敗（条件付）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-M02 | 02-K | [CPU対戦・勝敗の旧テスト定義（01-Eで現採用仕様に改訂）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 | TC-U03 | 02-J | [小画面・視認性・演出軽減](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 | TC-U04 | 02-J | [設定・エラー導線とフォーカス復旧](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 | TC-U05 | 02-K | [日本語以外のUI（採用時のみ）](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
@@ -290,7 +285,7 @@ TC-P01の03配布再取得・クリーン起動再検査は別。Lは全適用�
 | TC-P06 | 02-M | [01→02ロードマップ照合監査](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 
 ## 02終了・03「完成」への引継ぎ条件
-- [ ] 13作業すべて実装/検査/修正/回帰/保存再取得合格（Kは非採用確認）。
+- [ ] 13作業すべて実装/検査/修正/回帰/保存再取得合格（KはCPU対戦・キャラ選択と全採用モードの実動作確認）。
 - [ ] 全54 IDの02適用範囲合格、54必須欄・証拠、FAIL/BLOCKED/NOT_RUNの02必須残り0。全61機能と38差替え枠、15UI制作仕様、90状態を照合。
 - [ ] 画像・19段SE・11通常SE・BGM3・保存/復元/初期化・PCキー/パッド・音声許可・全画面・性能・対象4実PCと低性能基準の実測が既存QUALITY_CRITERIA合格。必須不具合0、権利違反0。
 - [ ] dist実物・SHA256・依存版/権利・操作説明・変更履歴・ログ・実行コマンド・復帰手順をHANDOFF_TO_03へ記録。研究用原本・ユーザー素材・未採用機能・追加費用なし。
