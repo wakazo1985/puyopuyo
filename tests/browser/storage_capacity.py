@@ -114,13 +114,15 @@ def run():
         assert product_rows()==product_before
         assert page.locator(".screen:visible [data-editor=apply]").is_enabled()
         assert "bgm-16m.wav" in page.locator(".screen:visible [data-meta]").inner_text()
+        page.locator("#modal [data-no]").click()
+        page.wait_for_function("document.activeElement===document.querySelector('.screen:not([hidden]) [data-editor=apply]')")
         cdp.send("Storage.overrideQuotaForOrigin",{"origin":ORIGIN})
         page.locator(".screen:visible [data-editor=apply]").click();qscreen("BGM")
         product_after=product_rows()
         assert product_after["assets"]["asset:puyo.color.1"]==product_before["assets"]["asset:puyo.color.1"]
         assert product_after["assets"]["asset:bgm.title"]["bytes"]==16*1024*1024
         assert product_after["meta"]["revision"]==product_before["meta"]["revision"]+1
-        print(json.dumps({"stage":"02-I","nativeQuotaUI":{"message":True,"oldDataPreserved":True,"candidatePreserved":True,"retryCommitted":True}},ensure_ascii=False),flush=True)
+        print(json.dumps({"stage":"02-I","nativeQuotaUI":{"message":True,"oldDataPreserved":True,"candidatePreserved":True,"focusRestored":True,"retryCommitted":True}},ensure_ascii=False),flush=True)
         blocked=page.evaluate("""async()=>{
           const {Storage}=await import('./app/storage/store.mjs');
           const name='blocked-native',warnings=[];
