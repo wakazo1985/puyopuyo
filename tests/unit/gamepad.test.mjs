@@ -59,3 +59,5 @@ test('capture rejects simultaneous presses, requires complete neutral and retain
  v.set('button:4',.399);r=captureStep(r.capture,d,v);assert.match(r.message,/複数入力/);assert.match(r.message,/1つ入力/);
  v.set('button:3',1);r=captureStep(r.capture,d,v);assert(r.accepted);assert.deepEqual(r.draft.game.cw,[button(3)]);
 });
+
+test('enumeration permission failure clears after successful read without selecting a device automatically',()=>{let denied=true;const p=pad();const a=new PadInput({read:()=>{if(denied)throw Error('denied');return [p];}});a.poll(1);assert.match(a.problem,/取得できません/);assert.equal(a.devices.length,0);denied=false;a.poll(2);assert.equal(a.problem,'');assert.equal(a.devices.length,1);assert.equal(a.selected,null);});

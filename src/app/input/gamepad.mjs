@@ -36,6 +36,7 @@ export class PadInput{
   let pads;
   try{pads=Array.from(this.read()??[]).filter(p=>p&&p.connected!==false&&Number.isSafeInteger(p.index)&&p.index>=0);}
   catch(e){this.devices=[];this.problem='コントローラーを取得できません';if(this.selected)this.disconnect(this.selected.index,t,this.problem);else this._publish();return;}
+  if(this.problem==='コントローラーを取得できません')this.problem='';
   this.devices=pads.flatMap(p=>{try{return [{index:p.index,signature:signatureOf(p)}];}catch{return[];}});
   this._publish();
   if(!this.selected)return;
