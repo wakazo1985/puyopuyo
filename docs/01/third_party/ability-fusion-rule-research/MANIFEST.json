@@ -1,0 +1,509 @@
+{
+  "collected_date_jst": "2026-12-17",
+  "stage": "01-A rule-spec-source evidence only; 01-B implementation adoption not started",
+  "usage": "unmodified reference copies; not game runtime; no execution or adaptation",
+  "repositories": [
+    {
+      "repo": "graphology/graphology",
+      "commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "version": "graphology-components 1.5.4",
+      "license": "MIT (component/indices/utils/graphology license files included)",
+      "role": "connected component enumeration, visited set, isolated nodes; weighted mass and gravity are project-specific and not provided",
+      "dependencies": "graphology-indices ^0.17.0, graphology-utils ^2.1.2, graphology-types >=0.19.0; graphology graph object and test dev dependencies not fully collected; direct algorithm files captured",
+      "test": "src/components/test.js — empty graph, isolated nodes, correct components, self-loop etc; test definitions only",
+      "decision": "candidate/reference; compare existing board BFS in 01-B; no automatic adoption"
+    },
+    {
+      "repo": "jakesgordon/javascript-state-machine",
+      "commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+      "version": "3.1.0",
+      "license": "MIT",
+      "role": "ability state transitions, invalid and pending transition rejection, transition order",
+      "dependencies": "runtime dependencies none declared for bundle; old ava/nyc test toolchain; no migration decision",
+      "test": "test/basics.js, transitions.js, errors.js, lifecycle.js plus helper; conditional transitions, direct edit rejection, pending state blocks duplicate activation; not run",
+      "decision": "candidate/reference; check synchronous subset and existing session FSM; promise and wall-clock logic not suitable as-is for deterministic simulation"
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "license": "MIT; GUT separately MIT",
+      "role": "ability grant, activation guards, cancellation, cooldown, lifecycle events, effects, tag and attribute map",
+      "dependencies": "Godot 4 GDScript, Timer, Resource, Node, GUT; relevant files/objects/resources and project config archived; test runner and assets not collected; not executable in Electron",
+      "test": "test_ability_container.gd, test_gameplay_attribute_map.gd: grant, duplicate tags, block, cooldown, activation, attribute changes; not run",
+      "decision": "reference only; do not add Godot or port blindly; fixed game ticks need different timer semantics"
+    },
+    {
+      "repo": "s-darr/interactive-connected-components",
+      "commit": "e0c93dd3ca0228a75216d1b4445f9f3768804537",
+      "license": "MIT",
+      "role": "four-neighbor BFS/DFS grid traversal, disjoint-set comparison",
+      "dependencies": "Go; go.mod copied; algorithm-specific sources and helper only",
+      "test": "no *_test.go in upstream tree; no upstream unit tests",
+      "decision": "reference only; observed Union handles only rootX rank > rootY and lacks alternate branch; do not adopt unionfind.go; use comparison not transplant"
+    }
+  ],
+  "rejected_from_archive": [
+    {
+      "repo": "hughsk/flood-fill",
+      "commit": "d8baa46b32a0deea1fd427dd0a6e4edeb2366c59",
+      "reason": "MIT declared in package.json but standalone license/copyright notice absent; code mutates source and reads neighbor outside expected boundary. Not selected for archival/adoption."
+    },
+    {
+      "repo": "qiao/PathFinding.js",
+      "commit": "2904a9afba483c02b5a61eb60fefd63e9b2db78c",
+      "reason": "MIT declared in package.json, standalone text not present in tree; no selected source archive for this round; plain grid movement not equivalent to paired-piece rotation."
+    }
+  ],
+  "files": [
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/components/LICENSE.txt",
+      "sha": "158967c8da93f1ea5ab5ac8efa7d7269392a0737",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/components/LICENSE.txt",
+      "mode": "100644",
+      "bytes": 1104
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/components/index.js",
+      "sha": "89acf70a1d3393c7391334dc1b9c25d46bc4a320",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/components/index.js",
+      "mode": "100644",
+      "bytes": 7584
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/components/package.json",
+      "sha": "4b8932e4d73561e31afc373f6e403f97c3d9d64b",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/components/package.json",
+      "mode": "100644",
+      "bytes": 912
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/components/test.js",
+      "sha": "8f7bea86460dc21f093b5ecb1b0d5874c9adff07",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/components/test.js",
+      "mode": "100644",
+      "bytes": 18272
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/components/index.d.ts",
+      "sha": "7b178582e32e265e975f3a3d8d6e4682e6414aaa",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/components/index.d.ts",
+      "mode": "100644",
+      "bytes": 1022
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/indices/dfs-stack.js",
+      "sha": "44eb583215c9a937e67eaa2e5bddff757b9ea96d",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/indices/dfs-stack.js",
+      "mode": "100644",
+      "bytes": 1717
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/indices/package.json",
+      "sha": "99011fd6b5bc46e8a01cd194a02e996b2051e504",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/indices/package.json",
+      "mode": "100644",
+      "bytes": 952
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/indices/LICENSE.txt",
+      "sha": "8607086012125253fc8fa77c2a8f0fbcce551429",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/indices/LICENSE.txt",
+      "mode": "100644",
+      "bytes": 1104
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/utils/is-graph.js",
+      "sha": "002184b7e7f1b7a9540486b896e951b11c2f1c67",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/utils/is-graph.js",
+      "mode": "100644",
+      "bytes": 529
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/utils/add-node.js",
+      "sha": "0eb14328ceff2311fe2fd6ac87f21fca48c696a3",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/utils/add-node.js",
+      "mode": "100644",
+      "bytes": 302
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/utils/add-edge.js",
+      "sha": "20d13ad6d00b17f1219f986b5a971a68fb1a5f43",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/utils/add-edge.js",
+      "mode": "100644",
+      "bytes": 2298
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/utils/package.json",
+      "sha": "b928d132d143b5dbeed985d7b43c54088c73be54",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/utils/package.json",
+      "mode": "100644",
+      "bytes": 1198
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/utils/LICENSE.txt",
+      "sha": "df12ee58e0ff4fa313b5bc24e694918ccc1b363a",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/utils/LICENSE.txt",
+      "mode": "100644",
+      "bytes": 1104
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/graphology/package.json",
+      "sha": "e4db5837c592bd4a287a937b790f74ae946deba6",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/graphology/package.json",
+      "mode": "100644",
+      "bytes": 2154
+    },
+    {
+      "repo": "graphology/graphology",
+      "upstream_commit": "86a1ceb14bb621a764f04495870b59b6c8c1fe8a",
+      "upstream_path": "src/graphology/LICENSE.txt",
+      "sha": "158967c8da93f1ea5ab5ac8efa7d7269392a0737",
+      "path": "docs/01/third_party/ability-fusion-rule-research/graphology/graphology/src/graphology/LICENSE.txt",
+      "mode": "100644",
+      "bytes": 1104
+    },
+    {
+      "repo": "jakesgordon/javascript-state-machine",
+      "upstream_commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+      "upstream_path": "LICENSE",
+      "sha": "b01dd40697c1d7e1b941c6681f179093e1087b09",
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/LICENSE",
+      "mode": "100644",
+      "bytes": 1110
+    },
+    {
+      "repo": "jakesgordon/javascript-state-machine",
+      "upstream_commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+      "upstream_path": "README.md",
+      "sha": "a2c4addcd491678afaa29279bbee3a97c12fa3c0",
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/README.md",
+      "mode": "100644",
+      "bytes": 4200
+    },
+    {
+      "repo": "jakesgordon/javascript-state-machine",
+      "upstream_commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+      "upstream_path": "dist/state-machine.js",
+      "sha": "b8b9e379a7890021cfc34c34d367ea86daa961f4",
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/dist/state-machine.js",
+      "mode": "100644",
+      "bytes": 20517
+    },
+    {
+      "repo": "jakesgordon/javascript-state-machine",
+      "upstream_commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+      "upstream_path": "lib/state-machine.js",
+      "sha": "b8b9e379a7890021cfc34c34d367ea86daa961f4",
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/lib/state-machine.js",
+      "mode": "100644",
+      "bytes": 20517
+    },
+    {
+      "repo": "jakesgordon/javascript-state-machine",
+      "upstream_commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+      "upstream_path": "package.json",
+      "sha": "a1435843ee70cd33d93aee0d3e20c226845016c7",
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/package.json",
+      "mode": "100644",
+      "bytes": 1255
+    },
+    {
+      "repo": "jakesgordon/javascript-state-machine",
+      "upstream_commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+      "upstream_path": "test/transitions.js",
+      "sha": "942a3b41e220763668a425967e958dcb73d7267b",
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/transitions.js",
+      "mode": "100644",
+      "bytes": 12027
+    },
+    {
+      "repo": "jakesgordon/javascript-state-machine",
+      "upstream_commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+      "upstream_path": "test/lifecycle.js",
+      "sha": "347ebf42c6efce3c1df0628658333807612001ba",
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/lifecycle.js",
+      "mode": "100644",
+      "bytes": 47057
+    },
+    {
+      "repo": "jakesgordon/javascript-state-machine",
+      "upstream_commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+      "upstream_path": "test/helpers/lifecycle_logger.js",
+      "sha": "fc9eb3400c216c6ebdbd00782e852d0f2d3237a0",
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/helpers/lifecycle_logger.js",
+      "mode": "100644",
+      "bytes": 588
+    },
+    {
+      "repo": "jakesgordon/javascript-state-machine",
+      "upstream_commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+      "upstream_path": "test/basics.js",
+      "sha": "d0f6060fe5ed5111b254a4a257180ff884250168",
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/basics.js",
+      "mode": "100644",
+      "bytes": 3893
+    },
+    {
+      "repo": "jakesgordon/javascript-state-machine",
+      "upstream_commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+      "upstream_path": "test/errors.js",
+      "sha": "fb852ca5be9578f93cb3a531fe7fa0deedcd63fc",
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/errors.js",
+      "mode": "100644",
+      "bytes": 4587
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "LICENSE",
+      "sha": "48036b8d7ca3487504ec24c9f0bb3fafd1c24cbe",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/LICENSE",
+      "mode": "100644",
+      "bytes": 1067
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "docs/ability-system.md",
+      "sha": "1437d0a62318fbc1f0e8eb1c76ee233a355d6727",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/docs/ability-system.md",
+      "mode": "100644",
+      "bytes": 9132
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "project.godot",
+      "sha": "3efd3dd54714d0db4f80d134f37d392cbbeb8bfa",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/project.godot",
+      "mode": "100644",
+      "bytes": 8424
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/gut/LICENSE.md",
+      "sha": "a38ac231fed3febe257c9e5fc31efb8ec7a39f90",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/gut/LICENSE.md",
+      "mode": "100644",
+      "bytes": 1107
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/objects/activation_event.gd",
+      "sha": "6d19d99a7f2009615c8dfe5f0a98ad95dfd40af3",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/objects/activation_event.gd",
+      "mode": "100644",
+      "bytes": 1756
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/objects/attribute_spec.gd",
+      "sha": "013db7ba0c4e1f73d68203b5a436e0dc6526cdec",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/objects/attribute_spec.gd",
+      "mode": "100644",
+      "bytes": 2732
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/resources/ability.gd",
+      "sha": "db6bba195284cd90090c2d29a2adbe54a11432d0",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/resources/ability.gd",
+      "mode": "100644",
+      "bytes": 7128
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/resources/attribute.gd",
+      "sha": "eb58d2402d63fb8f0dcba55760d28e05c7ccbbd5",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/resources/attribute.gd",
+      "mode": "100644",
+      "bytes": 613
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/resources/attribute_effect.gd",
+      "sha": "08f3081d41a77cc16369d6fde9bc6c35bdc59720",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/resources/attribute_effect.gd",
+      "mode": "100644",
+      "bytes": 3652
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/resources/attribute_effect_condition.gd",
+      "sha": "c309df82e911f696824572c0fbdf0b1341d7c26a",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/resources/attribute_effect_condition.gd",
+      "mode": "100644",
+      "bytes": 532
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/resources/attribute_table.gd",
+      "sha": "61f05cfe11aeb57f33c7bf554d5088d2551ef6dd",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/resources/attribute_table.gd",
+      "mode": "100644",
+      "bytes": 362
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/resources/stop_effect_at_value.gd",
+      "sha": "dc6488943a0f4e9319fd476e5e331f21a6d66035",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/resources/stop_effect_at_value.gd",
+      "mode": "100644",
+      "bytes": 859
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/resources/stop_effect_if_0.gd",
+      "sha": "f16341c2379d2184dffa86d29101688e5698fbe1",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/resources/stop_effect_if_0.gd",
+      "mode": "100644",
+      "bytes": 349
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/nodes/ability_container.gd",
+      "sha": "24425be81329405e0d21f386764f1a3fb9fa69a9",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/nodes/ability_container.gd",
+      "mode": "100644",
+      "bytes": 15269
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/nodes/gameplay_attribute_map.gd",
+      "sha": "cfc7cdb9861daf9bb7935e30d145f5eafe17b587",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/nodes/gameplay_attribute_map.gd",
+      "mode": "100644",
+      "bytes": 6218
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/nodes/gameplay_effect.gd",
+      "sha": "57703980346d485e721360fcc8b1c5c592879baf",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/nodes/gameplay_effect.gd",
+      "mode": "100644",
+      "bytes": 382
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/test/unit/test_ability_container.gd",
+      "sha": "a93dba368a87b7f2365ae676721e0e5fe8a948b5",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/test/unit/test_ability_container.gd",
+      "mode": "100644",
+      "bytes": 9255
+    },
+    {
+      "repo": "OctoD/godot-gameplay-systems",
+      "upstream_commit": "9349931cc7a5f3cb748c7f820b4073f2e31fc981",
+      "upstream_path": "addons/godot_gameplay_systems/attributes_and_abilities/test/unit/test_gameplay_attribute_map.gd",
+      "sha": "154dd2bad4be745a898ba0867110d3bebdae02a0",
+      "path": "docs/01/third_party/ability-fusion-rule-research/OctoD/godot-gameplay-systems/addons/godot_gameplay_systems/attributes_and_abilities/test/unit/test_gameplay_attribute_map.gd",
+      "mode": "100644",
+      "bytes": 5233
+    },
+    {
+      "repo": "s-darr/interactive-connected-components",
+      "upstream_commit": "e0c93dd3ca0228a75216d1b4445f9f3768804537",
+      "upstream_path": "LICENSE",
+      "sha": "69853c33b5f3e824c4df319446b911f039c01be2",
+      "path": "docs/01/third_party/ability-fusion-rule-research/s-darr/interactive-connected-components/LICENSE",
+      "mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "repo": "s-darr/interactive-connected-components",
+      "upstream_commit": "e0c93dd3ca0228a75216d1b4445f9f3768804537",
+      "upstream_path": "README.md",
+      "sha": "d9571808ffa6f7fe782fca1e8a4cfebe741b501a",
+      "path": "docs/01/third_party/ability-fusion-rule-research/s-darr/interactive-connected-components/README.md",
+      "mode": "100644",
+      "bytes": 1624
+    },
+    {
+      "repo": "s-darr/interactive-connected-components",
+      "upstream_commit": "e0c93dd3ca0228a75216d1b4445f9f3768804537",
+      "upstream_path": "algorithms/unionfind.go",
+      "sha": "c52700936ef86c4be8e50626e05308c8ccf5e773",
+      "path": "docs/01/third_party/ability-fusion-rule-research/s-darr/interactive-connected-components/algorithms/unionfind.go",
+      "mode": "100644",
+      "bytes": 715
+    },
+    {
+      "repo": "s-darr/interactive-connected-components",
+      "upstream_commit": "e0c93dd3ca0228a75216d1b4445f9f3768804537",
+      "upstream_path": "algorithms/bfs.go",
+      "sha": "4a2934128c52a222ad4152149918701761761f78",
+      "path": "docs/01/third_party/ability-fusion-rule-research/s-darr/interactive-connected-components/algorithms/bfs.go",
+      "mode": "100644",
+      "bytes": 1406
+    },
+    {
+      "repo": "s-darr/interactive-connected-components",
+      "upstream_commit": "e0c93dd3ca0228a75216d1b4445f9f3768804537",
+      "upstream_path": "algorithms/dfs.go",
+      "sha": "bb88a27d9808fcda8d53ea727575c21182bf5833",
+      "path": "docs/01/third_party/ability-fusion-rule-research/s-darr/interactive-connected-components/algorithms/dfs.go",
+      "mode": "100644",
+      "bytes": 1102
+    },
+    {
+      "repo": "s-darr/interactive-connected-components",
+      "upstream_commit": "e0c93dd3ca0228a75216d1b4445f9f3768804537",
+      "upstream_path": "algorithms/utils.go",
+      "sha": "cb7ea27237c5ef7309fc853095a8ee515f93345c",
+      "path": "docs/01/third_party/ability-fusion-rule-research/s-darr/interactive-connected-components/algorithms/utils.go",
+      "mode": "100644",
+      "bytes": 214
+    },
+    {
+      "repo": "s-darr/interactive-connected-components",
+      "upstream_commit": "e0c93dd3ca0228a75216d1b4445f9f3768804537",
+      "upstream_path": "go.mod",
+      "sha": "b2a4d38bad5cdd0cc559a82aac20923fa682aa06",
+      "path": "docs/01/third_party/ability-fusion-rule-research/s-darr/interactive-connected-components/go.mod",
+      "mode": "100644",
+      "bytes": 1703
+    }
+  ]
+}
