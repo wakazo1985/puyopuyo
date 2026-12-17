@@ -1,5 +1,8 @@
 # 01-E GitHub Pages公開方式・費用・検査方針（2026-12-16確定）
 
+**現行対象の変更（2026-12-17・ユーザー確認済み）：Windows 11 x64用デスクトップ `.exe`。外部ブラウザ（Safari/WebKit・Chrome/Edge/Firefox）とMacは製品対応・必須検証対象外。既存のゲーム本体と固定素材・保存・操作をElectron同梱Chromiumで利用する。旧PCブラウザ/GitHub Pagesの採用記録・実行証拠は履歴として保持し、現行配布/検査の指示として使用しない。現行仕様は [WINDOWS_DESKTOP_TARGET](../02/WINDOWS_DESKTOP_TARGET.md) を優先。**
+以下の2026-12-16ブラウザ/Pages関連表・旧実績は歴史資料。現行Windows exeの検査・配布条件は上記仕様を使用し、旧基準の機能・数値・試験回数は維持する。
+
 **対象範囲の訂正（2026-12-16 ユーザー明示）：PC向けゲームのみ。既存のPCブラウザ方式を維持し、スマートフォン・タブレット・タッチ専用ゲーム操作は非採用・検証対象外。PCキーボード、マウスによるメニュー/設定、PCの表示・アクセシビリティは維持。ゲームパッドはユーザー明示によりPC版の必須機能（キーボード操作も維持）。過去のスマホ関連資料・試験は歴史的証拠として保持し、現行必須条件にしない。**
 
 対象 wakazo1985/puyopuyo。2026-12-16にGitHub APIで private=false、default_branch=main、has_pages=false、size=5333（APIのKB）、admin/maintain/push=trueを確認。Pages設定・公開・Actions作成は行っていない。

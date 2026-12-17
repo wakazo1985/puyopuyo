@@ -1,9 +1,10 @@
-name: 02-L cross-engine diagnosis
+name: 02-L Windows desktop executable diagnosis
 on:
   push:
     branches: [main]
     paths:
       - 'src/**'
+      - 'desktop/**'
       - 'scripts/**'
       - 'tests/**'
       - '.github/workflows/02-l-cross-engine.yml'
@@ -11,58 +12,58 @@ on:
 permissions:
   contents: read
 jobs:
-  engine:
-    name: Linux headless ${{ matrix.engine }}
+  package:
+    name: Build Windows x64 desktop candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [firefox, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
-      - name: Install pinned build tools
+      - name: Install pinned build and packaging tools
         run: |
-          npm install --no-save --no-package-lock typescript@5.8.3
+          npm init -y
+          npm install --save-exact --save-dev typescript@5.8.3 @electron/packager@20.3.1
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg pulseaudio pulseaudio-utils
+          sudo apt-get install -y --no-install-recommends ffmpeg
           ffmpeg -version
           ffprobe -version
-          sha256sum "$(command -v ffmpeg)" "$(command -v ffprobe)"
-      - name: Build static dist and stage
+      - name: Build existing verified game payload
         run: node scripts/build.mjs
-      - name: Prepare actual browser engine
+      - name: Test desktop content boundaries
+        run: node --test tests/unit/desktop-content.test.mjs
+      - name: Build Windows executable and verify payload
+        run: node scripts/package-desktop.mjs
+      - name: Record package dependency resolution
         run: |
-          python -m pip install playwright==1.57.0 Pillow==11.3.0
-          python -m playwright install --with-deps ${{ matrix.engine }}
-      - name: Validate direct PCM packet decoder and 95-reference matcher
-        if: matrix.engine == 'webkit'
-        run: |
-          python -m pip install numpy==2.3.5 scipy==1.17.0
-          python tests/browser/pulse_capture_selftest.py > /tmp/02-l-synthetic.log 2>&1 || { tail -c 4000 /tmp/02-l-synthetic.log; exit 1; }
-          tail -n 1 /tmp/02-l-synthetic.log
-          python tests/browser/pulse_capture_selftest.py --stock stage/puyopuyo/assets/audio/se > /tmp/02-l-stock-synthetic.log 2>&1 || { tail -c 4000 /tmp/02-l-stock-synthetic.log; exit 1; }
-          tail -n 1 /tmp/02-l-stock-synthetic.log
-      - name: Start an actual virtual audio output for the Linux runner
-        run: |
-          pulseaudio --start --exit-idle-time=-1
-          pactl info
-          pactl load-module module-null-sink sink_name=chain_puzzle rate=48000 channels=2 format=s16le
-          pactl set-default-sink chain_puzzle
-          pactl list short sinks
-          echo "PULSE_SINK=chain_puzzle" >> "$GITHUB_ENV"
-          echo "CHAIN_PUZZLE_VIRTUAL_OUTPUT=1" >> "$GITHUB_ENV"
-      - name: Run reused browser regression in selected engine
-        run: |
-          python -m http.server 8000 --bind 127.0.0.1 --directory stage > /tmp/02-l-http.log 2>&1 &
-          server_pid=$!
-          trap 'kill $server_pid 2>/dev/null || true' EXIT
-          for i in $(seq 1 50); do
-            if curl --fail --silent http://127.0.0.1:8000/puyopuyo/ >/dev/null; then break; fi
-            sleep .2
-          done
-          curl --fail --silent http://127.0.0.1:8000/puyopuyo/ >/dev/null
-          python tests/browser/cross_engine.py --engine ${{ matrix.engine }}
+          npm ls --all --json > desktop-out/build-dependencies.json
+          cp package-lock.json desktop-out/build-package-lock.json
+      - name: Save unsigned test candidate for Windows runner
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-test-candidate
+          path: desktop-out/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+  windows:
+    name: Run packaged EXE on Windows
+    needs: package
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64-test-candidate
+          path: desktop-out
+      - name: Install pinned automation only (no external browser)
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm install --no-save --no-package-lock playwright@1.57.0
+      - name: Launch actual packaged app and check restart persistence
+        run: node tests/desktop/windows-smoke.mjs desktop-out/ChainPuzzle-win32-x64/ChainPuzzle.exe desktop-out/desktop-build.json

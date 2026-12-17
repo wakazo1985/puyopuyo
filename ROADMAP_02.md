@@ -1,5 +1,7 @@
 # ぷよぷよ型ゲーム｜工程02「制作・検証」詳細ロードマップ【01-G確定版】
-更新：2026-12-16／wakazo1985/puyopuyo。これは制作手順であり実行結果ではない。**ROADMAP_01.md 16/16合格と保存再取得確認前は02開始禁止。** 工程02の製品テストは未実施。PCブラウザ専用、キーボード・マウスによるメニュー/設定・ゲームパッド必須。スマホ・タブレット・タッチ専用ゲーム操作なし。追加課金禁止。
+
+**現行対象の変更（2026-12-17・ユーザー確認済み）：Windows 11 x64用デスクトップ `.exe`。外部ブラウザ（Safari/WebKit・Chrome/Edge/Firefox）とMacは製品対応・必須検証対象外。既存のゲーム本体と固定素材・保存・操作をElectron同梱Chromiumで利用する。旧PCブラウザ/GitHub Pagesの採用記録・実行証拠は履歴として保持し、現行配布/検査の指示として使用しない。現行仕様は [WINDOWS_DESKTOP_TARGET](docs/02/WINDOWS_DESKTOP_TARGET.md) を優先。**
+更新：2026-12-16／wakazo1985/puyopuyo。これは制作手順であり実行結果ではない。**ROADMAP_01.md 16/16合格と保存再取得確認前は02開始禁止。** 製品試験の進捗はdocs/02/STATUS.mdを正本とする。Windowsデスクトップ専用、キーボード・マウスによるメニュー/設定・ゲームパッド必須。スマホ・タブレット・タッチ専用ゲーム操作なし。追加課金禁止。
 ## 目的・入力・順序
 [AGENTS.md](AGENTS.md)、[ROADMAP_01.md](ROADMAP_01.md)、[01-F引継ぎ](docs/01/HANDOFF_TO_02.md)、[機能台帳](docs/01/FEATURE_MATRIX.md)、[全61行の照合](docs/01/HANDOFF_TRACE_CURRENT_20261216.json)、[採用技術](docs/01/TECH_RESELECTION_FINAL_20261216.json)、[素材正本](docs/01/assets/ASSET_MANIFEST.json)、[54テスト正本](docs/01/test_data/EXECUTION_CASE_CATALOG.json)、[性能](docs/01/QUALITY_CRITERIA.md)、[検証環境](docs/01/COMPATIBILITY_MATRIX.md)を入力とする。既存01確定仕様・採否・合格閾値を変更しない。
 **02-A→02-B→02-C→02-D→02-E→02-F→02-G→02-H→02-I→02-J→02-K→02-L→02-M**。飛び越し・並行着手禁止。各作業は先行全合格、成果保存・再取得確認が前提。後続機能が必要な統合検査は責任工程で必須。前工程ではその責務のIF・単体・部分動作を実検査し、未実装の後続機能を成功と報告しない。後続に先送りできるのは元から後続が担当する機能のみ、当該工程の不具合は残さない。
@@ -16,7 +18,7 @@
 Bは論理盤面・ルール・乱数・得点、Cは60tick時計・セッション・論理操作/キー入力、Dは画面状態・DOM/焦点、Eは画像レンダラ・演出、FはSEを含む唯一のHowler管理、Gは同管理へのBGM/許可、Hは38枠候補と検証/UI、Iは唯一のIndexedDB保存と確定反映、Jは同論理入力へのパッドとPC視認性、Kは非採用監査、Lは統合実測、Mは配布/引継ぎ。共通IFの所有者を変更する場合は元の責務と回帰を記録。盤面/時計/画面状態/音声/素材管理/DBを二重化しない。原本の全アプリ・他ゲームの画像や固有ルール・別ゲームエンジンを導入しない。
 フォルダ: src/、tests/、scripts/、docs/01/（研究資料）、docs/02/（実行証拠）、dist/（配布候補）。記載ファイル名は02の制作時に用いる配置設計で、現時点では未作成。既存正常ファイルが存在すれば引継ぎ、同名の重複実装を禁止。配布先pathと素材IDはASSET_MANIFESTが正本。srcからdistへ承認済みファイルだけをコピー・変換。詳細な機械可読入力・原本path・各作業のテスト担当は[作業台帳](docs/01/ROADMAP_02_EXECUTION_20261216.json)。
 ## 実行環境・コマンド
-Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7.1.4固定参照（実バイナリ版/ビルド/SHAを記録）、既存Howler 2.2.4/idb-keyval 6.3.0。02-Aで実行ファイルを作成する。予定コマンド：`node scripts/build.mjs`、`node --test tests/unit/*.test.mjs`、`python -m http.server 8000 --bind 127.0.0.1 --directory stage`、`python tests/browser/run.py --browser chromium --url http://127.0.0.1:8000/puyopuyo/`（firefox/webkitも同様、Chrome/Edgeは対応channel）。stage/puyopuyoへdistを配置。許可端末のみ。Playwright WebKitと実Safariは別、模擬入力と物理パッドは別。既存4対象実PC（Windows11 Chrome/Edge/Firefox、macOS15.4+/Safari18.4+、各既定最低版）で必要検査。物理PC・実DB・音声・管理者制限は未確認。既存性能/測定条件を維持。出典再確認： https://nodejs.org/download/release/latest-jod/docs/api/test.html 、https://playwright.dev/python/docs/browsers 、https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site （2026-12-16）。
+Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7.1.4固定参照（実バイナリ版/ビルド/SHAを記録）、既存Howler 2.2.4/idb-keyval 6.3.0。02-Aで実行ファイルを作成する。予定コマンド：`node scripts/build.mjs`、`node --test tests/unit/*.test.mjs`、`python -m http.server 8000 --bind 127.0.0.1 --directory stage`、`python tests/browser/run.py --browser chromium --url http://127.0.0.1:8000/puyopuyo/`（旧ブラウザ向けではなく既存内部Chromium回帰として維持）。stage/puyopuyoへdistを配置。新規 `node scripts/package-desktop.mjs` によりElectron45.8.0・Packager20.3.1固定のWindows x64 exeを生成。Windowsランナーで実exe起動、Windows11 x64実PCの物理パッド・実出力・性能を別途検査。物理PC・実DB・音声・管理者制限は未確認。既存性能/測定条件を維持。出典再確認： https://nodejs.org/download/release/latest-jod/docs/api/test.html 、https://playwright.dev/python/docs/browsers 、https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site （2026-12-16）。
 ## 02の制作・検証順
 
 ### 02-A｜01引継ぎ・技術/素材基盤の固定
@@ -203,9 +205,9 @@ Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7
 - **01仕様・入力**：[TEST_CASES.md](docs/01/TEST_CASES.md)、[QUALITY_CRITERIA.md](docs/01/QUALITY_CRITERIA.md)、[COMPATIBILITY_MATRIX.md](docs/01/COMPATIBILITY_MATRIX.md)、[EXECUTION_CASE_CATALOG.json](docs/01/test_data/EXECUTION_CASE_CATALOG.json)、[TEST_AND_RELEASE_TEMPLATES.md](docs/01/TEST_AND_RELEASE_TEMPLATES.md)、[QA_PC_CURRENT_20261216.md](docs/01/QA_PC_CURRENT_20261216.md)。
 - **採用コード・版・権利**：既存期待データ・node:test・Playwright + 上流テスト参照／上記固定版。Node 22.16.0 / Playwright 1.57.0／Apache-2.0 / MIT。実行は02。WPTは既存参照、権利通知保持。 原本path・SHAは作業台帳に固定。
 - **使用素材**：全54ケース・全53素材/UI・実測fixture、WPT/上流テスト原本。
-- **実装内容**：Node決定的テストとPlaywright1.57.0、Windows11 Chrome/Edge/Firefox・macOS Safari実機、物理入力/音声（02-Fの19段×5同期p95<=80ms/max<=150ms、隣接18組の人間試聴・段階識別、02-Gの2曲各2周の聴感・ループ、02-Jの全10操作・物理パッド切断/再接続・誤入力/保持残留/自動再開0）、障害注入、全38差し替え・実DB、90画面導線・アクセシビリティ。品質基準の測定条件・回数・閾値をそのまま使用。実装漏れ/不具合は責務ファイルへ戻って限定修正、先行合格を再検査して維持。
-- **作成・変更ファイル（予定）**：`tests/unit/`、`tests/browser/`、`docs/02/test-results/`、`docs/02/regression/`、`docs/02/performance/`。
-- **検証方法・期待結果**：全54 IDのうち02製品/非採用検査を実行、TC-P01ローカル、TC-P02全回帰、P03～P06の準備を検査。公開HTTPS・最終説明/配布物はM/03の条件を区別。
+- **実装内容**：Node決定的テストとPlaywright1.57.0、Windows11 x64上の実デスクトップexe（同梱Chromium）、外部ブラウザ不要、物理入力/音声（02-Fの19段×5同期p95<=80ms/max<=150ms、隣接18組の人間試聴・段階識別、02-Gの2曲各2周の聴感・ループ、02-Jの全10操作・物理パッド切断/再接続・誤入力/保持残留/自動再開0）、障害注入、全38差し替え・実DB、90画面導線・アクセシビリティ。品質基準の測定条件・回数・閾値をそのまま使用。実装漏れ/不具合は責務ファイルへ戻って限定修正、先行合格を再検査して維持。
+- **作成・変更ファイル（予定）**：`desktop/`、`scripts/package-desktop.mjs`、`tests/desktop/`、`tests/unit/`、`tests/browser/`（内部回帰）、`.github/workflows/02-l-cross-engine.yml`（Windows exe検査）、`docs/02/test-results/`、`docs/02/regression/`、`docs/02/performance/`。
+- **検証方法・期待結果**：全54 IDのうち02製品/非採用検査を実行、TC-P01ローカル、TC-P02全回帰、P03～P06の準備を検査。パッケージ実exe起動/永続保存/標準素材・差替え・音声・操作・セキュリティ、物理実機を検査。最終説明/配布物と配布再取得はM/03の条件を区別。
 - **担当テスト**：当作業完了時の最終担当 TC-P02。部分検査 TC-P01、TC-P03、TC-P04、TC-P05、TC-P06。関連機能の横断参照 TC-R01、TC-R02、TC-R04、TC-R05、TC-R11、TC-R03、TC-R06、TC-R07、TC-R08、TC-R09、TC-R12、TC-R13、TC-R14、TC-U01、TC-U02、TC-U03、TC-A01、TC-A05、TC-A08、TC-A09、TC-A02、TC-A03、TC-A06、TC-A07、TC-A10、TC-A11、TC-A04、TC-I01、TC-I02、TC-C01、TC-C04、TC-G01、TC-C02、TC-C03、TC-C05、TC-S01、TC-S02、TC-S03、TC-U04、TC-P01、TC-P02（最終担当は下表。前工程の適用部分は必須）。
 - **合格条件**：必須機能・性能・実機合格、重大/通常必須仕様不具合0、未実施/BLOCKED0（M/03固有の成果・公開検査を除く）、全実測と回帰ログ保存。品質数値を緩和しない。
 - **失敗検知・修正・再検査・回帰**：失敗環境・seed/fixture/時刻・実出力・コミットを照合、責務元へ限定修正、影響全テスト＋R01～R14＋既合格全範囲を再実行、FAIL/BLOCKEDのままMへ進まない。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
@@ -213,22 +215,22 @@ Node 22.16.0 node:test、TypeScript 5.8.3、Python Playwright 1.57.0、FFmpeg n7
 
 ### 02-M｜03へ渡す公開用成果物と02完了判定
 
-- **目的**：02完了を証拠で確定し03へ検査済み静的成果を渡す。
+- **目的**：02完了を証拠で確定し03へ検査済みWindowsデスクトップ配布物を渡す。
 - **前提・依存**：02-L合格・保存確認。
 - **対象機能**：SHIP-056、SHIP-057、SHIP-058、SHIP-059、PLAN-060、PLAN-061。対象画面・素材・期待値は対応台帳の各IDを参照。
 - **01仕様・入力**：[DEPLOY_PLAN.md](docs/01/DEPLOY_PLAN.md)、[TEST_AND_RELEASE_TEMPLATES.md](docs/01/TEST_AND_RELEASE_TEMPLATES.md)、[HANDOFF_TO_02.md](docs/01/HANDOFF_TO_02.md)、[HANDOFF_TRACE_CURRENT_20261216.json](docs/01/HANDOFF_TRACE_CURRENT_20261216.json)、[QUALITY_CRITERIA.md](docs/01/QUALITY_CRITERIA.md)。
-- **採用コード・版・権利**：静的GitHub Pages手動公開／tschaub/gh-pages@48f62a750216e72c5e89058bb61dffdb8450949d／MIT。既存HTTP試験6/6の記録。公開・実製品distは02/03。 原本path・SHAは作業台帳に固定。
+- **採用コード・版・権利**：Electron v45.8.0（MIT＋Chromium等の同梱通知）、@electron/packager v20.3.1（BSD-2-Clause、ビルド用）。既存静的distはゲームペイロードとして維持し、GitHub Pagesは不採用。
 - **使用素材**：採用素材38枠の標準原本・生成WAV・UI15、選択部品と必須ライセンスのみ。
-- **実装内容**：dist/index.html・.nojekyll・404.html・app/・assets/・licenses/・THIRD_PARTY_NOTICES・操作説明/変更履歴を生成。内容ハッシュ/版、SHA256、相対URL、≤32MiB/初回≤3MiB、研究原本・テスト・ユーザーBlob・秘密情報・外部API混入0。gh-pages手動公開用の検査済みdistと復帰手順を渡し、公開操作は03だけ。
-- **作成・変更ファイル（予定）**：`dist/`、`docs/02/HANDOFF_TO_03.md`、`docs/02/RELEASE_MANIFEST.json`、`docs/02/TEST_SUMMARY.md`、`docs/02/README.md`。
-- **検証方法・期待結果**：TC-P01のローカル配布検査、P03権利、P04説明だけで全操作、P05無料/サーバ依存、P06全引継ぎ照合、P02回帰。実HTTPSは03で別判定。
+- **実装内容**：検査済みChainPuzzle.exeと必須DLL・resources/app/game・ライセンスをZIPで配布可能にする。ゲーム本体≤32MiBと初期読込≤3MiBの既存内容基準を維持、Electronバイナリの別計測（上限外扱いは形式変更に由来）。全ファイルSHA256・バージョン・操作説明/変更履歴・旧版復帰手順、研究原本・テスト・ユーザーBlob・秘密情報・外部API混入0。公開は03だけ。
+- **作成・変更ファイル（予定）**：`desktop-out/`、`dist/`、`docs/02/HANDOFF_TO_03.md`、`docs/02/RELEASE_MANIFEST.json`、`docs/02/TEST_SUMMARY.md`、`docs/02/README.md`。
+- **検証方法・期待結果**：TC-P01のローカル配布検査、P03権利、P04説明だけで全操作、P05無料/サーバ依存、P06全引継ぎ照合、P02回帰。03で配布物を再取得してSHA一致・クリーン起動・旧版復帰を別判定。
 - **担当テスト**：当作業完了時の最終担当 TC-P01、TC-P03、TC-P04、TC-P05、TC-P06。部分検査 なし。関連機能の横断参照 TC-P01、TC-P03、TC-P04、TC-P05、TC-P06（最終担当は下表。前工程の適用部分は必須）。
 - **合格条件**：全54 IDの02該当検査合格・不具合/未決/未実施0、採用環境実機合格、dist内容/権利/容量/パス/説明/版/ログ一致、03実行可能。公開未実施を成功としない。
-- **失敗検知・修正・再検査・回帰**：manifest/パス/HAR/権利/再現コマンド/テスト記録で差を特定、該当責務へ限定修正しL全回帰とM再検査。公開ブランチ設定は触らない。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
+- **失敗検知・修正・再検査・回帰**：manifest/パス/HAR/権利/再現コマンド/テスト記録で差を特定、該当責務へ限定修正しL全回帰とM再検査。GitHub Release/Pages設定は触らない。 共通サイクルを実行し証拠保存。全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）。
 - **次作業へ進む条件**：当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。
 
 ## 全54テストの責任工程（02の適用部分）
-TC-P01の公開HTTPS・03での再検査は別。Lは全適用ケースを横断再検査、Mは配布・引継ぎ最終確認。部分検査で最終合格を代替しない。
+TC-P01の03配布再取得・クリーン起動再検査は別。Lは全適用ケースを横断再検査、Mは配布・引継ぎ最終確認。部分検査で最終合格を代替しない。
 
 | テストID | 最終担当 | 期待・合否条件の正本 |
 |---|---|---|
@@ -261,7 +263,7 @@ TC-P01の公開HTTPS・03での再検査は別。Lは全適用ケースを横断
 | TC-C04 | 02-J | [スマホ専用機能の非採用確認](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 | TC-U01 | 02-J | [タイトルと設定導線](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 | TC-U02 | 02-I | [結果と再挑戦](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
-| TC-P01 | 02-M | [GitHub Pages公開物](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
+| TC-P01 | 02-M | [Windowsデスクトップ配布物](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 | TC-P02 | 02-L | [回帰試験](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 | TC-R12 | 02-B | [盤面境界・NEXT・乱数](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
 | TC-R13 | 02-C | [速度・固定猶予](docs/01/test_data/EXECUTION_CASE_CATALOG.json) |
@@ -292,4 +294,4 @@ TC-P01の公開HTTPS・03での再検査は別。Lは全適用ケースを横断
 - [ ] 全54 IDの02適用範囲合格、54必須欄・証拠、FAIL/BLOCKED/NOT_RUNの02必須残り0。全61機能と38差替え枠、15UI制作仕様、90状態を照合。
 - [ ] 画像・19段SE・11通常SE・BGM3・保存/復元/初期化・PCキー/パッド・音声許可・全画面・性能・対象4実PCと低性能基準の実測が既存QUALITY_CRITERIA合格。必須不具合0、権利違反0。
 - [ ] dist実物・SHA256・依存版/権利・操作説明・変更履歴・ログ・実行コマンド・復帰手順をHANDOFF_TO_03へ記録。研究用原本・ユーザー素材・未採用機能・追加費用なし。
-03は検査済みdistのみをgh-pages rootへ、Settings→Pages→Deploy from a branch、.nojekyll、実HTTPS/404/キャッシュ/全素材/操作/音声許可/IDB/実PC再検査・権利/説明・デプロイ成功ログ・公開URL・版・旧版復帰確認後に完成判定。02では公開設定変更や公開成功宣言をしない。
+03は検査済みWindows x64 ZIP（exeと同梱ファイル）を承認済みのGitHub Releases等の無料配布先へ、SHA256・配布物再取得・クリーン環境でのWindows11起動、オフライン/全素材/操作/音声/IDB/実PC再検査、権利/説明・版・旧版復帰確認後に完成判定。02では公開設定変更や公開成功宣言をしない。

@@ -1496,6 +1496,9 @@
         "QA_PC_CURRENT_20261216.md"
       ],
       "files": [
+        "desktop/",
+        "scripts/package-desktop.mjs",
+        "tests/desktop/",
         "tests/unit/",
         "tests/browser/",
         "docs/02/test-results/",
@@ -1503,8 +1506,8 @@
         "docs/02/performance/"
       ],
       "uses": "全54ケース・全53素材/UI・実測fixture、WPT/上流テスト原本。",
-      "impl": "Node決定的テストとPlaywright1.57.0、Windows11 Chrome/Edge/Firefox・macOS Safari実機、物理入力/音声（02-Fの19段×5同期p95<=80ms/max<=150ms、隣接18組の人間試聴・段階識別、02-Gの2曲各2周の聴感・ループ、02-Jの全10操作・物理パッド切断/再接続・誤入力/保持残留/自動再開0）、障害注入、全38差し替え・実DB、90画面導線・アクセシビリティ。品質基準の測定条件・回数・閾値をそのまま使用。実装漏れ/不具合は責務ファイルへ戻って限定修正、先行合格を再検査して維持。",
-      "test": "全54 IDのうち02製品/非採用検査を実行、TC-P01ローカル、TC-P02全回帰、P03～P06の準備を検査。公開HTTPS・最終説明/配布物はM/03の条件を区別。",
+      "impl": "Node決定的テストとPlaywright1.57.0、Windows11 x64パッケージ済みElectron exe実機、物理入力/音声（02-Fの19段×5同期p95<=80ms/max<=150ms、隣接18組の人間試聴・段階識別、02-Gの2曲各2周の聴感・ループ、02-Jの全10操作・物理パッド切断/再接続・誤入力/保持残留/自動再開0）、障害注入、全38差し替え・実DB、90画面導線・アクセシビリティ。品質基準の測定条件・回数・閾値をそのまま使用。実装漏れ/不具合は責務ファイルへ戻って限定修正、先行合格を再検査して維持。",
+      "test": "全54 IDのうち02製品/非採用検査を実行、TC-P01ローカル、TC-P02全回帰、P03～P06の準備を検査。exe起動・配布再取得・最終説明/配布物はM/03の条件を区別。",
       "pass": "必須機能・性能・実機合格、重大/通常必須仕様不具合0、未実施/BLOCKED0（M/03固有の成果・公開検査を除く）、全実測と回帰ログ保存。品質数値を緩和しない。",
       "fault": "失敗環境・seed/fixture/時刻・実出力・コミットを照合、責務元へ限定修正、影響全テスト＋R01～R14＋既合格全範囲を再実行、FAIL/BLOCKEDのままMへ進まない。",
       "full": [
@@ -1576,7 +1579,12 @@
             "sha": "025b51f7f4c8e15c0ef0397d531935aaf66e0957"
           }
         ],
-        "limitations": "実行は02。WPTは既存参照、権利通知保持。"
+        "limitations": "実行は02。WPTは既存参照、権利通知保持。",
+        "desktop": {
+          "electron": "45.8.0",
+          "packager": "20.3.1",
+          "references": "../02/WINDOWS_DESKTOP_TARGET.md"
+        }
       },
       "requirements": [
         "TEST-049",
@@ -1668,7 +1676,7 @@
     },
     {
       "l": "M",
-      "purpose": "02完了を証拠で確定し03へ検査済み静的成果を渡す。",
+      "purpose": "02完了を証拠で確定し03へ検査済みWindowsデスクトップ配布物を渡す。",
       "spec": [
         "DEPLOY_PLAN.md",
         "TEST_AND_RELEASE_TEMPLATES.md",
@@ -1677,6 +1685,7 @@
         "QUALITY_CRITERIA.md"
       ],
       "files": [
+        "desktop-out/",
         "dist/",
         "docs/02/HANDOFF_TO_03.md",
         "docs/02/RELEASE_MANIFEST.json",
@@ -1684,8 +1693,8 @@
         "docs/02/README.md"
       ],
       "uses": "採用素材38枠の標準原本・生成WAV・UI15、選択部品と必須ライセンスのみ。",
-      "impl": "dist/index.html・.nojekyll・404.html・app/・assets/・licenses/・THIRD_PARTY_NOTICES・操作説明/変更履歴を生成。内容ハッシュ/版、SHA256、相対URL、≤32MiB/初回≤3MiB、研究原本・テスト・ユーザーBlob・秘密情報・外部API混入0。gh-pages手動公開用の検査済みdistと復帰手順を渡し、公開操作は03だけ。",
-      "test": "TC-P01のローカル配布検査、P03権利、P04説明だけで全操作、P05無料/サーバ依存、P06全引継ぎ照合、P02回帰。実HTTPSは03で別判定。",
+      "impl": "検査済みWindows x64 exeと同梱資産のZIP、ゲーム内容≤32MiB/初回≤3MiBを維持、ランタイム容量を別計測。SHA・版・ライセンス・説明・旧版復帰、03配布。",
+      "test": "TC-P01のローカル配布検査、P03権利、P04説明だけで全操作、P05無料/サーバ依存、P06全引継ぎ照合、P02回帰。配布再取得・SHA・実exe起動を03で別判定。",
       "pass": "全54 IDの02該当検査合格・不具合/未決/未実施0、採用環境実機合格、dist内容/権利/容量/パス/説明/版/ログ一致、03実行可能。公開未実施を成功としない。",
       "fault": "manifest/パス/HAR/権利/再現コマンド/テスト記録で差を特定、該当責務へ限定修正しL全回帰とM再検査。公開ブランチ設定は触らない。",
       "full": [
@@ -1709,6 +1718,36 @@
         "docs/01/QUALITY_CRITERIA.md"
       ],
       "tech": {
+        "source": "electron/electron v45.8.0; electron/packager v20.3.1",
+        "choice": "Windows x64 EXE＋同梱ファイルの無料配布",
+        "license": "Electron MIT / Chromium notices / Packager BSD-2-Clause build-only",
+        "files": [
+          "desktop/main.mjs",
+          "desktop/content.mjs",
+          "scripts/package-desktop.mjs"
+        ],
+        "limitations": "実Windows起動・実機・権利確認必須、未公開。"
+      },
+      "requirements": [
+        "SHIP-056",
+        "SHIP-057",
+        "SHIP-058",
+        "SHIP-059",
+        "PLAN-060",
+        "PLAN-061"
+      ],
+      "traceTests": [
+        "TC-P01",
+        "TC-P03",
+        "TC-P04",
+        "TC-P05",
+        "TC-P06"
+      ],
+      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
+      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。",
+      "selectedFunctionReference": [],
+      "dependencyScope": "パッケージ済みexe・静的ゲームペイロード、SHA・同梱ライセンス。Pages/gh-pages非採用。",
+      "previousPagesTech": {
         "source": "tschaub/gh-pages@48f62a750216e72c5e89058bb61dffdb8450949d",
         "choice": "静的GitHub Pages手動公開",
         "license": "MIT",
@@ -1728,24 +1767,7 @@
         ],
         "limitations": "既存HTTP試験6/6の記録。公開・実製品distは02/03。"
       },
-      "requirements": [
-        "SHIP-056",
-        "SHIP-057",
-        "SHIP-058",
-        "SHIP-059",
-        "PLAN-060",
-        "PLAN-061"
-      ],
-      "traceTests": [
-        "TC-P01",
-        "TC-P03",
-        "TC-P04",
-        "TC-P05",
-        "TC-P06"
-      ],
-      "regression": "全既合格作業の試験＋変更影響先（ルールTC-R01～R14はB/C完了範囲を常時再検査）",
-      "advance": "当作業の適用範囲の必須試験・合格条件すべて成立、未解決の当作業必須不具合0、成果・実ログ・差分をGitHub保存・再取得確認後だけ次へ。後続範囲の最終テストは責任工程で必須。",
-      "selectedFunctionReference": [
+      "historicalPagesFunctionReference": [
         {
           "path": "docs/01/third_party/gh-pages-research/lib/index.js",
           "line": 66,
@@ -1764,8 +1786,7 @@
           "symbol": "検査補助",
           "sha": "9964bafe2dd04e15ce5715840eed5c79dfd92734"
         }
-      ],
-      "dependencyScope": "公開ファイル選別参考のみ。gh-pages外部npm依存/Mocha/自動deploy非採用。静的dist・相対URL・.nojekyll、03手動公開を維持。MIT。"
+      ]
     }
   ],
   "owners": {
@@ -1941,5 +1962,10 @@
       ]
     },
     "noThresholdRelaxation": true
+  },
+  "desktopTarget": {
+    "effective": "2026-12-17",
+    "authority": "../02/WINDOWS_DESKTOP_TARGET.md",
+    "scope": "Windows 11 x64 EXE; former Pages/other OS historical only"
   }
 }

@@ -1,5 +1,7 @@
 # 01 機能・制作準備台帳（01-F確定、2026-12-16）
 
+**現行対象の変更（2026-12-17・ユーザー確認済み）：Windows 11 x64用デスクトップ `.exe`。外部ブラウザ（Safari/WebKit・Chrome/Edge/Firefox）とMacは製品対応・必須検証対象外。既存のゲーム本体と固定素材・保存・操作をElectron同梱Chromiumで利用する。旧PCブラウザ/GitHub Pagesの採用記録・実行証拠は履歴として保持し、現行配布/検査の指示として使用しない。現行仕様は [WINDOWS_DESKTOP_TARGET](../02/WINDOWS_DESKTOP_TARGET.md) を優先。**
+
 PC専用、キーボード・マウス・ゲームパッド必須。全61行を02必須／採用／不採用に確定。採用は初期範囲、非採用は混入防止を検査。01資料確定と製品合格を区別する。PLAN-060/061の01-G判定はROADMAP_01と独立照合証拠を正本とする。
 
 | ID | 領域 | 要件 | 採否 | 根拠 | 状態 |
@@ -59,7 +61,7 @@ PC専用、キーボード・マウス・ゲームパッド必須。全61行を0
 | TEST-053 | 操作テスト | キーボード、マウスによるメニュー/設定、ゲームパッド | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json)・[CONTROL_SPEC.md](CONTROL_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
 | TEST-054 | 障害系テスト | 不正形式、404、容量不足、破損・拒否 | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
 | TEST-055 | 回帰テスト | 変更後に既存のゲーム機能が正常か確認 | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json) | 01設計・資料確定、製品未実施 |
-| SHIP-056 | 公開方式 | GitHub Pagesのソース・パス・HTTPS・キャッシュ | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) | 01設計・資料確定、製品未実施 |
+| SHIP-056 | 公開方式 | Windows exe・同梱資産・ローカル起動・SHA・復帰 | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) | 01設計・資料確定、製品未実施 |
 | SHIP-057 | 権利 | 公式ブランド・画像・音声無断流用防止・ライセンス台帳 | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md)・[PROVENANCE.md](assets/PROVENANCE.md) | 01設計・資料確定、製品未実施 |
 | SHIP-058 | 操作マニュアル | PCの操作、素材差し替え、初期化 | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) | 01設計・資料確定、製品未実施 |
 | SHIP-059 | 無料運用 | 追加課金禁止・サーバ依存機能の採否 | 02必須 | 現行仕様・資料で確定／[DEPLOY_PLAN.md](DEPLOY_PLAN.md)・[TEST_AND_RELEASE_TEMPLATES.md](TEST_AND_RELEASE_TEMPLATES.md)・[TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) | 01設計・資料確定、製品未実施 |

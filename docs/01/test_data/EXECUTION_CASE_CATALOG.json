@@ -7,8 +7,8 @@
   },
   "environmentDefinitions": {
     "node": "Node 22.16.0 built-in node:test deterministic tests",
-    "browser": "Playwright 1.57.0固定 + Chromium/Firefox/WebKit/Chrome/Edge。Windows Chrome/Edge/Firefox、macOS Safariの物理検査と別管理。",
-    "physical": "four target desktop OS/browser combinations per COMPATIBILITY_MATRIX; human inspection and actual hardware measurement TC-G01の実コントローラー必須、権限・機器未確保はBLOCKED。",
+    "browser": "既存内部Chromium Playwright Python1.57.0回帰＋Windowsパッケージ済みElectron exe Node Playwright1.57.0。外部ブラウザ/WebKit対象外。",
+    "physical": "Windows11 x64実PC・実コントローラー・物理音声/描画/性能。Windows CIや模擬は別判定、機器未確保はBLOCKED。",
     "scope": "source/requirements/config/rights review; no inactive feature execution"
   },
   "plans": [
@@ -799,9 +799,9 @@
     },
     {
       "id": "TC-P01",
-      "name": "GitHub Pages公開物",
-      "input": "02実装後の公開用ビルドをステージング配信",
-      "expected": "相対パス、404防止、画像・音読み込み、HTTPSで動作",
+      "name": "Windowsデスクトップ配布物",
+      "input": "02検査済みWindows x64 exeと同梱ファイル",
+      "expected": "SHA一致、相対パス、必要ファイル404=0、画像・音読込、外部ブラウザなしでオフライン起動",
       "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
       "fixtures": [
         "DEPLOY_PLAN.md",
@@ -810,8 +810,8 @@
         "assets/ASSET_MANIFEST.json"
       ],
       "environment": "browser+physical",
-      "operation": "ローカル/puyopuyo/配信、404、失敗時再試行、バージョン更新、03 HTTPS再試験",
-      "acceptance": "全相対URL、必要ファイル404=0、未許諾同梱なし、公開は03のみ",
+      "operation": "ローカルexe起動、同梱資産、破損・再試行、再起動、版更新、03配布再取得SHA一致・クリーン起動",
+      "acceptance": "全相対URL、必要ファイル404=0、未許諾同梱なし、exe実動作、正式配布は03のみ",
       "productStatus": "未実施",
       "evidenceFields": [
         "commit",
@@ -1300,7 +1300,7 @@
         "GAMEPAD_HYSTERESIS_COLLECTION_20261216.json"
       ],
       "environment": "browser+physical",
-      "operation": "機器名/OS/ブラウザ/USBまたはBluetooth/mappingを記録し各操作、再割当て、切断復帰と異常ケースを試験\n追加現行仕様：4対象PC環境で標準機実接続。Xbox系・PS系・一般PC機の対応USB/Bluetoothを現物ごと記録、非標準・不足配列/NaN・拒否は模擬も追加。10操作の全初期割当、上下左右・回転・ソフト・ポーズ、2枠OR、同時相殺、0.1 deadzone後0.5押下/0.4保持/0.399解除、連打/保持、捕捉・重複/空/範囲外拒否、保存・再起動・個別初期化、同型2台選択・index変動、保持中切断→解除→再選択→中立→明示再開、フォーカス/画面変更、権限拒否・非標準手動設定、音声許可成立/拒否を確認。各機器の実ボタン・軸値と入力時刻、mapping、profile、期待/実結果を保存。",
+      "operation": "機器名/OS/ブラウザ/USBまたはBluetooth/mappingを記録し各操作、再割当て、切断復帰と異常ケースを試験\n追加現行仕様：Windows11 x64実PC環境で標準機実接続。Xbox系・PS系・一般PC機の対応USB/Bluetoothを現物ごと記録、非標準・不足配列/NaN・拒否は模擬も追加。10操作の全初期割当、上下左右・回転・ソフト・ポーズ、2枠OR、同時相殺、0.1 deadzone後0.5押下/0.4保持/0.399解除、連打/保持、捕捉・重複/空/範囲外拒否、保存・再起動・個別初期化、同型2台選択・index変動、保持中切断→解除→再選択→中立→明示再開、フォーカス/画面変更、権限拒否・非標準手動設定、音声許可成立/拒否を確認。各機器の実ボタン・軸値と入力時刻、mapping、profile、期待/実結果を保存。",
       "acceptance": "全操作成功、誤入力・保持残留・意図しない自動再開0、既存入力応答基準維持、未認識時キーボード継続。模擬のみで合格不可\n追加現行仕様：全10操作成功、誤動作・保持残留・自動再開0。標準と非標準を混同せず、旧設定維持、実機応答Q基準。模擬だけで合格不可。APIの実装差は記録し解消、実機不足はBLOCKED。",
       "productStatus": "未実施",
       "evidenceFields": [
@@ -1439,7 +1439,7 @@
         "TECH_DEPENDENCIES.md"
       ],
       "environment": "scope",
-      "operation": "Pages設定・公開repo・依存・契約/外部APIの点検",
+      "operation": "配布設定・公開repo・Electron同梱依存・契約/外部APIの点検",
       "acceptance": "追加課金0、外部サーバ必須なし、公開設定03以前未変更",
       "productStatus": "未実施",
       "evidenceFields": [
@@ -1529,5 +1529,13 @@
     "traceRows": 61,
     "missingTestIds": 0,
     "productPass": 0
+  },
+  "desktopTarget": {
+    "effective": "2026-12-17",
+    "scope": "Windows 11 x64 packaged desktop EXE; existing IDs preserved",
+    "authority": "../../02/WINDOWS_DESKTOP_TARGET.md",
+    "previousSourceBlobs": "Historical 01 design references; platform changed by user",
+    "physical": "NOT_RUN",
+    "browser": "Internal Chromium regression only; actual packaged exe separately"
   }
 }

@@ -1,17 +1,10 @@
-# ぷよぷよ型PCゲーム（制作中）
+# 連鎖パズル（Windowsデスクトップゲーム・制作中）
 
-現在工程02-A「01引継ぎ・技術/素材基盤の固定」。ゲームプレイは未実装です。工程01の収集・判定資料は docs/01/ に保持します。工程・進捗の正本は ROADMAP_02.md と docs/02/STATUS.md です。
+現在は工程02-L「横断テスト・不具合修正・回帰検証」。Windows 11 x64用。配布候補の `ChainPuzzle.exe` と同梱ファイルから起動します。外部ブラウザ、インターネット公開、Macは製品要件ではありません。キーボード・ゲームパッド、素材差し替え、ローカル保存は維持します。
 
-PCブラウザ専用。キーボードとゲームパッドを必須とし、スマートフォン向けゲーム操作は採用しません。
+## 開発・検査
+- Node 22.16.0、TypeScript 5.8.3、FFmpeg既存版参照、Playwright 1.57.0。既存Howler 2.2.4/idb-keyval 6.3.0を再利用。
+- Electron 45.8.0、@electron/packager 20.3.1。ビルド `node scripts/build.mjs`、内部回帰 `node --test tests/unit/*.test.mjs`、Windows配布候補 `node scripts/package-desktop.mjs`。
+- Windows CIは本物のパッケージ済みexeを起動して検査する。現物PC・コントローラー・実音声は別判定。正式配布前。
 
-## 固定開発環境
-Node.js 22.16.0、TypeScript 5.8.3、Python Playwright 1.57.0。FFmpeg参照 n7.1.4（実環境差は証拠に記録）。外部CDN・課金なし。ランタイムは固定のHowler 2.2.4（MIT）、idb-keyval 6.3.0（Apache-2.0）のみ。二次配布用の権利表記は src/THIRD_PARTY_NOTICES.md にあります。
-
-## 02-A ローカル検査
-1. node scripts/build.mjs
-2. node --test tests/unit/*.test.mjs
-3. python -m http.server 8000 --bind 127.0.0.1 --directory stage
-
-ビルド時に dist/ から stage/puyopuyo/ へ許可ファイルのみ自動配置しSHAを照合します。サーバーを起動した状態で python tests/browser/run.py --browser chromium --url http://127.0.0.1:8000/puyopuyo/ を実行します。実験用の localhost に限り実施し、GitHub Pages の公開設定は変更しません。
-
-固定原本のGit blob SHAに不一致があればビルドは停止します。ビルドは dist/ をクリアして許可ファイルのみ生成し、SHA-256 を記録します。成功条件・後続工程への移行条件は ROADMAP_02.md の02-Aに従います。
+[現行対象](docs/02/WINDOWS_DESKTOP_TARGET.md)・[ロードマップ](ROADMAP_02.md)・[進捗](docs/02/STATUS.md)。

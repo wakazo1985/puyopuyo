@@ -1,0 +1,9 @@
+{
+  "name": "chain-puzzle",
+  "productName": "ChainPuzzle",
+  "version": "0.1.0",
+  "description": "Original desktop chain puzzle game",
+  "main": "main.mjs",
+  "type": "module",
+  "private": true
+}

@@ -1,5 +1,8 @@
 # 01 採否・判断記録
 
+**現行対象の変更（2026-12-17・ユーザー確認済み）：Windows 11 x64用デスクトップ `.exe`。外部ブラウザ（Safari/WebKit・Chrome/Edge/Firefox）とMacは製品対応・必須検証対象外。既存のゲーム本体と固定素材・保存・操作をElectron同梱Chromiumで利用する。旧PCブラウザ/GitHub Pagesの採用記録・実行証拠は履歴として保持し、現行配布/検査の指示として使用しない。現行仕様は [WINDOWS_DESKTOP_TARGET](../02/WINDOWS_DESKTOP_TARGET.md) を優先。**
+DEC-DESKTOP-20261217：Windows x64 `.exe`、Electron/Packager採用。外部ブラウザ形式とPagesを非採用。既存機能、テストID、物理検査、費用条件は変更しない。
+
 | ID | 確認した事実/根拠 | 判断・理由 | 状況 |
 |---|---|---|---|
 | DEC-001 | ユーザーは「01調査・収集／02制作・検証／03完成」と指定 | 3工程を固定。01でROADMAP_02.mdを制作する | 確定 |
