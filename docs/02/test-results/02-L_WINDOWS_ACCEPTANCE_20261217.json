@@ -1,0 +1,45 @@
+{
+  "stage": "02-L",
+  "sourceCommit": "11126f38de13763e2952f259bddb6cf64fce1490",
+  "workflowRun": 49999138188,
+  "windowsJob": 154121400316,
+  "artifact": {
+    "id": 17089039913,
+    "bytes": 178401214,
+    "retentionDays": 1
+  },
+  "acceptance": {
+    "stage": "02-L",
+    "scope": "actual packaged Windows exe; gamepad snapshots simulated",
+    "assets": {
+      "all38": 38,
+      "restartHashesMatch": true,
+      "individual": {
+        "cancel": 38,
+        "replace": 38,
+        "reset": 38
+      },
+      "rejected": 4
+    },
+    "pad": {
+      "snapshotInjection": true,
+      "physical": "NOT_RUN",
+      "menuActions": 4,
+      "gameActions": 6,
+      "profileReload": true,
+      "disconnectNeutralResume": true
+    },
+    "errors": [],
+    "external": [],
+    "writes": [],
+    "sockets": [],
+    "physical": "NOT_RUN"
+  },
+  "validation": {
+    "exportedOriginalProbeLiterals": 9,
+    "jsSyntax": "PASS",
+    "workflowYaml": "PASS",
+    "windowsRealtime": "PENDING"
+  },
+  "physical": "NOT_RUN"
+}

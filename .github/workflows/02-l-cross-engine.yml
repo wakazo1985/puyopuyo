@@ -69,3 +69,9 @@ jobs:
         run: node tests/desktop/windows-smoke.mjs desktop-out/ChainPuzzle-win32-x64/ChainPuzzle.exe desktop-out/desktop-build.json
       - name: Verify every asset and simulated controller operation in packaged EXE
         run: node tests/desktop/windows-acceptance.mjs desktop-out/ChainPuzzle-win32-x64/ChainPuzzle.exe desktop-out/desktop-build.json
+      - name: Set up standard library probe exporter
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Measure packaged EXE chain synchronization, signal, input and BGM
+        run: node tests/desktop/windows-realtime.mjs desktop-out/ChainPuzzle-win32-x64/ChainPuzzle.exe desktop-out/desktop-build.json
