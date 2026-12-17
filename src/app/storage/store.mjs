@@ -1,6 +1,6 @@
-// idb-keyval 6.3.0 custom-store contract / update / entries; explicit version and
+// idb-keyval 6.3.0 custom-store contract / entries; explicit atomic transaction,
 // blocked/versionchange handling adapted from createStore and idb-migrate.
-import {entries,update,clear} from '../vendor/index.js';
+import {entries} from '../vendor/index.js';
 import {DB_NAME,STORE,VERSION,LIMIT,assetKey,defaultMeta,defaultRecord,defaultSettings,safeInt,hasFuture,ledger,checkedAsset,settingsOf,recordOf} from './schema.mjs';
 import {readSnapshot} from './migration.mjs';
 import {IDS} from '../assets/draft.mjs';
@@ -76,16 +76,15 @@ export class Storage{
  async currentRevision(){return (await this.rows()).get('meta')?.revision??0;}
  async saveScore(score,epoch){
   if(!safeInt(score)||!safeInt(epoch)||this.readOnly||!this.available)throw error('記録保存不可');
-  let result;
-  // Upstream atomic update callback uses a single native transaction.
-  await update('record',raw=>{if(raw?.version>1)throw error('未知の記録版');const r=recordOf(raw);result=r.epoch===epoch?{...r,score:Math.max(r.score,score)}:r;return result;},this.useStore);
-  return result;
+  // Same native transaction and deadline as settings/assets; a concurrent
+  // connection's future schema must also prohibit record writes.
+  return this.transact((rows,store)=>{if(hasFuture(rows))throw error('未知版のため保存禁止','future');const r=recordOf(rows.get('record'));const next=r.epoch===epoch?{...r,score:Math.max(r.score,score)}:r;store.put(next,'record');return next;});
  }
  async resetRecord(){
-  if(this.readOnly||!this.available)throw error('記録初期化不可');let result;
-  await update('record',raw=>{if(raw?.version>1)throw error('未知の記録版');const r=recordOf(raw);if(r.epoch>=Number.MAX_SAFE_INTEGER)throw error('epoch上限');result={version:1,epoch:r.epoch+1,score:0};return result;},this.useStore);return result;
+  if(this.readOnly||!this.available)throw error('記録初期化不可');
+  return this.transact((rows,store)=>{if(hasFuture(rows))throw error('未知版のため保存禁止','future');const r=recordOf(rows.get('record'));if(r.epoch>=Number.MAX_SAFE_INTEGER)throw error('epoch上限');const next={version:1,epoch:r.epoch+1,score:0};store.put(next,'record');return next;});
  }
  async resetAssets(ids=IDS){return this.commit({assets:ids.map(id=>[id,{version:1,mode:'standard'}])});}
  async resetSettings(){return this.commit({settings:defaultSettings()});}
- async resetUnknown(confirmed=false){if(!confirmed)throw error('全データ削除の明示確認が必要');await clear(this.useStore);this.readOnly=false;this.revision=0;return this.load();}
+ async resetUnknown(confirmed=false){if(!confirmed)throw error('全データ削除の明示確認が必要');await this.transact((rows,store)=>{store.clear();return true;});this.readOnly=false;this.revision=0;return this.load();}
 }
