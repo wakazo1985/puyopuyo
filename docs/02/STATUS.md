@@ -1,6 +1,8 @@
 # 工程02｜制作・検証の進捗
 
-現在の作業位置：**02-J｜PC表示・アクセシビリティとゲームパッド（実ブラウザ検査継続、9/13合格）**。
+現在の作業位置：**02-K｜採用した追加モード・ルールの制作と検証（採否による）（02-J合格、10/13合格）**。
+
+**02-J 合格（2026-12-17 JST）：** commit ff7e80c89e656ae407ab9b5c48178a3a11c8206e、[run 49963231723](https://github.com/wakazo1985/puyopuyo/actions/runs/49963231723) SUCCESS、job 154003324685。unit293/293、保存異常7/7（容量例外注入＋真正native DB rollback、6 revision競合＋記録epoch、フォーカス・再読込・再試行）、パッド18/18、設定11/11、追加経路8/8、27条件×14画面378/378、200%実ズーム、入力200/200、A～I全回帰成功。全ログ38 JSONレコード：[証拠](02-J_COMPLETE_CI_20261217.json)。TC-C04固定ソース合格、90状態251辺契約と適用経路の実ブラウザ検査・再照合完了。実物のPC・パッド・物理応答はLで未実施（合格としない）。Jのソフトウェア範囲の未解決必須不具合0、次は02-K。
 
 **02-J 全CI成功・保存経路の個別検査補強（2026-12-17 JST）：** commit 7eb580beed145d3b4ff9ad06cb4d4cbc6cf6a76b、[run 49961697406](https://github.com/wakazo1985/puyopuyo/actions/runs/49961697406) SUCCESS、job 153998278883、unit293/293、新規routeClosure 8/8、パッド18/18、設定11/11、実ブラウザ27条件・200%ズーム・入力200/200、全A～I回帰SUCCESS。実ログ37 JSONレコード：[証拠](02-J_ROUTE_CLOSURE_CI_20261217.json)。TC-S02の追加現行条件を照合し、保存6分類＋パッドそれぞれの容量エラー・競合・候補/旧DB・焦点・再読込の individual 検査不足を補うため `tests/browser/storage_route_errors.py` を追加。Python構文1/1成功。QuotaExceededErrorは書込み境界注入＋真正native transaction rollbackを検査（実ブラウザquota試験は既存storage_capacity.pyを維持）。6 revision対象は別接続の実保存で競合を起こし、記録初期化は独立epochと旧epochの再書込み無効を検査。新規試験を既存J CI先頭に追加、既存試験を削除しない。新規実CI未確定のため9/13維持。物理PC/パッドはL。
 
