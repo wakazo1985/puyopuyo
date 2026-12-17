@@ -1,6 +1,8 @@
 # 工程02｜制作・検証の進捗
 
-現在の作業位置：**02-I｜ブラウザ設定・カスタム素材の永続保存（実DBと製品設定画面接続・検査中）**。
+現在の作業位置：**02-J｜PC表示・アクセシビリティとゲームパッド（I合格、着手開始）**。
+
+**02-I合格（2026-12-17 JST）**：commit 5948066b04021a7a937e98ce29529da7f255b11b、run [49942743330](https://github.com/wakazo1985/puyopuyo/actions/runs/49942743330) SUCCESS、job 153934680757。A～H回帰、unit274/274、実DB13/13、UI13/13、全38Blob再起動SHA一致、個別取消・変更・初期化114/114、異常候補4/4旧データ保持、移行6/6、容量14/14、native quota製品UI4/4、blocked遅延再試行、実ゲーム結果36点・record put/complete各1回・再読込一致、SecurityError注入時もPLAY到達。HTTP151件、外部HTTP・送信・WebSocket各0。64MiB保存p95 6.5ms（同一Blob参照反復）、再取得165ms、製品単品保存最大85.3ms、プレビュー最大430.6ms、復元最大539.7ms（全各10回・閾値以内）。errors0。証拠：[02-I_FINAL_CI_20261217.json](02-I_FINAL_CI_20261217.json)。Iの最終担当10テスト合格、物理PC・パッド等は既定J/L。9/13合格。次は02-Jのみ。
 
 **02-I run [49942376016](https://github.com/wakazo1985/puyopuyo/actions/runs/49942376016) FAILURE**：unit274/274、A/C回帰成功。実プレイRESULTの実DB最高点一致・record put/complete各1回を通過したが、再読込直後TITLE最高点のassert不合格（job 153933426658 navigation.py:108）。`setBest(score)` が内部変数だけを更新しDOM更新は後続rAF依存だったため、既存の最高点描画を共有しDB復元通知時にも即時反映するよう修正。即時TITLE画面表示、DB再読込、同一記録、余分な書込み0を検査し、拒否注入時のPLAY到達も明示判定。構文2/2、修正後実CI未確定。
 
