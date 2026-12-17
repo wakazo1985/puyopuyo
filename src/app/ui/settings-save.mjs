@@ -24,6 +24,8 @@ export function mountSettings(root,service,{confirm,show,updateKeys,onError=()=>
   if(!service)return;
   for(const el of root.querySelectorAll('[data-setting]')){const v=service.settings[el.dataset.setting];if(el.type==='checkbox')el.checked=v;else el.value=String(v);}
   for(const el of root.querySelectorAll('[data-value]'))el.textContent=service.settings[el.dataset.value]+'%';
+  const canSave=service.ready&&service.storage.available&&!service.storage.readOnly;
+  root.querySelectorAll('#screen-VOLUME [data-action=apply],#screen-DISPLAY [data-action=apply],#screen-CONTROLS [data-action=reset],#screen-STORAGE [data-action=resetSettings],#screen-STORAGE [data-action=resetRecord]').forEach(b=>b.disabled=!canSave);
   controls().querySelectorAll('[data-key-action]').forEach(b=>{b.textContent=service.settings.keys[b.dataset.ctx][b.dataset.keyAction];b.disabled=!service.writable;});
  };
  const cancel=()=>{capturing=null;keys=null;controls().querySelector('[data-capture]').textContent='';controls().querySelector('[data-cancel-key]').hidden=true;controls().querySelector('[data-save-keys]').hidden=true;refresh();};

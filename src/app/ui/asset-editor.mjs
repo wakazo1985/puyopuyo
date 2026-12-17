@@ -50,7 +50,7 @@ export class AssetRuntime{
   }
  }
 }
-export function mountAssetEditor(root,{audio,images,show,confirm,commit=null}){
+export function mountAssetEditor(root,{audio,images,show,confirm,commit=null,canCommit=()=>true}){
  const runtime=new AssetRuntime(audio,images);
  const draft=new AssetDraft({commit,prepare:e=>runtime.prepare(e),discard:x=>runtime.discard(x),onCommitted:(e,x)=>runtime.activate(e,x)});
  let section=null,group=null,id=null,batch=false,assignment=()=>[],generation=0,preview=null,previewURL=null,previewKind=null,previewAbort=null;
@@ -58,7 +58,7 @@ export function mountAssetEditor(root,{audio,images,show,confirm,commit=null}){
  function stop(){generation++;previewAbort?.abort();previewAbort=null;if(preview){preview.stop();preview.unload();preview=null;}if(previewURL){if(section)section.querySelector('[data-image]').removeAttribute('src');URL.revokeObjectURL(previewURL);previewURL=null;}if(previewKind==='bgm')audio.music?.endPreview();previewKind=null;if(section)section.querySelector('[data-image]').hidden=true;}
  function leave(){if(draft.busy)return false;stop();draft.cancel();section=null;return true;}
  function update(){if(!section)return;const selected=batch?section.querySelector('[data-preview-id]').value:id,r=draft.pending.get(selected);
-  text(section.querySelector('[data-meta]'),r?r.displayName+' / '+r.mode+(r.bytes?' / '+r.bytes+' bytes':''):'候補なし');section.querySelector('[data-editor=apply]').disabled=!draft.pending.size||draft.busy;
+  text(section.querySelector('[data-meta]'),r?r.displayName+' / '+r.mode+(r.bytes?' / '+r.bytes+' bytes':''):'候補なし');section.querySelector('[data-editor=apply]').disabled=!draft.pending.size||draft.busy||!canCommit();section.querySelector('[data-editor=reset]').disabled=!canCommit();
   section.querySelector('[data-editor=preview]').disabled=!selected||draft.busy;
  }
  function updateLists(){for(const li of root.querySelectorAll('[data-slot-row]')){const r=draft.current.get(li.dataset.slotRow)??standard();text(li.querySelector('[data-asset-state]'),r.displayName+'（'+r.mode+'）');}}

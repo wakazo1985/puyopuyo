@@ -32,7 +32,8 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
  section('PAUSE','<p id="pause-reason">ゲームを停止しています。</p><div class="menu">'+btn('resume','再開')+btn('retry','再挑戦')+btn('title','タイトルへ')+btn('pad','使用機器を選ぶ',true)+'</div>')+
  section('RESULT','<p>得点 <output id="result-score">0</output></p><p>最高点 <output data-best>0</output></p><p>最高点はブラウザ内に保存されます。</p><div class="menu">'+btn('retry','再挑戦')+btn('title','タイトルへ戻る')+'</div>');
  const board=root.querySelector('#board'),nextCanvas=root.querySelector('#next-canvas');const store=new ImageStore({onWarning:m=>{const el=root.querySelector('#image-warning');el.textContent+=(el.textContent?' ／ ':'')+m;}});let renderOptions={marks:true,reduced:false};store.load();
- const editor=mountAssetEditor(root,{audio,images:store,show,confirm:options=>modal(dialog,options),commit:assetCommit});
+ const canSave=()=>!settingsService||settingsService.ready&&settingsService.storage.available&&!settingsService.storage.readOnly;
+ const editor=mountAssetEditor(root,{audio,images:store,show,confirm:options=>modal(dialog,options),commit:assetCommit,canCommit:canSave});
  const settingUI=mountSettings(root,settingsService,{confirm:o=>modal(dialog,o),show,updateKeys,onError:message=>modal(dialog,{title:'保存できません',message,onlyClose:true})});
  function updateKeys(){for(const el of root.querySelectorAll('[data-keys]'))el.textContent=keyText(rt.mapping);root.querySelector('#key-list').replaceChildren(...keyRows(rt.mapping).map(r=>{const el=document.createElement('p');el.textContent=r.label+'：';const b=document.createElement('button');b.dataset.action='capture';b.dataset.ctx=r.ctx;b.dataset.keyAction=r.k;b.textContent=r.code;b.disabled=!settingsService?.writable;el.append(b);return el;}));}
  function show(name,{focus=true}={}){
@@ -46,7 +47,7 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
   for(const el of root.querySelectorAll('.screen'))el.hidden=el!==section;
   if(focus){if(target==='PLAY')root.querySelector('#game-input').focus();else initialFocus(section);}
  }
- function refreshStorage(){if(!settingsService)return;const db=settingsService.storage;root.querySelector('[data-storage-size]').textContent='使用量：'+(editor.draft.current.size?[...editor.draft.current.values()].reduce((n,r)=>n+(r.bytes||0),0):0)+' bytes（上限64 MiB）';root.querySelector('[data-action=resetUnknown]').hidden=!db.readOnly;}
+ function refreshStorage(){if(!settingsService)return;const db=settingsService.storage;root.querySelector('[data-storage-size]').textContent='使用量：'+(editor.draft.current.size?[...editor.draft.current.values()].reduce((n,r)=>n+(r.bytes||0),0):0)+' bytes（上限64 MiB）';root.querySelectorAll('[data-action=resetGroup],[data-action=resetAssets]').forEach(b=>b.disabled=!canSave());const unknown=root.querySelector('[data-action=resetUnknown]');unknown.hidden=!db.readOnly;unknown.disabled=!settingsService.ready||!db.available||!db.readOnly;}
  function sync(s,{preserveFocus=false}={}){last=s;const target=ACTIVE.has(s.state)?(s.state==='READY'?'READY':'PLAY'):s.state;
   if(s.state==='RESULT'&&!settingsService)best=Math.max(best,s.score);
   for(const el of root.querySelectorAll('[data-best]'))el.textContent=String(best);
