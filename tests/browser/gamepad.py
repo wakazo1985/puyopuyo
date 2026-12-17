@@ -70,7 +70,23 @@ def run():
         tap(2,0);screen("HELP")
         assert "右回転 ボタン 3" in page.locator("#screen-HELP [data-pad-keys]").inner_text()
         tap(2,1);screen("TITLE")
-        click("start");screen("PLAY")
+        # Simulated API-denied audio activation, followed by a trusted keyboard recovery.
+        # This is not a native OS/browser permission toggle.
+        page.evaluate("""()=>{
+          window.dispatchEvent(new Event('blur'));
+          const c=Howler.ctx; if(!c)throw Error('no actual audio context');
+          window.audioProbe={c,state:Object.getOwnPropertyDescriptor(c,'state'),resume:Object.getOwnPropertyDescriptor(c,'resume'),attempts:0};
+          Object.defineProperty(c,'state',{configurable:true,value:'suspended'});
+          Object.defineProperty(c,'resume',{configurable:true,value(){audioProbe.attempts++;return Promise.reject(new DOMException('test denial','NotAllowedError'));}});
+        }""")
+        page.wait_for_timeout(150)
+        tap(2,0);screen("PLAY")
+        page.wait_for_function("document.querySelector('#audio-notice').dataset.state==='LOCKED'&&audioProbe.attempts>0")
+        assert "音声" in page.locator("#audio-notice").inner_text()
+        page.evaluate("""()=>{const {c,state,resume}=audioProbe;for(const [key,d] of [['state',state],['resume',resume]]){if(d)Object.defineProperty(c,key,d);else delete c[key];}}""")
+        page.keyboard.press("Shift")
+        page.wait_for_function("document.querySelector('#audio-notice').dataset.state==='UNLOCKED'")
+        screen("PLAY")
         def pose():return page.locator("#game-input").get_attribute("data-pose").split(",")
         start=pose()
         press(0,14);page.wait_for_timeout(120);press(0,14,0)
@@ -99,6 +115,6 @@ def run():
         page.wait_for_timeout(150);screen("PAUSE")
         click("resume");screen("PLAY")
         assert not errors,errors
-        print(json.dumps({"stage":"02-J","browserGamepad":{"snapshotInjection":True,"checks":["two physical indices (simulated)","duplicate rejected","profile native save","reload profile reuse","all four menu actions and synchronized help","capture canceled by Escape","keyboard reset leaves profile unchanged","unselected ignored","all six game actions","disconnect pause","held reconnect neutral","explicit resume"],"errors":errors}},ensure_ascii=False))
+        print(json.dumps({"stage":"02-J","browserGamepad":{"snapshotInjection":True,"checks":["two physical indices (simulated)","duplicate rejected","profile native save","reload profile reuse","all four menu actions and synchronized help","capture canceled by Escape","keyboard reset leaves profile unchanged","unselected ignored","all six game actions","injected audio denial with continued play and trusted recovery","disconnect pause","held reconnect neutral","explicit resume"],"errors":errors}},ensure_ascii=False))
         browser.close()
 if __name__=="__main__":run()
