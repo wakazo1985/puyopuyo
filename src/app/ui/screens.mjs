@@ -31,7 +31,7 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
  Object.entries(padMarkup).map(([id,markup])=>section(id,markup)).join('')+
  section('DISPLAY',displayMarkup+btn('apply','適用（保存）',!settingsService)+back)+
  section('STORAGE','<p data-storage-size>使用量：未取得（上限64 MiB）。</p><p>ブラウザ内保存。自動バックアップ・別端末同期なし。ブラウザデータの削除で設定・最高点を失います。原本を別フォルダに保管し、割当て名・設定値を控えてください。</p>'+btn('resetAssets','素材全初期化')+btn('resetSettings','設定全初期化',!settingsService)+btn('resetRecord','記録初期化',!settingsService)+'<button data-action="resetUnknown" hidden>未知版の全データ初期化</button>'+back)+
- '<section class="screen play" id="screen-PLAY" hidden aria-label="プレイ"><div id="game-input" tabindex="0" aria-label="ゲーム入力領域"><div class="hud"><div>得点 <output id="score">0</output></div><div>最高点 <output data-best>0</output></div><div>NEXT <span id="next" class="sr-only">—</span><canvas id="next-canvas" aria-label="次の組"></canvas></div><div>連鎖 <output id="chain">0</output></div></div><canvas id="board" role="img" aria-label="6列12段の盤面"></canvas><div id="ready-message"></div><p id="effect-message" aria-live="off"></p><p id="image-warning" role="status"></p></div><button id="pause-button" data-action="pause">ポーズ</button><p data-keys></p></section>'+
+ '<section class="screen play" id="screen-PLAY" hidden aria-label="プレイ"><div id="game-input" tabindex="0" aria-label="ゲーム入力領域"><div class="hud"><div>得点 <output id="score">0</output></div><div>最高点 <output data-best>0</output></div><div>NEXT <span id="next" class="sr-only">—</span><canvas id="next-canvas" aria-label="次の組"></canvas></div><div>連鎖 <output id="chain">0</output></div></div><canvas id="board" role="img" aria-label="6列12段の盤面"></canvas><div class="play-status"><div id="ready-message"></div><p id="effect-message" aria-live="off"></p></div><p id="image-warning" role="status"></p></div><button id="pause-button" data-action="pause">ポーズ</button><p data-keys></p></section>'+
  section('PAUSE','<p id="pause-reason">ゲームを停止しています。</p><div class="menu">'+btn('resume','再開')+btn('retry','再挑戦')+btn('title','タイトルへ')+btn('pad','使用機器を選ぶ',!pad)+'</div>')+
  section('RESULT','<p>得点 <output id="result-score">0</output></p><p>最高点 <output data-best>0</output></p><p>最高点はブラウザ内に保存されます。</p><div class="menu">'+btn('retry','再挑戦')+btn('title','タイトルへ戻る')+'</div>');
  const board=root.querySelector('#board'),nextCanvas=root.querySelector('#next-canvas');const store=new ImageStore({onWarning:m=>{const el=root.querySelector('#image-warning');el.textContent+=(el.textContent?' ／ ':'')+m;}});let renderOptions={marks:true,reduced:false};store.load();
@@ -68,42 +68,49 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
   if(current!==target)show(target,{focus:!preserveFocus&&!(current==='READY'&&target==='PLAY')});
  }
  function error(){audio?.playSE('se.warning');modal(dialog,{title:'開始できません',message:'乱数シードの取得に失敗しました。現在の状態を維持します。',onlyClose:true});}
- function layoutOK(){
- // HUD and board share a measured content width, not the expanded grid track.
- // Probe at 120px first, measure fixed overhead, then enlarge up to 240px.
- const play=root.querySelector('#screen-PLAY'),wasHidden=play.hidden;
- const input=play.querySelector('#game-input'),hud=play.querySelector('.hud'),board=play.querySelector('#board');
- const savedStyle=play.getAttribute('style'),previousWidth=board.style.width;
- try{
-  if(wasHidden){
-   const rootRect=root.getBoundingClientRect();
-   Object.assign(play.style,{visibility:'hidden',position:'fixed',top:Math.max(0,rootRect.top)+'px',left:rootRect.left+'px',width:rootRect.width+'px',margin:'0'});
-   play.hidden=false;
-  }
-  const compact=window.innerWidth<568;
-  const css=getComputedStyle(input);
-  const inner=input.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
-  const gap=parseFloat(css.columnGap)||0;
-  // HUD is a flexible track, therefore its current width is not a minimum.
-  const maxWidth=Math.floor(Math.min(240,inner-(compact?0:160+gap)));
-  if(maxWidth<120)return false;
-  board.style.width='120px';
-  const top=play.getBoundingClientRect().top;
-  const fixedHeight=play.getBoundingClientRect().height-240;
-  const maxHeightWidth=Math.floor((window.innerHeight-top-fixedHeight-8)/2);
-  const width=Math.min(maxWidth,maxHeightWidth);
-  if(width<120)return false;
-  board.style.width=width+'px';
+ function visiblePlayFits(){
+  const play=root.querySelector('#screen-PLAY'),board=play.querySelector('#board'),hud=play.querySelector('.hud');
   const b=board.getBoundingClientRect(),p=play.getBoundingClientRect(),h=hud.getBoundingClientRect();
-  const ok=b.width>=120&&b.width<=240&&p.bottom<=window.innerHeight&&p.right<=window.innerWidth&&b.right<=window.innerWidth&&h.right<=window.innerWidth;
-  if(!ok)board.style.width=previousWidth;
-  return ok;
- }finally{
-  if(wasHidden){play.hidden=true;if(savedStyle===null)play.removeAttribute('style');else play.setAttribute('style',savedStyle);}
+  const separated=h.right<=b.left+.5||h.bottom<=b.top+.5||b.right<=h.left+.5||b.bottom<=h.top+.5;
+  return b.width>=119.9&&b.width<=240.1&&Math.abs(b.height-2*b.width)<1.1&&separated&&p.top>=-.5&&p.left>=-.5&&p.bottom<=window.innerHeight+.5&&p.right<=window.innerWidth+.5&&b.right<=window.innerWidth+.5&&h.right<=window.innerWidth+.5;
  }
+ function layoutOK(){
+  // Measure every permitted board size against the worst supported HUD text.
+  // READY and chain share one persistent status row, so entering READY/PLAY
+  // cannot add unbudgeted grid height after the start/resume probe.
+  const play=root.querySelector('#screen-PLAY'),wasHidden=play.hidden,input=play.querySelector('#game-input'),board=play.querySelector('#board');
+  const savedStyle=play.getAttribute('style'),previousWidth=board.style.width;
+  const probes=[['#score','9007199254740991'],['[data-best]','9007199254740991'],['#chain','19'],['#ready-message','準備中'],['#effect-message','']];
+  const original=probes.map(([selector,value])=>{const el=play.querySelector(selector);return {el,value,text:el.textContent};});
+  let success=false;
+  try{
+   if(wasHidden){
+    const rr=root.getBoundingClientRect();
+    Object.assign(play.style,{visibility:'hidden',position:'fixed',top:Math.max(0,rr.top)+'px',left:rr.left+'px',width:rr.width+'px',margin:'0'});
+    play.hidden=false;
+   }
+   for(const e of original)e.el.textContent=e.value;
+   const css=getComputedStyle(input),inner=input.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
+   const compact=innerWidth<568,gap=parseFloat(css.columnGap)||0;
+   const max=Math.floor(Math.min(240,inner-(compact?0:160+gap)));
+   // Binary search using measured geometry rather than subtracting an
+   // estimated fixed height (wide HUD wrapping changes with board width).
+   let lo=120,hi=max,bestSize=0;
+   while(lo<=hi){const width=Math.floor((lo+hi)/2);board.style.width=width+'px';if(visiblePlayFits()){bestSize=width;lo=width+1;}else hi=width-1;}
+   if(bestSize<120)return false;
+   board.style.width=bestSize+'px';success=true;return true;
+  }finally{
+   for(const e of original)e.el.textContent=e.text;
+   if(!success)board.style.width=previousWidth;
+   if(wasHidden){play.hidden=true;if(savedStyle===null)play.removeAttribute('style');else play.setAttribute('style',savedStyle);}
+  }
+ }
+ function ensurePlayFits(){
+  if(!ACTIVE.has(rt.session.state)||!['READY','PLAY'].includes(current)||visiblePlayFits())return;
+  if(!layoutOK()&&rt.pause(true))root.querySelector('#pause-reason').textContent='ウィンドウを広げてから再開してください。';
  }
  function layoutError(){audio?.playSE('se.warning');modal(dialog,{title:'ウィンドウを広げてください',message:'盤面と操作情報を表示できる大きさに調整してから開始・再開してください。',onlyClose:true});}
- async function start(){if(starting)return;if(!layoutOK()){layoutError();return;}starting=true;try{if(settingsService)await settingsService.begin();if(!rt.start())error();}finally{starting=false;}}
+ async function start(){if(starting)return;window.scrollTo(0,0);if(!layoutOK()){layoutError();return;}starting=true;try{if(settingsService)await settingsService.begin();if(!rt.start())error();}finally{starting=false;}}
  function action(a,el){
   if(dialog.open||settingUI.saving||editor.draft.busy||padUI.busy||starting)return;
   if(pad&&a==='pad'&&['CONTROLS','PAUSE'].includes(current)){padUI.open(current==='PAUSE');return;}
@@ -116,7 +123,7 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
   if(current==='STORAGE'&&a==='resetAssets'){modal(dialog,{title:'全素材を標準へ戻しますか？',message:'他の設定や最高点は変更しません。',onConfirm:async()=>{try{editor.draft.modes(SLOTS.map(s=>s.id),'standard');await editor.draft.apply();editor.updateLists();refreshStorage();}catch(e){modal(dialog,{title:'保存できません',message:e.message,onlyClose:true});}}});return;}
   if(a==='pause'&&['READY','PLAY'].includes(current)){rt.pause();return;}
   if(current==='PAUSE'){
-   if(a==='resume'){if(!layoutOK()){layoutError();return;}rt.resume();audio?.playSE('se.menu.select');return;}
+   if(a==='resume'){window.scrollTo(0,0);if(!layoutOK()){layoutError();return;}rt.resume();audio?.playSE('se.menu.select');return;}
    if(a==='retry'||a==='title'){modal(dialog,{title:a==='retry'?'再挑戦しますか？':'タイトルへ戻りますか？',message:'現在のプレイ内容は破棄されます。',confirm:a==='retry'?'再挑戦':'タイトルへ',onConfirm:()=>a==='retry'?start():rt.title(),onCancel:()=>audio?.playSE('se.menu.cancel')});return;}
   }
   if(current==='RESULT'&&a==='retry'){start();return;}if(current==='RESULT'&&a==='title'){rt.title();return;}
@@ -126,7 +133,10 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
  root.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(el&&!el.disabled)action(el.dataset.action,el);});
  window.addEventListener('keydown',e=>{if(current==='PAD_CAPTURE'&&!dialog.open&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();action('back');}},true);
  bindMenu(root,rt.mapping,()=>!dialog.open&&!settingUI.capturing&&!settingUI.saving&&!padUI.capturing&&!ACTIVE.has(rt.session.state),()=>{if(current==='PAUSE')action('resume');else action('back');});
- window.addEventListener('resize',()=>{if(ACTIVE.has(rt.session.state)&&!layoutOK())rt.pause(true);});
+ window.addEventListener('resize',ensurePlayFits);
+ // A warning, number wrap or asynchronous notice can change layout without a viewport resize.
+ let geometryFrame=0;
+ if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>{if(!geometryFrame)geometryFrame=requestAnimationFrame(()=>{geometryFrame=0;ensurePlayFits();});});observer.observe(document.body);observer.observe(root.querySelector('#screen-PLAY'));}
  function padContext(){if(root.inert||settingUI.saving||editor.draft.busy||padUI.busy||settingUI.capturing||padUI.capturing||current==='PAD_PAUSE_NEUTRAL')return 'off';return ACTIVE.has(rt.session.state)?'game':'menu';}
  function padMenu(a){const target=dialog.open?dialog:root;if(a==='previous'||a==='next'){moveFocus(target,a==='previous'?-1:1);return;}if(a==='back'&&dialog.open){dialog.querySelector('[data-no]')?.click();return;}if(a==='back'){action(current==='PAUSE'?'resume':'back');return;}if(a==='confirm'&&target.contains(document.activeElement))document.activeElement.click();}
  updateKeys();refreshPad();show('TITLE');return {sync,action,show,padContext,padMenu,padFrame:()=>padUI.frame(),padChanged:refreshPad,padScope:()=>current+':'+(dialog.open?'dialog':'screen'),get current(){return current;},updateKeys,images:store,assets:editor,refreshSettings:()=>{updateKeys();settingUI.refresh();refreshStorage();},setBest(score){best=score;refreshBest();},setRenderOptions(options){renderOptions={...renderOptions,...options};}};

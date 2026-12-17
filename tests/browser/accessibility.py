@@ -47,11 +47,16 @@ def run():
                     assert "ウィンドウ" in page.locator("#dialog-title").inner_text()
                     page.locator("#modal [data-no]").click();screen("TITLE");play={"adjustment":True}
                 else:
-                    play=page.evaluate("""()=>{
-                      const b=document.querySelector('#board').getBoundingClientRect(),hud=document.querySelector('.hud').getBoundingClientRect(),s=document.querySelector('#screen-PLAY').getBoundingClientRect();
-                      return {w:b.width,h:b.height,overlap:!(hud.right<=b.left+.5||hud.bottom<=b.top+.5||b.right<=hud.left+.5||b.bottom<=hud.top+.5),fits:s.right<=innerWidth+.5&&s.bottom<=innerHeight+.5};
-                    }""")
-                    assert 119.9<=play["w"]<=240.1 and abs(play["h"]-2*play["w"])<1.1 and not play["overlap"] and play["fits"],(w,h,scale,play)
+                    def play_geometry():
+                        return page.evaluate("""()=>{
+                          const b=document.querySelector('#board').getBoundingClientRect(),hud=document.querySelector('.hud').getBoundingClientRect(),s=document.querySelector('#screen-PLAY').getBoundingClientRect();
+                          return {phase:document.querySelector('#screens').dataset.screen,w:b.width,h:b.height,top:s.top,bottom:s.bottom,overlap:!(hud.right<=b.left+.5||hud.bottom<=b.top+.5||b.right<=hud.left+.5||b.bottom<=hud.top+.5),fits:s.left>=-.5&&s.top>=-.5&&s.right<=innerWidth+.5&&s.bottom<=innerHeight+.5};
+                        }""")
+                    def valid_play(metrics):
+                        assert 119.9<=metrics["w"]<=240.1 and abs(metrics["h"]-2*metrics["w"])<1.1 and not metrics["overlap"] and metrics["fits"],(w,h,scale,metrics)
+                    first=play_geometry();valid_play(first)
+                    screen("PLAY");actual=play_geometry();valid_play(actual)
+                    play={"initial":first,"falling":actual}
                     page.keyboard.press("Escape");screen("PAUSE");click("title");page.locator("#modal [data-yes]").click();screen("TITLE")
                 results.append({"viewport":[w,h],"scale":scale,"screens":seen,"play":play})
         page.set_viewport_size({"width":320,"height":568})

@@ -1,0 +1,45 @@
+{
+  "commit": "664a71a6fbeb0c0ea08eba5add4c519c0f28e2eb",
+  "run": 49948195921,
+  "job": 153953133089,
+  "conclusion": "failure",
+  "unit": {
+    "tests": 290,
+    "pass": 290,
+    "fail": 0
+  },
+  "browserGamepad": {
+    "snapshotInjection": true,
+    "checks": [
+      "two physical indices (simulated)",
+      "duplicate rejected",
+      "profile native save",
+      "reload profile reuse",
+      "all four menu actions and synchronized help",
+      "capture canceled by Escape",
+      "keyboard reset leaves profile unchanged",
+      "unselected ignored",
+      "all six game actions",
+      "injected audio denial with continued play and trusted recovery",
+      "disconnect pause",
+      "held reconnect neutral",
+      "explicit resume"
+    ],
+    "errors": []
+  },
+  "accessibilityFailure": {
+    "viewport": [
+      360,
+      640
+    ],
+    "textScale": 125,
+    "board": {
+      "w": 131,
+      "h": 262
+    },
+    "overlap": false,
+    "fits": false
+  },
+  "physicalDeviceTested": false,
+  "priorBrowserRegressionSkippedBecauseJFirst": true
+}
