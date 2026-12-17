@@ -8,11 +8,21 @@ import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import vm from 'node:vm';
 const here=dirname(fileURLToPath(import.meta.url)),root=resolve(here,'../..');
 const exe=resolve(process.argv[2]);
 const build=JSON.parse(await readFile(resolve(process.argv[3]),'utf8'));
 assert.equal(createHash('sha256').update(await readFile(exe)).digest('hex'),build.exeSha256);
-const probes=JSON.parse(execFileSync('python',[join(here,'export-probes.py')],{encoding:'utf8'}));
+const exported=JSON.parse(execFileSync('python',[join(here,'export-probes.py')],{encoding:'utf8'}));
+// Playwright's JS API distinguishes function objects from string expressions.
+// Compile the fixed repo literals in Node, outside the renderer/CSP boundary.
+// Pass actual functions so setup executes and evaluate receives its argument.
+const probes=Object.fromEntries(Object.entries(exported).map(([name,body])=>{
+ if(name==='padInit')return [name,body];
+ const fn=vm.runInThisContext('('+body+')',{filename:'original-probe-'+name+'.js'});
+ assert.equal(typeof fn,'function',name);
+ return [name,fn];
+}));
 const cases=JSON.parse(await readFile(join(root,'docs/01/test_data/high-chain-reference-20261216.json'),'utf8')).results.slice(0,5);
 assert.equal(cases.length,5);
 const base='chainpuzzle://local/puyopuyo/';
@@ -70,7 +80,7 @@ async function run(name,fn){
 }
 await run('chain-realtime',()=>withApp(async page=>{
  await page.evaluate(probes.chainSetup);await page.locator('#realtime-unlock').click();
- await page.waitForFunction("realSE.state==='UNLOCKED'");
+ await page.waitForFunction(()=>realSE.state==='UNLOCKED');
  const r=await page.evaluate(probes.chain,cases);
  report('chain-raw',{data:r});
  for(const key of ['event','draw','outputEstimate'])metric(r[key],95,80,150);
@@ -79,11 +89,11 @@ await run('chain-realtime',()=>withApp(async page=>{
 }));
 await run('chain-signal',()=>withApp(async page=>{
  await page.evaluate(probes.signalSetup);await page.locator('#signal-unlock').click();
- await page.waitForFunction("signalAudio.state==='UNLOCKED'");
+ await page.waitForFunction(()=>signalAudio.state==='UNLOCKED');
  const digital=await page.evaluate(probes.signal);
  assert.equal(digital.samples.length,19);assert.equal(digital.adjacent.length,18);
  await page.evaluate(probes.htmlSetup);await page.locator('#html-unlock').click();
- await page.waitForFunction("htmlAudio.state==='UNLOCKED'");
+ await page.waitForFunction(()=>htmlAudio.state==='UNLOCKED');
  const html=[];
  for(let i=1;i<=19;i++){
   const slot='chain.'+i;
@@ -92,7 +102,7 @@ await run('chain-signal',()=>withApp(async page=>{
   await page.waitForFunction(id=>htmlAudio.trace.some(e=>e.type==='play'&&e.id===id),slot,{timeout:5000});
   html.push(slot);
  }
- await page.evaluate("htmlAudio.dispose()");
+ await page.evaluate(()=>htmlAudio.dispose());
  return {digital,html};
 }));
 await run('input-latency',()=>withApp(async page=>{
@@ -104,7 +114,7 @@ await run('input-latency',()=>withApp(async page=>{
   const samples=[];
   for(let i=0;i<4;i++){
    await click(page,'start');await screen(page,'PLAY');
-   await page.waitForFunction("document.querySelector('#game-input').dataset.state==='FALLING'");
+   await page.waitForFunction(()=>document.querySelector('#game-input').dataset.state==='FALLING');
    samples.push(...await page.evaluate(probes.input,source));
    await page.keyboard.press('Escape');await screen(page,'PAUSE');
    await click(page,'title');await page.locator('#modal [data-yes]').click();await screen(page,'TITLE');
@@ -125,10 +135,10 @@ await run('bgm-transitions',()=>withApp(async page=>{
  const notice=page.locator('#audio-notice');
  assert.notEqual(await notice.getAttribute('data-bgm-playing'),'true');
  await page.locator('#screen-TITLE [data-action=help]').click();
- await page.waitForFunction("document.querySelector('#audio-notice').dataset.bgm==='bgm.title'&&document.querySelector('#audio-notice').dataset.bgmPlaying==='true'");
+ await page.waitForFunction(()=>document.querySelector('#audio-notice').dataset.bgm==='bgm.title'&&document.querySelector('#audio-notice').dataset.bgmPlaying==='true');
  await page.locator('#screen-HELP [data-action=back]').click();
  await page.locator('#screen-TITLE [data-action=start]').click();
- await page.waitForFunction("document.querySelector('#audio-notice').dataset.bgm==='bgm.play'&&document.querySelector('#audio-notice').dataset.bgmPlaying==='true'");
+ await page.waitForFunction(()=>document.querySelector('#audio-notice').dataset.bgm==='bgm.play'&&document.querySelector('#audio-notice').dataset.bgmPlaying==='true');
  await page.locator('#pause-button').click();await waitAudio(page,'false');
  await page.locator('#screen-PAUSE [data-action=resume]').click();await waitAudio(page,'true');
  return {title:true,play:true,pause:true,resume:true,releaseCspIntact:true};

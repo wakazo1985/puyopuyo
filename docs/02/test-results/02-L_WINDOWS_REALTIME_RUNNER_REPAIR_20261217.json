@@ -1,0 +1,29 @@
+{
+  "stage": "02-L",
+  "commit": "e51d9e973c9e9d7f9550394835649fda665581ba",
+  "run": 50000413474,
+  "job": 154125519181,
+  "package": "PASS",
+  "priorAcceptance": "PASS",
+  "realtime": "FAIL",
+  "logs": [
+    "2026-12-17T07:26:54.9396698Z {\"stage\":\"02-L\",\"diagnostic\":\"TimeoutError: locator.click: Timeout 30000ms exceeded.\\",
+    "2026-12-17T07:27:25.7381563Z {\"stage\":\"02-L\",\"diagnostic\":\"TimeoutError: locator.click: Timeout 30000ms exceeded.\\",
+    "2026-12-17T07:27:28.1116075Z {\"stage\":\"02-L\",\"diagnostic\":\"TypeError: (intermediate value) is not iterable (cannot read property undefined)\",\"state\":{\"screen\":\"PLAY\",\"game\":\"FALLING\",\"audio\":\"<p id=\\\\\"audio-notice\\\\\" role=\\\\\"status\\\\\" data-state=\\\\\"UNLOCKED\\\\\" data-bgm=\\\\\"bgm.play\\\\\" data-bgm-playing=\\\\\"true\\\\\"></p>\",\"context\":\"running\"},\"errors\":[],\"external\":[],\"writes\":[],\"sockets\":[]}\\r",
+    "2026-12-17T07:27:29.0930801Z {\"stage\":\"02-L\",\"diagnostic\":\"Error: page.waitForFunction: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self'\\\\\".\\",
+    "2026-12-17T07:28:00.1233054Z {\"stage\":\"02-L\",\"diagnostic\":\"TimeoutError: locator.click: Timeout 30000ms exceeded.\\",
+    "2026-12-17T07:28:00.2696320Z {\"stage\":\"02-L\",\"probe\":\"summary\",\"results\":{\"chain-realtime\":\"FAIL\",\"chain-signal\":\"FAIL\",\"input-latency\":\"FAIL\",\"bgm-transitions\":\"FAIL\",\"bgm-two-real-loops\":\"FAIL\"},\"failures\":[\"chain-realtime\",\"chain-signal\",\"input-latency\",\"bgm-transitions\",\"bgm-two-real-loops\"],\"exeSha256\":\"73db51b76bbe79b524a020093842457e6725bae7c1a46e09e983f7a3eea4dbd4\",\"physical\":\"NOT_RUN\"}\\r"
+  ],
+  "repair": {
+    "nodeFunctionObjects": 8,
+    "sourceExact": true,
+    "padInitSyntax": true,
+    "syntax": "PASS",
+    "localArgumentCall": "PASS",
+    "productCodeChanges": 0,
+    "thresholdChanges": 0,
+    "windowsRetest": "PENDING"
+  },
+  "reference": "https://playwright.dev/docs/api/class-page#page-evaluate",
+  "physical": "NOT_RUN"
+}
