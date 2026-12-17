@@ -1,7 +1,7 @@
 """Real IndexedDB capacity, measured operations, native quota and blocked open.
 All data belongs to temporary Chromium contexts, not a user's browser.
 """
-import json, tempfile, subprocess, sys
+import json, tempfile, subprocess, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2]
@@ -40,6 +40,7 @@ def run():
           await s.resetAssets();
           const rows=[...['bgm.title','bgm.play','bgm.result'].map(id=>[id,bgmRecord]),...Array.from({length:8},(_,i)=>['chain.'+(i+1),seRecord])];
           await measure('64MiB atomic save',async i=>{const r=await s.commit({assets:rows.map(([id,v])=>[id,{...v,displayName:id+'-'+i}])});if(!r.committed||r.meta.totalBytes!==64*MiB)throw Error('64MiB commit');},10000);
+          await measure('64MiB restore',async()=>{const reader=new Storage({name:'capacity-performance'});try{const x=await reader.load();if(x.meta.totalBytes!==64*MiB||!rows.every(([id,r])=>x.assets.get(id)?.bytes===r.bytes))throw Error('64MiB restore');}finally{reader.close();}},10000);
           const before=await s.rows(),revision=before.get('meta').revision;
           let over=false;try{await s.commit({assets:[['chain.9',seRecord]]});}catch(e){over=e.code==='capacity';}
           const after=await s.rows();check(over&&after.get('meta').revision===revision&&!after.get('asset:chain.9')?.blob,'64MiB overflow native DB preserves old');
@@ -103,6 +104,56 @@ def run():
           const snapshot=await s.load();if(!s.available||snapshot.meta.totalBytes!==0)throw Error('explicit retry failed');
           s.close();return {failure,warnings,retry:true};
         }""")
+        context.close()
+        print(json.dumps({"stage":"02-I","blocked":blocked},ensure_ascii=False),flush=True)
+        # Measure actual settings screens rather than just the validation/storage API.
+        # Wall time includes the file selection, decoded preview and UI transition.
+        context=browser.new_context(viewport={"width":1280,"height":900})
+        page=context.new_page()
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(BASE)
+        page.locator('#storage-notice[data-ready=true]').wait_for(state="attached")
+        ui={}
+        def click(a):page.locator(".screen:visible [data-action="+a+"]").click()
+        def screen(name):page.wait_for_function("(s)=>document.querySelector('#screens').dataset.screen===s",arg=name)
+        def ms(start):return (time.perf_counter()-start)*1000
+        for group,slot,fixture,limit in [
+          ("IMAGES","puyo.color.1","png-2m.png",2000),
+          ("CHAIN","chain.1","se-2m.wav",2000),
+          ("BGM","bgm.title","bgm-180s.wav",5000),
+          ("BGM","bgm.title","bgm-16m.wav",5000)
+        ]:
+            preview,save,restore=[],[],[]
+            for i in range(10):
+                click("settings")
+                if group!="IMAGES":click("audio")
+                click(group.lower());screen(group)
+                page.locator('[data-slot="'+slot+'"]').click()
+                name=fixture
+                t=time.perf_counter()
+                page.locator(".screen:visible [data-file]").set_input_files(str(fixtures/fixture))
+                page.wait_for_function("(name)=>document.querySelector('.screen:not([hidden]) [data-meta]')?.textContent.includes(name)",arg=name)
+                page.locator(".screen:visible [data-editor=preview]").click()
+                if group=="IMAGES":
+                    page.wait_for_function("(()=>{const i=document.querySelector('.screen:not([hidden]) [data-image]');return i&&!i.hidden&&i.complete&&i.naturalWidth>0})()")
+                else:
+                    page.wait_for_function("(()=>{const m=document.querySelector('.screen:not([hidden]) [data-message]')?.textContent;return m==='試聴中'||m==='試聴終了'})()")
+                preview.append(ms(t))
+                t=time.perf_counter()
+                page.locator(".screen:visible [data-editor=apply]").click();screen(group)
+                save.append(ms(t))
+                assert name in page.locator('[data-slot-row="'+slot+'"]').inner_text()
+                t=time.perf_counter()
+                page.reload();page.locator('#storage-notice[data-ready=true]').wait_for(state="attached");screen("TITLE")
+                restore.append(ms(t))
+                assert name in page.locator('[data-slot-row="'+slot+'"]').text_content()
+            def summary(values,threshold):
+                return {"n":len(values),"p95":sorted(values)[-1],"values":values,"limit":threshold}
+            ui[fixture]={"preview":summary(preview,limit),"save":summary(save,2000),"restore":summary(restore,10000)}
+            print(json.dumps({"stage":"02-I","uiTiming":{fixture:ui[fixture]}},ensure_ascii=False),flush=True)
+            assert max(preview)<=limit and max(save)<=2000 and max(restore)<=10000,ui[fixture]
+        assert not errors,errors
         context.close();browser.close()
-        print(json.dumps({"stage":"02-I","capacity":result,"nativeQuota":quota,"blocked":blocked},ensure_ascii=False))
+        print(json.dumps({"stage":"02-I","capacity":result,"nativeQuota":quota,"blocked":blocked,"uiTiming":ui,"errors":errors},ensure_ascii=False))
 if __name__=="__main__":run()
