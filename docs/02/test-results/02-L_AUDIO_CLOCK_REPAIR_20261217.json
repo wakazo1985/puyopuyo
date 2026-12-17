@@ -1,0 +1,3386 @@
+{
+  "stage": "02-L",
+  "date": "2026-12-17 JST",
+  "inputCommit": "31c3890a7867970b2def00c9bcc87fbdfa62ff70",
+  "failedRun": 49985630000,
+  "chromium": {
+    "run": 49985630004,
+    "job": 154076903457,
+    "conclusion": "success"
+  },
+  "firefox": {
+    "job": 154076903699,
+    "cases": 24,
+    "passed": 24,
+    "failed": 0
+  },
+  "webkit": {
+    "job": 154076903970,
+    "cases": 24,
+    "passed": 22,
+    "failed": 2,
+    "failedCases": [
+      "se_realtime.py",
+      "bgm_fallback.py"
+    ]
+  },
+  "details": {
+    "154076903699": {
+      "summary": {
+        "stage": "02-L",
+        "crossEngine": {
+          "engine": "firefox",
+          "browserVersion": "144.0.2",
+          "playwright": "1.57.0",
+          "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+          "python": "3.12.3",
+          "scope": "Linux/headless actual engine; not a physical PC or controller"
+        },
+        "results": [
+          {
+            "test": "environment_probe.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "run.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "navigation.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "keyboard.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "render.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "se.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "se_integration.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "se_signal.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "se_realtime.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "bgm.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "bgm_fallback.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "assets.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "asset_ui.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "asset_acceptance.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "storage.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "storage_ui.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "storage_acceptance.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "storage_route_errors.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "route_closure.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "gamepad.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "gamepad_settings.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "accessibility.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "input_latency.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "image_display_integration.py",
+            "exitCode": 0,
+            "result": "PASS"
+          }
+        ],
+        "pass": 24,
+        "fail": 0,
+        "chromiumOnly": [
+          "browser_zoom.py",
+          "storage_capacity.py"
+        ],
+        "physical": "NOT_RUN"
+      },
+      "probe": {
+        "stage": "02-L",
+        "engine": "firefox",
+        "environmentProbe": {
+          "normalProfileBlob": {
+            "status": "PASS",
+            "bytes": [
+              0,
+              1,
+              2,
+              255
+            ]
+          },
+          "ephemeralBlob": {
+            "status": "PASS",
+            "bytes": [
+              0,
+              1,
+              2,
+              255
+            ]
+          },
+          "privateRecovery": {
+            "result": "NOT_APPLICABLE",
+            "reason": "native ephemeral Blob write succeeded"
+          },
+          "nativeAudio": {
+            "status": "PASS",
+            "failure": null,
+            "samples": [
+              {
+                "now": 1313,
+                "currentTime": 0.021333333333333333,
+                "stamp": {
+                  "contextTime": 0,
+                  "performanceTime": 1265.333334
+                },
+                "baseLatency": 0,
+                "outputLatency": 0.047666666,
+                "state": "running"
+              },
+              {
+                "now": 1564,
+                "currentTime": 0.264,
+                "stamp": {
+                  "contextTime": 0.21633333400000002,
+                  "performanceTime": 1516.333334
+                },
+                "baseLatency": 0,
+                "outputLatency": 0.047666666,
+                "state": "running"
+              },
+              {
+                "now": 1814,
+                "currentTime": 0.5093333333333333,
+                "stamp": {
+                  "contextTime": 0.4616666673333333,
+                  "performanceTime": 1766.333334
+                },
+                "baseLatency": 0,
+                "outputLatency": 0.047666666,
+                "state": "running"
+              },
+              {
+                "now": 2065,
+                "currentTime": 0.7546666666666667,
+                "stamp": {
+                  "contextTime": 0.7070000006666667,
+                  "performanceTime": 2017.333334
+                },
+                "baseLatency": 0,
+                "outputLatency": 0.047666666,
+                "state": "running"
+              }
+            ]
+          },
+          "physical": "NOT_RUN"
+        }
+      },
+      "realTime": {
+        "event": {
+          "n": 95,
+          "p95": 2,
+          "max": 2
+        },
+        "draw": {
+          "n": 95,
+          "p95": 4,
+          "max": 16
+        },
+        "outputEstimate": {
+          "n": 95,
+          "p95": 4,
+          "max": 16
+        },
+        "samples": [
+          {
+            "board": "PARARA-1",
+            "chain": 1,
+            "tick": 60,
+            "eventToPlay": 0,
+            "drawToPlay": 4,
+            "drawToOutputEstimate": 4,
+            "outputClock": {
+              "contextTime": 0.007791667000000002,
+              "performanceTime": 546.791667,
+              "currentTime": 0.04
+            },
+            "drawAt": 583,
+            "playAt": 579
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 2,
+            "tick": 78,
+            "eventToPlay": 2,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 2.0000000000001137,
+            "outputClock": {
+              "contextTime": 0.327791667,
+              "performanceTime": 848.791667,
+              "currentTime": 0.36
+            },
+            "drawAt": 883,
+            "playAt": 883
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 3,
+            "tick": 102,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 0.7224583336666667,
+              "performanceTime": 1249.791667,
+              "currentTime": 0.7546666666666667
+            },
+            "drawAt": 1283,
+            "playAt": 1283
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 4,
+            "tick": 120,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 1.023791667,
+              "performanceTime": 1549.791667,
+              "currentTime": 1.056
+            },
+            "drawAt": 1582,
+            "playAt": 1583
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 5,
+            "tick": 156,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 1.6264583336666667,
+              "performanceTime": 2149.791667,
+              "currentTime": 1.6586666666666667
+            },
+            "drawAt": 2183,
+            "playAt": 2183
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 6,
+            "tick": 180,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 2.0211250003333334,
+              "performanceTime": 2549.791667,
+              "currentTime": 2.0533333333333332
+            },
+            "drawAt": 2583,
+            "playAt": 2584
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 7,
+            "tick": 198,
+            "eventToPlay": 2,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 2,
+            "outputClock": {
+              "contextTime": 2.322458333666667,
+              "performanceTime": 2848.791667,
+              "currentTime": 2.3546666666666667
+            },
+            "drawAt": 2883,
+            "playAt": 2883
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 8,
+            "tick": 216,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 2.6237916670000003,
+              "performanceTime": 3149.791667,
+              "currentTime": 2.656
+            },
+            "drawAt": 3183,
+            "playAt": 3183
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 9,
+            "tick": 234,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 2.9251250003333333,
+              "performanceTime": 3449.791667,
+              "currentTime": 2.957333333333333
+            },
+            "drawAt": 3483,
+            "playAt": 3483
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 10,
+            "tick": 264,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 3.415791667,
+              "performanceTime": 3949.791667,
+              "currentTime": 3.448
+            },
+            "drawAt": 3982,
+            "playAt": 3983
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 11,
+            "tick": 282,
+            "eventToPlay": 0,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 3.7171250003333336,
+              "performanceTime": 4249.791667,
+              "currentTime": 3.7493333333333334
+            },
+            "drawAt": 4282,
+            "playAt": 4282
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 12,
+            "tick": 300,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 4.018458333666667,
+              "performanceTime": 4549.791667,
+              "currentTime": 4.050666666666666
+            },
+            "drawAt": 4583,
+            "playAt": 4583
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 13,
+            "tick": 330,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 4.525125000333333,
+              "performanceTime": 5048.791667,
+              "currentTime": 4.557333333333333
+            },
+            "drawAt": 5082,
+            "playAt": 5083
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 14,
+            "tick": 348,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 4.826458333666666,
+              "performanceTime": 5348.791667,
+              "currentTime": 4.858666666666666
+            },
+            "drawAt": 5382,
+            "playAt": 5383
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 15,
+            "tick": 378,
+            "eventToPlay": 0,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 5.317125000333333,
+              "performanceTime": 5849.791667,
+              "currentTime": 5.349333333333333
+            },
+            "drawAt": 5882,
+            "playAt": 5882
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 16,
+            "tick": 402,
+            "eventToPlay": 0,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 5.711791667,
+              "performanceTime": 6250.791667,
+              "currentTime": 5.744
+            },
+            "drawAt": 6283,
+            "playAt": 6283
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 17,
+            "tick": 420,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 6.013125000333334,
+              "performanceTime": 6550.791667,
+              "currentTime": 6.045333333333334
+            },
+            "drawAt": 6583,
+            "playAt": 6584
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 18,
+            "tick": 438,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 6.314458333666667,
+              "performanceTime": 6849.791667,
+              "currentTime": 6.346666666666667
+            },
+            "drawAt": 6882,
+            "playAt": 6883
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 19,
+            "tick": 462,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 6.711791667,
+              "performanceTime": 7248.791667,
+              "currentTime": 6.744
+            },
+            "drawAt": 7282,
+            "playAt": 7282
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 1,
+            "tick": 60,
+            "eventToPlay": 0,
+            "drawToPlay": 16,
+            "drawToOutputEstimate": 16,
+            "outputClock": {
+              "contextTime": 7.087791667,
+              "performanceTime": 7618.791667,
+              "currentTime": 7.12
+            },
+            "drawAt": 7667,
+            "playAt": 7651
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 2,
+            "tick": 84,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 7.501125000333333,
+              "performanceTime": 8033.791667,
+              "currentTime": 7.533333333333333
+            },
+            "drawAt": 8067,
+            "playAt": 8067
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 3,
+            "tick": 108,
+            "eventToPlay": 2,
+            "drawToPlay": 2,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 7.895791667,
+              "performanceTime": 8433.791667,
+              "currentTime": 7.928
+            },
+            "drawAt": 8466,
+            "playAt": 8468
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 4,
+            "tick": 126,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 8.197125000333333,
+              "performanceTime": 8732.791667,
+              "currentTime": 8.229333333333333
+            },
+            "drawAt": 8766,
+            "playAt": 8767
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 5,
+            "tick": 150,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 8.594458333666667,
+              "performanceTime": 9132.791667,
+              "currentTime": 8.626666666666667
+            },
+            "drawAt": 9166,
+            "playAt": 9167
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 6,
+            "tick": 174,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 9.007791667,
+              "performanceTime": 9532.791667,
+              "currentTime": 9.04
+            },
+            "drawAt": 9566,
+            "playAt": 9566
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 7,
+            "tick": 192,
+            "eventToPlay": 2,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 2,
+            "outputClock": {
+              "contextTime": 9.309125000333333,
+              "performanceTime": 9832.791667,
+              "currentTime": 9.341333333333333
+            },
+            "drawAt": 9867,
+            "playAt": 9867
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 8,
+            "tick": 210,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 9.610458333666667,
+              "performanceTime": 10132.791667,
+              "currentTime": 9.642666666666667
+            },
+            "drawAt": 10166,
+            "playAt": 10166
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 9,
+            "tick": 234,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 10.005125000333333,
+              "performanceTime": 10532.791667,
+              "currentTime": 10.037333333333333
+            },
+            "drawAt": 10566,
+            "playAt": 10566
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 10,
+            "tick": 258,
+            "eventToPlay": 2,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 2,
+            "outputClock": {
+              "contextTime": 10.402458333666667,
+              "performanceTime": 10932.791667,
+              "currentTime": 10.434666666666667
+            },
+            "drawAt": 10967,
+            "playAt": 10967
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 11,
+            "tick": 288,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 10.909125000333333,
+              "performanceTime": 11432.791667,
+              "currentTime": 10.941333333333333
+            },
+            "drawAt": 11466,
+            "playAt": 11467
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 12,
+            "tick": 306,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 11.210458333666667,
+              "performanceTime": 11732.791667,
+              "currentTime": 11.242666666666667
+            },
+            "drawAt": 11766,
+            "playAt": 11766
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 13,
+            "tick": 324,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 11.511791667,
+              "performanceTime": 12032.791667,
+              "currentTime": 11.544
+            },
+            "drawAt": 12066,
+            "playAt": 12067
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 14,
+            "tick": 342,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 11.794458333666666,
+              "performanceTime": 12333.791667,
+              "currentTime": 11.826666666666666
+            },
+            "drawAt": 12366,
+            "playAt": 12367
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 15,
+            "tick": 366,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 12.207791667,
+              "performanceTime": 12732.791667,
+              "currentTime": 12.24
+            },
+            "drawAt": 12765,
+            "playAt": 12766
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 16,
+            "tick": 390,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 12.605125000333334,
+              "performanceTime": 13132.791667,
+              "currentTime": 12.637333333333334
+            },
+            "drawAt": 13165,
+            "playAt": 13166
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 17,
+            "tick": 414,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 12.999791667,
+              "performanceTime": 13532.791667,
+              "currentTime": 13.032
+            },
+            "drawAt": 13566,
+            "playAt": 13566
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 18,
+            "tick": 438,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 13.394458333666666,
+              "performanceTime": 13932.791667,
+              "currentTime": 13.426666666666666
+            },
+            "drawAt": 13965,
+            "playAt": 13966
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 19,
+            "tick": 456,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 13.695791667,
+              "performanceTime": 14233.791667,
+              "currentTime": 13.728
+            },
+            "drawAt": 14266,
+            "playAt": 14267
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 1,
+            "tick": 60,
+            "eventToPlay": 0,
+            "drawToPlay": 16,
+            "drawToOutputEstimate": 16,
+            "outputClock": {
+              "contextTime": 14.074458333666668,
+              "performanceTime": 14601.791667,
+              "currentTime": 14.106666666666667
+            },
+            "drawAt": 14650,
+            "playAt": 14634
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 2,
+            "tick": 84,
+            "eventToPlay": 2,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 2,
+            "outputClock": {
+              "contextTime": 14.487791667,
+              "performanceTime": 15015.791667,
+              "currentTime": 14.52
+            },
+            "drawAt": 15050,
+            "playAt": 15050
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 3,
+            "tick": 108,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 14.882458333666667,
+              "performanceTime": 15416.791667,
+              "currentTime": 14.914666666666667
+            },
+            "drawAt": 15450,
+            "playAt": 15450
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 4,
+            "tick": 132,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 15.279791667,
+              "performanceTime": 15815.791667,
+              "currentTime": 15.312
+            },
+            "drawAt": 15849,
+            "playAt": 15850
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 5,
+            "tick": 156,
+            "eventToPlay": 2,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 2,
+            "outputClock": {
+              "contextTime": 15.693125000333334,
+              "performanceTime": 16215.791667,
+              "currentTime": 15.725333333333333
+            },
+            "drawAt": 16250,
+            "playAt": 16250
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 6,
+            "tick": 180,
+            "eventToPlay": 2,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 16.087791667,
+              "performanceTime": 16616.791667,
+              "currentTime": 16.12
+            },
+            "drawAt": 16650,
+            "playAt": 16650
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 7,
+            "tick": 210,
+            "eventToPlay": 0,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 16.578458333666667,
+              "performanceTime": 17116.791667,
+              "currentTime": 16.610666666666667
+            },
+            "drawAt": 17149,
+            "playAt": 17149
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 8,
+            "tick": 240,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 17.085125000333335,
+              "performanceTime": 17616.791667,
+              "currentTime": 17.117333333333335
+            },
+            "drawAt": 17650,
+            "playAt": 17650
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 9,
+            "tick": 270,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 17.594458333666665,
+              "performanceTime": 18116.791667,
+              "currentTime": 17.626666666666665
+            },
+            "drawAt": 18150,
+            "playAt": 18150
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 10,
+            "tick": 288,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 17.877125000333333,
+              "performanceTime": 18416.791667,
+              "currentTime": 17.909333333333333
+            },
+            "drawAt": 18450,
+            "playAt": 18450
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 11,
+            "tick": 312,
+            "eventToPlay": 0,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 18.290458333666667,
+              "performanceTime": 18816.791667,
+              "currentTime": 18.322666666666667
+            },
+            "drawAt": 18849,
+            "playAt": 18849
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 12,
+            "tick": 336,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 18.687791667,
+              "performanceTime": 19215.791667,
+              "currentTime": 18.72
+            },
+            "drawAt": 19249,
+            "playAt": 19250
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 13,
+            "tick": 360,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 19.08245833366667,
+              "performanceTime": 19616.791667,
+              "currentTime": 19.11466666666667
+            },
+            "drawAt": 19650,
+            "playAt": 19650
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 14,
+            "tick": 384,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 19.477125000333334,
+              "performanceTime": 20015.791667,
+              "currentTime": 19.509333333333334
+            },
+            "drawAt": 20049,
+            "playAt": 20049
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 15,
+            "tick": 408,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 19.893125000333335,
+              "performanceTime": 20415.791667,
+              "currentTime": 19.925333333333334
+            },
+            "drawAt": 20448,
+            "playAt": 20449
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 16,
+            "tick": 432,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 20.287791667,
+              "performanceTime": 20816.791667,
+              "currentTime": 20.32
+            },
+            "drawAt": 20849,
+            "playAt": 20850
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 17,
+            "tick": 456,
+            "eventToPlay": 0,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 20.682458333666666,
+              "performanceTime": 21216.791667,
+              "currentTime": 20.714666666666666
+            },
+            "drawAt": 21249,
+            "playAt": 21249
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 18,
+            "tick": 480,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 21.077125000333332,
+              "performanceTime": 21616.791667,
+              "currentTime": 21.109333333333332
+            },
+            "drawAt": 21649,
+            "playAt": 21650
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 19,
+            "tick": 498,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 21.381125000333334,
+              "performanceTime": 21916.791667,
+              "currentTime": 21.413333333333334
+            },
+            "drawAt": 21950,
+            "playAt": 21950
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 1,
+            "tick": 60,
+            "eventToPlay": 0,
+            "drawToPlay": 15,
+            "drawToOutputEstimate": 15,
+            "outputClock": {
+              "contextTime": 21.757125000333332,
+              "performanceTime": 22284.791667,
+              "currentTime": 21.78933333333333
+            },
+            "drawAt": 22332,
+            "playAt": 22317
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 2,
+            "tick": 78,
+            "eventToPlay": 2,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 2,
+            "outputClock": {
+              "contextTime": 22.077125000333332,
+              "performanceTime": 22598.791667,
+              "currentTime": 22.109333333333332
+            },
+            "drawAt": 22633,
+            "playAt": 22633
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 3,
+            "tick": 102,
+            "eventToPlay": 2,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 22.471791667,
+              "performanceTime": 22999.791667,
+              "currentTime": 22.504
+            },
+            "drawAt": 23033,
+            "playAt": 23033
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 4,
+            "tick": 120,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 22.773125000333334,
+              "performanceTime": 23299.791667,
+              "currentTime": 22.805333333333333
+            },
+            "drawAt": 23333,
+            "playAt": 23334
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 5,
+            "tick": 138,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 23.074458333666666,
+              "performanceTime": 23599.791667,
+              "currentTime": 23.106666666666666
+            },
+            "drawAt": 23633,
+            "playAt": 23634
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 6,
+            "tick": 168,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 23.562458333666665,
+              "performanceTime": 24099.791667,
+              "currentTime": 23.594666666666665
+            },
+            "drawAt": 24133,
+            "playAt": 24134
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 7,
+            "tick": 192,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 23.978458333666666,
+              "performanceTime": 24499.791667,
+              "currentTime": 24.010666666666665
+            },
+            "drawAt": 24533,
+            "playAt": 24533
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 8,
+            "tick": 222,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 24.466458333666665,
+              "performanceTime": 24999.791667,
+              "currentTime": 24.498666666666665
+            },
+            "drawAt": 25033,
+            "playAt": 25033
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 9,
+            "tick": 252,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 24.975791667,
+              "performanceTime": 25498.791667,
+              "currentTime": 25.008
+            },
+            "drawAt": 25532,
+            "playAt": 25533
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 10,
+            "tick": 276,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 25.370458333666665,
+              "performanceTime": 25899.791667,
+              "currentTime": 25.402666666666665
+            },
+            "drawAt": 25933,
+            "playAt": 25934
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 11,
+            "tick": 300,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 25.767791667,
+              "performanceTime": 26299.791667,
+              "currentTime": 25.8
+            },
+            "drawAt": 26333,
+            "playAt": 26333
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 12,
+            "tick": 330,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 26.27445833366667,
+              "performanceTime": 26799.791667,
+              "currentTime": 26.30666666666667
+            },
+            "drawAt": 26833,
+            "playAt": 26833
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 13,
+            "tick": 354,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 26.669125000333334,
+              "performanceTime": 27199.791667,
+              "currentTime": 26.701333333333334
+            },
+            "drawAt": 27233,
+            "playAt": 27233
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 14,
+            "tick": 378,
+            "eventToPlay": 0,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 27.066458333666667,
+              "performanceTime": 27599.791667,
+              "currentTime": 27.098666666666666
+            },
+            "drawAt": 27632,
+            "playAt": 27632
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 15,
+            "tick": 408,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 27.575791667,
+              "performanceTime": 28098.791667,
+              "currentTime": 27.608
+            },
+            "drawAt": 28132,
+            "playAt": 28133
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 16,
+            "tick": 438,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 28.063791667,
+              "performanceTime": 28599.791667,
+              "currentTime": 28.096
+            },
+            "drawAt": 28632,
+            "playAt": 28633
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 17,
+            "tick": 456,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 28.365125000333332,
+              "performanceTime": 28899.791667,
+              "currentTime": 28.397333333333332
+            },
+            "drawAt": 28932,
+            "playAt": 28933
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 18,
+            "tick": 480,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 28.762458333666668,
+              "performanceTime": 29299.791667,
+              "currentTime": 28.794666666666668
+            },
+            "drawAt": 29332,
+            "playAt": 29332
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 19,
+            "tick": 504,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 29.175791667,
+              "performanceTime": 29699.791667,
+              "currentTime": 29.208
+            },
+            "drawAt": 29733,
+            "playAt": 29733
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 1,
+            "tick": 60,
+            "eventToPlay": 0,
+            "drawToPlay": 16,
+            "drawToOutputEstimate": 16,
+            "outputClock": {
+              "contextTime": 29.533125000333335,
+              "performanceTime": 30067.791667,
+              "currentTime": 29.565333333333335
+            },
+            "drawAt": 30116,
+            "playAt": 30100
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 2,
+            "tick": 90,
+            "eventToPlay": 2,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 2,
+            "outputClock": {
+              "contextTime": 30.061125000333334,
+              "performanceTime": 30581.791667,
+              "currentTime": 30.093333333333334
+            },
+            "drawAt": 30616,
+            "playAt": 30616
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 3,
+            "tick": 114,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 30.455791667,
+              "performanceTime": 30982.791667,
+              "currentTime": 30.488
+            },
+            "drawAt": 31016,
+            "playAt": 31017
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 4,
+            "tick": 138,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 30.850458333666666,
+              "performanceTime": 31382.791667,
+              "currentTime": 30.882666666666665
+            },
+            "drawAt": 31416,
+            "playAt": 31417
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 5,
+            "tick": 162,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 31.247791667,
+              "performanceTime": 31782.791667,
+              "currentTime": 31.28
+            },
+            "drawAt": 31816,
+            "playAt": 31817
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 6,
+            "tick": 186,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 31.66112500033333,
+              "performanceTime": 32183.791667,
+              "currentTime": 31.69333333333333
+            },
+            "drawAt": 32217,
+            "playAt": 32217
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 7,
+            "tick": 210,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 32.055791667,
+              "performanceTime": 32582.791667,
+              "currentTime": 32.088
+            },
+            "drawAt": 32616,
+            "playAt": 32616
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 8,
+            "tick": 240,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 32.54645833366666,
+              "performanceTime": 33082.791667,
+              "currentTime": 32.57866666666666
+            },
+            "drawAt": 33116,
+            "playAt": 33116
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 9,
+            "tick": 264,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 32.959791667,
+              "performanceTime": 33482.791667,
+              "currentTime": 32.992
+            },
+            "drawAt": 33516,
+            "playAt": 33517
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 10,
+            "tick": 300,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 33.56245833366667,
+              "performanceTime": 34082.791667,
+              "currentTime": 33.59466666666667
+            },
+            "drawAt": 34116,
+            "playAt": 34117
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 11,
+            "tick": 324,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 33.957125000333335,
+              "performanceTime": 34482.791667,
+              "currentTime": 33.989333333333335
+            },
+            "drawAt": 34515,
+            "playAt": 34516
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 12,
+            "tick": 348,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 34.35445833366666,
+              "performanceTime": 34882.791667,
+              "currentTime": 34.38666666666666
+            },
+            "drawAt": 34916,
+            "playAt": 34916
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 13,
+            "tick": 372,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 34.749125000333336,
+              "performanceTime": 35282.791667,
+              "currentTime": 34.781333333333336
+            },
+            "drawAt": 35316,
+            "playAt": 35316
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 14,
+            "tick": 396,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 35.16245833366667,
+              "performanceTime": 35682.791667,
+              "currentTime": 35.19466666666667
+            },
+            "drawAt": 35716,
+            "playAt": 35716
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 15,
+            "tick": 426,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 35.65312500033333,
+              "performanceTime": 36182.791667,
+              "currentTime": 35.68533333333333
+            },
+            "drawAt": 36216,
+            "playAt": 36216
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 16,
+            "tick": 450,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 36.047791667,
+              "performanceTime": 36583.791667,
+              "currentTime": 36.08
+            },
+            "drawAt": 36616,
+            "playAt": 36617
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 17,
+            "tick": 474,
+            "eventToPlay": 2,
+            "drawToPlay": 2,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 36.46112500033333,
+              "performanceTime": 36982.791667,
+              "currentTime": 36.49333333333333
+            },
+            "drawAt": 37015,
+            "playAt": 37017
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 18,
+            "tick": 492,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 1,
+            "outputClock": {
+              "contextTime": 36.743791667,
+              "performanceTime": 37282.791667,
+              "currentTime": 36.776
+            },
+            "drawAt": 37316,
+            "playAt": 37316
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 19,
+            "tick": 516,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 0,
+            "outputClock": {
+              "contextTime": 37.159791667,
+              "performanceTime": 37682.791667,
+              "currentTime": 37.192
+            },
+            "drawAt": 37715,
+            "playAt": 37716
+          }
+        ]
+      },
+      "trace": []
+    },
+    "154076903970": {
+      "summary": {
+        "stage": "02-L",
+        "crossEngine": {
+          "engine": "webkit",
+          "browserVersion": "26.0",
+          "playwright": "1.57.0",
+          "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+          "python": "3.12.3",
+          "scope": "Linux/headless actual engine; not a physical PC or controller"
+        },
+        "results": [
+          {
+            "test": "environment_probe.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "run.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "navigation.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "keyboard.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "render.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "se.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "se_integration.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "se_signal.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "se_realtime.py",
+            "exitCode": 1,
+            "result": "FAIL"
+          },
+          {
+            "test": "bgm.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "bgm_fallback.py",
+            "exitCode": 1,
+            "result": "FAIL"
+          },
+          {
+            "test": "assets.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "asset_ui.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "asset_acceptance.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "storage.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "storage_ui.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "storage_acceptance.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "storage_route_errors.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "route_closure.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "gamepad.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "gamepad_settings.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "accessibility.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "input_latency.py",
+            "exitCode": 0,
+            "result": "PASS"
+          },
+          {
+            "test": "image_display_integration.py",
+            "exitCode": 0,
+            "result": "PASS"
+          }
+        ],
+        "pass": 22,
+        "fail": 2,
+        "chromiumOnly": [
+          "browser_zoom.py",
+          "storage_capacity.py"
+        ],
+        "physical": "NOT_RUN"
+      },
+      "probe": {
+        "stage": "02-L",
+        "engine": "webkit",
+        "environmentProbe": {
+          "normalProfileBlob": {
+            "status": "PASS",
+            "bytes": [
+              0,
+              1,
+              2,
+              255
+            ]
+          },
+          "ephemeralBlob": {
+            "status": "FAIL",
+            "name": null,
+            "message": null
+          },
+          "privateRecovery": {
+            "result": "PASS",
+            "mode": "native write rejected, old value retained",
+            "warning": "Error preparing Blob/File data to be stored in object store。保存済みの素材は変更していません。",
+            "playContinues": true
+          },
+          "nativeAudio": {
+            "status": "PASS",
+            "failure": null,
+            "samples": [
+              {
+                "now": 550,
+                "currentTime": 0.017414965986394557,
+                "stamp": {
+                  "contextTime": 0.014512470999999999,
+                  "performanceTime": 563
+                },
+                "baseLatency": 0.0029024943310657597,
+                "outputLatency": 0,
+                "state": "running"
+              },
+              {
+                "now": 801,
+                "currentTime": 0.08707482993197278,
+                "stamp": {
+                  "contextTime": 0.084172335,
+                  "performanceTime": 645
+                },
+                "baseLatency": 0.0029024943310657597,
+                "outputLatency": 0,
+                "state": "running"
+              },
+              {
+                "now": 1051,
+                "currentTime": 0.08707482993197278,
+                "stamp": {
+                  "contextTime": 0.084172335,
+                  "performanceTime": 645
+                },
+                "baseLatency": 0.0029024943310657597,
+                "outputLatency": 0,
+                "state": "running"
+              },
+              {
+                "now": 1302,
+                "currentTime": 0.08707482993197278,
+                "stamp": {
+                  "contextTime": 0.084172335,
+                  "performanceTime": 645
+                },
+                "baseLatency": 0.0029024943310657597,
+                "outputLatency": 0,
+                "state": "running"
+              }
+            ]
+          },
+          "physical": "NOT_RUN"
+        }
+      },
+      "realTime": {
+        "event": {
+          "n": 95,
+          "p95": 2.000000000007276,
+          "max": 21.000000000000057
+        },
+        "draw": {
+          "n": 95,
+          "p95": 8,
+          "max": 18.000000000000057
+        },
+        "outputEstimate": {
+          "n": 95,
+          "p95": 35669.902494798196,
+          "max": 37182.902495283444
+        },
+        "samples": [
+          {
+            "board": "PARARA-1",
+            "chain": 1,
+            "tick": 60,
+            "eventToPlay": 21.000000000000057,
+            "drawToPlay": 18.000000000000057,
+            "drawToOutputEstimate": 57.90249495238095,
+            "outputClock": {
+              "contextTime": 0.058049886,
+              "performanceTime": 515,
+              "currentTime": 0.06095238095238095
+            },
+            "drawAt": 460,
+            "playAt": 478.00000000000006
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 2,
+            "tick": 78,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 169.0975047641723,
+            "outputClock": {
+              "contextTime": 0.121904761,
+              "performanceTime": 588,
+              "currentTime": 0.12480725623582767
+            },
+            "drawAt": 760,
+            "playAt": 761
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 3,
+            "tick": 102,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 760.9024950702949,
+            "outputClock": {
+              "contextTime": 0.7604535139999999,
+              "performanceTime": 1920,
+              "currentTime": 0.7633560090702948
+            },
+            "drawAt": 1162,
+            "playAt": 1163
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 4,
+            "tick": 120,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1064.9024948321994,
+            "outputClock": {
+              "contextTime": 1.0652154189999998,
+              "performanceTime": 2529,
+              "currentTime": 1.0681179138321995
+            },
+            "drawAt": 1467,
+            "playAt": 1468
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 5,
+            "tick": 156,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 1659.9024947006806,
+            "outputClock": {
+              "contextTime": 1.660226757,
+              "performanceTime": 3719,
+              "currentTime": 1.6631292517006804
+            },
+            "drawAt": 2062,
+            "playAt": 2063
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 6,
+            "tick": 180,
+            "eventToPlay": 3,
+            "drawToPlay": 2,
+            "drawToOutputEstimate": 2114.9024950090716,
+            "outputClock": {
+              "contextTime": 2.118820861,
+              "performanceTime": 4576.000000000001,
+              "currentTime": 2.1217233560090705
+            },
+            "drawAt": 2464,
+            "playAt": 2466
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 7,
+            "tick": 198,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 2429.9024944331068,
+            "outputClock": {
+              "contextTime": 2.4293877549999996,
+              "performanceTime": 5197,
+              "currentTime": 2.4322902494331067
+            },
+            "drawAt": 2770,
+            "playAt": 2771
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 8,
+            "tick": 216,
+            "eventToPlay": 1.9999999999995453,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 2659.9024945873016,
+            "outputClock": {
+              "contextTime": 2.658684807,
+              "performanceTime": 5716,
+              "currentTime": 2.6615873015873017
+            },
+            "drawAt": 3059,
+            "playAt": 3060
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 9,
+            "tick": 234,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 2963.902494349206,
+            "outputClock": {
+              "contextTime": 2.963446712,
+              "performanceTime": 6325,
+              "currentTime": 2.9663492063492063
+            },
+            "drawAt": 3364,
+            "playAt": 3365
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 10,
+            "tick": 264,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 3463.9024952925174,
+            "outputClock": {
+              "contextTime": 3.462675736,
+              "performanceTime": 7324,
+              "currentTime": 3.465578231292517
+            },
+            "drawAt": 3863,
+            "playAt": 3864
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 11,
+            "tick": 282,
+            "eventToPlay": 1.0000000000009095,
+            "drawToPlay": 1.0000000000009095,
+            "drawToOutputEstimate": 3829.9024950068024,
+            "outputClock": {
+              "contextTime": 3.8283900220000002,
+              "performanceTime": 7995,
+              "currentTime": 3.8312925170068026
+            },
+            "drawAt": 4168,
+            "playAt": 4169.000000000001
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 12,
+            "tick": 300,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 4115.902494782313,
+            "outputClock": {
+              "contextTime": 4.1157369610000005,
+              "performanceTime": 8570,
+              "currentTime": 4.118639455782313
+            },
+            "drawAt": 4457,
+            "playAt": 4458
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 13,
+            "tick": 330,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 4605.902495056691,
+            "outputClock": {
+              "contextTime": 4.61786848,
+              "performanceTime": 9575.000000000002,
+              "currentTime": 4.620770975056689
+            },
+            "drawAt": 4972,
+            "playAt": 4973
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 14,
+            "tick": 348,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 4863.902494866214,
+            "outputClock": {
+              "contextTime": 4.861678004,
+              "performanceTime": 10122,
+              "currentTime": 4.864580498866213
+            },
+            "drawAt": 5261,
+            "playAt": 5262
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 15,
+            "tick": 378,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 5362.902494809525,
+            "outputClock": {
+              "contextTime": 5.360907029,
+              "performanceTime": 11120.000000000002,
+              "currentTime": 5.363809523809524
+            },
+            "drawAt": 5760,
+            "playAt": 5761
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 16,
+            "tick": 402,
+            "eventToPlay": 1.9999999999990905,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 5761.902494496599,
+            "outputClock": {
+              "contextTime": 5.761451247000001,
+              "performanceTime": 11921,
+              "currentTime": 5.764353741496599
+            },
+            "drawAt": 6162,
+            "playAt": 6163
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 17,
+            "tick": 420,
+            "eventToPlay": 0.9999999999990905,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 6065.902495258504,
+            "outputClock": {
+              "contextTime": 6.066213151,
+              "performanceTime": 12531,
+              "currentTime": 6.069115646258504
+            },
+            "drawAt": 6468,
+            "playAt": 6468
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 18,
+            "tick": 438,
+            "eventToPlay": 1.0000000000009095,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 6370.902495020407,
+            "outputClock": {
+              "contextTime": 6.370975056,
+              "performanceTime": 13141,
+              "currentTime": 6.373877551020408
+            },
+            "drawAt": 6773.000000000001,
+            "playAt": 6773.000000000001
+          },
+          {
+            "board": "PARARA-1",
+            "chain": 19,
+            "tick": 462,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 6755.902495052154,
+            "outputClock": {
+              "contextTime": 6.757006802,
+              "performanceTime": 13912,
+              "currentTime": 6.759909297052154
+            },
+            "drawAt": 7159,
+            "playAt": 7159
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 1,
+            "tick": 60,
+            "eventToPlay": 0,
+            "drawToPlay": 8.99999999999909,
+            "drawToOutputEstimate": 7130.902494421769,
+            "outputClock": {
+              "contextTime": 7.137233559999999,
+              "performanceTime": 14673,
+              "currentTime": 7.1401360544217685
+            },
+            "drawAt": 7545,
+            "playAt": 7536.000000000001
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 2,
+            "tick": 84,
+            "eventToPlay": 3,
+            "drawToPlay": 2,
+            "drawToOutputEstimate": 7547.90249510204,
+            "outputClock": {
+              "contextTime": 7.54648526,
+              "performanceTime": 15492,
+              "currentTime": 7.549387755102041
+            },
+            "drawAt": 7947,
+            "playAt": 7949
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 3,
+            "tick": 108,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 7946.902494789116,
+            "outputClock": {
+              "contextTime": 7.947029478,
+              "performanceTime": 16293,
+              "currentTime": 7.949931972789115
+            },
+            "drawAt": 8349,
+            "playAt": 8350
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 4,
+            "tick": 126,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 8237.902494895694,
+            "outputClock": {
+              "contextTime": 8.237278910999999,
+              "performanceTime": 16873,
+              "currentTime": 8.240181405895692
+            },
+            "drawAt": 8638,
+            "playAt": 8639
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 5,
+            "tick": 150,
+            "eventToPlay": 2,
+            "drawToPlay": 0.999999999998181,
+            "drawToOutputEstimate": 8634.902494893422,
+            "outputClock": {
+              "contextTime": 8.666848072,
+              "performanceTime": 17672,
+              "currentTime": 8.669750566893423
+            },
+            "drawAt": 9040.000000000002,
+            "playAt": 9041
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 6,
+            "tick": 174,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 9097.902495222224,
+            "outputClock": {
+              "contextTime": 9.099319727,
+              "performanceTime": 18537,
+              "currentTime": 9.102222222222222
+            },
+            "drawAt": 9442,
+            "playAt": 9443
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 7,
+            "tick": 192,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 9406.902495315193,
+            "outputClock": {
+              "contextTime": 9.406984126,
+              "performanceTime": 19152,
+              "currentTime": 9.409886621315193
+            },
+            "drawAt": 9748,
+            "playAt": 9749
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 8,
+            "tick": 210,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 9636.902494469388,
+            "outputClock": {
+              "contextTime": 9.636281179,
+              "performanceTime": 19671,
+              "currentTime": 9.639183673469388
+            },
+            "drawAt": 10037,
+            "playAt": 10038
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 9,
+            "tick": 234,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 10041.902494487527,
+            "outputClock": {
+              "contextTime": 10.039727891,
+              "performanceTime": 20478,
+              "currentTime": 10.042630385487529
+            },
+            "drawAt": 10439,
+            "playAt": 10440
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 10,
+            "tick": 258,
+            "eventToPlay": 3,
+            "drawToPlay": 1.999999999998181,
+            "drawToOutputEstimate": 10440.902495174601,
+            "outputClock": {
+              "contextTime": 10.440272107999998,
+              "performanceTime": 21279,
+              "currentTime": 10.443174603174603
+            },
+            "drawAt": 10841.000000000002,
+            "playAt": 10843
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 11,
+            "tick": 288,
+            "eventToPlay": 2.000000000001819,
+            "drawToPlay": 1.000000000001819,
+            "drawToOutputEstimate": 10984.902495077098,
+            "outputClock": {
+              "contextTime": 10.991746030999998,
+              "performanceTime": 22322,
+              "currentTime": 10.994648526077098
+            },
+            "drawAt": 11340,
+            "playAt": 11341.000000000002
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 12,
+            "tick": 306,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 11306.9024948322,
+            "outputClock": {
+              "contextTime": 11.305215419,
+              "performanceTime": 22949,
+              "currentTime": 11.3081179138322
+            },
+            "drawAt": 11645,
+            "playAt": 11646
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 13,
+            "tick": 324,
+            "eventToPlay": 2,
+            "drawToPlay": 0.999999999998181,
+            "drawToOutputEstimate": 11611.902494594104,
+            "outputClock": {
+              "contextTime": 11.609977323999999,
+              "performanceTime": 23559,
+              "currentTime": 11.612879818594104
+            },
+            "drawAt": 11950.000000000002,
+            "playAt": 11951
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 14,
+            "tick": 342,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 11840.902494748301,
+            "outputClock": {
+              "contextTime": 11.839274375999999,
+              "performanceTime": 24077,
+              "currentTime": 11.842176870748299
+            },
+            "drawAt": 12239,
+            "playAt": 12240
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 15,
+            "tick": 366,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 12238.902494435373,
+            "outputClock": {
+              "contextTime": 12.239818594,
+              "performanceTime": 24878,
+              "currentTime": 12.242721088435374
+            },
+            "drawAt": 12642,
+            "playAt": 12643
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 16,
+            "tick": 390,
+            "eventToPlay": 0.999999999998181,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 12643.90249445352,
+            "outputClock": {
+              "contextTime": 12.643265306,
+              "performanceTime": 25685.000000000004,
+              "currentTime": 12.646167800453515
+            },
+            "drawAt": 13044,
+            "playAt": 13044
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 17,
+            "tick": 414,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 13048.902494471655,
+            "outputClock": {
+              "contextTime": 13.046712018,
+              "performanceTime": 26492,
+              "currentTime": 13.049614512471654
+            },
+            "drawAt": 13446,
+            "playAt": 13446
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 18,
+            "tick": 438,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 13447.90249515873,
+            "outputClock": {
+              "contextTime": 13.447256235,
+              "performanceTime": 27293,
+              "currentTime": 13.45015873015873
+            },
+            "drawAt": 13848,
+            "playAt": 13848
+          },
+          {
+            "board": "PARARA-2",
+            "chain": 19,
+            "tick": 456,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 13738.902495265305,
+            "outputClock": {
+              "contextTime": 13.737505667999999,
+              "performanceTime": 27873,
+              "currentTime": 13.740408163265306
+            },
+            "drawAt": 14137,
+            "playAt": 14138
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 1,
+            "tick": 60,
+            "eventToPlay": 0,
+            "drawToPlay": 8,
+            "drawToOutputEstimate": 14107.902495303853,
+            "outputClock": {
+              "contextTime": 14.114829931000001,
+              "performanceTime": 28628,
+              "currentTime": 14.117732426303855
+            },
+            "drawAt": 14523,
+            "playAt": 14515
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 2,
+            "tick": 84,
+            "eventToPlay": 2,
+            "drawToPlay": 2,
+            "drawToOutputEstimate": 14524.902494984126,
+            "outputClock": {
+              "contextTime": 14.524081632,
+              "performanceTime": 29447,
+              "currentTime": 14.526984126984127
+            },
+            "drawAt": 14925,
+            "playAt": 14927
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 3,
+            "tick": 108,
+            "eventToPlay": 2,
+            "drawToPlay": 2,
+            "drawToOutputEstimate": 14929.902495002269,
+            "outputClock": {
+              "contextTime": 14.927528344,
+              "performanceTime": 30254,
+              "currentTime": 14.930430839002268
+            },
+            "drawAt": 15327,
+            "playAt": 15329
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 4,
+            "tick": 132,
+            "eventToPlay": 1.999999999998181,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 15327.90249468934,
+            "outputClock": {
+              "contextTime": 15.328072562000001,
+              "performanceTime": 31055,
+              "currentTime": 15.330975056689342
+            },
+            "drawAt": 15730,
+            "playAt": 15731
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 5,
+            "tick": 156,
+            "eventToPlay": 1.999999999998181,
+            "drawToPlay": 1.999999999998181,
+            "drawToOutputEstimate": 15741.902494687076,
+            "outputClock": {
+              "contextTime": 15.757641722999999,
+              "performanceTime": 31854,
+              "currentTime": 15.760544217687075
+            },
+            "drawAt": 16115.000000000002,
+            "playAt": 16117
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 6,
+            "tick": 180,
+            "eventToPlay": 2.000000000003638,
+            "drawToPlay": 1.000000000003638,
+            "drawToOutputEstimate": 16174.90249436054,
+            "outputClock": {
+              "contextTime": 16.175600907,
+              "performanceTime": 32689.999999999996,
+              "currentTime": 16.178503401360544
+            },
+            "drawAt": 16518,
+            "playAt": 16519.000000000004
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 7,
+            "tick": 210,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 16612.902494351474,
+            "outputClock": {
+              "contextTime": 16.613877551,
+              "performanceTime": 33626,
+              "currentTime": 16.616780045351472
+            },
+            "drawAt": 17016,
+            "playAt": 17017
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 8,
+            "tick": 240,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 17131.90249528118,
+            "outputClock": {
+              "contextTime": 17.130521541,
+              "performanceTime": 34659,
+              "currentTime": 17.13342403628118
+            },
+            "drawAt": 17530,
+            "playAt": 17531
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 9,
+            "tick": 270,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 17625.902494893424,
+            "outputClock": {
+              "contextTime": 17.626848072,
+              "performanceTime": 35652,
+              "currentTime": 17.629750566893424
+            },
+            "drawAt": 18029,
+            "playAt": 18030
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 10,
+            "tick": 288,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 17917.90249500001,
+            "outputClock": {
+              "contextTime": 17.917097504999997,
+              "performanceTime": 36233.00000000001,
+              "currentTime": 17.92
+            },
+            "drawAt": 18318,
+            "playAt": 18319
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 11,
+            "tick": 312,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 18378.902494639457,
+            "outputClock": {
+              "contextTime": 18.378594104,
+              "performanceTime": 37096,
+              "currentTime": 18.381496598639455
+            },
+            "drawAt": 18720,
+            "playAt": 18721
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 12,
+            "tick": 336,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 18721.902494705217,
+            "outputClock": {
+              "contextTime": 18.721088435,
+              "performanceTime": 37841,
+              "currentTime": 18.723990929705217
+            },
+            "drawAt": 19122,
+            "playAt": 19123
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 13,
+            "tick": 360,
+            "eventToPlay": 2.000000000003638,
+            "drawToPlay": 1.000000000003638,
+            "drawToOutputEstimate": 19182.902494344664,
+            "outputClock": {
+              "contextTime": 19.182585034000002,
+              "performanceTime": 38704,
+              "currentTime": 19.18548752834467
+            },
+            "drawAt": 19524,
+            "playAt": 19525.000000000004
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 14,
+            "tick": 384,
+            "eventToPlay": 2,
+            "drawToPlay": 0.999999999996362,
+            "drawToOutputEstimate": 19525.902494410435,
+            "outputClock": {
+              "contextTime": 19.525079364999996,
+              "performanceTime": 39449,
+              "currentTime": 19.52798185941043
+            },
+            "drawAt": 19926.000000000004,
+            "playAt": 19927
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 15,
+            "tick": 408,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 19930.902494428577,
+            "outputClock": {
+              "contextTime": 19.928526076999997,
+              "performanceTime": 40256,
+              "currentTime": 19.931428571428572
+            },
+            "drawAt": 20328,
+            "playAt": 20329
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 16,
+            "tick": 432,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 20329.902495115646,
+            "outputClock": {
+              "contextTime": 20.329070294,
+              "performanceTime": 41057,
+              "currentTime": 20.331972789115646
+            },
+            "drawAt": 20730,
+            "playAt": 20730
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 17,
+            "tick": 456,
+            "eventToPlay": 0.999999999996362,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 20715.9024951474,
+            "outputClock": {
+              "contextTime": 20.715102039999998,
+              "performanceTime": 41829,
+              "currentTime": 20.718004535147394
+            },
+            "drawAt": 21116,
+            "playAt": 21116
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 18,
+            "tick": 480,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 21120.90249516553,
+            "outputClock": {
+              "contextTime": 21.118548752,
+              "performanceTime": 42636,
+              "currentTime": 21.12145124716553
+            },
+            "drawAt": 21518,
+            "playAt": 21518
+          },
+          {
+            "board": "PARARA-3",
+            "chain": 19,
+            "tick": 498,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 21423.90249492744,
+            "outputClock": {
+              "contextTime": 21.423310657000002,
+              "performanceTime": 43245,
+              "currentTime": 21.42621315192744
+            },
+            "drawAt": 21824,
+            "playAt": 21824
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 1,
+            "tick": 60,
+            "eventToPlay": 0,
+            "drawToPlay": 10,
+            "drawToOutputEstimate": 21773.902494979593,
+            "outputClock": {
+              "contextTime": 21.783219954,
+              "performanceTime": 43965,
+              "currentTime": 21.78612244897959
+            },
+            "drawAt": 22194,
+            "playAt": 22184
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 2,
+            "tick": 78,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 22101.902495065762,
+            "outputClock": {
+              "contextTime": 22.099591836,
+              "performanceTime": 44598,
+              "currentTime": 22.10249433106576
+            },
+            "drawAt": 22499,
+            "playAt": 22500
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 3,
+            "tick": 102,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 22487.902495097507,
+            "outputClock": {
+              "contextTime": 22.485623582,
+              "performanceTime": 45370,
+              "currentTime": 22.488526077097507
+            },
+            "drawAt": 22885,
+            "playAt": 22886
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 4,
+            "tick": 120,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 22790.902494859416,
+            "outputClock": {
+              "contextTime": 22.790385486999998,
+              "performanceTime": 45979,
+              "currentTime": 22.79328798185941
+            },
+            "drawAt": 23191,
+            "playAt": 23192
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 5,
+            "tick": 138,
+            "eventToPlay": 2,
+            "drawToPlay": 0.999999999996362,
+            "drawToOutputEstimate": 23157.902494573693,
+            "outputClock": {
+              "contextTime": 23.156099772999998,
+              "performanceTime": 46651,
+              "currentTime": 23.159002267573698
+            },
+            "drawAt": 23496.000000000004,
+            "playAt": 23497
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 6,
+            "tick": 168,
+            "eventToPlay": 1.999999999996362,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 23651.90249518594,
+            "outputClock": {
+              "contextTime": 23.652426303,
+              "performanceTime": 47643,
+              "currentTime": 23.65532879818594
+            },
+            "drawAt": 23994,
+            "playAt": 23995
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 7,
+            "tick": 192,
+            "eventToPlay": 2.000000000003638,
+            "drawToPlay": 1.000000000003638,
+            "drawToOutputEstimate": 24034.902494879832,
+            "outputClock": {
+              "contextTime": 24.044263037999997,
+              "performanceTime": 48428.00000000001,
+              "currentTime": 24.04716553287982
+            },
+            "drawAt": 24396,
+            "playAt": 24397.000000000004
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 8,
+            "tick": 222,
+            "eventToPlay": 1.999999999996362,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 24494.902495195012,
+            "outputClock": {
+              "contextTime": 24.494149659,
+              "performanceTime": 49387,
+              "currentTime": 24.49705215419501
+            },
+            "drawAt": 24895,
+            "playAt": 24896
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 9,
+            "tick": 252,
+            "eventToPlay": 1.000000000003638,
+            "drawToPlay": 1.000000000003638,
+            "drawToOutputEstimate": 24994.902495138325,
+            "outputClock": {
+              "contextTime": 24.993378684,
+              "performanceTime": 50385,
+              "currentTime": 24.99628117913832
+            },
+            "drawAt": 25393,
+            "playAt": 25394.000000000004
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 10,
+            "tick": 276,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 25393.902494825394,
+            "outputClock": {
+              "contextTime": 25.393922902,
+              "performanceTime": 51186,
+              "currentTime": 25.396825396825395
+            },
+            "drawAt": 25795,
+            "playAt": 25796
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 11,
+            "tick": 300,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 25854.902494464855,
+            "outputClock": {
+              "contextTime": 25.855419500999997,
+              "performanceTime": 52049,
+              "currentTime": 25.858321995464852
+            },
+            "drawAt": 26197,
+            "playAt": 26198
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 12,
+            "tick": 330,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 26293.90249445579,
+            "outputClock": {
+              "contextTime": 26.293696145,
+              "performanceTime": 52986.00000000001,
+              "currentTime": 26.296598639455784
+            },
+            "drawAt": 26695,
+            "playAt": 26696
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 13,
+            "tick": 354,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 26754.902495095244,
+            "outputClock": {
+              "contextTime": 26.755192743,
+              "performanceTime": 53849.00000000001,
+              "currentTime": 26.758095238095237
+            },
+            "drawAt": 27097,
+            "playAt": 27098
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 14,
+            "tick": 378,
+            "eventToPlay": 2,
+            "drawToPlay": 0.999999999996362,
+            "drawToOutputEstimate": 27097.902495160994,
+            "outputClock": {
+              "contextTime": 27.097687074,
+              "performanceTime": 54594,
+              "currentTime": 27.100589569161
+            },
+            "drawAt": 27499.000000000004,
+            "playAt": 27500
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 15,
+            "tick": 408,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 27597.90249510431,
+            "outputClock": {
+              "contextTime": 27.596916098999998,
+              "performanceTime": 55592,
+              "currentTime": 27.59981859410431
+            },
+            "drawAt": 27997,
+            "playAt": 27998
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 16,
+            "tick": 438,
+            "eventToPlay": 1.000000000003638,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 28097.902495047612,
+            "outputClock": {
+              "contextTime": 28.096145124000003,
+              "performanceTime": 56591,
+              "currentTime": 28.099047619047617
+            },
+            "drawAt": 28496.000000000004,
+            "playAt": 28496.000000000004
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 17,
+            "tick": 456,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 28383.902494823138,
+            "outputClock": {
+              "contextTime": 28.383492063000002,
+              "performanceTime": 57166.00000000001,
+              "currentTime": 28.38639455782313
+            },
+            "drawAt": 28785,
+            "playAt": 28786
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 18,
+            "tick": 480,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 28787.90249484127,
+            "outputClock": {
+              "contextTime": 28.786938775,
+              "performanceTime": 57972,
+              "currentTime": 28.78984126984127
+            },
+            "drawAt": 29187,
+            "playAt": 29188
+          },
+          {
+            "board": "PARARA-4",
+            "chain": 19,
+            "tick": 504,
+            "eventToPlay": 0.999999999996362,
+            "drawToPlay": 0.999999999996362,
+            "drawToOutputEstimate": 29187.90249452834,
+            "outputClock": {
+              "contextTime": 29.187482993,
+              "performanceTime": 58774,
+              "currentTime": 29.190385487528346
+            },
+            "drawAt": 29589.000000000004,
+            "playAt": 29590
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 1,
+            "tick": 60,
+            "eventToPlay": 0,
+            "drawToPlay": 9,
+            "drawToOutputEstimate": 29555.902494566893,
+            "outputClock": {
+              "contextTime": 29.564807256,
+              "performanceTime": 59528,
+              "currentTime": 29.567709750566895
+            },
+            "drawAt": 29975,
+            "playAt": 29966
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 2,
+            "tick": 90,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 30072.90249450341,
+            "outputClock": {
+              "contextTime": 30.072743764,
+              "performanceTime": 60544.00000000001,
+              "currentTime": 30.0756462585034
+            },
+            "drawAt": 30474,
+            "playAt": 30475
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 3,
+            "tick": 114,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 30477.902494521542,
+            "outputClock": {
+              "contextTime": 30.476190476,
+              "performanceTime": 61351,
+              "currentTime": 30.479092970521542
+            },
+            "drawAt": 30876,
+            "playAt": 30877
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 4,
+            "tick": 138,
+            "eventToPlay": 2,
+            "drawToPlay": 2,
+            "drawToOutputEstimate": 30877.90249520862,
+            "outputClock": {
+              "contextTime": 30.876734693,
+              "performanceTime": 62152,
+              "currentTime": 30.879637188208616
+            },
+            "drawAt": 31277,
+            "playAt": 31279
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 5,
+            "tick": 162,
+            "eventToPlay": 1.999999999996362,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 31273.90249520635,
+            "outputClock": {
+              "contextTime": 31.306303854,
+              "performanceTime": 62951,
+              "currentTime": 31.30920634920635
+            },
+            "drawAt": 31680,
+            "playAt": 31681
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 6,
+            "tick": 186,
+            "eventToPlay": 2,
+            "drawToPlay": 0.999999999996362,
+            "drawToOutputEstimate": 31743.902494866208,
+            "outputClock": {
+              "contextTime": 31.741678004,
+              "performanceTime": 63822,
+              "currentTime": 31.744580498866213
+            },
+            "drawAt": 32081.000000000004,
+            "playAt": 32082
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 7,
+            "tick": 210,
+            "eventToPlay": 2.000000000003638,
+            "drawToPlay": 1.000000000003638,
+            "drawToOutputEstimate": 32129.902494897964,
+            "outputClock": {
+              "contextTime": 32.12770975,
+              "performanceTime": 64594.00000000001,
+              "currentTime": 32.13061224489796
+            },
+            "drawAt": 32467,
+            "playAt": 32468.000000000004
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 8,
+            "tick": 240,
+            "eventToPlay": 2.000000000007276,
+            "drawToPlay": 2.000000000007276,
+            "drawToOutputEstimate": 32580.90249454422,
+            "outputClock": {
+              "contextTime": 32.580498866,
+              "performanceTime": 65559,
+              "currentTime": 32.583401360544215
+            },
+            "drawAt": 32981,
+            "playAt": 32983.00000000001
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 9,
+            "tick": 264,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 32966.902494575974,
+            "outputClock": {
+              "contextTime": 32.966530612,
+              "performanceTime": 66332.00000000001,
+              "currentTime": 32.96943310657596
+            },
+            "drawAt": 33368,
+            "playAt": 33369
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 10,
+            "tick": 300,
+            "eventToPlay": 2.000000000007276,
+            "drawToPlay": 1.000000000007276,
+            "drawToOutputEstimate": 33579.90249443083,
+            "outputClock": {
+              "contextTime": 33.578956916,
+              "performanceTime": 67556,
+              "currentTime": 33.58185941043084
+            },
+            "drawAt": 33979,
+            "playAt": 33980.00000000001
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 11,
+            "tick": 324,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 34040.90249507029,
+            "outputClock": {
+              "contextTime": 34.040453514,
+              "performanceTime": 68419,
+              "currentTime": 34.043356009070294
+            },
+            "drawAt": 34381,
+            "playAt": 34381
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 12,
+            "tick": 348,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 34323.90249514286,
+            "outputClock": {
+              "contextTime": 34.374240362,
+              "performanceTime": 69087,
+              "currentTime": 34.37714285714286
+            },
+            "drawAt": 34766,
+            "playAt": 34767
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 13,
+            "tick": 372,
+            "eventToPlay": 2.000000000007276,
+            "drawToPlay": 1.000000000007276,
+            "drawToOutputEstimate": 34827.902494789116,
+            "outputClock": {
+              "contextTime": 34.827029478,
+              "performanceTime": 69993,
+              "currentTime": 34.82993197278912
+            },
+            "drawAt": 35168,
+            "playAt": 35169.00000000001
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 14,
+            "tick": 396,
+            "eventToPlay": 2,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 35169.902494854876,
+            "outputClock": {
+              "contextTime": 35.169523809,
+              "performanceTime": 70737,
+              "currentTime": 35.17242630385488
+            },
+            "drawAt": 35570,
+            "playAt": 35571
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 15,
+            "tick": 426,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 35669.902494798196,
+            "outputClock": {
+              "contextTime": 35.668752833999996,
+              "performanceTime": 71736,
+              "currentTime": 35.67165532879819
+            },
+            "drawAt": 36069,
+            "playAt": 36069
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 16,
+            "tick": 450,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 36069.90249448526,
+            "outputClock": {
+              "contextTime": 36.069297052,
+              "performanceTime": 72537,
+              "currentTime": 36.07219954648526
+            },
+            "drawAt": 36470,
+            "playAt": 36471
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 17,
+            "tick": 474,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 36474.90249450342,
+            "outputClock": {
+              "contextTime": 36.472743764,
+              "performanceTime": 73344.00000000001,
+              "currentTime": 36.4756462585034
+            },
+            "drawAt": 36872,
+            "playAt": 36873
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 18,
+            "tick": 492,
+            "eventToPlay": 1,
+            "drawToPlay": 0,
+            "drawToOutputEstimate": 36777.90249526531,
+            "outputClock": {
+              "contextTime": 36.777505667999996,
+              "performanceTime": 73953,
+              "currentTime": 36.78040816326531
+            },
+            "drawAt": 37178,
+            "playAt": 37178
+          },
+          {
+            "board": "PARARA-5",
+            "chain": 19,
+            "tick": 516,
+            "eventToPlay": 1,
+            "drawToPlay": 1,
+            "drawToOutputEstimate": 37182.902495283444,
+            "outputClock": {
+              "contextTime": 37.18095238,
+              "performanceTime": 74760,
+              "currentTime": 37.183854875283444
+            },
+            "drawAt": 37580,
+            "playAt": 37581
+          }
+        ]
+      },
+      "trace": [
+        "AssertionError: {'n': 95, 'p95': 35669.902494798196, 'max': 37182.902495283444}",
+        "playwright._impl._errors.Error: Page.evaluate: Error: mute"
+      ]
+    }
+  },
+  "rootCause": {
+    "timestamp": {
+      "playwright": "1.57.0",
+      "webkitVersion": "26.0",
+      "webkitRevision": "2227",
+      "upstreamBase": "486de399887bc8fa8a69e2f194ebc9476589a08a",
+      "upstreamBlobSha": "fc91f66f99bbe5b94909f0e537434fe8f8934073",
+      "source": "https://github.com/WebKit/WebKit/blob/486de399887bc8fa8a69e2f194ebc9476589a08a/Source/WebCore/platform/audio/gstreamer/WebKitWebAudioSourceGStreamer.cpp#L333-L345",
+      "playwrightBaseConfig": "https://github.com/microsoft/playwright/blob/v1.57.0/browser_patches/webkit/UPSTREAM_CONFIG.sh",
+      "spec": "https://www.w3.org/TR/webaudio-1.0/#dom-audiocontext-getoutputtimestamp",
+      "observation": "Raw timestamp adds moving GStreamer buffer PTS to monotonic clock; raw output p95 35669.902494798196ms and max 37182.902495283444ms. Source explains linear accumulating offset. Subtracting contextTime in old samples produces max 291.0022657641723ms, still over gate; therefore not used to pass."
+    },
+    "mute": {
+      "observed": "WebKit BGM fallback test reported 'mute' from prior analyser snapshot. Underlying product mute not proven defective. New real rendered AudioWorklet ring and exact master gain zero; retain old analyser value in log."
+    }
+  },
+  "repair": {
+    "measurement": "Native FFmpeg PulseAudio monitor captures actual PCM and packet wall-clock PTS accounting for stream latency. Match each of all 95 stock chain waveforms to recorded signal using positive normalized cross-correlation and non-silence floor; reject missing/out-of-order evidence. Same p95 <=80ms and max<=150ms, 95/95. Existing raw estimate retained and explicitly invalid on pinned Linux WebKit; other engines unchanged. Uses existing FFmpeg; no new dependency or product source change.",
+    "ffmpegSource": "https://ffmpeg.org/doxygen/7.0/pulse__audio__dec_8c_source.html",
+    "mute": "Existing continuous BGM worklet approach; sample last 2048 newly rendered frames after 100ms, require >=2048 and peak <=.0001, master gain =0. Previous analyser reading logged.",
+    "validation": "Python syntax 3/3, JS evaluate expressions 5/5, YAML/shell syntax PASS. Synthetic 95-stage PCM/epoch-PTS known 40 ms fixture returns p95 40/max40; blank PCM rejected. Local Pulse socket Operation not permitted so actual capture needs CI. Prior synthetic audioop matcher rejected a valid signal; replaced with normalized energy-gated matching and re-ran successful fixture. Actual browser/audio result NOT_RUN.",
+    "physical": "NOT_RUN",
+    "decision": "11/13; 02-L remains unpassed."
+  }
+}

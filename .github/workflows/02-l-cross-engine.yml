@@ -46,6 +46,7 @@ jobs:
           pactl set-default-sink chain_puzzle
           pactl list short sinks
           echo "PULSE_SINK=chain_puzzle" >> "$GITHUB_ENV"
+          echo "CHAIN_PUZZLE_VIRTUAL_OUTPUT=1" >> "$GITHUB_ENV"
       - name: Run reused browser regression in selected engine
         run: |
           python -m http.server 8000 --bind 127.0.0.1 --directory stage > /tmp/02-l-http.log 2>&1 &

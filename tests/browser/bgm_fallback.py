@@ -20,6 +20,17 @@ def run():
               const result={html5,format:m.voice.h._format?.[0]??'wav',slot:m.slot};
               if(!html5){
                 const ctx=Howler.ctx,node=ctx.createAnalyser(),values=new Float32Array(2048);node.fftSize=2048;Howler.masterGain.connect(node);
+                // Reuse the continuous AudioWorklet capture approach from bgm.py.
+                // An analyser can retain its pre-mute ring when a backend stops
+                // delivering input; report newly rendered quanta, not old samples.
+                const source=`class MuteSignal extends AudioWorkletProcessor{
+                  constructor(){super();this.ring=new Float32Array(2048);this.frames=0;this.port.onmessage=e=>{if(e.data==='reset'){this.frames=0;this.ring.fill(0);this.port.postMessage({reset:true});}else if(e.data==='report'){this.port.postMessage({frames:this.frames,peak:Math.max(...this.ring)});}};}
+                  process(inputs,outputs){const ch=inputs[0]||[],n=outputs[0][0].length;for(let i=0;i<n;i++){let peak=0;for(const channel of ch)peak=Math.max(peak,Math.abs(channel[i]||0));this.ring[this.frames%2048]=peak;this.frames++;}return true;}
+                }registerProcessor('mute-signal',MuteSignal);`;
+                const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));await ctx.audioWorklet.addModule(url);URL.revokeObjectURL(url);
+                const monitor=new AudioWorkletNode(ctx,'mute-signal'),sink=ctx.createGain();sink.gain.value=0;
+                Howler.masterGain.connect(monitor);monitor.connect(sink);sink.connect(ctx.destination);
+                const message=command=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('mute monitor timeout '+command)),2000);monitor.port.onmessage=e=>{clearTimeout(timer);resolve(e.data);};monitor.port.postMessage(command);});
                 a.setVolume({master:1,bgm:1,se:1});
                 try{
                   let peak=0;for(const id of ['se.land','se.game.start','se.allclear','chain.1'])a.playSE(id);
@@ -27,8 +38,11 @@ def run():
                   for(let i=0;i<80;i++){node.getFloatTimeDomainData(values);peak=Math.max(peak,...values.map(Math.abs));await wait(10);}
                   if(!(voices===4&&peak>0&&peak<=1))throw Error('mixed signal '+peak+' voices '+voices);
                   result.mixedPeak=peak;result.seVoices=voices;
-                  a.setVolume({muted:true});await wait(100);node.getFloatTimeDomainData(values);result.mutePeak=Math.max(...values.map(Math.abs));if(result.mutePeak>.0001)throw Error('mute');
-                }finally{Howler.masterGain.disconnect(node);node.disconnect();}
+                  a.setVolume({muted:true});await message('reset');await wait(100);
+                  node.getFloatTimeDomainData(values);result.analyserMutePeak=Math.max(...values.map(Math.abs));
+                  const report=await message('report');result.mutePeak=report.peak;result.muteFrames=report.frames;result.masterGain=Howler.masterGain.gain.value;
+                  if(report.frames<2048||result.mutePeak>.0001||result.masterGain!==0)throw Error('mute '+JSON.stringify(result));
+                }finally{Howler.masterGain.disconnect(node);Howler.masterGain.disconnect(monitor);node.disconnect();monitor.disconnect();sink.disconnect();}
               }
               m.sceneChanged('PAUSE');if(m.info().playing)throw Error('pause');
               a.dispose();return result;

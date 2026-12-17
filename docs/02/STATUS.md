@@ -2,6 +2,8 @@
 
 現在の作業位置：**02-L｜横断テスト・不具合修正・回帰検証（02-K合格、11/13合格）**。
 
+**02-L 横断再検査・残り2件の修正（2026-12-17 JST）：** [run 49985630000](https://github.com/wakazo1985/puyopuyo/actions/runs/49985630000) Firefox24/24、WebKit22/24、計46/48合格。通常WebKit Blob保存5件回復、ephemeral実拒否・旧値維持とプレイ継続PASS。Chromium全回帰 [49985630004](https://github.com/wakazo1985/puyopuyo/actions/runs/49985630004) SUCCESS。残りWebKit SE同期・BGMミュート。Playwright1.57.0 WebKit26.0固定上流 `486de399…` のGStreamer音声時刻二重加算を原典照合・回帰ログで確認。測定時刻の単純補正は最大291msで不合格のため採用しない。実PulseAudio monitor PCM/PTSと標準SE波形を独立照合する診断を追加（95/95、p95≤80ms/max≤150msを維持、raw失敗値保持）。BGMは既存AudioWorklet方式で新規2048フレーム以上・peak≤.0001・master gain0を検査し旧analyser値も記録。構文Python3/3、JS5/5、YAML/shell、合成PCM95件の40ms再計測・無音拒否PASS。物理実測ではない。実録音・ブラウザ再検査は新CI、11/13維持。[実行証拠と原典](test-results/02-L_AUDIO_CLOCK_REPAIR_20261217.json)。
+
 **02-L 横断検査初回FAIL・修正（2026-12-17 JST）：** [run 49982857061](https://github.com/wakazo1985/puyopuyo/actions/runs/49982857061) Firefox13/23、WebKit17/23、計30/46合格・16不合格。Chromium全回帰 [49982857085](https://github.com/wakazo1985/puyopuyo/actions/runs/49982857085) SUCCESS。Firefox音声解除/試聴9件、導線1件、WebKit native IDB Blob保存関連5件とSE同期1件。実ログWebKit UnknownError（Blob/File）、既存persistent保存検査成功。通常プロファイルに保存関連5本を切替（Blob仕様・上述検査条件維持）、プライベートDB実挙動/拒否時UI復旧検査を別途追加、LinuxにPulseAudio仮想出力追加（実機ではない）、SEのraw clock計測・導線失敗ログ追加。測定閾値/既存テスト削減なし。構文Python10/10、JS/YAML/shell、profile mock合格。新CIで実検査、原因仮説の確定・実修正有効性・物理検査は未確定。11/13維持。[実ログ抜粋と修正](test-results/02-L_CROSS_ENGINE_FAILURE_20261217.json)。
 
 **02-L 横断ブラウザ診断準備（2026-12-17 JST）：** 既存22本のブラウザ起動だけを共通化（元へ逆変換22/22一致）、既存run.pyを含む23本×Firefox/WebKit=46本の実エンジン診断CIを追加。Python構文25/25、セレクタ5/5、既存23本、YAML/shell構文、ランナー模擬2/2合格。実ブラウザ結果は新CIのログ待ち、物理PC/パッド/音声/性能は未実施。既存Chromium全CI・閾値・製品本体を維持。11/13、L未合格。[今回の証拠](test-results/02-L_CROSS_ENGINE_PREPARATION_20261217.md)。
