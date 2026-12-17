@@ -1,0 +1,93 @@
+{
+  "stage": "02-L",
+  "commit": "b918deae4d19b3775200ad3a0cc05e79bf40d7eb",
+  "run": 49998058173,
+  "package": {
+    "job": 154117373965,
+    "result": "PASS",
+    "evidence": {
+      "target": "Windows x64 desktop",
+      "electron": "45.8.0",
+      "packager": "20.3.1",
+      "exe": "ChainPuzzle.exe",
+      "exeSha256": "73db51b76bbe79b524a020093842457e6725bae7c1a46e09e983f7a3eea4dbd4",
+      "gameFiles": 106,
+      "gameBytes": 18887654,
+      "licenses": {
+        "electron": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+        "chromium": "438eec3367c72097014af514ec0b7ddb3c8cc0830f7f699ab396931ed96ee888"
+      },
+      "sourceGame": "identical to verified dist",
+      "runtimeBytesSeparate": true,
+      "publication": "NOT_PUBLISHED"
+    },
+    "artifact": {
+      "id": 17088484600,
+      "bytes": 178401214,
+      "retentionDays": 1
+    }
+  },
+  "windows": {
+    "job": 154117928351,
+    "result": "PASS",
+    "checkCount": 6,
+    "evidence": {
+      "stage": "02-L",
+      "scope": "Windows runner actual packaged EXE; not physical PC",
+      "checks": [
+        "actual Windows packaged exe and sandboxed secure origin",
+        "local assets, media range, nonallowlisted path rejected, actual WAV decode",
+        "actual settings and custom PNG Blob commit",
+        "actual EXE restart preserved volume and custom Blob in native IDB",
+        "actual gameplay, keyboard, audio activation and pause in standalone app",
+        "Gamepad API present; no uncaught renderer error or external request observed"
+      ],
+      "resources": {
+        "result": [
+          {
+            "path": "app/main.mjs",
+            "status": 200,
+            "bytes": 5443
+          },
+          {
+            "path": "assets/puyo/A.png",
+            "status": 200,
+            "bytes": 878
+          },
+          {
+            "path": "assets/audio/se/chain-03.wav",
+            "status": 200,
+            "bytes": 18764
+          },
+          {
+            "path": "assets/audio/bgm/menu.ogg",
+            "status": 200,
+            "bytes": 786754
+          }
+        ],
+        "range": 206,
+        "rangeBytes": 44,
+        "missing": 404,
+        "frames": 9343
+      },
+      "physical": "NOT_RUN",
+      "errors": [],
+      "external": []
+    }
+  },
+  "extra": {
+    "source": [
+      "tests/browser/storage_acceptance.py",
+      "tests/browser/gamepad.py"
+    ],
+    "added": [
+      "tests/desktop/windows-acceptance.mjs",
+      "workflow acceptance step"
+    ],
+    "scope": "all 38 packaged file hashes, all asset batch UI, independent native DB restart, 38*3 individual UI, four bad uploads, simulated controller configuration and 10 operations/disconnect/neutral resume",
+    "local": "JS syntax + YAML acceptance step PASS",
+    "actual": "NOT_RUN until new CI"
+  },
+  "physical": "NOT_RUN",
+  "gate": "11/13, 02-L remains unpassed; no move to 02-M; no formal release"
+}
