@@ -13,6 +13,25 @@ export const padMarkup={
  PAD_PAUSE_SELECT:'<p data-pad-state role="status"></p><div class="menu" data-pad-list></div><button data-action="back">ポーズへ戻る</button>',
  PAD_PAUSE_NEUTRAL:'<p data-pad-state role="status"></p><p>すべての割当て入力を解除してください。ゲームは自動再開しません。</p><button data-action="back">取消</button>'
 };
+// A capture rejection remains visible until a valid replacement or explicit cancel.
+export function captureStep(capture,draft,values){
+ if(!capture||!values.size)return null;
+ const prompt='割当てたいボタンまたは軸を1つ入力してください。';
+ if(capture.waiting){
+  if(![...values.values()].every(v=>v<RELEASE))return null;
+  return {capture:{...capture,waiting:false},draft,message:(capture.rejection?capture.rejection+'。':'')+prompt,accepted:false};
+ }
+ const fresh=[...values].filter(([,v])=>v>=PRESS);
+ if(!fresh.length)return null;
+ const reject=reason=>({capture:{...capture,waiting:true,rejection:reason},draft,message:reason+'。入力をすべて解除して再入力してください。',accepted:false});
+ if(fresh.length!==1)return reject('複数入力です');
+ try{
+  const [kind,i,d]=fresh[0][0].split(':');
+  const token=kind==='button'?button(Number(i)):axis(Number(i),Number(d));
+  const next=editBinding(draft,capture.ctx,capture.key,capture.slot,token);
+  return {capture:null,draft:next,message:'',accepted:true};
+ }catch(e){return reject(e.message);}
+}
 export function mountGamepadSettings(root,pad,service,{show,current,confirm,updated=()=>{}}){
  let draft=null,saved='',capture=null,busy=false,listKey='',detail='';
  const node=id=>root.querySelector('#screen-'+id);
@@ -86,12 +105,11 @@ export function mountGamepadSettings(root,pad,service,{show,current,confirm,upda
   if(!pad.selected||signatureKey(pad.selected.signature)!==signatureKey(draft.signature)){capture=null;draft=null;show('PAD_SELECT');return;}
   if(s!=='PAD_CAPTURE'||!capture||!pad.values.size)return;
   const msg=node(s).querySelector('[data-pad-capture]');
-  if(capture.waiting){if([...pad.values.values()].every(v=>v<RELEASE)){capture.waiting=false;msg.textContent='割当てたいボタンまたは軸を1つ入力してください。';}return;}
-  const fresh=[...pad.values].filter(([,v])=>v>=PRESS);
-  if(!fresh.length)return;
-  if(fresh.length!==1){capture.waiting=true;msg.textContent='複数入力です。すべて解除して、1つだけ入力してください。';return;}
-  try{const [kind,i,d]=fresh[0][0].split(':');const token=kind==='button'?button(Number(i)):axis(Number(i),Number(d));draft=editBinding(draft,capture.ctx,capture.key,capture.slot,token);const previous=capture;capture=null;detail='未保存の候補です。';renderEdit();show('PAD_EDIT');focusBinding(previous);}
-  catch(e){capture.waiting=true;msg.textContent=e.message+'。解除して再入力してください。';}
+  const previous=capture,result=captureStep(capture,draft,pad.values);
+  if(!result)return;
+  capture=result.capture;draft=result.draft;
+  if(result.accepted){detail='未保存の候補です。';renderEdit();show('PAD_EDIT');focusBinding(previous);}
+  else msg.textContent=result.message;
  }
  return {open,handle,refresh,frame,get busy(){return busy;},get capturing(){return !!capture;}};
 }

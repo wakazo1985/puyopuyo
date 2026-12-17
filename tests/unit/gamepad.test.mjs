@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {captureStep} from '../../src/app/ui/gamepad-settings.mjs';
 import {InputBuffer} from '../../src/app/input/actions.mjs';
 import {button,axis,signatureOf,signatureKey,standardProfile,profileFor,emptyProfile,validProfile,editBinding} from '../../src/app/input/gamepad-profile.mjs';
 import {PadInput,valuesOf,heldAt,scaleMagnitude} from '../../src/app/input/gamepad.mjs';
@@ -39,4 +40,22 @@ test('simultaneous opposing and rotating/soft signals delivered independently; o
  tick(3,'off');assert.deepEqual(state.events.filter(x=>!x[1]).map(x=>x[0]).sort(),['ccw','cw','left','right','soft']);
  tick(4,'game');assert.equal(state.events.length,10);
  for(const b of [14,15,0,2,13])press(p,b,0);tick(5,'game');press(p,15);tick(6,'game');assert.deepEqual(state.events.at(-1),['right',true,6]);
+});
+
+test('capture preserves duplicate rejection after neutral and never alters draft on refusal',()=>{
+ const d=standardProfile(signatureOf(pad()));
+ let c={ctx:'game',key:'cw',slot:0,waiting:true},v=new Map([['button:14',0]]);
+ let r=captureStep(c,d,v);assert.match(r.message,/1つ入力/);assert.equal(r.capture.waiting,false);c=r.capture;
+ v.set('button:14',1);r=captureStep(c,d,v);assert.match(r.message,/重複/);assert.equal(r.draft,d);assert.equal(r.capture.waiting,true);c=r.capture;
+ assert.equal(captureStep(c,d,v),null);
+ v.set('button:14',0);r=captureStep(c,d,v);assert.match(r.message,/重複/);assert.match(r.message,/1つ入力/);assert.equal(r.draft,d);assert.equal(r.capture.waiting,false);
+ v.set('button:3',1);r=captureStep(r.capture,d,v);assert(r.accepted);assert.equal(r.capture,null);assert.deepEqual(r.draft.game.cw,[button(3)]);assert.deepEqual(d.game.cw,[button(0)]);
+});
+test('capture rejects simultaneous presses, requires complete neutral and retains visible reason',()=>{
+ const d=standardProfile(signatureOf(pad())), c={ctx:'game',key:'cw',slot:0,waiting:false};
+ const v=new Map([['button:3',1],['button:4',1]]);let r=captureStep(c,d,v);assert.match(r.message,/複数入力/);assert.equal(r.draft,d);assert(r.capture.waiting);
+ v.set('button:3',0);assert.equal(captureStep(r.capture,d,v),null);
+ v.set('button:4',.4);assert.equal(captureStep(r.capture,d,v),null);
+ v.set('button:4',.399);r=captureStep(r.capture,d,v);assert.match(r.message,/複数入力/);assert.match(r.message,/1つ入力/);
+ v.set('button:3',1);r=captureStep(r.capture,d,v);assert(r.accepted);assert.deepEqual(r.draft.game.cw,[button(3)]);
 });
