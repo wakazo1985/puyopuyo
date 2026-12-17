@@ -50,32 +50,40 @@ def run():
           await s.resetAssets();check((await s.rows()).get('meta').totalBytes===0,'all asset reset releases ledger');s.close();reopened.close();
           return {samples,checks};
         }""")
+        print(json.dumps({"stage":"02-I","capacity":result},ensure_ascii=False),flush=True)
         context.close()
         # Chromium quota override is browser-enforced, not a mocked IDB failure.
         context=browser.new_context()
         page=context.new_page()
         page.route("**/__capacity/*",lambda r:r.fulfill(path=str(fixtures/r.request.url.rsplit("/",1)[-1])))
+        # Set quota before the first IndexedDB connection: Chromium caches available
+        # bucket space for up to 30 seconds after a successful write.
+        page.goto(BASE+"assets/puyo/A.png")
+        cdp=context.new_cdp_session(page)
+        cdp.send("Storage.overrideQuotaForOrigin",{"origin":ORIGIN,"quotaSize":1048576})
+        quota_info=cdp.send("Storage.getUsageAndQuota",{"origin":ORIGIN})
+        assert quota_info["overrideActive"] and quota_info["quota"]==1048576,quota_info
         page.goto(BASE)
         page.locator('#storage-notice[data-ready=true]').wait_for(state="attached")
-        cdp=context.new_cdp_session(page)
         page.evaluate("""async()=>{
           const {Storage}=await import('./app/storage/store.mjs');
           const {validateFile}=await import('./app/assets/validate.mjs');
+          const {defaultSettings}=await import('./app/storage/schema.mjs');
           window.quotaStore=new Storage({name:'quota-native'});await quotaStore.load();
           const b=await(await fetch('assets/puyo/A.png')).blob();
-          const r=await validateFile(new File([b],'original.png'),'puyo.color.1');await quotaStore.commit({assets:[['puyo.color.1',r]]});
+          const r=await validateFile(new File([b],'original.png'),'puyo.color.1');await quotaStore.commit({assets:[['puyo.color.1',r]],settings:{...defaultSettings(),master:39}});
           window.quotaBefore=await quotaStore.rows();
           window.quotaCandidate=await validateFile(new File([await(await fetch('__capacity/bgm-16m.wav')).blob()],'large.wav'),'bgm.title');
         }""")
-        cdp.send("Storage.overrideQuotaForOrigin",{"origin":ORIGIN,"quotaSize":1048576})
         quota=page.evaluate("""async()=>{
           const {defaultSettings}=await import('./app/storage/schema.mjs');
           let rejected=null;try{await quotaStore.commit({assets:[['bgm.title',quotaCandidate]],settings:{...defaultSettings(),master:12}});}catch(e){rejected={name:e.name,message:e.message};}
           const rows=await quotaStore.rows();
           if(rejected?.name!=='QuotaExceededError')throw Error('expected native QuotaExceededError: '+JSON.stringify(rejected));
-          if(rows.get('meta').revision!==quotaBefore.get('meta').revision||rows.has('asset:bgm.title')||rows.has('settings')||rows.get('asset:puyo.color.1').blob.size!==quotaBefore.get('asset:puyo.color.1').blob.size)throw Error('quota rollback');
+          if(rows.get('meta').revision!==quotaBefore.get('meta').revision||rows.has('asset:bgm.title')||rows.get('settings').master!==39||rows.get('asset:puyo.color.1').blob.size!==quotaBefore.get('asset:puyo.color.1').blob.size)throw Error('quota rollback');
           return {rejected,oldDataPreserved:true};
         }""")
+        print(json.dumps({"stage":"02-I","nativeQuota":quota,"quotaConfiguration":quota_info},ensure_ascii=False),flush=True)
         cdp.send("Storage.overrideQuotaForOrigin",{"origin":ORIGIN})
         blocked=page.evaluate("""async()=>{
           const {Storage}=await import('./app/storage/store.mjs');
