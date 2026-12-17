@@ -2,6 +2,8 @@
 
 現在の作業位置：**02-I｜ブラウザ設定・カスタム素材の永続保存（実DBと製品設定画面接続・検査中）**。
 
+**02-I 最新判定：検査継続（8/13合格）。** 2026-12-17 JST。run [49867850959](https://github.com/wakazo1985/puyopuyo/actions/runs/49867850959) SUCCESS、274/274 unit、実DB10/10・UI5/5、全38枠（3,012,382 bytes）の保存・Chromiumプロセス終了後再起動・全SHA照合、個別初期化で他37枠維持、既知v0/破損/未知版の実DB6/6、errors 0。run [49868282962](https://github.com/wakazo1985/puyopuyo/actions/runs/49868282962) FAILURE。上記回帰と実容量検査前半は通過し、native quotaで例外が発生せず失敗（job 153671322299: `expected native QuotaExceededError: null`）。容量性能値は失敗時に出力されず未記録。Chromium [bucket_context.h](https://chromium.googlesource.com/chromium/src/+/1c9524c5d3627044b0cf0a0b679978e82b702279/content/browser/indexed_db/instance/bucket_context.h) / [bucket_context.cc](https://chromium.googlesource.com/chromium/src/+/522842bc0684a249c9cdfa42ed47d5d1140b28e1/content/browser/indexed_db/instance/bucket_context.cc) の30秒空き容量キャッシュを確認。原因候補に対応し、DB起動前quota overrideとCDP設定値の実照合、旧設定とBlobのrollback照合へ修正（cf80a587b38869093953db114272367970d09074）。全38個別UI取消/保存/初期化114操作のDB比較を追加（2e61214084d72a9bdf6f662e6e1e4b8f143ca794）。製品設定画面の最大画像/SE/BGM180秒/BGM16MiB各10回の選択→復号・プレビュー→適用→復元実測、64MiB再取得10回を追加（60050d8d7f0f8604a3be1c05b6df5feff25ee2ec）。Python構文3/3検査済み、最新実ブラウザCI未確定。Iの全必須条件の合格を確認するまでJへ進まない。物理PCの性能判定はLの担当。
+
 **02-E合格（2026-12-17 JST）**：commit 203bbb7fe8c92f8ea11cfa3f730c07ea80d97b13、run 49843971760 SUCCESS。266/266 unit、Canvas追加42/42、標準5色、DPR、欠損時代替、描画/非描画960回比較、A〜D回帰合格、errors 0。証拠：[02-E_FINAL_CI_20261217.md](02-E_FINAL_CI_20261217.md)。画像ファイル検証・編集・保存はH/I、実機総合はJ/L。次は02-Fのみ。
 
 **02-D合格（2026-12-17 JST）**：commit 5d03b8524b0b8a2c3104fbbb2db028307754fa89、run 49841653983 成功。254/254 unit、PC入力8/8、HTTP8/8、画面遷移・結果・再挑戦・縮小復帰 PASS、errors 0。証拠：[02-D_FINAL_CI_20261217.md](02-D_FINAL_CI_20261217.md)。90状態251辺は構造照合、後続の実サービス結合は各担当で検証。次は02-Eのみ。
