@@ -1,0 +1,275 @@
+{
+  "stage": "02-J",
+  "testId": "TC-C04",
+  "commit": "7eb580beed145d3b4ff9ad06cb4d4cbc6cf6a76b",
+  "environment": "GitHub repository fixed commit; static source audit",
+  "input": "Recursive tree (not truncated), all authored src index/app mjs/css plus gamepad unit test; build allowlist and runtime dependencies",
+  "operation": "Read fixed source blobs, compare blob SHA with tree, scan touch-only input/config identifiers and review pointer/mobile/tablet keywords; inspect build allowlist and dependency paths",
+  "expected": "No touch-only game operation, virtual touch pad or touchMode/touchAlign settings/dependencies",
+  "actual": {
+    "files": 38,
+    "authoredProductFiles": 37,
+    "unitTestFiles": 1,
+    "lines": 2172,
+    "shaMatches": 38,
+    "prohibitedMatches": 0,
+    "additionalReview": [
+      {
+        "path": "src/app/audio/activation.mjs",
+        "lines": [
+          6,
+          8
+        ],
+        "finding": "pointerdown listener for audio user activation only; no game action binding"
+      },
+      {
+        "path": "src/app/style.css",
+        "line": 13,
+        "finding": "Comment states no touch controls"
+      }
+    ],
+    "buildScript": {
+      "sha": "38c788f7c1a4bbf251f13f972e43981ed7993dce",
+      "runtime": [
+        "howler@2.2.4",
+        "idb-keyval@6.3.0"
+      ],
+      "otherFixedUtility": "png-tools CRC32",
+      "finding": "No touch-game-specific dependency in allowlisted output"
+    }
+  },
+  "result": "PASS (TC-C04 source audit only)",
+  "log": [
+    {
+      "path": "src/app/audio/bgm.mjs",
+      "sha": "d1c981ad13e764f261e2d481f87891715353cd5c",
+      "lines": 62,
+      "matches": []
+    },
+    {
+      "path": "src/app/audio/activation.mjs",
+      "sha": "dd7c3b421f88a90e0b55dfe98698b0c6c5a78d32",
+      "lines": 10,
+      "matches": []
+    },
+    {
+      "path": "src/app/audio/se.mjs",
+      "sha": "1f4bb8a1106c4fdcd6cd03a866fdc348ee168d6b",
+      "lines": 37,
+      "matches": []
+    },
+    {
+      "path": "src/app/assets/validate.mjs",
+      "sha": "6cab70bfa573693311792c76867bb0b5bb8773ab",
+      "lines": 95,
+      "matches": []
+    },
+    {
+      "path": "src/app/audio/manager.mjs",
+      "sha": "178614c63165746f499a4b48c6206c289cfe5bd9",
+      "lines": 70,
+      "matches": []
+    },
+    {
+      "path": "src/app/contracts.mjs",
+      "sha": "417b27de492a557253ef2bf853050de0ac06dd58",
+      "lines": 17,
+      "matches": []
+    },
+    {
+      "path": "src/app/assets/draft.mjs",
+      "sha": "541c62ede488fc6ed209c9658358027577b7095c",
+      "lines": 29,
+      "matches": []
+    },
+    {
+      "path": "src/app/assets/resolve.mjs",
+      "sha": "919aedda7a327c4e3a787c99b9203e71daab210e",
+      "lines": 11,
+      "matches": []
+    },
+    {
+      "path": "src/app/input/actions.mjs",
+      "sha": "79170965ae1610d3f9679086ad4f557c33fd977e",
+      "lines": 44,
+      "matches": []
+    },
+    {
+      "path": "src/app/core/rules.mjs",
+      "sha": "82873ce70c18e58cfbed5e6763b4732384242204",
+      "lines": 31,
+      "matches": []
+    },
+    {
+      "path": "src/app/core/pair.mjs",
+      "sha": "0505c440cbeeca9cd465e987e908cf5e09782b95",
+      "lines": 37,
+      "matches": []
+    },
+    {
+      "path": "src/app/core/board.mjs",
+      "sha": "65ff77c22c14981a158a5e22f0e4f537f8047d09",
+      "lines": 38,
+      "matches": []
+    },
+    {
+      "path": "src/app/core/score.mjs",
+      "sha": "663d1893db4dc0830306b4b83cb14a6021207575",
+      "lines": 15,
+      "matches": []
+    },
+    {
+      "path": "src/app/core/clock.mjs",
+      "sha": "a513a906cc45e34070c3ca8ef49d2da531c839ce",
+      "lines": 23,
+      "matches": []
+    },
+    {
+      "path": "src/app/core/session.mjs",
+      "sha": "5703cf2bfa6a81f74170d0f02dfd4fa47b8e50a8",
+      "lines": 36,
+      "matches": []
+    },
+    {
+      "path": "src/app/core/random.mjs",
+      "sha": "6a725835b9cc3820fadeffed119a6ce6d24b816a",
+      "lines": 12,
+      "matches": []
+    },
+    {
+      "path": "src/app/storage/migration.mjs",
+      "sha": "a1d88bcc7141347792055f899357afecc9077f72",
+      "lines": 18,
+      "matches": []
+    },
+    {
+      "path": "src/app/render/board.mjs",
+      "sha": "aac0e59888b1e22ac9f824a528644bed111602de",
+      "lines": 36,
+      "matches": []
+    },
+    {
+      "path": "src/app/input/keyboard.mjs",
+      "sha": "f6431b23bbb0372de66f35de0d3f12b516b27ecf",
+      "lines": 42,
+      "matches": []
+    },
+    {
+      "path": "src/app/input/gamepad.mjs",
+      "sha": "676d85affe16402ed356a40640713d4049e946c8",
+      "lines": 68,
+      "matches": []
+    },
+    {
+      "path": "src/app/input/gamepad-profile.mjs",
+      "sha": "616db4e00cdb05ea9ef8c11649753e95ddbc83ca",
+      "lines": 42,
+      "matches": []
+    },
+    {
+      "path": "src/app/main.mjs",
+      "sha": "962e7cca610c5acc05529fbbb1dc4c6ead82044d",
+      "lines": 52,
+      "matches": []
+    },
+    {
+      "path": "src/app/render/effects.mjs",
+      "sha": "679a98279a976261e055697d7b5dba71548987af",
+      "lines": 7,
+      "matches": []
+    },
+    {
+      "path": "src/app/render/fitToBounds.mjs",
+      "sha": "4ac75563c7869050513289d8f48c21ee4f1ddeb6",
+      "lines": 9,
+      "matches": []
+    },
+    {
+      "path": "src/app/storage/store.mjs",
+      "sha": "104bd94059fad7044ca3633f07c7ec13666194cf",
+      "lines": 94,
+      "matches": []
+    },
+    {
+      "path": "src/app/ui/asset-editor.mjs",
+      "sha": "82357a7eee2fb9c4bd28f1c5fe3b0bf3daaf2b8e",
+      "lines": 105,
+      "matches": []
+    },
+    {
+      "path": "src/app/storage/schema.mjs",
+      "sha": "7c15d544e09fd4b397c85f8cb523fa333ce73a1e",
+      "lines": 56,
+      "matches": []
+    },
+    {
+      "path": "src/app/ui/asset-batch.mjs",
+      "sha": "b0cfdce4eb1c228839442c64348eda37a01f3113",
+      "lines": 12,
+      "matches": []
+    },
+    {
+      "path": "src/app/style.css",
+      "sha": "fa65fbcc1253688854d4e824995c80f8f9c865ae",
+      "lines": 21,
+      "matches": []
+    },
+    {
+      "path": "src/app/ui/gamepad-settings.mjs",
+      "sha": "5e9a89a0a6cd7452d8ecbba69e63c5f11b12f683",
+      "lines": 131,
+      "matches": []
+    },
+    {
+      "path": "src/app/ui/flow.mjs",
+      "sha": "0c148af8ffdecb24367d64c7c5dc0bee95425865",
+      "lines": 590,
+      "matches": []
+    },
+    {
+      "path": "src/app/ui/dialog.mjs",
+      "sha": "117c1ab3498e0c969dac3f69c73c51a6718074cc",
+      "lines": 19,
+      "matches": []
+    },
+    {
+      "path": "src/app/ui/settings-save.mjs",
+      "sha": "d8e06f94ed038418a338c0fae09bd510353c6bb0",
+      "lines": 65,
+      "matches": []
+    },
+    {
+      "path": "src/index.html",
+      "sha": "7e02efecfb1545e01f91859512aae67edd20f727",
+      "lines": 4,
+      "matches": []
+    },
+    {
+      "path": "src/app/ui/help.mjs",
+      "sha": "89a1161c30df0ae0a7b560d5711c7efd83acb717",
+      "lines": 5,
+      "matches": []
+    },
+    {
+      "path": "tests/unit/gamepad.test.mjs",
+      "sha": "bba6d75c2b454290274c2419de848d40002796ed",
+      "lines": 64,
+      "matches": []
+    },
+    {
+      "path": "src/app/ui/navigation.mjs",
+      "sha": "fd5a0c3ff02083b5c86aee367f3bfe8e3dca81ce",
+      "lines": 16,
+      "matches": []
+    },
+    {
+      "path": "src/app/ui/screens.mjs",
+      "sha": "8849c8ae1b52d6bfe3c4c7577a62757027ec4c37",
+      "lines": 149,
+      "matches": []
+    }
+  ],
+  "fix": "No product change needed for TC-C04",
+  "retest": "Not applicable; current fixed source verified",
+  "regression": "CI run 49961697406 J step success; A-I regression in progress at audit time; overall J not declared PASS"
+}
