@@ -1,6 +1,8 @@
 # 01-A 独立機能比較・ゲーム進行・設計差分調査（2026-12-17 JST）
 対象：Windows 11 x64・既存Electron版の独自落ち物連鎖パズル。ユーザー指摘による現行範囲再監査。既存作品の固有キャラ、音楽、画像、画面・独自表現は再現しない。以下は機能比較・設計候補で、実コード原本の選定は01-B、素材は01-C、画面・操作は01-D、試験準備は01-E。製品本体の変更・起動・実機テストなし。
 
+**現行採否追記（2026-12-17）**：ユーザー明示によりA-F17のキャラクター固有特殊能力とA-F32の論理的な新規合体ルールは必須、A-F24のオンライン対戦は対象外。以下の候補・出典表は調査当時の証拠として保持し、[現行機能台帳](FEATURE_MATRIX.md)・[判断](DECISIONS.md)の最新行を優先。残り17候補と具体仕様は未確定。
+
 ## 1 調査経路・原典の本文確認
 日本語「落ち物 対戦 キャラクター 選択 CPU 難易度 ルール 練習 モード」、英語「competitive puzzle game CPU opponent character selection modes tutorial local multiplayer」「falling block puzzle game competitive versus CPU difficulty replay accessibility」、別経路「Panel Attack GitHub mod install characters stage training replay」「game accessibility guidelines background movement color controls」「4 bit cardinal adjacency autotile」。開発者・販売元の本文、GitHubプロジェクト文書、アクセシビリティ業界資料、技術解説で独立照合。公式の宣伝説明は機能の存在を述べる資料であり、実装品質・操作性・ライセンス・本製品への適合を証明しない。Panel Attack公式サイトの直接openは失敗したため同プロジェクトのGitHub文書本文へ切り替えた。S10は企画参考、動作実績扱い禁止。
 | ID | 出典（本文URL） | 確認箇所 | 確認と制約 |
