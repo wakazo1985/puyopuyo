@@ -2,6 +2,8 @@
 
 現在の作業位置：**02-J｜PC表示・アクセシビリティとゲームパッド（実ブラウザ検査継続、9/13合格）**。
 
+**02-J 全CI成功・保存経路の個別検査補強（2026-12-17 JST）：** commit 7eb580beed145d3b4ff9ad06cb4d4cbc6cf6a76b、[run 49961697406](https://github.com/wakazo1985/puyopuyo/actions/runs/49961697406) SUCCESS、job 153998278883、unit293/293、新規routeClosure 8/8、パッド18/18、設定11/11、実ブラウザ27条件・200%ズーム・入力200/200、全A～I回帰SUCCESS。実ログ37 JSONレコード：[証拠](02-J_ROUTE_CLOSURE_CI_20261217.json)。TC-S02の追加現行条件を照合し、保存6分類＋パッドそれぞれの容量エラー・競合・候補/旧DB・焦点・再読込の individual 検査不足を補うため `tests/browser/storage_route_errors.py` を追加。Python構文1/1成功。QuotaExceededErrorは書込み境界注入＋真正native transaction rollbackを検査（実ブラウザquota試験は既存storage_capacity.pyを維持）。6 revision対象は別接続の実保存で競合を起こし、記録初期化は独立epochと旧epochの再書込み無効を検査。新規試験を既存J CI先頭に追加、既存試験を削除しない。新規実CI未確定のため9/13維持。物理PC/パッドはL。
+
 **02-J TC-C04固定ソース再検査（2026-12-17 JST）：** commit 7eb580beed145d3b4ff9ad06cb4d4cbc6cf6a76b の非切詰めtreeと関連ソース・検査38ファイル（製品37、検査1、2,172行）を全取得・blob SHA 38/38照合。タッチ専用操作・設定の該当コード0、pointerdownは音声許可用途、ビルドの固定依存にもタッチゲーム専用部品なし。TC-C04静的検査PASS。証拠：[固定ソース監査](evidence/7eb580beed145d3b4ff9ad06cb4d4cbc6cf6a76b/source-audit/TC-C04/result.json)（保存・再取得一致）。CI [49961697406](https://github.com/wakazo1985/puyopuyo/actions/runs/49961697406) job 153998278883 はビルド・単体・追加Jブラウザステップ成功、A～I回帰中。J全判定は保留（9/13）。物理PC・パッドはL。
 
 **02-J 未個別検査の適用経路を閉じる（2026-12-17 JST）：** 全CI成功後、90状態251辺の契約と実行源の照合で、4素材分類の一括取消・プレビュー・未割当て拒否・ネイティブIDB abort/再試行・グループ初期化取消/確定と他分類保護、単品プレビュー・初期化取消・abort、キー再捕捉/取消、記録/素材全初期化取消、結果→タイトル、ポーズからタイトル確認取消、ポーズ中の未設定パッド拒否、ネイティブcomplete通知遅延/再読込の個別検査を追加。再捕捉時の無効な旧適用ボタン表示を修正。4構文検査合格、実CI未確定。遅延検査は本物のnative completeイベント通知を保留しJS時間を進めるもので、DB保存成功を捏造しない。保存6分類の実時間10秒検査は先行CI合格済み。9/13維持。
