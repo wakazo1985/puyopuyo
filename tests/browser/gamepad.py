@@ -1,0 +1,82 @@
+"""02-J: actual Chromium product UI with injected Gamepad API snapshots.
+No physical controller claim. Real settings DB and actual game input/render path.
+"""
+import json
+from playwright.sync_api import sync_playwright
+BASE="http://127.0.0.1:8000/puyopuyo/"
+INIT="""(()=>{
+ const pad=(index)=>({index,id:'Test standard controller',mapping:'standard',connected:true,buttons:Array.from({length:16},()=>({value:0,pressed:false})),axes:[0,0,0,0]});
+ window.testPads=[pad(0),null,pad(2)];
+ window.setPadButton=(index,button,value)=>{window.testPads[index].buttons[button]={value,pressed:value>=.5}};
+ window.testPad=pad;
+ Object.defineProperty(Navigator.prototype,'getGamepads',{configurable:true,value(){return window.testPads}});
+})()"""
+def run():
+    with sync_playwright() as p:
+        browser=p.chromium.launch()
+        page=browser.new_page(viewport={"width":1280,"height":900})
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.add_init_script(INIT)
+        page.goto(BASE);page.bring_to_front()
+        page.locator('#storage-notice[data-ready=true]').wait_for(state='attached')
+        def screen(s):page.wait_for_function("(s)=>document.querySelector('#screens').dataset.screen===s",arg=s)
+        def click(a):page.locator(".screen:visible [data-action="+a+"]").click()
+        def choose(i):page.locator(".screen:visible [data-pad-index='"+str(i)+"']").click()
+        def press(i,b,v=1):page.evaluate("([i,b,v])=>setPadButton(i,b,v)",[i,b,v])
+        def tap(i,b):press(i,b);page.wait_for_timeout(80);press(i,b,0);page.wait_for_timeout(80)
+        def controls():click("settings");click("controls");click("pad");screen("PAD_SELECT")
+        controls()
+        assert page.locator(".screen:visible [data-pad-index]").count()==2
+        choose(0);screen("PAD_EDIT")
+        assert page.locator(".screen:visible [data-action=padApply]").is_enabled()
+        page.locator(".screen:visible [data-action=padCapture][data-ctx=game][data-key=cw][data-slot='0']").click();screen("PAD_CAPTURE")
+        page.wait_for_function("document.querySelector('[data-pad-capture]').textContent.includes('1つ入力')")
+        tap(0,14)
+        assert page.locator("#screen-PAD_CAPTURE").is_visible()
+        assert "重複" in page.locator('[data-pad-capture]').inner_text()
+        page.wait_for_function("document.querySelector('[data-pad-capture]').textContent.includes('1つ入力')")
+        tap(0,3);screen("PAD_EDIT")
+        assert "ボタン 3" in page.locator(".screen:visible [data-action=padCapture][data-key=cw][data-slot='0']").inner_text()
+        click("padApply")
+        page.wait_for_function("document.querySelector('[data-pad-detail]').textContent==='保存しました。'")
+        def profiles():
+            return page.evaluate("""async()=>{
+              const {Storage}=await import('./app/storage/store.mjs');const s=new Storage();const p=(await s.rows()).get('settings').gamepad.profiles;s.close();return p;
+            }""")
+        saved=profiles()
+        assert len(saved)==1 and saved[0]["game"]["cw"]==[{"kind":"button","index":3}]
+        assert "index" not in saved[0]["signature"]
+        page.reload();page.locator('#storage-notice[data-ready=true]').wait_for(state='attached')
+        assert profiles()==saved
+        controls();choose(2);screen("PAD_EDIT")
+        assert "ボタン 3" in page.locator(".screen:visible [data-action=padCapture][data-key=cw][data-slot='0']").inner_text()
+        click("back");screen("PAD_SELECT");click("back");screen("CONTROLS");click("back");screen("SETTINGS");click("back");screen("TITLE")
+        page.wait_for_timeout(100)
+        tap(2,13)
+        page.wait_for_function("document.activeElement.dataset.action==='help'")
+        tap(2,0);screen("HELP")
+        tap(2,1);screen("TITLE")
+        click("start");screen("PLAY")
+        def pose():return page.locator("#game-input").get_attribute("data-pose").split(",")
+        start=pose()
+        press(0,14);page.wait_for_timeout(120);press(0,14,0)
+        assert pose()[0]==start[0],"unselected pad must not move piece"
+        press(2,14)
+        page.wait_for_function("(x)=>document.querySelector('#game-input').dataset.pose.split(',')[0]!==x",arg=start[0])
+        press(2,14,0)
+        r=pose()[2];tap(2,3)
+        page.wait_for_function("(r)=>document.querySelector('#game-input').dataset.pose.split(',')[2]!==r",arg=r)
+        press(2,13);page.evaluate("window.testPads[2]=null")
+        screen("PAUSE")
+        page.evaluate("window.testPads[2]=testPad(2);setPadButton(2,13,1)")
+        page.wait_for_timeout(150);screen("PAUSE")
+        click("pad");screen("PAD_PAUSE_SELECT");choose(2);screen("PAD_PAUSE_NEUTRAL")
+        page.wait_for_timeout(150);screen("PAD_PAUSE_NEUTRAL")
+        press(2,13,0);screen("PAUSE")
+        page.wait_for_timeout(150);screen("PAUSE")
+        click("resume");screen("PLAY")
+        assert not errors,errors
+        print(json.dumps({"stage":"02-J","browserGamepad":{"snapshotInjection":True,"checks":["two physical indices (simulated)","duplicate rejected","profile native save","reload profile reuse","menu edges","unselected ignored","game left and remapped rotation","disconnect pause","held reconnect neutral","explicit resume"],"errors":errors}},ensure_ascii=False))
+        browser.close()
+if __name__=="__main__":run()

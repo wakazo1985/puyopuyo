@@ -31,6 +31,7 @@ export class PadInput{
   const d=this.devices.find(x=>x.index===index);
   if(!d)return false;this.fence(t);this.selected={index,signature:{...d.signature}};this.profile=profileFor(d.signature,this.profiles);this.scope=null;this.problem='';this.values=new Map();this.changed();return true;
  }
+ isNeutral(){return !!this.profile&&this.values.size>0&&tokens(this.profile).every(k=>(this.values.get(tokenKey(k))??1)<RELEASE);}
  poll(t,context='off',scope=context){
   let pads;
   try{pads=Array.from(this.read()??[]).filter(p=>p&&p.connected!==false&&Number.isSafeInteger(p.index)&&p.index>=0);}

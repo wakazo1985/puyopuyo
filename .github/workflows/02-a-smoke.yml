@@ -77,3 +77,4 @@ jobs:
           python tests/browser/storage_acceptance.py
 
           python tests/browser/storage_capacity.py
+          python tests/browser/gamepad.py

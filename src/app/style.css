@@ -9,3 +9,6 @@
 
 /* 02-H local asset editor */
 [data-file],select{font:inherit;max-width:100%;min-height:48px;color:inherit;background:#253249;border:1px solid #94a3b8;border-radius:6px}label{display:block;margin:12px 0;overflow-wrap:anywhere}[data-drop]{padding:16px;border:1px dashed #94a3b8;margin:8px 0}[data-image]{width:160px;height:160px;object-fit:contain;max-width:100%;background:#0b1220}.asset-actions{display:flex;flex-wrap:wrap;gap:8px}.asset-batch-row{display:grid;gap:4px;margin:8px 0;min-width:0}[data-asset-state]{display:block;color:#cbd5e1}
+
+/* PC controller settings; no touch controls. */
+.pad-binding{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0;border-bottom:1px solid #64748b;min-width:0}.pad-binding strong{flex:1 1 120px}.pad-binding button{max-width:100%;overflow-wrap:anywhere}[data-pad-list] button{overflow-wrap:anywhere;white-space:normal}[data-pad-detail]{overflow-wrap:anywhere}

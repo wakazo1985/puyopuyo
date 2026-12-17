@@ -46,6 +46,7 @@ const pins = Object.freeze([
   { from: 'docs/01/third_party/puyow-tech-research/LICENSE', sha: '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64', to: 'licenses/Apache-2.0.txt' },
 ]);
 const expected = Object.freeze([
+  'app/ui/gamepad-settings.mjs',
   'app/input/gamepad.mjs',
   'app/input/gamepad-profile.mjs',
   'licenses/gamepad-manager-research-LICENSE.txt',
@@ -222,6 +223,9 @@ for (const [from, to] of [
   ['src/app/storage/migration.mjs','app/storage/migration.mjs'],
   ['src/app/storage/store.mjs','app/storage/store.mjs'],
   ['src/app/ui/settings-save.mjs','app/ui/settings-save.mjs'],
+  ['src/app/input/gamepad.mjs','app/input/gamepad.mjs'],
+  ['src/app/input/gamepad-profile.mjs','app/input/gamepad-profile.mjs'],
+  ['src/app/ui/gamepad-settings.mjs','app/ui/gamepad-settings.mjs'],
   ...pins.filter((pin) => pin.to).map((pin) => [pin.from, pin.to]),
 ]) {
   await mkdir(dirname(output(to)), { recursive: true });

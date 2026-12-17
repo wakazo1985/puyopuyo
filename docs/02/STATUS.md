@@ -2,6 +2,8 @@
 
 現在の作業位置：**02-J｜PC表示・アクセシビリティとゲームパッド（I合格、着手開始）**。
 
+**02-J 製品UI接続：** PC機器選択、標準/非標準割当て候補、重複/範囲拒否、2枠編集・削除・中立待ち、取消確認、既存DB保存成功後反映、機器別リセット、説明同期、ポーズ中の明示選択・中立・明示再開、game/menuの選択機器入力、フォーカス喪失・切断の解除、音声許可要求を製品画面に接続。固定原本・ライセンスをビルドコピー一覧に追加。実ChromiumのGamepad APIスナップショット注入＋実DB＋ゲームUI試験をCIへ追加。構文検査済み、製品実CI未確定。物理パッド未検査。残件：実CIによる修正・全PC寸法/操作/アクセシビリティ・全導線・音声拒否回復・既定TC照合、02-J未合格。
+
 **02-J 実装開始**：固定gamepad-managerのradial deadzone・2閾値、starterの入力元OR・edge、bind-managerのprofile/割当、rumble-kitの中立待ちを参照。標準10操作、非標準無推測、signature照合・index非保存、1～2枠重複拒否、NaN/範囲外拒否、切断・再選択・中立、キーボード/パッド独立保持を入力・DBスキーマに実装。固定原典10パスをbuild pinに追加、4 MIT全文の配布必須化。ローカルNode実試験12/12合格（Gamepad APIスナップショット模擬、物理パッドではない）。製品画面・実ブラウザ・PC表示/アクセシビリティはJ継続。原典 https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API 、https://www.w3.org/TR/gamepad/ 。
 
 **02-I合格（2026-12-17 JST）**：commit 5948066b04021a7a937e98ce29529da7f255b11b、run [49942743330](https://github.com/wakazo1985/puyopuyo/actions/runs/49942743330) SUCCESS、job 153934680757。A～H回帰、unit274/274、実DB13/13、UI13/13、全38Blob再起動SHA一致、個別取消・変更・初期化114/114、異常候補4/4旧データ保持、移行6/6、容量14/14、native quota製品UI4/4、blocked遅延再試行、実ゲーム結果36点・record put/complete各1回・再読込一致、SecurityError注入時もPLAY到達。HTTP151件、外部HTTP・送信・WebSocket各0。64MiB保存p95 6.5ms（同一Blob参照反復）、再取得165ms、製品単品保存最大85.3ms、プレビュー最大430.6ms、復元最大539.7ms（全各10回・閾値以内）。errors0。証拠：[02-I_FINAL_CI_20261217.json](02-I_FINAL_CI_20261217.json)。Iの最終担当10テスト合格、物理PC・パッド等は既定J/L。9/13合格。次は02-Jのみ。

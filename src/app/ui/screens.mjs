@@ -1,40 +1,45 @@
 // Adapted NEON-RUSH Menu.show/hideAll/delegation; one visible DOM screen.
 // Jeweled title/result centered action layout, no upstream branding or leaderboard.
 import {FLOW,SLOTS,destination} from './flow.mjs';
-import {initialFocus,bindMenu} from './navigation.mjs';
+import {initialFocus,bindMenu,moveFocus} from './navigation.mjs';
+import {mountGamepadSettings,padLabels,padMarkup} from './gamepad-settings.mjs';
 import {modal} from './dialog.mjs';
-import {keyText,keyRows} from './help.mjs';
+import {keyText,keyRows,LABELS} from './help.mjs';
+import {tokenLabel} from '../input/gamepad-profile.mjs';
 import {ACTIVE} from '../core/session.mjs';
 import {ImageStore} from '../assets/resolve.mjs';
 import {drawBoard} from '../render/board.mjs';
 import {mountAssetEditor,editorMarkup,GROUPS} from './asset-editor.mjs';
 import {mountSettings,volumeMarkup,displayMarkup} from './settings-save.mjs';
-const labels={TITLE:'連鎖パズル',HELP:'遊び方',CREDITS:'クレジット',SETTINGS:'設定',AUDIO:'音声',IMAGES:'画像',CONTROLS:'操作',DISPLAY:'表示',STORAGE:'保存',CHAIN:'連鎖SE',NORMAL:'通常SE',BGM:'BGM',VOLUME:'音量',PAUSE:'ポーズ',RESULT:'ゲームオーバー'};
+const labels={...padLabels,TITLE:'連鎖パズル',HELP:'遊び方',CREDITS:'クレジット',SETTINGS:'設定',AUDIO:'音声',IMAGES:'画像',CONTROLS:'操作',DISPLAY:'表示',STORAGE:'保存',CHAIN:'連鎖SE',NORMAL:'通常SE',BGM:'BGM',VOLUME:'音量',PAUSE:'ポーズ',RESULT:'ゲームオーバー'};
 const btn=(id,label,disabled=false)=>'<button type="button" data-action="'+id+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
 const back=btn('back','戻る');
 const future='<p class="pending">この機能は後続工程で実装します。現在は変更・保存できません。</p>';
 const categories={SETTINGS:[['audio','音声'],['images','画像'],['controls','操作'],['display','表示'],['storage','保存']],AUDIO:[['volume','音量'],['chain','連鎖SE（19種類）'],['normal','通常SE（11種類）'],['bgm','BGM（3種類）']]};
 const section=(id,body)=>'<section class="screen" id="screen-'+id+'" hidden aria-labelledby="heading-'+id+'"><h1 id="heading-'+id+'">'+labels[id]+'</h1>'+body+'</section>';
 const listSlots=(prefix)=>SLOTS.filter(s=>s.id.startsWith(prefix)).map(s=>'<li data-slot-row="'+s.id+'"><span>'+s.id+' — '+s.role+' <small data-asset-state></small></span><button data-action="select" data-slot="'+s.id+'">変更</button></li>').join('');
-export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,assetCommit=null,settingsService=null}={}){
+export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,assetCommit=null,settingsService=null,pad=null}={}){
  let current='BOOT',best=0,last=null,starting=false;const dialog=document.querySelector('#modal');
  root.innerHTML=section('TITLE','<p>最高点 <output data-best>0</output></p><div class="menu">'+btn('start','ゲーム開始')+btn('help','遊び方')+btn('settings','設定')+btn('credits','クレジット')+'</div>')+
- section('HELP','<p>同じ色のぷよを上下左右に4個以上つなげると消えます。消去後の落下で続けて消えると連鎖します。</p><p>軸ぷよを中心に子ぷよが回転します。3列目の出現位置がふさがるとゲームオーバーです。</p><p data-keys></p><p>コントローラー設定は後続工程で実装します。</p>'+back)+
+ section('HELP','<p>同じ色のぷよを上下左右に4個以上つなげると消えます。消去後の落下で続けて消えると連鎖します。</p><p>軸ぷよを中心に子ぷよが回転します。3列目の出現位置がふさがるとゲームオーバーです。</p><p data-keys></p><p data-pad-keys></p><p>操作設定から接続機器の選択・割当てを行えます。</p>'+back)+
  section('CREDITS','<p>連鎖パズル（仮称）／独自制作。公式ゲーム素材は使用しません。</p><p><a href="'+notices+'" target="_blank" rel="noopener">使用コード・ライセンス全文</a></p>'+back)+
  Object.entries(categories).map(([id,items])=>section(id,'<div class="menu">'+items.map(([a,l])=>btn(a,l)).join('')+back+'</div>')).join('')+
  [['IMAGES','puyo.color.'],['CHAIN','chain.'],['NORMAL','se.'],['BGM','bgm.']].map(([id,prefix])=>section(id,'<ul class="slot-list">'+listSlots(prefix)+'</ul>'+btn('batch','一括割当て')+btn('resetGroup','分類を標準へ戻す')+back)).join('')+
  Object.keys(GROUPS).flatMap(g=>[false,true].map(batch=>{const id=(batch?'BATCH_':'EDIT_')+(g==='IMAGES'?'IMAGE':g);labels[id]=(batch?'一括割当て':'素材変更')+'｜'+labels[g];return section(id,editorMarkup(batch));})).join('')+
  section('VOLUME',volumeMarkup+btn('apply','適用（保存）',!settingsService)+back)+
- section('CONTROLS','<div id="key-list"></div><p data-capture role="status"></p><button data-action="cancelKey" data-cancel-key hidden>捕捉取消</button><button data-action="saveKeys" data-save-keys hidden>適用（保存）</button>'+btn('pad','コントローラー設定',true)+btn('reset','キー初期化',!settingsService)+back)+
+ section('CONTROLS','<div id="key-list"></div><p data-capture role="status"></p><button data-action="cancelKey" data-cancel-key hidden>捕捉取消</button><button data-action="saveKeys" data-save-keys hidden>適用（保存）</button>'+btn('pad','コントローラー設定',!pad)+btn('reset','キー初期化',!settingsService)+back)+
+ Object.entries(padMarkup).map(([id,markup])=>section(id,markup)).join('')+
  section('DISPLAY',displayMarkup+btn('apply','適用（保存）',!settingsService)+back)+
  section('STORAGE','<p data-storage-size>使用量：未取得（上限64 MiB）。</p><p>ブラウザ内保存。自動バックアップ・別端末同期なし。ブラウザデータの削除で設定・最高点を失います。原本を別フォルダに保管し、割当て名・設定値を控えてください。</p>'+btn('resetAssets','素材全初期化')+btn('resetSettings','設定全初期化',!settingsService)+btn('resetRecord','記録初期化',!settingsService)+'<button data-action="resetUnknown" hidden>未知版の全データ初期化</button>'+back)+
  '<section class="screen play" id="screen-PLAY" hidden aria-label="プレイ"><div id="game-input" tabindex="0" aria-label="ゲーム入力領域"><div class="hud"><div>得点 <output id="score">0</output></div><div>最高点 <output data-best>0</output></div><div>NEXT <span id="next" class="sr-only">—</span><canvas id="next-canvas" aria-label="次の組"></canvas></div><div>連鎖 <output id="chain">0</output></div></div><canvas id="board" role="img" aria-label="6列12段の盤面"></canvas><div id="ready-message"></div><p id="effect-message" aria-live="off"></p><p id="image-warning" role="status"></p></div><button id="pause-button" data-action="pause">ポーズ</button><p data-keys></p></section>'+
- section('PAUSE','<p id="pause-reason">ゲームを停止しています。</p><div class="menu">'+btn('resume','再開')+btn('retry','再挑戦')+btn('title','タイトルへ')+btn('pad','使用機器を選ぶ',true)+'</div>')+
+ section('PAUSE','<p id="pause-reason">ゲームを停止しています。</p><div class="menu">'+btn('resume','再開')+btn('retry','再挑戦')+btn('title','タイトルへ')+btn('pad','使用機器を選ぶ',!pad)+'</div>')+
  section('RESULT','<p>得点 <output id="result-score">0</output></p><p>最高点 <output data-best>0</output></p><p>最高点はブラウザ内に保存されます。</p><div class="menu">'+btn('retry','再挑戦')+btn('title','タイトルへ戻る')+'</div>');
  const board=root.querySelector('#board'),nextCanvas=root.querySelector('#next-canvas');const store=new ImageStore({onWarning:m=>{const el=root.querySelector('#image-warning');el.textContent+=(el.textContent?' ／ ':'')+m;}});let renderOptions={marks:true,reduced:false};store.load();
  const canSave=()=>!settingsService||settingsService.ready&&settingsService.storage.available&&!settingsService.storage.readOnly;
  const editor=mountAssetEditor(root,{audio,images:store,show,confirm:options=>modal(dialog,options),commit:assetCommit,canCommit:canSave});
  const settingUI=mountSettings(root,settingsService,{confirm:o=>modal(dialog,o),show,updateKeys,onError:message=>modal(dialog,{title:'保存できません',message,onlyClose:true})});
+ const padUI=mountGamepadSettings(root,pad,settingsService,{show,current:()=>current,confirm:o=>modal(dialog,o),updated:()=>refreshPad()});
+ function refreshPad(){padUI.refresh();for(const el of root.querySelectorAll('[data-pad-keys]'))el.textContent=pad?.profile?Object.entries(pad.profile.game).map(([k,v])=>LABELS[k]+' '+v.map(tokenLabel).join(' / ')).join(' ／ '):'コントローラー未設定';}
  function updateKeys(){for(const el of root.querySelectorAll('[data-keys]'))el.textContent=keyText(rt.mapping);root.querySelector('#key-list').replaceChildren(...keyRows(rt.mapping).map(r=>{const el=document.createElement('p');el.textContent=r.label+'：';const b=document.createElement('button');b.dataset.action='capture';b.dataset.ctx=r.ctx;b.dataset.keyAction=r.k;b.textContent=r.code;b.disabled=!settingsService?.writable;el.append(b);return el;}));}
  function show(name,{focus=true}={}){
   if(editor.active&&!/^(EDIT|BATCH)_/.test(name))editor.leave();
@@ -58,7 +63,8 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
    const effect=drawBoard(board,nextCanvas,s,store,renderOptions);root.querySelector('#effect-message').textContent=effect.allClear?'全消し！':s.chain?s.chain+'連鎖':'';
   }
   if(s.state==='RESULT')root.querySelector('#result-score').textContent=String(s.score);
-  if(s.state==='TITLE'&&(/^(EDIT|BATCH)_/.test(current)||['HELP','CREDITS','SETTINGS','AUDIO','IMAGES','CHAIN','NORMAL','BGM','VOLUME','CONTROLS','DISPLAY','STORAGE'].includes(current)))return;
+  if(s.state==='PAUSE'&&current.startsWith('PAD_PAUSE_'))return;
+  if(s.state==='TITLE'&&(/^(EDIT|BATCH|PAD)_/.test(current)||['HELP','CREDITS','SETTINGS','AUDIO','IMAGES','CHAIN','NORMAL','BGM','VOLUME','CONTROLS','DISPLAY','STORAGE'].includes(current)))return;
   if(current!==target)show(target,{focus:!preserveFocus&&!(current==='READY'&&target==='PLAY')});
  }
  function error(){audio?.playSE('se.warning');modal(dialog,{title:'開始できません',message:'乱数シードの取得に失敗しました。現在の状態を維持します。',onlyClose:true});}
@@ -99,7 +105,9 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
  function layoutError(){audio?.playSE('se.warning');modal(dialog,{title:'ウィンドウを広げてください',message:'盤面と操作情報を表示できる大きさに調整してから開始・再開してください。',onlyClose:true});}
  async function start(){if(starting)return;if(!layoutOK()){layoutError();return;}starting=true;try{if(settingsService)await settingsService.begin();if(!rt.start())error();}finally{starting=false;}}
  function action(a,el){
-  if(dialog.open||settingUI.saving||editor.draft.busy||starting)return;
+  if(dialog.open||settingUI.saving||editor.draft.busy||padUI.busy||starting)return;
+  if(pad&&a==='pad'&&['CONTROLS','PAUSE'].includes(current)){padUI.open(current==='PAUSE');return;}
+  if(pad&&padUI.handle(a,el,current))return;
   if(settingUI.handle(a,el,current))return;
   if(editor.active&&a==='back'){editor.back();return;}
   if(GROUPS[current]&&a==='select'&&el?.dataset.slot){editor.open(current,el.dataset.slot);return;}
@@ -118,5 +126,7 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
  root.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(el&&!el.disabled)action(el.dataset.action,el);});
  bindMenu(root,rt.mapping,()=>!dialog.open&&!settingUI.capturing&&!settingUI.saving&&!ACTIVE.has(rt.session.state),()=>{if(current==='PAUSE')action('resume');else action('back');});
  window.addEventListener('resize',()=>{if(ACTIVE.has(rt.session.state)&&!layoutOK())rt.pause(true);});
- updateKeys();show('TITLE');return {sync,action,show,get current(){return current;},updateKeys,images:store,assets:editor,refreshSettings:()=>{updateKeys();settingUI.refresh();refreshStorage();},setBest(score){best=score;refreshBest();},setRenderOptions(options){renderOptions={...renderOptions,...options};}};
+ function padContext(){if(root.inert||settingUI.saving||editor.draft.busy||padUI.busy||settingUI.capturing||padUI.capturing||current==='PAD_PAUSE_NEUTRAL')return 'off';return ACTIVE.has(rt.session.state)?'game':'menu';}
+ function padMenu(a){const target=dialog.open?dialog:root;if(a==='previous'||a==='next'){moveFocus(target,a==='previous'?-1:1);return;}if(a==='back'&&dialog.open){dialog.querySelector('[data-no]')?.click();return;}if(a==='back'){action(current==='PAUSE'?'resume':'back');return;}if(a==='confirm'&&target.contains(document.activeElement))document.activeElement.click();}
+ updateKeys();refreshPad();show('TITLE');return {sync,action,show,padContext,padMenu,padFrame:()=>padUI.frame(),padChanged:refreshPad,padScope:()=>current+':'+(dialog.open?'dialog':'screen'),get current(){return current;},updateKeys,images:store,assets:editor,refreshSettings:()=>{updateKeys();settingUI.refresh();refreshStorage();},setBest(score){best=score;refreshBest();},setRenderOptions(options){renderOptions={...renderOptions,...options};}};
 }
