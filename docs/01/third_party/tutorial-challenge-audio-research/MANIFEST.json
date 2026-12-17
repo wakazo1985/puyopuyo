@@ -1,0 +1,933 @@
+{
+  "date": "2026-12-18 JST",
+  "stage": "01-B",
+  "scope": "A-F12/13/14/15/16/18/21/22/23/27/29/30/31 の追加原本。対象外の機能・素材は収集しない。製品へ未統合。",
+  "repositories": {
+    "nilbuild/driver.js": {
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "license": "MIT",
+      "files": 60
+    },
+    "johnmorrisdotca/tane": {
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "license": "MIT",
+      "files": 12
+    },
+    "jwadhams/json-logic-js": {
+      "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+      "license": "MIT",
+      "files": 5
+    },
+    "web-platform-tests/wpt": {
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "license": "BSD-3-Clause",
+      "files": 10
+    },
+    "json-logic/compat-tables": {
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "license": "Apache-2.0",
+      "files": 11
+    }
+  },
+  "originals": {
+    "total": 98,
+    "new": 95,
+    "reused": 3,
+    "newByRole": {
+      "metadata/documentation": 26,
+      "license": 5,
+      "source": 45,
+      "upstream-test-or-support": 19
+    }
+  },
+  "files": [
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/readme.md",
+      "upstreamBlobSha": "0d001e14126f9e8b46270abd22fbdbeb7150a736",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/readme.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "license",
+      "upstreamBlobSha": "7ceaeef6ddb796075f089375c5953463b0e0db52",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/license",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/license",
+      "upstreamBlobSha": "7ceaeef6ddb796075f089375c5953463b0e0db52",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/license",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/package.json",
+      "upstreamBlobSha": "17c15b00b8bb841e6cc758276e31d0480a206c95",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/tsconfig.json",
+      "upstreamBlobSha": "006e520aa52716db619975b01965a5c56b58ac89",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tsconfig.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "src/seeds.ts",
+      "upstreamBlobSha": "5dad422a20d6158e56d639f5486724de45b13197",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/seeds.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "src/random.ts",
+      "upstreamBlobSha": "f6d862c51601b1a57f60066933d747388e11ff86",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/random.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "src/daily.test.ts",
+      "upstreamBlobSha": "7f4710427d28f45405c7fc6b73301de462d8fd80",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/daily.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "jwadhams/json-logic-js",
+      "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "633e27a51c8b96c01dd57bce66d792f8cbddec6f",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/tsdown.config.ts",
+      "upstreamBlobSha": "f1baa4586867a9cac3e52d5732b752cc73daf094",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tsdown.config.ts",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jwadhams/json-logic-js",
+      "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "dc12e6478e8931242963a46806b8b91c8cbc605d",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "webaudio/the-audio-api/the-audionode-interface/channel-mode-interp-basic.html",
+      "upstreamBlobSha": "35cfca8e4eec6809832845aa48388d0a30c602fb",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/the-audio-api/the-audionode-interface/channel-mode-interp-basic.html",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "LICENSE.md",
+      "upstreamBlobSha": "39c46d03ac2988226f949ee7ab3c7347d5481bd8",
+      "localPath": "docs/01/third_party/wpt-indexeddb/LICENSE.md",
+      "reusedExisting": true,
+      "role": "license"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "webaudio/the-audio-api/the-gainnode-interface/gain.html",
+      "upstreamBlobSha": "7404ccd371f332d0796979205c8e8c41cd11c05f",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/the-audio-api/the-gainnode-interface/gain.html",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "webaudio/the-audio-api/the-gainnode-interface/gain-basic.html",
+      "upstreamBlobSha": "de2ba11a7f30c3ca386e25f9fa10ff5375cddaef",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/the-audio-api/the-gainnode-interface/gain-basic.html",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "webaudio/the-audio-api/the-audionode-interface/audionode-channel-rules.html",
+      "upstreamBlobSha": "9067e6869bcf682e4f3f945d567a2d8a300d9f4b",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/the-audio-api/the-audionode-interface/audionode-channel-rules.html",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "4450bc2dca997c107f08fc505028a28b5860296a",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "93f7d684e6ad446823475e64686019e51ea7f915",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jwadhams/json-logic-js",
+      "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "18366c5cb598ef937c1f5654946a0f83edb1df8b",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/LICENSE",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "src/daily.ts",
+      "upstreamBlobSha": "645830629594ff2807ac71ed62a5e1c9666091e8",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/daily.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "jwadhams/json-logic-js",
+      "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+      "upstreamPath": "tests/tests.js",
+      "upstreamBlobSha": "96798f5132e004229d057f4735327a9028cae4e5",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/tests/tests.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "4e437e376251f43361be6c158c905bcfb6990feb",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/LICENSE",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "jwadhams/json-logic-js",
+      "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+      "upstreamPath": "logic.js",
+      "upstreamBlobSha": "3d238d5ffc7ef4997a6192aaf434eba5ecf88f4a",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/logic.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/vitest.config.ts",
+      "upstreamBlobSha": "11549908ec3a09814a6d00a2603851fe0ac51c56",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/vitest.config.ts",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/interaction/gesture.ts",
+      "upstreamBlobSha": "113755eb92897e9611e5149b4b849c45962779b5",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/interaction/gesture.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/interaction/trust.ts",
+      "upstreamBlobSha": "2abe8a16871b390c166d49b2cccc2c1863972334",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/interaction/trust.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/core/context.ts",
+      "upstreamBlobSha": "33ab2808ba9b16aa410090449286dcfc48aaa43e",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/core/context.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/core/renderer.ts",
+      "upstreamBlobSha": "ee9fbbf2a30f0e48b42d72ca366593caeeea7889",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/core/renderer.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/core/engine.ts",
+      "upstreamBlobSha": "74453d27f0b906308eb9b98ced00948bd9b9757b",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/core/engine.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/headless.ts",
+      "upstreamBlobSha": "3bf283a6d6688b11c8d48f79435e14118e4c3323",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/headless.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/css.d.ts",
+      "upstreamBlobSha": "ef6d741f62257373cf2eb878f2dcdd0a4cdfc782",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/css.d.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/interaction/keys.ts",
+      "upstreamBlobSha": "940ca89212c9be5c3d2e5e1bbe43f623e276030f",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/interaction/keys.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/core/utils.ts",
+      "upstreamBlobSha": "98ca84f0f5606ff2ced564409de3084fad7eccda",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/core/utils.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/core/options.ts",
+      "upstreamBlobSha": "445160e3cf244cde9371a53f6856465b6ec31cbf",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/core/options.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/core/click.ts",
+      "upstreamBlobSha": "8491ec4f86f62b7caecaab9ea8ba91f29bd50833",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/core/click.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/driver.ts",
+      "upstreamBlobSha": "87ef684e330ac80be04a80c32686b3173fd4c234",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/driver.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/hints.ts",
+      "upstreamBlobSha": "7aecacc615f675c323be214408317c2ac358b4dc",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/hints.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/interaction/gate.ts",
+      "upstreamBlobSha": "ccadf4278afffdd2865d8bc05f271f5694610260",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/interaction/gate.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/interaction/region.ts",
+      "upstreamBlobSha": "01eda0ddae22f4bfcc0c89a8f7213f29eccc9536",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/interaction/region.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/interaction/events.ts",
+      "upstreamBlobSha": "bf38000762b9179e7c9b9ad857462159098fcde4",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/interaction/events.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/overlay/overlay.ts",
+      "upstreamBlobSha": "1300de06644c372066d812d2f9996c48a2064324",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/overlay/overlay.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/checklist.ts",
+      "upstreamBlobSha": "16a34aea952e74b889c6815592d33eef48811267",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/checklist.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/tour/advance.ts",
+      "upstreamBlobSha": "37474a416814c97b746a1038fb5636691fbf71a8",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/advance.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/styles/popover.css",
+      "upstreamBlobSha": "a16d8cbc6657925c24b49503cec84212035faae3",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/styles/popover.css",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/tour/completion.ts",
+      "upstreamBlobSha": "3b2e105090944c4f4f3b9540d554d9194b4b9cfc",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/completion.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/renderer/headless.ts",
+      "upstreamBlobSha": "29590a7a764a4b19ffb7f28e70ebd92d65e269fc",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/renderer/headless.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/popover/position.ts",
+      "upstreamBlobSha": "e97e1c49be49ba5bfcc7c775e623ca812f7aa9e6",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/popover/position.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/popover/popover.ts",
+      "upstreamBlobSha": "7a331b83faa49a582f05cfe983e01e12e3d8b6ba",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/popover/popover.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/styles/checklist.css",
+      "upstreamBlobSha": "5661aa4f8cdb62e3cb2c05693bb4849ee641ee3a",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/styles/checklist.css",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/tour/nudge.ts",
+      "upstreamBlobSha": "eae5a4d9678a63f613f6cb59b82133629530a8b2",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/nudge.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/popover/live-region.ts",
+      "upstreamBlobSha": "efd3dfc0a676d11154ceef3aa7adff3de08f0a0d",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/popover/live-region.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/overlay/stage.ts",
+      "upstreamBlobSha": "33b6330820484f2169cd277ab3b233dc76384216",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/overlay/stage.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/styles/hints.css",
+      "upstreamBlobSha": "e48e5d7aa5cf3f8e56a7417c0572fb48d60bf562",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/styles/hints.css",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/tour/removal.ts",
+      "upstreamBlobSha": "ac163f5bec7d65efea47933f0d12823645c2ec5b",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/removal.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/tour/lifecycle.ts",
+      "upstreamBlobSha": "2c739a518665bc856ff7ef13a43144b51a1762c6",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/lifecycle.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/styles/driver.css",
+      "upstreamBlobSha": "dd396d0218b51b5e6b94f8434ae0039f1cce75fe",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/styles/driver.css",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/tour/allowed.ts",
+      "upstreamBlobSha": "2e40181c7e9389455e7aee5c141d1629f2ec408d",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/allowed.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/renderer/controls.ts",
+      "upstreamBlobSha": "9574a1f5340bdd5ce246c8aff524cf51de33ef85",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/renderer/controls.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/tour/highlight.ts",
+      "upstreamBlobSha": "c73e0879ecafefe9f9b02992deef5dfc05aefac2",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/highlight.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/renderer/dom.ts",
+      "upstreamBlobSha": "41b2d3facf3b31d39a77fd8672d07e04b5e31292",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/renderer/dom.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/tour/wait.ts",
+      "upstreamBlobSha": "e5839de47332c67872e2e31463647b2af7382226",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/wait.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/tests/tour/action-steps.test.ts",
+      "upstreamBlobSha": "6781595ceaff2912ff83cc8d65f1ba3bf04bb1ba",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/action-steps.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/tests/tour/destroy-reason.test.ts",
+      "upstreamBlobSha": "9fe2312bb3b7189ad2e260d1d0a7fed97dd1faec",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/destroy-reason.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "src/random.test.ts",
+      "upstreamBlobSha": "c52dd2d75309a1323637e4f21bf1c28eb39dc1f7",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/random.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/tour/transfer.ts",
+      "upstreamBlobSha": "636566a089e7ad0cabb2df680458e4dd2b524571",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/transfer.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/tests/tour/wait-for-element.test.ts",
+      "upstreamBlobSha": "6b678e354111ebc25f286254a80adf1048e4a08e",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/wait-for-element.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/tests/headless/headless.test.ts",
+      "upstreamBlobSha": "62c5bff6a34be99e674afdd8b444549aada445c3",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/headless/headless.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/tests/tour/focus.test.ts",
+      "upstreamBlobSha": "1e25f36c2683da145d2cb15724234e3946c05b45",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/focus.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/tests/tour/navigation.test.ts",
+      "upstreamBlobSha": "6bcfbea9ad464d806d7a80d9dbab99d69010e193",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/navigation.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/tests/tour/lifecycle.test.ts",
+      "upstreamBlobSha": "2bd33491a6c87323a487e2fc90faeadf0cfea0dd",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/lifecycle.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "src/seeds.test.ts",
+      "upstreamBlobSha": "9ec0f474f96c3bd153fc2cf35c8275f442cc3b33",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/seeds.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/tests/tour/instruction.test.ts",
+      "upstreamBlobSha": "5a7795450fb00571586aef39b22688cd0b7943da",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/instruction.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/scripts/postbuild.mjs",
+      "upstreamBlobSha": "ecca40420ddde0ecab0fd4083a7501d27379db2f",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/scripts/postbuild.mjs",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "pnpm-workspace.yaml",
+      "upstreamBlobSha": "ef0bf94b8f88d6c89b0d9729f88ba9297c8081c7",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/pnpm-workspace.yaml",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/types.ts",
+      "upstreamBlobSha": "862644b2d71b4d39d78d40654852d0fb7671c4fb",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/types.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/src/tour/step.ts",
+      "upstreamBlobSha": "40b23f2aa37a68bafcef18ebfeae8966dfd8f4a6",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/step.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "936874232d99352289502f5a131e01678d931a29",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "pnpm-lock.yaml",
+      "upstreamBlobSha": "68d94c1df28df7aa691ddad32f53ecdce17952d6",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/pnpm-lock.yaml",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "webaudio/resources/mixing-rules.js",
+      "upstreamBlobSha": "e06a1468a3b8eea60c4f603b05bf474e8d6cbe9d",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/resources/mixing-rules.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "webaudio/resources/audit-util.js",
+      "upstreamBlobSha": "3e83ebfa6eab22ad780ae9c295909377794ced45",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/resources/audit-util.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "vitest.config.ts",
+      "upstreamBlobSha": "103c29a421e871db10013c4722890aa5132372e7",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/vitest.config.ts",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "tsconfig.json",
+      "upstreamBlobSha": "514a1af799cc08430d2c78bbcd84a223d2bf06ea",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/tsconfig.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "resources/testharnessreport.js",
+      "upstreamBlobSha": "405a2d8b06f00fe8292e0e9d5b917e193cfd416c",
+      "localPath": "docs/01/third_party/wpt-indexeddb/resources/testharnessreport.js",
+      "reusedExisting": true,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "johnmorrisdotca/tane",
+      "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+      "upstreamPath": "pnpm-lock.yaml",
+      "upstreamBlobSha": "64181c884956aeafddf1e5e0ebc907b16c91687f",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/pnpm-lock.yaml",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "resources/testharness.js",
+      "upstreamBlobSha": "dd841a084662637b32b7f064b1816ab0b35f89d1",
+      "localPath": "docs/01/third_party/wpt-indexeddb/resources/testharness.js",
+      "reusedExisting": true,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "webaudio/resources/audit.js",
+      "upstreamBlobSha": "2bb078b1118064445c3c3737693b66d8a9de1727",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/resources/audit.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "json-logic/compat-tables",
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "upstreamPath": "suites/control/or.json",
+      "upstreamBlobSha": "59f77966ad244742af2fe63cad617f2e102f6e0a",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/control/or.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "json-logic/compat-tables",
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/LICENSE",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "json-logic/compat-tables",
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "upstreamPath": "suites/var.extra.json",
+      "upstreamBlobSha": "58e010ad895cf6d5b656d8a1d608f13e4bd154a7",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/var.extra.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "nilbuild/driver.js",
+      "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+      "upstreamPath": "packages/driver/tests/utils.ts",
+      "upstreamBlobSha": "25cd50e44ad8b4b6820f55b372914bae310542a9",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/utils.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "json-logic/compat-tables",
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "upstreamPath": "suites/truthiness.json",
+      "upstreamBlobSha": "4026d1a9569e5913e0aa528615dc07aa5e265c3d",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/truthiness.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "json-logic/compat-tables",
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "upstreamPath": "suites/comparison/strictEquals.json",
+      "upstreamBlobSha": "bf5d961e3d4a55dda6a9c7ee14cdf37a1d777441",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/comparison/strictEquals.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "json-logic/compat-tables",
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "upstreamPath": "suites/control/and.json",
+      "upstreamBlobSha": "35af9418334532266771d7fa3b004a8da83c4663",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/control/and.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "json-logic/compat-tables",
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "upstreamPath": "suites/comparison/greaterThanEquals.json",
+      "upstreamBlobSha": "b1000a5777b471f4fc7248b02e2d5817cb213d85",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/comparison/greaterThanEquals.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "json-logic/compat-tables",
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "upstreamPath": "suites/control/not.json",
+      "upstreamBlobSha": "2b767256cce9b818e2f53cce0cc0020ec05ce7fe",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/control/not.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "json-logic/compat-tables",
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "upstreamPath": "suites/exists.json",
+      "upstreamBlobSha": "af03dfd834057dab6b34529f5f018be9aca9cfba",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/exists.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "json-logic/compat-tables",
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "abd51be99361a15048f3bd94fda75a9a48fc0a35",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "json-logic/compat-tables",
+      "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+      "upstreamPath": "results/javascript.json",
+      "upstreamBlobSha": "e0b913fd1a0822444074400feee738c13a73522f",
+      "localPath": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/results/javascript.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    }
+  ],
+  "limitations": [
+    "driver.js 選択テストのみ。package完全配布・上流全テストを主張しない。直接実行依存なし、TSビルド/テスト依存はlock参照。",
+    "json-logic-js 自動テストはリモートfixtureを取得する。未固定リモートfixtureは取得せず Apache-2.0 の独立compat-tablesの比較条件を別保存。代替fixtureを元の上流テストの実行と混同しない。",
+    "taneはUTC既定でありWindowsローカル日付仕様への調整必須。PRNGは既存を維持。",
+    "WPTの既存共通harness3原本は同一SHAで再利用。テスト実行は02。"
+  ]
+}

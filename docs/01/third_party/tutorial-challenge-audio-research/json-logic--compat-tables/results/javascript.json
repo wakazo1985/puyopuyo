@@ -1,0 +1,593 @@
+{
+  "test_suites": {
+    "compatible.json": {
+      "json-logic-js": {
+        "passed": 278,
+        "total": 278,
+        "success_rate": 100
+      },
+      "json-logic-engine": {
+        "passed": 278,
+        "total": 278,
+        "success_rate": 100
+      }
+    },
+    "arithmetic/plus.json": {
+      "json-logic-js": {
+        "passed": 17,
+        "total": 32,
+        "success_rate": 53.125
+      },
+      "json-logic-engine": {
+        "passed": 32,
+        "total": 32,
+        "success_rate": 100
+      }
+    },
+    "arithmetic/plus.extra.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 3,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 3,
+        "total": 3,
+        "success_rate": 100
+      }
+    },
+    "arithmetic/multiply.json": {
+      "json-logic-js": {
+        "passed": 13,
+        "total": 28,
+        "success_rate": 46.42857142857143
+      },
+      "json-logic-engine": {
+        "passed": 28,
+        "total": 28,
+        "success_rate": 100
+      }
+    },
+    "arithmetic/multiply.extra.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 3,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 3,
+        "total": 3,
+        "success_rate": 100
+      }
+    },
+    "arithmetic/minus.json": {
+      "json-logic-js": {
+        "passed": 13,
+        "total": 22,
+        "success_rate": 59.09090909090909
+      },
+      "json-logic-engine": {
+        "passed": 22,
+        "total": 22,
+        "success_rate": 100
+      }
+    },
+    "arithmetic/minus.extra.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 3,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 3,
+        "total": 3,
+        "success_rate": 100
+      }
+    },
+    "arithmetic/divide.json": {
+      "json-logic-js": {
+        "passed": 6,
+        "total": 31,
+        "success_rate": 19.35483870967742
+      },
+      "json-logic-engine": {
+        "passed": 31,
+        "total": 31,
+        "success_rate": 100
+      }
+    },
+    "arithmetic/divide.extra.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 3,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 3,
+        "total": 3,
+        "success_rate": 100
+      }
+    },
+    "arithmetic/modulo.json": {
+      "json-logic-js": {
+        "passed": 12,
+        "total": 31,
+        "success_rate": 38.70967741935484
+      },
+      "json-logic-engine": {
+        "passed": 31,
+        "total": 31,
+        "success_rate": 100
+      }
+    },
+    "arithmetic/modulo.extra.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 2,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 2,
+        "total": 2,
+        "success_rate": 100
+      }
+    },
+    "comparison/greaterThan.json": {
+      "json-logic-js": {
+        "passed": 24,
+        "total": 35,
+        "success_rate": 68.57142857142857
+      },
+      "json-logic-engine": {
+        "passed": 35,
+        "total": 35,
+        "success_rate": 100
+      }
+    },
+    "comparison/greaterThanEquals.json": {
+      "json-logic-js": {
+        "passed": 17,
+        "total": 28,
+        "success_rate": 60.71428571428571
+      },
+      "json-logic-engine": {
+        "passed": 28,
+        "total": 28,
+        "success_rate": 100
+      }
+    },
+    "comparison/lessThan.json": {
+      "json-logic-js": {
+        "passed": 35,
+        "total": 45,
+        "success_rate": 77.77777777777779
+      },
+      "json-logic-engine": {
+        "passed": 45,
+        "total": 45,
+        "success_rate": 100
+      }
+    },
+    "comparison/lessThanEquals.json": {
+      "json-logic-js": {
+        "passed": 13,
+        "total": 20,
+        "success_rate": 65
+      },
+      "json-logic-engine": {
+        "passed": 20,
+        "total": 20,
+        "success_rate": 100
+      }
+    },
+    "comparison/softEquals.json": {
+      "json-logic-js": {
+        "passed": 24,
+        "total": 35,
+        "success_rate": 68.57142857142857
+      },
+      "json-logic-engine": {
+        "passed": 35,
+        "total": 35,
+        "success_rate": 100
+      }
+    },
+    "comparison/softNotEquals.json": {
+      "json-logic-js": {
+        "passed": 23,
+        "total": 34,
+        "success_rate": 67.64705882352942
+      },
+      "json-logic-engine": {
+        "passed": 34,
+        "total": 34,
+        "success_rate": 100
+      }
+    },
+    "comparison/strictEquals.json": {
+      "json-logic-js": {
+        "passed": 26,
+        "total": 31,
+        "success_rate": 83.87096774193549
+      },
+      "json-logic-engine": {
+        "passed": 31,
+        "total": 31,
+        "success_rate": 100
+      }
+    },
+    "comparison/strictNotEquals.json": {
+      "json-logic-js": {
+        "passed": 26,
+        "total": 30,
+        "success_rate": 86.66666666666667
+      },
+      "json-logic-engine": {
+        "passed": 30,
+        "total": 30,
+        "success_rate": 100
+      }
+    },
+    "control/and.json": {
+      "json-logic-js": {
+        "passed": 23,
+        "total": 25,
+        "success_rate": 92
+      },
+      "json-logic-engine": {
+        "passed": 25,
+        "total": 25,
+        "success_rate": 100
+      }
+    },
+    "control/if.json": {
+      "json-logic-js": {
+        "passed": 42,
+        "total": 44,
+        "success_rate": 95.45454545454545
+      },
+      "json-logic-engine": {
+        "passed": 44,
+        "total": 44,
+        "success_rate": 100
+      }
+    },
+    "control/or.json": {
+      "json-logic-js": {
+        "passed": 22,
+        "total": 24,
+        "success_rate": 91.66666666666666
+      },
+      "json-logic-engine": {
+        "passed": 24,
+        "total": 24,
+        "success_rate": 100
+      }
+    },
+    "control/not.json": {
+      "json-logic-js": {
+        "passed": 23,
+        "total": 23,
+        "success_rate": 100
+      },
+      "json-logic-engine": {
+        "passed": 23,
+        "total": 23,
+        "success_rate": 100
+      }
+    },
+    "control/doublebang.json": {
+      "json-logic-js": {
+        "passed": 23,
+        "total": 23,
+        "success_rate": 100
+      },
+      "json-logic-engine": {
+        "passed": 23,
+        "total": 23,
+        "success_rate": 100
+      }
+    },
+    "string/in.json": {
+      "json-logic-js": {
+        "passed": 8,
+        "total": 8,
+        "success_rate": 100
+      },
+      "json-logic-engine": {
+        "passed": 8,
+        "total": 8,
+        "success_rate": 100
+      }
+    },
+    "string/cat.json": {
+      "json-logic-js": {
+        "passed": 9,
+        "total": 9,
+        "success_rate": 100
+      },
+      "json-logic-engine": {
+        "passed": 9,
+        "total": 9,
+        "success_rate": 100
+      }
+    },
+    "string/substr.json": {
+      "json-logic-js": {
+        "passed": 12,
+        "total": 12,
+        "success_rate": 100
+      },
+      "json-logic-engine": {
+        "passed": 11,
+        "total": 12,
+        "success_rate": 91.66666666666666
+      }
+    },
+    "array/map.json": {
+      "json-logic-js": {
+        "passed": 12,
+        "total": 14,
+        "success_rate": 85.71428571428571
+      },
+      "json-logic-engine": {
+        "passed": 12,
+        "total": 14,
+        "success_rate": 85.71428571428571
+      }
+    },
+    "array/filter.json": {
+      "json-logic-js": {
+        "passed": 10,
+        "total": 12,
+        "success_rate": 83.33333333333334
+      },
+      "json-logic-engine": {
+        "passed": 10,
+        "total": 12,
+        "success_rate": 83.33333333333334
+      }
+    },
+    "array/reduce.json": {
+      "json-logic-js": {
+        "passed": 8,
+        "total": 9,
+        "success_rate": 88.88888888888889
+      },
+      "json-logic-engine": {
+        "passed": 9,
+        "total": 9,
+        "success_rate": 100
+      }
+    },
+    "array/merge.json": {
+      "json-logic-js": {
+        "passed": 8,
+        "total": 8,
+        "success_rate": 100
+      },
+      "json-logic-engine": {
+        "passed": 8,
+        "total": 8,
+        "success_rate": 100
+      }
+    },
+    "array/all.json": {
+      "json-logic-js": {
+        "passed": 10,
+        "total": 12,
+        "success_rate": 83.33333333333334
+      },
+      "json-logic-engine": {
+        "passed": 10,
+        "total": 12,
+        "success_rate": 83.33333333333334
+      }
+    },
+    "array/some.json": {
+      "json-logic-js": {
+        "passed": 11,
+        "total": 13,
+        "success_rate": 84.61538461538461
+      },
+      "json-logic-engine": {
+        "passed": 11,
+        "total": 13,
+        "success_rate": 84.61538461538461
+      }
+    },
+    "array/none.json": {
+      "json-logic-js": {
+        "passed": 11,
+        "total": 13,
+        "success_rate": 84.61538461538461
+      },
+      "json-logic-engine": {
+        "passed": 11,
+        "total": 13,
+        "success_rate": 84.61538461538461
+      }
+    },
+    "truthiness.json": {
+      "json-logic-js": {
+        "passed": 9,
+        "total": 13,
+        "success_rate": 69.23076923076923
+      },
+      "json-logic-engine": {
+        "passed": 13,
+        "total": 13,
+        "success_rate": 100
+      }
+    },
+    "additional.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 4,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 4,
+        "total": 4,
+        "success_rate": 100
+      }
+    },
+    "coalesce.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 15,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 15,
+        "total": 15,
+        "success_rate": 100
+      }
+    },
+    "chained.json": {
+      "json-logic-js": {
+        "passed": 2,
+        "total": 7,
+        "success_rate": 28.57142857142857
+      },
+      "json-logic-engine": {
+        "passed": 7,
+        "total": 7,
+        "success_rate": 100
+      }
+    },
+    "iterators.extra.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 34,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 34,
+        "total": 34,
+        "success_rate": 100
+      }
+    },
+    "exists.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 8,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 8,
+        "total": 8,
+        "success_rate": 100
+      }
+    },
+    "scopes.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 4,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 4,
+        "total": 4,
+        "success_rate": 100
+      }
+    },
+    "throw.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 3,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 3,
+        "total": 3,
+        "success_rate": 100
+      }
+    },
+    "try.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 18,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 18,
+        "total": 18,
+        "success_rate": 100
+      }
+    },
+    "try.extra.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 1,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 1,
+        "total": 1,
+        "success_rate": 100
+      }
+    },
+    "val.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 13,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 13,
+        "total": 13,
+        "success_rate": 100
+      }
+    },
+    "val.extra.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 3,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 3,
+        "total": 3,
+        "success_rate": 100
+      }
+    },
+    "val-compat.json": {
+      "json-logic-js": {
+        "passed": 0,
+        "total": 60,
+        "success_rate": 0
+      },
+      "json-logic-engine": {
+        "passed": 60,
+        "total": 60,
+        "success_rate": 100
+      }
+    },
+    "var.extra.json": {
+      "json-logic-js": {
+        "passed": 12,
+        "total": 12,
+        "success_rate": 100
+      },
+      "json-logic-engine": {
+        "passed": 12,
+        "total": 12,
+        "success_rate": 100
+      }
+    }
+  },
+  "totals": {
+    "json-logic-js": {
+      "passed": 782,
+      "total": 1138,
+      "success_rate": 68.7170474516696
+    },
+    "json-logic-engine": {
+      "passed": 1127,
+      "total": 1138,
+      "success_rate": 99.03339191564147
+    }
+  },
+  "timestamp": "2026-12-14T11:59:10.285Z"
+}

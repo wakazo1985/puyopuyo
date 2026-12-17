@@ -155,3 +155,6 @@
 
 ## 2026-12-18 01-B リプレイ・バックアップ・データ検証原本の追加
 [比較/現行適用](REPLAY_BACKUP_VALIDATION_SOURCE_RESEARCH_20261218.md)・[版固定原本台帳](third_party/replay-backup-validation-research/MANIFEST.json)。96原本照合/94新規/2既存、7リポジトリ。既存論理tick/入力/PRNG/保存を優先。リプレイはm2-md記録方式・検査、バックアップは非圧縮JSON/base64を第一比較候補、明示の型/容量/不正入力検査・SHA256・既存トランザクション。fflateのZIP等テストはTODO、Natrixはライセンス不一致、JTD別fixtureは権利未確認のため直接採用しない。CJS/TS/UMD適用・残存機能の原本/依存正式照合を継続。製品未検証。削除済みの大会/お気に入り/ローカル2人対戦は対象外。
+
+## 2026-12-18 01-B 練習・日替わり・実績・音声原本の追加
+- [詳細・適用先](TUTORIAL_CHALLENGE_AUDIO_SOURCE_RESEARCH_20261218.md)・[版固定実コード](third_party/tutorial-challenge-audio-research/MANIFEST.json)。5リポジトリ98原本、新規95・既存再利用3。driver.jsのイベント順・完了ラッチ/取消、taneの時区分と日付妥当性、jsonlogicの条件評価と独立compat fixture、WPTのモノラル混合期待値を確認。各既存Clock/Session/FLOW/PRNG/AudioManager/schemaへの適用条件を記録。外部fixture/ツールの全試験は行っていない。削除機能の追加収集なし、製品変更なし。01-B未合格。
