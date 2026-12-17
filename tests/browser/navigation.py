@@ -105,7 +105,11 @@ def run():
         click("resume");screen("PLAY")
         assert page.evaluate("window.recordPuts")==1
         page.reload();page.locator('#storage-notice[data-ready=true]').wait_for(state='attached');screen("TITLE")
-        assert int(page.locator("#screen-TITLE [data-best]").inner_text())==score
+        title_score=int(page.locator("#screen-TITLE [data-best]").inner_text())
+        restored=page.evaluate("""async()=>{
+          const {Storage}=await import('./app/storage/store.mjs');const s=new Storage();const r=(await s.rows()).get('record');s.close();return r;
+        }""")
+        assert restored==actual["r"] and title_score==score,(restored,title_score,score)
         assert page.evaluate("window.recordPuts")==0
         # Inject the documented SecurityError at the browser API boundary.
         # This is a denial-path simulation, not a native permission toggle.
@@ -122,7 +126,7 @@ def run():
         denied.locator("#screen-STORAGE [data-action=back]").click()
         denied.locator("#screen-SETTINGS [data-action=back]").click()
         denied.locator("#screen-TITLE [data-action=start]").click()
-        denied.locator("#screen-PLAY").wait_for(state="visible")
+        denied.wait_for_function("document.querySelector('#screens').dataset.screen==='PLAY'")
         assert not errors,errors
         b.close()
     print(json.dumps({"stage":"02-D","navigation":"PASS","errors":errors}))

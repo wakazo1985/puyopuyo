@@ -48,9 +48,10 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
   if(focus){if(target==='PLAY')root.querySelector('#game-input').focus();else initialFocus(section);}
  }
  function refreshStorage(){if(!settingsService)return;const db=settingsService.storage;root.querySelector('[data-storage-size]').textContent='使用量：'+(editor.draft.current.size?[...editor.draft.current.values()].reduce((n,r)=>n+(r.bytes||0),0):0)+' bytes（上限64 MiB）';root.querySelectorAll('[data-action=resetGroup],[data-action=resetAssets]').forEach(b=>b.disabled=!canSave());const unknown=root.querySelector('[data-action=resetUnknown]');unknown.hidden=!db.readOnly;unknown.disabled=!settingsService.ready||!db.available||!db.readOnly;}
+ function refreshBest(){for(const el of root.querySelectorAll('[data-best]'))el.textContent=String(best);}
  function sync(s,{preserveFocus=false}={}){last=s;const target=ACTIVE.has(s.state)?(s.state==='READY'?'READY':'PLAY'):s.state;
   if(s.state==='RESULT'&&!settingsService)best=Math.max(best,s.score);
-  for(const el of root.querySelectorAll('[data-best]'))el.textContent=String(best);
+  refreshBest();
   const input=root.querySelector('#game-input');input.dataset.state=s.state;input.dataset.tick=String(s.tick);input.dataset.pose=s.pair?[s.pair.x,s.pair.y,s.pair.r].join(','):'';
   if(ACTIVE.has(s.state)||s.state==='PAUSE'){
    root.querySelector('#score').textContent=String(s.score);root.querySelector('#next').textContent=s.next??'—';root.querySelector('#chain').textContent=String(s.chain);root.querySelector('#ready-message').textContent=s.state==='READY'?'準備中':'';
@@ -117,5 +118,5 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
  root.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(el&&!el.disabled)action(el.dataset.action,el);});
  bindMenu(root,rt.mapping,()=>!dialog.open&&!settingUI.capturing&&!settingUI.saving&&!ACTIVE.has(rt.session.state),()=>{if(current==='PAUSE')action('resume');else action('back');});
  window.addEventListener('resize',()=>{if(ACTIVE.has(rt.session.state)&&!layoutOK())rt.pause(true);});
- updateKeys();show('TITLE');return {sync,action,show,get current(){return current;},updateKeys,images:store,assets:editor,refreshSettings:()=>{updateKeys();settingUI.refresh();refreshStorage();},setBest(score){best=score;},setRenderOptions(options){renderOptions={...renderOptions,...options};}};
+ updateKeys();show('TITLE');return {sync,action,show,get current(){return current;},updateKeys,images:store,assets:editor,refreshSettings:()=>{updateKeys();settingUI.refresh();refreshStorage();},setBest(score){best=score;refreshBest();},setRenderOptions(options){renderOptions={...renderOptions,...options};}};
 }

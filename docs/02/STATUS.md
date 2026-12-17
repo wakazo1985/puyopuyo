@@ -2,6 +2,8 @@
 
 現在の作業位置：**02-I｜ブラウザ設定・カスタム素材の永続保存（実DBと製品設定画面接続・検査中）**。
 
+**02-I run [49942376016](https://github.com/wakazo1985/puyopuyo/actions/runs/49942376016) FAILURE**：unit274/274、A/C回帰成功。実プレイRESULTの実DB最高点一致・record put/complete各1回を通過したが、再読込直後TITLE最高点のassert不合格（job 153933426658 navigation.py:108）。`setBest(score)` が内部変数だけを更新しDOM更新は後続rAF依存だったため、既存の最高点描画を共有しDB復元通知時にも即時反映するよう修正。即時TITLE画面表示、DB再読込、同一記録、余分な書込み0を検査し、拒否注入時のPLAY到達も明示判定。構文2/2、修正後実CI未確定。
+
 **02-I 追加の実不具合修正：** job 153921867631の実native quota結果は `QuotaExceededError` でrollback成功だが `message=""`。そのまま製品UIに渡すと拒否理由が空になるため、ネイティブ例外のname/causeを保持して日本語の容量不足・再試行案内を付与。native quotaを制限した製品編集画面で古い実Blob SHA・revision維持、候補とエラー表示・再試行可、制限解除後の実コミットを追加検査。保存先未確認時は開始前のDB再試行を省き標準プレイを妨げない。JS/Python構文3/3、実CI未確定。原典 https://developer.mozilla.org/ja/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria 、https://chromedevtools.github.io/devtools-protocol/tot/Storage/#method-overrideQuotaForOrigin 。
 
 **02-I 最新実行確認（2026-12-17 JST）**：commit 34d6bc76f0882c36e3dc37ca46e140d52eab1e3b、run [49939015856](https://github.com/wakazo1985/puyopuyo/actions/runs/49939015856)、job [153921867631](https://github.com/wakazo1985/puyopuyo/actions/runs/49939015856/job/153921867631) SUCCESS。A～H回帰・unit274/274・実DB13/13・UI11/11・全38実保存再起動SHA一致・個別取消/保存/初期化各38/38（114/114）・移行等6/6・容量14/14・native quota rollback・blocked遅延再試行・実10秒UIタイムアウト・製品UI4種類×3区間×10回（120測定）成功、errors 0。全実測：[02-I_CI_RESULTS_20261217.json](02-I_CI_RESULTS_20261217.json)。64MiB保存p95 2.5ms（同一Blob参照の反復保存）、再取得168.8ms、製品単品保存p95最大69.6ms、プレビュー最大418.5ms。物理PC性能はLで判定。最後のTC-U02実結果の記録complete回数と再読込、TC-S04全38個別操作時の外部HTTP/送信/WebSocketの監視、TC-I03/S01異常候補後に実Blob全SHA・revision維持、TC-A07全音量欄/mute復元、TC-C02実UI重複拒否、SecurityError注入時のプレイ継続を追加。Python構文3/3、追加CI未確定。実環境のブラウザ権限拒否そのものではなくAPI境界の拒否注入。結果確認まではI継続（8/13）。
