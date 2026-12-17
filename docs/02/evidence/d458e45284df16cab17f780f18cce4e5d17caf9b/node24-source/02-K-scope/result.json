@@ -1,0 +1,240 @@
+{
+  "stage": "02-K",
+  "commit": "d458e45284df16cab17f780f18cce4e5d17caf9b",
+  "environment": "Local Node v24.24.0, source-only; fixed GitHub blobs copied to temporary test directory",
+  "testIds": [
+    "TC-M01",
+    "TC-M02",
+    "TC-U05",
+    "TC-A12",
+    "TC-I05",
+    "TC-C04 partial",
+    "TC-S03 partial",
+    "TC-P05 partial"
+  ],
+  "sourceHashes": [
+    {
+      "path": "src/app/audio/activation.mjs",
+      "actual": "dd7c3b421f88a90e0b55dfe98698b0c6c5a78d32",
+      "expected": "dd7c3b421f88a90e0b55dfe98698b0c6c5a78d32"
+    },
+    {
+      "path": "src/app/assets/draft.mjs",
+      "actual": "541c62ede488fc6ed209c9658358027577b7095c",
+      "expected": "541c62ede488fc6ed209c9658358027577b7095c"
+    },
+    {
+      "path": "src/app/core/board.mjs",
+      "actual": "65ff77c22c14981a158a5e22f0e4f537f8047d09",
+      "expected": "65ff77c22c14981a158a5e22f0e4f537f8047d09"
+    },
+    {
+      "path": "src/app/contracts.mjs",
+      "actual": "417b27de492a557253ef2bf853050de0ac06dd58",
+      "expected": "417b27de492a557253ef2bf853050de0ac06dd58"
+    },
+    {
+      "path": "src/app/assets/resolve.mjs",
+      "actual": "919aedda7a327c4e3a787c99b9203e71daab210e",
+      "expected": "919aedda7a327c4e3a787c99b9203e71daab210e"
+    },
+    {
+      "path": "src/app/core/clock.mjs",
+      "actual": "a513a906cc45e34070c3ca8ef49d2da531c839ce",
+      "expected": "a513a906cc45e34070c3ca8ef49d2da531c839ce"
+    },
+    {
+      "path": "src/app/audio/manager.mjs",
+      "actual": "178614c63165746f499a4b48c6206c289cfe5bd9",
+      "expected": "178614c63165746f499a4b48c6206c289cfe5bd9"
+    },
+    {
+      "path": "src/app/audio/bgm.mjs",
+      "actual": "d1c981ad13e764f261e2d481f87891715353cd5c",
+      "expected": "d1c981ad13e764f261e2d481f87891715353cd5c"
+    },
+    {
+      "path": "src/app/audio/se.mjs",
+      "actual": "1f4bb8a1106c4fdcd6cd03a866fdc348ee168d6b",
+      "expected": "1f4bb8a1106c4fdcd6cd03a866fdc348ee168d6b"
+    },
+    {
+      "path": "src/app/assets/validate.mjs",
+      "actual": "6cab70bfa573693311792c76867bb0b5bb8773ab",
+      "expected": "6cab70bfa573693311792c76867bb0b5bb8773ab"
+    },
+    {
+      "path": "src/app/core/rules.mjs",
+      "actual": "82873ce70c18e58cfbed5e6763b4732384242204",
+      "expected": "82873ce70c18e58cfbed5e6763b4732384242204"
+    },
+    {
+      "path": "src/app/main.mjs",
+      "actual": "962e7cca610c5acc05529fbbb1dc4c6ead82044d",
+      "expected": "962e7cca610c5acc05529fbbb1dc4c6ead82044d"
+    },
+    {
+      "path": "src/app/input/gamepad.mjs",
+      "actual": "676d85affe16402ed356a40640713d4049e946c8",
+      "expected": "676d85affe16402ed356a40640713d4049e946c8"
+    },
+    {
+      "path": "src/app/input/keyboard.mjs",
+      "actual": "f6431b23bbb0372de66f35de0d3f12b516b27ecf",
+      "expected": "f6431b23bbb0372de66f35de0d3f12b516b27ecf"
+    },
+    {
+      "path": "src/app/core/random.mjs",
+      "actual": "6a725835b9cc3820fadeffed119a6ce6d24b816a",
+      "expected": "6a725835b9cc3820fadeffed119a6ce6d24b816a"
+    },
+    {
+      "path": "src/app/input/gamepad-profile.mjs",
+      "actual": "616db4e00cdb05ea9ef8c11649753e95ddbc83ca",
+      "expected": "616db4e00cdb05ea9ef8c11649753e95ddbc83ca"
+    },
+    {
+      "path": "src/app/input/actions.mjs",
+      "actual": "79170965ae1610d3f9679086ad4f557c33fd977e",
+      "expected": "79170965ae1610d3f9679086ad4f557c33fd977e"
+    },
+    {
+      "path": "src/app/core/pair.mjs",
+      "actual": "0505c440cbeeca9cd465e987e908cf5e09782b95",
+      "expected": "0505c440cbeeca9cd465e987e908cf5e09782b95"
+    },
+    {
+      "path": "src/app/core/score.mjs",
+      "actual": "663d1893db4dc0830306b4b83cb14a6021207575",
+      "expected": "663d1893db4dc0830306b4b83cb14a6021207575"
+    },
+    {
+      "path": "src/app/core/session.mjs",
+      "actual": "5703cf2bfa6a81f74170d0f02dfd4fa47b8e50a8",
+      "expected": "5703cf2bfa6a81f74170d0f02dfd4fa47b8e50a8"
+    },
+    {
+      "path": "src/app/storage/store.mjs",
+      "actual": "104bd94059fad7044ca3633f07c7ec13666194cf",
+      "expected": "104bd94059fad7044ca3633f07c7ec13666194cf"
+    },
+    {
+      "path": "src/app/render/effects.mjs",
+      "actual": "679a98279a976261e055697d7b5dba71548987af",
+      "expected": "679a98279a976261e055697d7b5dba71548987af"
+    },
+    {
+      "path": "src/app/ui/asset-editor.mjs",
+      "actual": "82357a7eee2fb9c4bd28f1c5fe3b0bf3daaf2b8e",
+      "expected": "82357a7eee2fb9c4bd28f1c5fe3b0bf3daaf2b8e"
+    },
+    {
+      "path": "src/app/render/fitToBounds.mjs",
+      "actual": "4ac75563c7869050513289d8f48c21ee4f1ddeb6",
+      "expected": "4ac75563c7869050513289d8f48c21ee4f1ddeb6"
+    },
+    {
+      "path": "src/app/style.css",
+      "actual": "fa65fbcc1253688854d4e824995c80f8f9c865ae",
+      "expected": "fa65fbcc1253688854d4e824995c80f8f9c865ae"
+    },
+    {
+      "path": "src/app/ui/dialog.mjs",
+      "actual": "117c1ab3498e0c969dac3f69c73c51a6718074cc",
+      "expected": "117c1ab3498e0c969dac3f69c73c51a6718074cc"
+    },
+    {
+      "path": "src/app/storage/schema.mjs",
+      "actual": "7c15d544e09fd4b397c85f8cb523fa333ce73a1e",
+      "expected": "7c15d544e09fd4b397c85f8cb523fa333ce73a1e"
+    },
+    {
+      "path": "src/app/ui/asset-batch.mjs",
+      "actual": "b0cfdce4eb1c228839442c64348eda37a01f3113",
+      "expected": "b0cfdce4eb1c228839442c64348eda37a01f3113"
+    },
+    {
+      "path": "src/app/render/board.mjs",
+      "actual": "aac0e59888b1e22ac9f824a528644bed111602de",
+      "expected": "aac0e59888b1e22ac9f824a528644bed111602de"
+    },
+    {
+      "path": "src/app/storage/migration.mjs",
+      "actual": "a1d88bcc7141347792055f899357afecc9077f72",
+      "expected": "a1d88bcc7141347792055f899357afecc9077f72"
+    },
+    {
+      "path": "src/app/ui/gamepad-settings.mjs",
+      "actual": "5e9a89a0a6cd7452d8ecbba69e63c5f11b12f683",
+      "expected": "5e9a89a0a6cd7452d8ecbba69e63c5f11b12f683"
+    },
+    {
+      "path": "src/app/ui/flow.mjs",
+      "actual": "0c148af8ffdecb24367d64c7c5dc0bee95425865",
+      "expected": "0c148af8ffdecb24367d64c7c5dc0bee95425865"
+    },
+    {
+      "path": "src/app/ui/screens.mjs",
+      "actual": "8849c8ae1b52d6bfe3c4c7577a62757027ec4c37",
+      "expected": "8849c8ae1b52d6bfe3c4c7577a62757027ec4c37"
+    },
+    {
+      "path": "src/app/ui/help.mjs",
+      "actual": "89a1161c30df0ae0a7b560d5711c7efd83acb717",
+      "expected": "89a1161c30df0ae0a7b560d5711c7efd83acb717"
+    },
+    {
+      "path": "src/app/ui/settings-save.mjs",
+      "actual": "d8e06f94ed038418a338c0fae09bd510353c6bb0",
+      "expected": "d8e06f94ed038418a338c0fae09bd510353c6bb0"
+    },
+    {
+      "path": "src/app/ui/navigation.mjs",
+      "actual": "fd5a0c3ff02083b5c86aee367f3bfe8e3dca81ce",
+      "expected": "fd5a0c3ff02083b5c86aee367f3bfe8e3dca81ce"
+    },
+    {
+      "path": "src/index.html",
+      "actual": "7e02efecfb1545e01f91859512aae67edd20f727",
+      "expected": "7e02efecfb1545e01f91859512aae67edd20f727"
+    },
+    {
+      "path": "docs/01/assets/ASSET_MANIFEST.json",
+      "actual": "5feff7c6c6dc3fb770a0cb1670676d8bf1ce5fa6",
+      "expected": "5feff7c6c6dc3fb770a0cb1670676d8bf1ce5fa6"
+    },
+    {
+      "path": "docs/01/HANDOFF_TRACE_CURRENT_20261216.json",
+      "actual": "3292f5f0ec457ccc3e5d62e14e0cd0d67b1e71d1",
+      "expected": "3292f5f0ec457ccc3e5d62e14e0cd0d67b1e71d1"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "actual": "38c788f7c1a4bbf251f13f972e43981ed7993dce",
+      "expected": "38c788f7c1a4bbf251f13f972e43981ed7993dce"
+    },
+    {
+      "path": ".github/workflows/02-a-smoke.yml",
+      "actual": "f0b1272befda9cb293d25cec9802318ae5a9c2bf",
+      "expected": "f0b1272befda9cb293d25cec9802318ae5a9c2bf"
+    }
+  ],
+  "operation": "node --test tests/unit/scope.test.mjs",
+  "expected": "9 checks pass; no excluded features; required assets and PC input preserved",
+  "actual": {
+    "total": 9,
+    "pass": 9,
+    "fail": 0,
+    "exitCode": 0,
+    "repo": {
+      "visibility": "public",
+      "has_pages": false,
+      "default_branch": "main"
+    },
+    "pagesSpecificApi": "connector endpoint not permitted; repository metadata observed"
+  },
+  "log": "✔ 02-K: 01-F accepted/excluded feature records remain fixed (1.560281ms)\n✔ TC-M01: single start route, existing fixed rules, deterministic start-to-result (11.215621ms)\n✔ TC-M02: no local/AI/online opponent or external network runtime (3.137177ms)\n✔ TC-U05: Japanese UI with no language selection (1.375534ms)\n✔ TC-A12: no voice/reading or movement-only SE; retain all approved sound slots (1.037948ms)\n✔ TC-I05: 38 individual assets and all four explicit batch editors, no theme/background slot (1.578278ms)\n✔ TC-C04 (scope): PC keyboard/controller remain, no touch-only controls (1.210516ms)\n✔ TC-S03 (scope): local storage only, no import/export UI or persistent device index (1.424778ms)\n✔ TC-P05 (source/dependencies): static local runtime and no deployment workflow (1.970808ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 127.920015\n",
+  "fix": "No game product code changed. Added regression test and audit.",
+  "retest": "CI to execute new test and all previous tests; not yet run at evidence time",
+  "result": "PASS local scope checks; K full gate pending CI"
+}
