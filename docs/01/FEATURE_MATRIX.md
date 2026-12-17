@@ -15,9 +15,9 @@ PC専用、キーボード・マウス・ゲームパッド必須。全61行を0
 | RULE-005 | 連鎖 | 消去後の落下、再評価、連鎖数、全消し | 02必須 | 現行仕様・資料で確定／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
 | RULE-006 | 得点 | 基礎点、連鎖、多色、同時消し、全消し、端数・安全整数上限 | 02必須 | 現行仕様・資料で確定／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
 | RULE-007 | ゲーム状態 | 起動、タイトル、準備、プレイ、連鎖、ポーズ、中断・再挑戦、終了 | 02必須 | 現行仕様・資料で確定／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
-| RULE-008 | 難易度 | 速度推移、入力受付、固定猶予 | 採用 | 固定36/3tick・固定猶予30tick。速度上昇・難易度選択は不採用。／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
-| RULE-009 | モード | とことん・時間制限・練習 | 採用 | 一人用とことんのみ。時間制限・練習・特殊モードなし。／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
-| RULE-010 | 対戦 | ローカル対戦・AI対戦・オンライン・おじゃま | 不採用 | 対戦・AI・オンライン・おじゃまなし。／[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
+| RULE-008 | 難易度 | 速度推移、入力受付、固定猶予 | 採用 | 従来とことん固定36/3tick・接地30tickを維持。CPU難度3・練習4/5色・18/36/60tick・アシストを別ルールに採用。 ／[現行仕様](APPROVED_SCOPE_RULE_TRACE_20261218.md) | 採否確定、製品未検証 |
+| RULE-009 | モード | とことん・時間制限・練習 | 採用 | とことん維持。CPU対戦・同PC2人・練習・チャレンジ・ストーリー・課題編集・日替わり・大会を採用。 ／[現行仕様](APPROVED_SCOPE_RULE_TRACE_20261218.md) | 採否確定、製品未検証 |
+| RULE-010 | 対戦 | ローカル対戦・AI対戦・オンライン・おじゃま | 部分採用 | CPU・同PC2人・攻撃/妨害/相殺・勝敗・固有能力/論理合体採用。オンライン/LAN・協力・チーム・3人以上同時は対象外。 ／[現行仕様](APPROVED_SCOPE_RULE_TRACE_20261218.md) | 採否確定、製品未検証 |
 | UI-011 | タイトル | ロゴ、背景、BGM、スタート、設定、ヘルプ | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
 | UI-012 | ゲーム画面 | 盤面、NEXT、得点、連鎖数、ポーズ | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
 | UI-013 | ゲーム結果 | ゲームオーバー、リトライ、タイトル戻り、ハイスコア | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md) | 01設計・資料確定、製品未実施 |
@@ -25,7 +25,7 @@ PC専用、キーボード・マウス・ゲームパッド必須。全61行を0
 | UI-015 | 説明画面 | 操作説明と実際のキー割当て同期 | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[CONTROL_SPEC.md](CONTROL_SPEC.md) | 01設計・資料確定、製品未実施 |
 | UI-016 | エラー画面 | 破損素材・容量不足・拒否・読み込み失敗時の通知 | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md) | 01設計・資料確定、製品未実施 |
 | UI-017 | アクセシビリティ | コントラスト、色の識別、演出軽減、フォーカス | 02必須 | 現行仕様・資料で確定／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
-| UI-018 | 多言語 | 日本語以外の切替 | 不採用 | 日本語のみ。／[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| UI-018 | 多言語 | 日本語以外の切替 | 対象外（ユーザー承認） | 日本語維持。多言語対応対象外。 ／[現行仕様](APPROVED_SCOPE_RULE_TRACE_20261218.md) | 採否確定、製品未検証 |
 | AUDIO-019 | 連鎖別SE | 1連鎖から高連鎖、各段階個別割当て | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
 | AUDIO-020 | SE管理 | 着地・消去・全消し・決定・取消・警告・開始・終了 | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
 | AUDIO-021 | SE差し替え | ファイル選択、プレビュー、割当て、復元 | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
@@ -36,15 +36,15 @@ PC専用、キーボード・マウス・ゲームパッド必須。全61行を0
 | AUDIO-026 | 音量 | マスター・BGM・SE別音量、ミュート | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
 | AUDIO-027 | 自動再生制限 | 操作前無音、解除、再生拒否の通知 | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json)・[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
 | AUDIO-028 | ファイル検証 | 対応形式・コーデック・容量・長さ・破損・無音 | 02必須 | 現行仕様・資料で確定／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
-| AUDIO-029 | ボイス | 読み上げ・掛け声・個別差し替え | 不採用 | 専用ボイス・読み上げ・移動SEなし。ユーザー音源差し替えは維持。／[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| AUDIO-029 | ボイス | 読み上げ・掛け声・個別差し替え | 採用 | 6キャラ独自ボイス/台詞/字幕・個別音量/無音・差し替えを採用、素材は後続。 ／[現行仕様](APPROVED_SCOPE_RULE_TRACE_20261218.md) | 採否確定、製品未検証 |
 | IMG-030 | 色別ぷよ | 各色画像、ファイル選択、プレビュー、復元 | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
 | IMG-031 | 状態別ぷよ | 落下・連結・消去・影・NEXTへの適用方式 | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
 | IMG-032 | 画像品質 | 透過、比率、拡大、描画補間、負荷 | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
 | IMG-033 | 画像エラー | 巨大・破損・不正形式・欠損時代替表示 | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
 | IMG-034 | タイトル素材 | ロゴ・背景・メニュー・UI・結果画面 | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json)・[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
 | IMG-035 | 演出素材 | 消去、連鎖、全消し、落下エフェクト | 02必須 | 現行仕様・資料で確定／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
-| IMG-036 | 一括テーマ | プリセットやスキン一括差し替え | 不採用 | テーマプリセットは非採用。38枠の明示一括割当ては必須として維持。／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
-| IMG-037 | ユーザー背景 | 背景画像の差し替え | 不採用 | 背景画像は標準UI制作のみ、ユーザー背景変更なし。／[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json) | 01設計・資料確定、製品未実施 |
+| IMG-036 | 一括テーマ | プリセットやスキン一括差し替え | 採用 | キャラ・ステージ・外観テーマ差替えと旧38枠一括割当てを維持/拡張。 ／[現行仕様](APPROVED_SCOPE_RULE_TRACE_20261218.md) | 採否確定、製品未検証 |
+| IMG-037 | ユーザー背景 | 背景画像の差し替え | 採用 | 標準全画面背景＋ユーザー背景の選択・プレビュー・保存・差替え。 ／[現行仕様](APPROVED_SCOPE_RULE_TRACE_20261218.md) | 採否確定、製品未検証 |
 | INPUT-038 | PC操作 | 左右・回転・落下・ポーズ・決定・キャンセル | 02必須 | 現行仕様・資料で確定／[CONTROL_SPEC.md](CONTROL_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
 | INPUT-039 | キー設定 | キー再割当て、重複防止、デフォルト復元 | 02必須 | 現行仕様・資料で確定／[CONTROL_SPEC.md](CONTROL_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md) | 01設計・資料確定、製品未実施 |
 | INPUT-040 | 連続入力 | 長押し、左右同時、連打、回転中入力 | 02必須 | 現行仕様・資料で確定／[CONTROL_SPEC.md](CONTROL_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
@@ -54,7 +54,7 @@ PC専用、キーボード・マウス・ゲームパッド必須。全61行を0
 | SET-044 | 設定保存 | 変更、プレビュー、確定、再起動復元、初期化 | 02必須 | 現行仕様・資料で確定／[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md)・[AUDIO_AND_CHAIN_SPEC.md](AUDIO_AND_CHAIN_SPEC.md)・[ASSET_REPLACEMENT_SPEC.md](ASSET_REPLACEMENT_SPEC.md)・[ASSET_MANIFEST.json](assets/ASSET_MANIFEST.json)・[IMAGE_AND_SKIN_SPEC.md](IMAGE_AND_SKIN_SPEC.md) | 01設計・資料確定、製品未実施 |
 | SET-045 | 画像・音声保存 | ブラウザ内バイナリ保存方式、容量管理 | 02必須 | 現行仕様・資料で確定／[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
 | SET-046 | 破損時復旧 | 無効ストレージ、容量超過、マイグレーション | 02必須 | 現行仕様・資料で確定／[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
-| SET-047 | 設定輸出入 | JSON/zip等のエクスポート・インポート | 不採用 | 自動輸出入・端末同期なし。手動バックアップ説明。／[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
+| SET-047 | 設定輸出入 | JSON/zip等のエクスポート・インポート | 採用 | ローカルファイルの設定/記録/許可素材輸出入・バックアップ。外部同期なし。 ／[現行仕様](APPROVED_SCOPE_RULE_TRACE_20261218.md) | 採否確定、製品未検証 |
 | SET-048 | 個人データ | 外部送信有無・プライバシー・権限 | 02必須 | 現行仕様・資料で確定／[SETTINGS_AND_STORAGE_SPEC.md](SETTINGS_AND_STORAGE_SPEC.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
 | TEST-049 | 盤面テスト | 固定入力から消去・重力・連鎖・得点の期待結果 | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json)・[RULE_SPEC.md](RULE_SPEC.md)・[MODE_SCOPE.md](MODE_SCOPE.md) | 01設計・資料確定、製品未実施 |
 | TEST-050 | 表示テスト | タイトル～結果、PC、ズーム、色識別 | 02必須 | 現行仕様・資料で確定／[TEST_CASES.md](TEST_CASES.md)・[QUALITY_CRITERIA.md](QUALITY_CRITERIA.md)・[COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)・[EXECUTION_CASE_CATALOG.json](test_data/EXECUTION_CASE_CATALOG.json)・[SCREEN_FLOW.md](SCREEN_FLOW.md)・[UI_WIREFRAMES.md](UI_WIREFRAMES.md)・[UI_PC_SUPPLEMENT_20261216.md](UI_PC_SUPPLEMENT_20261216.md) | 01設計・資料確定、製品未実施 |
@@ -86,6 +86,8 @@ PC専用、キーボード・マウス・ゲームパッド必須。全61行を0
 | 背景・ゲーム全体のビジュアルデザイン | UI-011～017、IMG-034～037 | 世界観、ロゴ、配色、タイポグラフィ、全画面の独自背景、盤面内背景/枠、キャラ/ステージ背景、遷移、明暗・視認性、素材/権利/解像度、背景差し替え/選択/保存の採否。[全体ビジュアル仕様](VISUAL_DESIGN_SCOPE.md) | 標準デザイン/全画面背景の設計必須、デザイン方向・個別素材・追加カスタマイズの採否未確定 |
 
 ## 現行01-A 独立比較による追加追跡（2026-12-17）
+**2026-12-18 ユーザー承認（現行優先）：** 「除外確定の6項目とオンライン対戦以外は、前回提示した採用案（ローカル2人対戦・練習・ストーリー・背景変更・リプレイ等）で進めてよろしいですか？」に「はい、その採用案で進める」と回答。追加32ID＝必須14＋採用17（A-F25/29/30は承認済みの部分除外付き）＋全体対象外1（A-F24）。旧61ID保持。採用範囲は[採用仕様](SCOPE_CONFIRMATION_20261218.md)、初期実装値・ルール境界と対応は[現行ルール・追跡](APPROVED_SCOPE_RULE_TRACE_20261218.md)。設計数値をユーザーが個別に指定した、素材を制作した、実機試験済みとは扱わない。
+
 **2026-12-18 ユーザーの明示承認（現行優先）：** 協力プレイ、チーム対戦、3人以上の同時対戦、多言語対応、キャラクターの解放条件（全キャラクターを最初から使用可能）、対戦途中のセーブ・終了後の復元の6項目を製品対象外とする（A-F25/29/30内の部分除外）。CPU対戦、同一PCローカル2人対戦候補・参加者交代式のローカル大会候補、既存日本語表示・ローカル実績候補、プレイ中のポーズ/再開、単独/練習の中断保存候補・ストーリー章間進捗候補、リプレイ・戦績・即再戦候補、固有特殊能力・新規論理合体はこの除外に含めない。 A-F24オンライン/LAN対戦・対戦ルーム・オンラインランキングの既確定除外も維持。他の採否・具体数値・世界観は今回の承認範囲外。
 
 旧61 ID・ユーザー指摘9行はそのまま保持。この32 IDは現行の機能追跡を増補するもので、既存IDの削除・旧不採用の再採用確定・工程の細分化ではない。必須/既存必須拡張は現行要件、候補・推奨候補は採否未決定。外部根拠・条件・新規機能の詳細は [独立比較原典と19領域照合](FEATURE_SCOPE_RESEARCH_20261217.md)。製品本体変更なし、検証未実施。
@@ -102,26 +104,26 @@ PC専用、キーボード・マウス・ゲームパッド必須。全61行を0
 | A-F08 | 全画面の背景・デザイン | 必須 | IMG-034/UI-011–017 | S02/S04/S06/S07 | 独自世界観に沿う全背景、盤面/外枠/文字、選択と結果で統一、動き抑制。 | 作品固有画像複製不可、3方向比較・素材はC/D。 |
 | A-F09 | 全イベント演出・2人HUD | 必須 | UI-012/013/AUDIO-019/020/024 | S02/S04/S07 | 開始/消去/攻撃/被弾/危機/全消し/結果/再開、二者を識別、無音でも情報表示。 | 対戦専用SEとキャラ反応のイベント役割を確定。 |
 | A-F10 | 対戦・キャラ設定とセーブ | 必須範囲 | SET-044–046/UI-013 | S05/S06/S07 | 選択設定復元・結果確定重複なし、旧データ移行、別ルール記録の分離。 | 永続化する履歴/リプレイ範囲は別候補。 |
-| A-F11 | ローカル2人対戦 | 推奨候補 | RULE-010/INPUT-043 | S01/S02/S03/S04 | 同一PCで友人対戦、CPU対戦盤面を共用できる可能性。 | 2入力割当て、切断、同時入力、画面幅・公平性の追加検証。 |
-| A-F12 | 連鎖・初心者練習／対話型チュートリアル | 推奨候補 | RULE-009/UI-015 | S01/S02/S05/S07 | 初期盤面/ゴール、手順ガイド、失敗・やり直し、自由練習。 | 課題作成・解答検算、通常記録と分離。 |
-| A-F13 | 時間制限・手数制限・スコア競争 | 候補 | RULE-009/UI-013 | S01/S04 | 異なる終了条件・別記録で反復性。 | 終了tick、解決中タイムアウト、同点・残手数。 |
-| A-F14 | キャラ別ストーリー・勝ち抜き・ラウンド戦 | 候補 | RULE-010/UI-013 | S01/S02/S03 | 難度推移、対戦順、キャラ別会話、連続進行。 | 原創シナリオ/絵/曲の増加、進捗保存・敗北/再挑戦。 |
-| A-F15 | 速度・色数・アシスト切替 | 候補 | RULE-008/009 | S05/S07/S08 | 練習の難度を個別に調整。 | 既存通常記録の固定5色・速度を維持し別設定扱い。 |
-| A-F16 | 動的難度調整・キャラ別CPU戦術 | 推奨候補 | RULE-008/010 | S01/S08 | 判断速度・探索深度・攻守の好み等を分け、学習を支援。 | 同一seed比較、合法性、同じ難度における極端な強弱、無断適応なし。 |
+| A-F11 | ローカル2人対戦 | 採用（ユーザー承認） | RULE-010/INPUT-043 | S01/S02/S03/S04 | 同一PCで友人対戦、CPU対戦盤面を共用できる可能性。 | 2入力割当て、切断、同時入力、画面幅・公平性の追加検証。 |
+| A-F12 | 連鎖・初心者練習／対話型チュートリアル | 採用（ユーザー承認） | RULE-009/UI-015 | S01/S02/S05/S07 | 初期盤面/ゴール、手順ガイド、失敗・やり直し、自由練習。 | 課題作成・解答検算、通常記録と分離。 |
+| A-F13 | 時間制限・手数制限・スコア競争 | 採用（ユーザー承認） | RULE-009/UI-013 | S01/S04 | 異なる終了条件・別記録で反復性。 | 終了tick、解決中タイムアウト、同点・残手数。 |
+| A-F14 | キャラ別ストーリー・勝ち抜き・ラウンド戦 | 採用（ユーザー承認） | RULE-010/UI-013 | S01/S02/S03 | 難度推移、対戦順、キャラ別会話、連続進行。 | 原創シナリオ/絵/曲の増加、進捗保存・敗北/再挑戦。 |
+| A-F15 | 速度・色数・アシスト切替 | 採用（ユーザー承認） | RULE-008/009 | S05/S07/S08 | 練習の難度を個別に調整。 | 既存通常記録の固定5色・速度を維持し別設定扱い。 |
+| A-F16 | 動的難度調整・キャラ別CPU戦術 | 採用（ユーザー承認） | RULE-008/010 | S01/S08 | 判断速度・探索深度・攻守の好み等を分け、学習を支援。 | 同一seed比較、合法性、同じ難度における極端な強弱、無断適応なし。 |
 | A-F17 | キャラ固有の特殊能力 | 必須（ユーザー明示） | RULE-010 | S02・2026-12-17ユーザー指示 | 各キャラに独自の発動条件とゲームプレイへ影響する効果を持たせ、選択・発動・効果表示・CPU使用・勝敗に反映する。 | 効果内容・ゲージ/回数・優先順・公平性・適用モード・記録区分は調査確定。 |
-| A-F18 | ボイス、字幕、キャラ別音楽 | 候補 | AUDIO-024/026/029 | S02/S03/S07 | キャラの個性・聞き取り・盛り上がり。 | 権利/自作・個別音量、無音でも意味が伝わる。 |
+| A-F18 | ボイス、字幕、キャラ別音楽 | 採用（ユーザー承認） | AUDIO-024/026/029 | S02/S03/S07 | キャラの個性・聞き取り・盛り上がり。 | 権利/自作・個別音量、無音でも意味が伝わる。 |
 | A-F19 | 背景停止・演出軽減・情報アクセシビリティ | 既存必須拡張 | UI-017/AUDIO-026/INPUT-038–043 | S07/S08 | 読みやすい二盤面・色以外の識別と字幕/表示、全メニューのキー/パッド。 | 旧軽減設定を維持。背景停止/点滅/動き・音なし条件の試験。 |
-| A-F20 | ステージ／背景選択、キャラ・外観テーマ差し替え | 候補 | IMG-036/037/SET-045 | S04/S06 | 別背景・素材を選び、好みの見た目で遊ぶ。 | UI/盤面形状の可読性、容量/形式、欠損/リセット/互換。 |
-| A-F21 | 問題エディタ・自作問題共有コード | 候補 | RULE-009/SET-047 | S01/S06 | 自作課題、オフライン交換、検証用盤面再利用。 | 不正入力・解答不可能盤面・上限・ファイル形式。 |
-| A-F22 | 日替わり課題・同一seed挑戦 | 候補 | RULE-002/009/SET-044 | S05/S10 | パズルを継続して遊ぶ動機、公平な出題。 | 日付・seed・ルールver固定、オフライン動作。S10は未発売。 |
-| A-F23 | リプレイ・戦績／統計・記録比較 | 候補 | SET-044/047/UI-013 | S06/S10 | seed＋入力履歴で再現、改善箇所を確認。 | CPU判断も保存/再現、保存版互換・容量、表示/早送り。S10は未発売。 |
+| A-F20 | ステージ／背景選択、キャラ・外観テーマ差し替え | 採用（ユーザー承認） | IMG-036/037/SET-045 | S04/S06 | 別背景・素材を選び、好みの見た目で遊ぶ。 | UI/盤面形状の可読性、容量/形式、欠損/リセット/互換。 |
+| A-F21 | 問題エディタ・自作問題共有コード | 採用（ユーザー承認） | RULE-009/SET-047 | S01/S06 | 自作課題、オフライン交換、検証用盤面再利用。 | 不正入力・解答不可能盤面・上限・ファイル形式。 |
+| A-F22 | 日替わり課題・同一seed挑戦 | 採用（ユーザー承認） | RULE-002/009/SET-044 | S05/S10 | パズルを継続して遊ぶ動機、公平な出題。 | 日付・seed・ルールver固定、オフライン動作。S10は未発売。 |
+| A-F23 | リプレイ・戦績／統計・記録比較 | 採用（ユーザー承認） | SET-044/047/UI-013 | S06/S10 | seed＋入力履歴で再現、改善箇所を確認。 | CPU判断も保存/再現、保存版互換・容量、表示/早送り。S10は未発売。 |
 | A-F24 | オンライン対戦・ルーム・オンラインランキング | 対象外（ユーザー明示） | RULE-010/SHIP-059 | 2026-12-17ユーザー指示 | ネット経由の対戦は採用しない。過去の比較資料は履歴保持。 | A-F11同一PCローカル対戦候補、CPU対戦、ローカル記録・オフライン共有は維持。 |
-| A-F25 | 協力・チーム・大会・特殊ルール | 部分除外確定・他は候補 | RULE-010/009 | S02/S04/S10・2026-12-18ユーザー承認 | 協力プレイ・チーム対戦・3人以上同時対戦は対象外。参加者交代式のローカル大会候補・必須特殊能力/合体は維持。 | 残存機能の表示・入力・勝敗・バランスの仕様を検討。 |
-| A-F26 | 保存データ・素材・設定の輸出入/バックアップ | 候補 | SET-047/IMG-030 | S06 | PC移行、ユーザー素材の保護。 | 個人情報・パス横断・破損/重複・容量・旧形式。 |
-| A-F27 | サウンドのモノラル／個別音量・字幕細分化 | 候補 | AUDIO-026/UI-017 | S07/S08 | 聴取条件の対応、キャラ音声の分離。 | 既存3音量を維持、追加チャンネル/字幕採否・無音試験。 |
-| A-F28 | キャラクターランダム・お気に入り/前回選択 | 候補 | UI-011/SET-044 | S06 | 再戦の利便性、選択しやすさ。 | 有効IDのみランダム、欠損時代替、seed分離。 |
-| A-F29 | 多言語・実績・アンロック要素 | 部分除外確定・実績候補 | UI-018/SET-044 | S03・2026-12-18ユーザー承認 | 多言語対応・キャラ解放条件は対象外。日本語維持、全キャラ初期使用可能、ローカル実績候補。 | 進捗保存。外部サービス/季節DLCは採用未決。 |
-| A-F30 | 失敗後の中途再開／即時再戦・同条件再挑戦 | 部分除外確定・他は候補 | RULE-007/SET-044/UI-013 | S05/S06・2026-12-18ユーザー承認 | 対戦途中のセーブ・終了後の復元は対象外。単独/練習中断候補、ストーリー章間進捗候補、ポーズ/即再戦候補は維持。 | 旧ポーズ再開維持。同seed再挑戦の記録区別。 |
+| A-F25 | 協力・チーム・大会・特殊ルール | 採用（部分除外確定） | RULE-010/009 | S02/S04/S10・2026-12-18ユーザー承認 | 協力プレイ・チーム対戦・3人以上同時対戦は対象外。参加者交代式のローカル大会候補・必須特殊能力/合体は維持。 | 残存機能の表示・入力・勝敗・バランスの仕様を検討。 |
+| A-F26 | 保存データ・素材・設定の輸出入/バックアップ | 採用（ユーザー承認） | SET-047/IMG-030 | S06 | PC移行、ユーザー素材の保護。 | 個人情報・パス横断・破損/重複・容量・旧形式。 |
+| A-F27 | サウンドのモノラル／個別音量・字幕細分化 | 採用（ユーザー承認） | AUDIO-026/UI-017 | S07/S08 | 聴取条件の対応、キャラ音声の分離。 | 既存3音量を維持、追加チャンネル/字幕採否・無音試験。 |
+| A-F28 | キャラクターランダム・お気に入り/前回選択 | 採用（ユーザー承認） | UI-011/SET-044 | S06 | 再戦の利便性、選択しやすさ。 | 有効IDのみランダム、欠損時代替、seed分離。 |
+| A-F29 | 多言語・実績・アンロック要素 | 採用（部分除外確定） | UI-018/SET-044 | S03・2026-12-18ユーザー承認 | 多言語対応・キャラ解放条件は対象外。日本語維持、全キャラ初期使用可能、ローカル実績候補。 | 進捗保存。外部サービス/季節DLCは採用未決。 |
+| A-F30 | 失敗後の中途再開／即時再戦・同条件再挑戦 | 採用（部分除外確定） | RULE-007/SET-044/UI-013 | S05/S06・2026-12-18ユーザー承認 | 対戦途中のセーブ・終了後の復元は対象外。単独/練習中断候補、ストーリー章間進捗候補、ポーズ/即再戦候補は維持。 | 旧ポーズ再開維持。同seed再挑戦の記録区別。 |
 | A-F31 | 安全な設定復帰とディスプレイ・入力確認 | 既存必須拡張 | UI-016/017/INPUT-039/043/SET-046 | S06/S07/S08 | 新画面でも設定誤り・切断・不適切ファイルで詰まらない。 | 新規入力は旧復旧導線と回帰試験。 |
 | A-F32 | 論理セルの新規合体ルール | 必須（ユーザー明示） | RULE-004/IMG-031 | 2026-12-17ユーザー指示・S09 | 同色接続の視覚演出とは別に、合体によりピースの論理状態が変わる新ルール。 | 合体条件・形状/サイズ・占有・落下/分離・消去・得点/攻撃・能力との関係・CPU判断・記録区分は調査確定。 |
 
@@ -130,25 +132,25 @@ PC専用、キーボード・マウス・ゲームパッド必須。全61行を0
 
 | ID | 提案（未確定） |
 | --- | --- |
-| A-F11 | 採用推奨 |
-| A-F12 | 採用推奨 |
-| A-F13 | 採用推奨 |
-| A-F14 | 採用推奨 |
-| A-F15 | 採用推奨 |
-| A-F16 | 採用推奨（調整は明示設定） |
+| A-F11 | 採用（ユーザー承認） |
+| A-F12 | 採用（ユーザー承認） |
+| A-F13 | 採用（ユーザー承認） |
+| A-F14 | 採用（ユーザー承認） |
+| A-F15 | 採用（ユーザー承認） |
+| A-F16 | 採用（ユーザー承認） |
 | A-F17 | 必須採用（具体仕様未確定） |
-| A-F18 | 採用推奨（権利条件） |
-| A-F20 | 採用推奨 |
-| A-F21 | 採用推奨 |
-| A-F22 | 採用推奨 |
-| A-F23 | 採用推奨 |
+| A-F18 | 採用（ユーザー承認） |
+| A-F20 | 採用（ユーザー承認） |
+| A-F21 | 採用（ユーザー承認） |
+| A-F22 | 採用（ユーザー承認） |
+| A-F23 | 採用（ユーザー承認） |
 | A-F24 | 対象外（ユーザー承認済み） |
-| A-F25 | 一部採用推奨・残り保留推奨 |
-| A-F26 | 採用推奨 |
-| A-F27 | 採用推奨 |
-| A-F28 | 採用推奨 |
-| A-F29 | 一部採用推奨・残り保留推奨 |
-| A-F30 | 採用推奨（中断の区分） |
+| A-F25 | 採用（部分除外確定） |
+| A-F26 | 採用（ユーザー承認） |
+| A-F27 | 採用（ユーザー承認） |
+| A-F28 | 採用（ユーザー承認） |
+| A-F29 | 採用（部分除外確定） |
+| A-F30 | 採用（部分除外確定） |
 | A-F32 | 必須採用（具体仕様未確定） |
 
 **現行採否訂正（2026-12-17ユーザー明示）**：A-F17（固有特殊能力）・A-F32（新規論理合体）を必須とし、A-F24（オンライン対戦）を対象外。現行32 ID＝必須14・対象外1・その他候補17。以前の「12必須、20候補」は履歴。既存61 IDは保持。
@@ -160,3 +162,5 @@ PC専用、キーボード・マウス・ゲームパッド必須。全61行を0
 **01-A実コード根拠（2026-12-18）**：[今回のCPU・対戦管理の仕様根拠と公開実コード](CPU_VERSUS_SOURCE_RESEARCH_20261218.md)・[固定原本台帳](third_party/cpu-versus-rule-research/MANIFEST.json)。原本117点（コード55、テスト/補助32、LICENSE/COPYING7、その他23）、SHA117/117一致、既存との原本SHA重複0、7独立リポジトリ（MIT/ISC/zlib）。合法入力の到達探索、MCTS比較、FIFO/PQ、試合管理と攻撃の相殺/時点、決定的な試験、能力/合体判断を候補として対応。新規20期待値を定義、テスト実行・正式採用は未実施。 A-F01/A-F03/A-F16候補/A-F17/A-F32に対応。旧61 ID／追加32 ID＝必須14・対象外1・候補17を維持。採否未変更。
 
 **最新採否（2026-12-18）**：**2026-12-18 ユーザーの明示承認（現行優先）：** 協力プレイ、チーム対戦、3人以上の同時対戦、多言語対応、キャラクターの解放条件（全キャラクターを最初から使用可能）、対戦途中のセーブ・終了後の復元の6項目を製品対象外とする（A-F25/29/30内の部分除外）。CPU対戦、同一PCローカル2人対戦候補・参加者交代式のローカル大会候補、既存日本語表示・ローカル実績候補、プレイ中のポーズ/再開、単独/練習の中断保存候補・ストーリー章間進捗候補、リプレイ・戦績・即再戦候補、固有特殊能力・新規論理合体はこの除外に含めない。 A-F24オンライン/LAN対戦・対戦ルーム・オンラインランキングの既確定除外も維持。他の採否・具体数値・世界観は今回の承認範囲外。 32IDは必須14、全体対象外1、部分除外承認3、その他候補14として照合。旧61 IDは保持。
+
+**2026-12-18 ユーザー承認（現行優先）：** 「除外確定の6項目とオンライン対戦以外は、前回提示した採用案（ローカル2人対戦・練習・ストーリー・背景変更・リプレイ等）で進めてよろしいですか？」に「はい、その採用案で進める」と回答。追加32ID＝必須14＋採用17（A-F25/29/30は承認済みの部分除外付き）＋全体対象外1（A-F24）。旧61ID保持。採用範囲は[採用仕様](SCOPE_CONFIRMATION_20261218.md)、初期実装値・ルール境界と対応は[現行ルール・追跡](APPROVED_SCOPE_RULE_TRACE_20261218.md)。設計数値をユーザーが個別に指定した、素材を制作した、実機試験済みとは扱わない。
