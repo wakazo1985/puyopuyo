@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "esnext",
+    "strict": true,
+    "moduleResolution": "node",
+    "composite": true,
+    "declarationMap": false,
+    "rootDir": "./",
+    "noUnusedLocals": true,
+    "sourceMap": false,
+    "alwaysStrict": true,
+    "declaration": true,
+    "allowSyntheticDefaultImports": true
+  }
+}

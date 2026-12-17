@@ -1,0 +1,650 @@
+{
+  "date": "2026-12-18 JST",
+  "stage": "01-B",
+  "scope": "local controller assignment, local tournament bracket, transactional storage and backup primitives; source archival, not product integration",
+  "repoInfo": {
+    "Drarig29/brackets-manager.js": {
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "license": "MIT",
+      "version": "1.11.1",
+      "dependencies": {
+        "brackets-model": "^1.7.0",
+        "uuid": "^9.0.0"
+      },
+      "peerDependencies": {},
+      "devDependencies": {
+        "@types/chai": "^4.3.3",
+        "@types/mocha": "^9.1.1",
+        "@types/node": "18.11.9",
+        "@types/uuid": "^9.0.2",
+        "@typescript-eslint/eslint-plugin": "^5.42.0",
+        "@typescript-eslint/parser": "^5.42.0",
+        "brackets-json-db": "1.0.2",
+        "brackets-memory-db": "^1.0.4",
+        "chai": "^4.3.6",
+        "chai-as-promised": "^7.1.1",
+        "eslint": "^8.26.0",
+        "eslint-plugin-jsdoc": "^39.6.2",
+        "json-server": "^0.17.1",
+        "mocha": "10.1.0",
+        "mocha-each": "^2.0.1",
+        "nyc": "^15.1.0",
+        "typescript": "^4.8.4"
+      },
+      "test": "mocha 'test/**/*.spec.js'",
+      "licensePath": "LICENSE"
+    },
+    "jakearchibald/idb-keyval": {
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "license": "Apache-2.0",
+      "version": "6.3.0",
+      "dependencies": {},
+      "peerDependencies": {},
+      "devDependencies": {
+        "@babel/core": "^7.27.1",
+        "@babel/plugin-external-helpers": "^7.27.1",
+        "@babel/plugin-transform-runtime": "^7.27.1",
+        "@babel/preset-env": "^7.27.2",
+        "@babel/runtime": "^7.27.1",
+        "@rollup/plugin-babel": "^6.0.4",
+        "@rollup/plugin-commonjs": "^28.0.3",
+        "@rollup/plugin-node-resolve": "^16.0.1",
+        "@rollup/plugin-terser": "^0.4.4",
+        "@rollup/plugin-typescript": "^12.1.2",
+        "@types/chai": "^5.2.2",
+        "@types/mocha": "^10.0.10",
+        "chai": "^5.2.0",
+        "conditional-type-checks": "^1.0.6",
+        "del": "^8.0.0",
+        "filesize": "^10.1.6",
+        "glob": "^11.0.2",
+        "mocha": "^11.2.2",
+        "prettier": "^3.5.3",
+        "rollup": "^4.40.2",
+        "serve": "^14.2.4",
+        "tslib": "^2.8.1",
+        "typescript": "^5.8.3"
+      },
+      "test": "see repository upstream harness",
+      "licensePath": "LICENCE"
+    },
+    "alvaromontoro/gamecontroller.js": {
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "license": "MIT",
+      "version": "1.5.0",
+      "dependencies": {},
+      "peerDependencies": {},
+      "devDependencies": {
+        "@babel/preset-env": "^7.13.8",
+        "jest": "^26.6.3",
+        "webpack": "^5.4.0",
+        "webpack-cli": "^4.5.0"
+      },
+      "test": "jest --coverage",
+      "licensePath": "license.md"
+    }
+  },
+  "totals": {
+    "checkedOriginals": 55,
+    "newOriginals": 51,
+    "reusedOriginals": 4,
+    "newByRole": {
+      "metadata/documentation": 13,
+      "license": 2,
+      "source": 19,
+      "upstream-test-or-support": 17
+    }
+  },
+  "files": [
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "dbc9ef8151e0a85548941acc5ba049f9347731b1",
+      "size": 1967,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "140a302ac9a8b928ea045c0ec2291f0e405f9c5e",
+      "size": 5600,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "e4a201ff4aa970e6bbdfba5ab76bbd6377358230",
+      "size": 1072,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/LICENSE",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/base/getter.ts",
+      "upstreamBlobSha": "866ad499e1c3469b959ab140824b6ff1a11c99b9",
+      "size": 26967,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/base/getter.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/base/updater.ts",
+      "upstreamBlobSha": "bb4e45bc01ae65c38ca6f30696754f1330d24a5e",
+      "size": 16282,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/base/updater.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/create.ts",
+      "upstreamBlobSha": "a0b7bb78175059f7ac878e29142ec44a670f8e21",
+      "size": 691,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/create.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/base/stage/creator.ts",
+      "upstreamBlobSha": "42fbda0b8853cd09c2cdbd8ca46fadbbf1f98e66",
+      "size": 35917,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/base/stage/creator.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/ordering.ts",
+      "upstreamBlobSha": "245c6c342aa756cef28faad61c1302d39a0cf7b0",
+      "size": 6699,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/ordering.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/get.ts",
+      "upstreamBlobSha": "5a4c27c958e319dc5e43d54c48dfdbfd7efc0975",
+      "size": 21605,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/get.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/helpers.ts",
+      "upstreamBlobSha": "ad33bd677c442a9d3ffad2c80b936440d00ed416",
+      "size": 66489,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/helpers.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/index.ts",
+      "upstreamBlobSha": "9582fce066c06912dcd6f846d69864f13331e5ca",
+      "size": 967,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/index.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/manager.ts",
+      "upstreamBlobSha": "75fd13fa12128c38af552df82f8c0267d53e5d33",
+      "size": 8821,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/manager.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/delete.ts",
+      "upstreamBlobSha": "08933fa79990b656d312322409ece924dede5409",
+      "size": 2150,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/delete.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/find.ts",
+      "upstreamBlobSha": "7eb5a65c6eaf57dae350b40fb13623a9fd860263",
+      "size": 8873,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/find.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/types.ts",
+      "upstreamBlobSha": "4ff9e6d81f2d4eff1144865f67d42346a0216914",
+      "size": 4280,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/types.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "test/delete.spec.js",
+      "upstreamBlobSha": "bf12fa9a5fec90f859b20369706db99428d4e168",
+      "size": 3977,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/test/delete.spec.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/update.ts",
+      "upstreamBlobSha": "778d3bdbf7dbaa674e67316c7a7084bc186f0eeb",
+      "size": 12749,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/update.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "test/custom.spec.js",
+      "upstreamBlobSha": "d55514d94ee1279e60c10ad20c8117dd37482c78",
+      "size": 5506,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/test/custom.spec.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "src/reset.ts",
+      "upstreamBlobSha": "da5dfacd30a8a736beacc41964bcb303bed715a6",
+      "size": 3776,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/src/reset.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "test/.eslintrc.js",
+      "upstreamBlobSha": "22984265649d61f15873a428d2450fbaf9896e17",
+      "size": 162,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/test/.eslintrc.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "test/events.spec.js",
+      "upstreamBlobSha": "b9040d09e1e6d10a4975af64132d1ee72cc6dce8",
+      "size": 8946,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/test/events.spec.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "test/update.spec.js",
+      "upstreamBlobSha": "6957ae9563fb4088b1a1bfa289687572ef738dca",
+      "size": 64339,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/test/update.spec.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "test/single-elimination.spec.js",
+      "upstreamBlobSha": "b18124a204b206a06d0da64fd0c3cb8e4a28753d",
+      "size": 19054,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/test/single-elimination.spec.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "test/find.spec.js",
+      "upstreamBlobSha": "7a298b40754f11f9f3527619d5be99394da76629",
+      "size": 9944,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/test/find.spec.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "test/helpers.spec.js",
+      "upstreamBlobSha": "110fd2bbc042a1749326d2c3a4d1fe79d293d50d",
+      "size": 12259,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/test/helpers.spec.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "test/general.spec.js",
+      "upstreamBlobSha": "aba28e63ac56df2e8e1f0635f22d1eccfc8a76f2",
+      "size": 33117,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/test/general.spec.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "test/unit/get.spec.js",
+      "upstreamBlobSha": "df60f2ac3cec42804cdfc789f76a260c1765f228",
+      "size": 14526,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/test/unit/get.spec.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "test/get.spec.js",
+      "upstreamBlobSha": "713f31ed497293d9119d9b20ee5b06ef9109a283",
+      "size": 22207,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/test/get.spec.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "LICENCE",
+      "upstreamBlobSha": "e234988309ac5645fdf88a85156381bbb6820dbe",
+      "size": 555,
+      "localPath": "docs/01/third_party/idb-keyval-6.3.0/LICENCE",
+      "reusedExisting": true,
+      "role": "license"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "generic-tsconfig.json",
+      "upstreamBlobSha": "3e64581aff2449c3708907481c28244cd401d2a0",
+      "size": 348,
+      "localPath": "docs/01/third_party/local-play-storage-research/jakearchibald--idb-keyval/generic-tsconfig.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "289ca38eb6fc9d4eb6dd73a03dcd9356e054fd24",
+      "size": 6373,
+      "localPath": "docs/01/third_party/local-play-storage-research/jakearchibald--idb-keyval/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "custom-stores.md",
+      "upstreamBlobSha": "5270e81f6aeb1607a4f708f0bba9f890c994494b",
+      "size": 2628,
+      "localPath": "docs/01/third_party/local-play-storage-research/jakearchibald--idb-keyval/custom-stores.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "Drarig29/brackets-manager.js",
+      "commit": "02027cff5d687068719bebbc765072f382e81390",
+      "upstreamPath": "tsconfig.json",
+      "upstreamBlobSha": "01f0fe6e4ed0ffb771e3d1a4d88838787881a10c",
+      "size": 231,
+      "localPath": "docs/01/third_party/local-play-storage-research/Drarig29--brackets-manager.js/tsconfig.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "CHANGELOG.md",
+      "upstreamBlobSha": "36ec01faddf08586524d3382332814d27b9bb9ed",
+      "size": 1123,
+      "localPath": "docs/01/third_party/local-play-storage-research/jakearchibald--idb-keyval/CHANGELOG.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "fef939b9ed0388cc13d84296449045ae5ed0194c",
+      "size": 2256,
+      "localPath": "docs/01/third_party/idb-keyval-6.3.0/package.json",
+      "reusedExisting": true,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "src/index.ts",
+      "upstreamBlobSha": "229e9c9e4ed43e05c3e44fbbc6b27f75a26f9084",
+      "size": 7808,
+      "localPath": "docs/01/third_party/idb-keyval-6.3.0/src/index.ts",
+      "reusedExisting": true,
+      "role": "source"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "rollup.config.js",
+      "upstreamBlobSha": "9144aafef8314310aef3c17feda917695d0637f0",
+      "size": 4646,
+      "localPath": "docs/01/third_party/local-play-storage-research/jakearchibald--idb-keyval/rollup.config.js",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "test/tsconfig.json",
+      "upstreamBlobSha": "67b50e09b85aa96ac10ca67d1fd6c79d53913a13",
+      "size": 312,
+      "localPath": "docs/01/third_party/local-play-storage-research/jakearchibald--idb-keyval/test/tsconfig.json",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "src/tsconfig.json",
+      "upstreamBlobSha": "47be834cc81b2225f311d383d2dfb40b5f361a22",
+      "size": 232,
+      "localPath": "docs/01/third_party/local-play-storage-research/jakearchibald--idb-keyval/src/tsconfig.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "test/index.ts",
+      "upstreamBlobSha": "b5b45469fe0263eb64b0e51f0c25c47074692f07",
+      "size": 13004,
+      "localPath": "docs/01/third_party/idb-keyval-6.3.0/test/index.ts",
+      "reusedExisting": true,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": ".babelrc",
+      "upstreamBlobSha": "b7dbc2ee96c2eba04bd825ec354a6b37b0c6238f",
+      "size": 80,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/.babelrc",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jakearchibald/idb-keyval",
+      "commit": "17a69a1165bef486d88950cb47d3913744f038ac",
+      "upstreamPath": "test/index.html",
+      "upstreamBlobSha": "92af0d9dd869c2f98103e6930b8f9d344f3c138b",
+      "size": 140,
+      "localPath": "docs/01/third_party/local-play-storage-research/jakearchibald--idb-keyval/test/index.html",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "changelog.md",
+      "upstreamBlobSha": "54376b4ba1b4d2dcd56acb91f24927b3fda53f4e",
+      "size": 1866,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/changelog.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "license.md",
+      "upstreamBlobSha": "816688f9e46951d20feb00698343296fdaea3cac",
+      "size": 1086,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/license.md",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "src/constants.js",
+      "upstreamBlobSha": "1e9673977c129218a27f88b6448563ae72a09359",
+      "size": 380,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/src/constants.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "f6052b50bbf0fe45a1b9fe5523f8c711f2e04893",
+      "size": 1147,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "src/gamepad.js",
+      "upstreamBlobSha": "84ceb4c2d1e0369f1a06d40daec4511b18f3c4ab",
+      "size": 7042,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/src/gamepad.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "src/gamecontrol.js",
+      "upstreamBlobSha": "97bd8467f08e62cf0ff5d97daa1ed1b8aaa448b3",
+      "size": 3673,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/src/gamecontrol.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "readme.md",
+      "upstreamBlobSha": "91cd3f7b5f5417b06e0f95848e5956843667fda7",
+      "size": 11771,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/readme.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "tests/mock.gamepads.js",
+      "upstreamBlobSha": "b02c3d2d9725387e30df670fec8f666dbb7a6498",
+      "size": 5387,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/tests/mock.gamepads.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "tests/gamecontrol.test.js",
+      "upstreamBlobSha": "144292194d50d294b1056976ee83577c2139bef3",
+      "size": 4954,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/tests/gamecontrol.test.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "tests/tools.test.js",
+      "upstreamBlobSha": "6580aaec3389a1d42e4b2f6065d74b41cce9de40",
+      "size": 2012,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/tests/tools.test.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "src/index.js",
+      "upstreamBlobSha": "ea75a60ed3cfb7865428403103f90a19bd1cabca",
+      "size": 272,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/src/index.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "tests/gamepad.test.js",
+      "upstreamBlobSha": "61b2c4db666a1a83c8e248b3d41a4f8f74bf30bc",
+      "size": 6257,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/tests/gamepad.test.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "alvaromontoro/gamecontroller.js",
+      "commit": "a97889aeb587ee7954b46ef7c6dd1a73cf8e7e7a",
+      "upstreamPath": "src/tools.js",
+      "upstreamBlobSha": "c38ab14ca1f1d6931951c098cfabe3ac64248e27",
+      "size": 636,
+      "localPath": "docs/01/third_party/local-play-storage-research/alvaromontoro--gamecontroller.js/src/tools.js",
+      "reusedExisting": false,
+      "role": "source"
+    }
+  ]
+}
