@@ -8,6 +8,19 @@ def run():
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.add_init_script("Object.defineProperty(crypto, 'getRandomValues', {value: a => {a.fill(1); return a;}})")
+        # Count real record writes without changing native request/transaction behavior.
+        page.add_init_script("""(()=>{
+          window.recordPuts=0;window.recordCompletes=0;
+          const native=IDBObjectStore.prototype.put;
+          IDBObjectStore.prototype.put=function(value,key){
+            const req=native.call(this,value,key);
+            if(this.name==='records'&&key==='record'){
+              window.recordPuts++;
+              this.transaction.addEventListener('complete',()=>window.recordCompletes++,{once:true});
+            }
+            return req;
+          };
+        })()""")
         page.clock.install()
         page.goto("http://127.0.0.1:8000/puyopuyo/")
         def screen(s):
@@ -68,6 +81,12 @@ def run():
         score=int(page.locator("#result-score").inner_text())
         assert score>=0
         assert int(page.locator("#screen-RESULT [data-best]").inner_text())>=score
+        page.wait_for_function("window.recordCompletes===1")
+        page.clock.run_for(1100)
+        actual=page.evaluate("""async()=>{
+          const {Storage}=await import('./app/storage/store.mjs');const s=new Storage();const r=(await s.rows()).get('record');s.close();return {r,puts:window.recordPuts,completes:window.recordCompletes};
+        }""")
+        assert actual["r"]["score"]==score and actual["r"]["epoch"]==0 and actual["puts"]==actual["completes"]==1,actual
         click("retry");screen("READY")
         assert page.locator("#score").inner_text()=="0"
         assert page.locator("#next").inner_text()=="—"
@@ -84,7 +103,28 @@ def run():
         page.clock.run_for(100)
         screen("PAUSE")
         click("resume");screen("PLAY")
+        assert page.evaluate("window.recordPuts")==1
+        page.reload();page.locator('#storage-notice[data-ready=true]').wait_for(state='attached');screen("TITLE")
+        assert int(page.locator("#screen-TITLE [data-best]").inner_text())==score
+        assert page.evaluate("window.recordPuts")==0
+        # Inject the documented SecurityError at the browser API boundary.
+        # This is a denial-path simulation, not a native permission toggle.
+        denied=b.new_page(viewport={"width":1280,"height":720})
+        denied.on("pageerror",lambda e:errors.append(str(e)))
+        denied.add_init_script("Object.defineProperty(IDBFactory.prototype,'open',{value(){throw new DOMException('test denied','SecurityError')}})")
+        denied.goto("http://127.0.0.1:8000/puyopuyo/")
+        denied.locator('#storage-notice[data-loaded=true]').wait_for(state='attached')
+        assert denied.locator('#storage-notice').get_attribute('data-ready')!='true'
+        denied.locator("#screen-TITLE [data-action=settings]").click()
+        denied.locator("#screen-SETTINGS [data-action=storage]").click()
+        for action in ["resetAssets","resetSettings","resetRecord"]:
+            assert denied.locator("#screen-STORAGE [data-action="+action+"]").is_disabled()
+        denied.locator("#screen-STORAGE [data-action=back]").click()
+        denied.locator("#screen-SETTINGS [data-action=back]").click()
+        denied.locator("#screen-TITLE [data-action=start]").click()
+        denied.locator("#screen-PLAY").wait_for(state="visible")
         assert not errors,errors
         b.close()
     print(json.dumps({"stage":"02-D","navigation":"PASS","errors":errors}))
+    print(json.dumps({"stage":"02-I","actualResult":actual,"reloadScore":score,"denialSimulation":"play continues with writes disabled","errors":errors}))
 if __name__=="__main__":run()

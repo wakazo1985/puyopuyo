@@ -14,10 +14,15 @@ def run():
         def screen(s):page.wait_for_function("(s)=>document.querySelector('#screens').dataset.screen===s",arg=s)
         click("settings");click("audio");click("volume")
         page.locator('[data-setting=master]').fill("37")
+        page.locator('[data-setting=bgm]').fill("0")
+        page.locator('[data-setting=se]').fill("0")
+        page.locator('[data-setting=mute]').check()
         click("apply")
         page.wait_for_function("!document.querySelector('#screens').dataset.saving")
         click("back");click("back");click("controls")
-        page.locator('[data-key-action=cw]').click();page.keyboard.press("KeyV");click("saveKeys")
+        page.locator('[data-key-action=cw]').click();page.keyboard.press("ArrowLeft")
+        assert "重複" in page.locator("[data-capture]").inner_text() and page.locator("[data-save-keys]").is_hidden()
+        page.keyboard.press("KeyV");click("saveKeys")
         page.wait_for_function("document.querySelector('[data-key-action=cw]').textContent==='KeyV'")
         click("back");click("display")
         page.locator('[data-setting=textScale]').select_option("125")
@@ -33,6 +38,12 @@ def run():
         assert "green.png" in page.locator('[data-slot-row="puyo.color.1"]').inner_text()
         click("back");click("audio");click("volume")
         assert page.locator('[data-setting=master]').input_value()=="37"
+        assert page.locator('[data-setting=bgm]').input_value()=="0" and page.locator('[data-setting=se]').input_value()=="0"
+        assert page.locator('[data-setting=mute]').is_checked()
+        page.locator('[data-setting=bgm]').fill("70")
+        page.locator('[data-setting=se]').fill("80")
+        page.locator('[data-setting=mute]').uncheck()
+        click("apply");page.wait_for_function("!document.querySelector('#screens').dataset.saving")
         click("back");click("back");click("controls")
         assert page.locator('[data-key-action=cw]').inner_text()=="KeyV"
         assert page.evaluate("document.documentElement.style.fontSize")== "20px"
@@ -121,6 +132,6 @@ def run():
         page.locator('#storage-notice[data-ready=true]').wait_for(state='attached');screen("TITLE")
         assert rows()["settings"] is None and rows()["record"] is None and not rows()["custom"]
         assert not errors,errors
-        print(json.dumps({"stage":"02-I","UI":"PASS","checks":["volume","key","display","asset","reload","revisionConflict","native10sTimeoutRetry","resetSettings","resetAssets","resetRecord","unknownVersionDisabledRecovery"],"errors":errors}))
+        print(json.dumps({"stage":"02-I","UI":"PASS","checks":["volume","allVolumeFieldsRestore","duplicateKeyRejected","key","display","asset","reload","revisionConflict","native10sTimeoutRetry","resetSettings","resetAssets","resetRecord","unknownVersionDisabledRecovery"],"errors":errors}))
         b.close()
 if __name__=="__main__":run()

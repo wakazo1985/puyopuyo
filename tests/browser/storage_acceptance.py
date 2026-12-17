@@ -10,6 +10,14 @@ def run():
         ctx=p.chromium.launch_persistent_context(str(Path(td)/"profile"),headless=True,viewport={"width":1280,"height":900})
         page=ctx.pages[0]
         errors=[]
+        network={"http":0,"external":[],"writeRequests":[],"webSockets":[]}
+        def request(r):
+            if r.url.startswith(("http://","https://")):
+                network["http"]+=1
+                if not r.url.startswith("http://127.0.0.1:8000/"):network["external"].append(r.url)
+                if r.method not in ("GET","HEAD"):network["writeRequests"].append((r.method,r.url))
+        ctx.on("request",request)
+        page.on("websocket",lambda ws:network["webSockets"].append(ws.url))
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(BASE)
         page.locator('#storage-notice[data-ready=true]').wait_for(state='attached')
@@ -50,11 +58,29 @@ def run():
         assert len(before["assets"])==38 and before["meta"]["totalBytes"]==sum(r["bytes"] for r in before["assets"].values())
         ctx.close()
         ctx=p.chromium.launch_persistent_context(str(Path(td)/"profile"),headless=True,viewport={"width":1280,"height":900})
-        page=ctx.pages[0];page.on("pageerror",lambda e:errors.append(str(e)));page.goto(BASE)
+        ctx.on("request",request)
+        page=ctx.pages[0];page.on("pageerror",lambda e:errors.append(str(e)));page.on("websocket",lambda ws:network["webSockets"].append(ws.url));page.goto(BASE)
         page.locator('#storage-notice[data-ready=true]').wait_for(state='attached')
         after=snapshot();assert after==before,(before,after)
         for key,r in after["assets"].items():assert r["name"] in page.locator('[data-slot-row="'+key[6:]+'"]').text_content()
         click("settings");click("images")
+        # Malformed or oversized candidates must never replace the real saved
+        # record; compare all existing Blob hashes and the unchanged revision.
+        rejected=[]
+        def reject(slot,group,payload,pattern):
+            page.locator('[data-slot="'+slot+'"]').click()
+            page.locator(".screen:visible [data-file]").set_input_files(payload)
+            page.wait_for_function("(pattern)=>new RegExp(pattern).test(document.querySelector('.screen:not([hidden]) [data-message]')?.textContent||'')",arg=pattern)
+            assert page.locator(".screen:visible [data-editor=apply]").is_disabled()
+            assert snapshot()==before
+            page.locator(".screen:visible [data-editor=cancel]").click();screen(group)
+            rejected.append(payload["name"])
+        reject("puyo.color.1","IMAGES",{"name":"broken.png","mimeType":"image/png","buffer":b"broken png"},"PNG形式")
+        reject("puyo.color.1","IMAGES",{"name":"oversized.png","mimeType":"image/png","buffer":bytes(2*1024*1024+1)},"容量超過")
+        click("back");click("audio");click("chain");screen("CHAIN")
+        reject("chain.2","CHAIN",{"name":"broken.mp3","mimeType":"audio/mpeg","buffer":b"broken mp3"},"MP3")
+        reject("chain.2","CHAIN",{"name":"oversized.wav","mimeType":"audio/wav","buffer":bytes(2*1024*1024+1)},"容量超過")
+        click("back");click("back");click("images")
         page.locator('[data-slot="puyo.color.1"]').click()
         page.locator(".screen:visible [data-editor=reset]").click();page.locator("#modal [data-yes]").click();screen("IMAGES")
         reset=snapshot();assert len(reset["assets"])==37 and "asset:puyo.color.1" not in reset["assets"]
@@ -115,7 +141,8 @@ def run():
           const fresh=await s.resetUnknown(true);check(!fresh.future&&fresh.assets.size===0&&fresh.record.score===0,'confirmed reset only test database');
           s.close();return checks;
         }""")
+        assert network["http"]>0 and not network["external"] and not network["writeRequests"] and not network["webSockets"],network
         assert not errors,errors
-        print(json.dumps({"stage":"02-I","acceptance":{"all38":len(before["assets"]),"restartHashesMatch":before==after,"bytes":before["meta"]["totalBytes"],"individualResetPreserved":len(reset["assets"]),"individualUI":individual,"checks":special},"errors":errors},ensure_ascii=False))
+        print(json.dumps({"stage":"02-I","acceptance":{"all38":len(before["assets"]),"restartHashesMatch":before==after,"bytes":before["meta"]["totalBytes"],"individualResetPreserved":len(reset["assets"]),"individualUI":individual,"rejectedWithOldData":rejected,"network":network,"checks":special},"errors":errors},ensure_ascii=False))
         ctx.close()
 if __name__=="__main__":run()
