@@ -49,6 +49,7 @@ jobs:
           python tests/browser/accessibility.py
           python tests/browser/input_latency.py
           python tests/browser/browser_zoom.py
+          python tests/browser/image_display_integration.py
       - name: Browser A-I regression with local HTTP server
         run: |
           python -m http.server 8000 --bind 127.0.0.1 --directory stage > /tmp/puyopuyo-http.log 2>&1 &

@@ -4,7 +4,7 @@ import {FLOW,SLOTS,destination} from './flow.mjs';
 import {initialFocus,bindMenu,moveFocus} from './navigation.mjs';
 import {mountGamepadSettings,padLabels,padMarkup} from './gamepad-settings.mjs';
 import {modal} from './dialog.mjs';
-import {keyText,keyRows,LABELS} from './help.mjs';
+import {keyText,keyRows,keyLabel,LABELS} from './help.mjs';
 import {tokenLabel} from '../input/gamepad-profile.mjs';
 import {ACTIVE} from '../core/session.mjs';
 import {ImageStore} from '../assets/resolve.mjs';
@@ -21,7 +21,7 @@ const listSlots=(prefix)=>SLOTS.filter(s=>s.id.startsWith(prefix)).map(s=>'<li d
 export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,assetCommit=null,settingsService=null,pad=null}={}){
  let current='BOOT',best=0,last=null,starting=false;const dialog=document.querySelector('#modal');
  root.innerHTML=section('TITLE','<p>最高点 <output data-best>0</output></p><div class="menu">'+btn('start','ゲーム開始')+btn('help','遊び方')+btn('settings','設定')+btn('credits','クレジット')+'</div>')+
- section('HELP','<p>同じ色のぷよを上下左右に4個以上つなげると消えます。消去後の落下で続けて消えると連鎖します。</p><p>軸ぷよを中心に子ぷよが回転します。3列目の出現位置がふさがるとゲームオーバーです。</p><p data-keys></p><p data-pad-keys></p><p>操作設定から接続機器の選択・割当てを行えます。</p>'+back)+
+ section('HELP','<p>同じ色のぷよを上下左右に4個以上つなげると消えます。消去後の落下で続けて消えると連鎖します。</p><p>軸ぷよを中心に子ぷよが回転します。3列目の出現位置がふさがるとゲームオーバーです。</p><h2>キーボード操作</h2><p data-keys></p><p data-menu-keys></p><h2>コントローラー操作</h2><p data-pad-keys></p><p data-pad-menu-keys></p><p>設定 → 操作 → コントローラー設定で接続機器を選び、割当てを適用できます。</p><h2>画像・音声の差し替え</h2><p>設定 → 画像、または設定 → 音声 → 連鎖SE・通常SE・BGMから対象を選び、ファイルを選択してプレビューや試聴を確認し、適用（保存）します。複数割当ても可能です。</p><p>設定・素材・最高点はこのブラウザ内に保存されます。別の端末には同期されません。設定 → 保存から個別の初期化を選択できます。</p>'+back)+
  section('CREDITS','<p>連鎖パズル（仮称）／独自制作。公式ゲーム素材は使用しません。</p><p><a href="'+notices+'" target="_blank" rel="noopener">使用コード・ライセンス全文</a></p>'+back)+
  Object.entries(categories).map(([id,items])=>section(id,'<div class="menu">'+items.map(([a,l])=>btn(a,l)).join('')+back+'</div>')).join('')+
  [['IMAGES','puyo.color.'],['CHAIN','chain.'],['NORMAL','se.'],['BGM','bgm.']].map(([id,prefix])=>section(id,'<ul class="slot-list">'+listSlots(prefix)+'</ul>'+btn('batch','一括割当て')+btn('resetGroup','分類を標準へ戻す')+back)).join('')+
@@ -39,8 +39,8 @@ export function mountScreens(root,rt,{notices='./THIRD_PARTY_NOTICES.md',audio,a
  const editor=mountAssetEditor(root,{audio,images:store,show,confirm:options=>modal(dialog,options),commit:assetCommit,canCommit:canSave});
  const settingUI=mountSettings(root,settingsService,{confirm:o=>modal(dialog,o),show,updateKeys,onError:message=>modal(dialog,{title:'保存できません',message,onlyClose:true})});
  const padUI=mountGamepadSettings(root,pad,settingsService,{show,current:()=>current,confirm:o=>modal(dialog,o),updated:()=>refreshPad()});
- function refreshPad(){padUI.refresh();for(const el of root.querySelectorAll('[data-pad-keys]'))el.textContent=pad?.profile?Object.entries(pad.profile.game).map(([k,v])=>LABELS[k]+' '+v.map(tokenLabel).join(' / ')).join(' ／ '):'コントローラー未設定';}
- function updateKeys(){for(const el of root.querySelectorAll('[data-keys]'))el.textContent=keyText(rt.mapping);root.querySelector('#key-list').replaceChildren(...keyRows(rt.mapping).map(r=>{const el=document.createElement('p');el.textContent=r.label+'：';const b=document.createElement('button');b.dataset.action='capture';b.dataset.ctx=r.ctx;b.dataset.keyAction=r.k;b.textContent=r.code;b.disabled=!settingsService?.writable;el.append(b);return el;}));}
+ function refreshPad(){padUI.refresh();const describe=ctx=>pad?.profile?Object.entries(pad.profile[ctx]).map(([k,v])=>LABELS[k]+' '+v.map(tokenLabel).join(' / ')).join(' ／ '):'';for(const el of root.querySelectorAll('[data-pad-keys]'))el.textContent=describe('game')||'コントローラー未設定';for(const el of root.querySelectorAll('[data-pad-menu-keys]'))el.textContent=describe('menu');}
+ function updateKeys(){for(const el of root.querySelectorAll('[data-keys]'))el.textContent=keyText(rt.mapping);for(const el of root.querySelectorAll('[data-menu-keys]'))el.textContent=keyRows(rt.mapping).filter(r=>r.ctx==='menu').map(r=>r.label+' '+keyLabel(r.code)).join(' ／ ');root.querySelector('#key-list').replaceChildren(...keyRows(rt.mapping).map(r=>{const el=document.createElement('p');el.textContent=r.label+'：';const b=document.createElement('button');b.dataset.action='capture';b.dataset.ctx=r.ctx;b.dataset.keyAction=r.k;b.textContent=r.code;b.disabled=!settingsService?.writable;el.append(b);return el;}));}
  function show(name,{focus=true}={}){
   if(editor.active&&!/^(EDIT|BATCH)_/.test(name))editor.leave();
   const target=name==='READY'?'PLAY':name;const section=root.querySelector('#screen-'+target);if(!section)throw Error('screen unavailable '+name);
