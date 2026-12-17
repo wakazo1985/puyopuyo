@@ -38,6 +38,9 @@ jobs:
         run: |
           python -m pip install playwright==1.57.0 Pillow==11.3.0
           python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Validate direct PCM packet decoder and 95-reference matcher
+        if: matrix.engine == 'webkit'
+        run: python tests/browser/pulse_capture_selftest.py
       - name: Start an actual virtual audio output for the Linux runner
         run: |
           pulseaudio --start --exit-idle-time=-1

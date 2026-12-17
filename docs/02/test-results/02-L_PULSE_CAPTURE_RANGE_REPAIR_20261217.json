@@ -1,0 +1,390 @@
+{
+  "stage": "02-L",
+  "date": "2026-12-17 JST",
+  "inputCommit": "c4e5f37239269b42c01f184f41867226927def9c",
+  "run": 49988535539,
+  "webkit": {
+    "job": 154086311669,
+    "summary": {
+      "stage": "02-L",
+      "crossEngine": {
+        "engine": "webkit",
+        "browserVersion": "26.0",
+        "playwright": "1.57.0",
+        "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "scope": "Linux/headless actual engine; not a physical PC or controller"
+      },
+      "results": [
+        {
+          "test": "environment_probe.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "run.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "navigation.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "keyboard.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "render.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se_integration.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se_signal.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se_realtime.py",
+          "exitCode": 1,
+          "result": "FAIL"
+        },
+        {
+          "test": "bgm.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "bgm_fallback.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "assets.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "asset_ui.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "asset_acceptance.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage_ui.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage_acceptance.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage_route_errors.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "route_closure.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "gamepad.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "gamepad_settings.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "accessibility.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "input_latency.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "image_display_integration.py",
+          "exitCode": 0,
+          "result": "PASS"
+        }
+      ],
+      "pass": 23,
+      "fail": 1,
+      "chromiumOnly": [
+        "browser_zoom.py",
+        "storage_capacity.py"
+      ],
+      "physical": "NOT_RUN"
+    },
+    "mute": {
+      "stage": "02-G",
+      "fallback": [
+        {
+          "html5": false,
+          "format": "wav",
+          "slot": "bgm.title",
+          "mixedPeak": 0.22140425443649292,
+          "seVoices": 4,
+          "analyserMutePeak": 0,
+          "mutePeak": 0,
+          "muteFrames": 2176,
+          "masterGain": 0
+        },
+        {
+          "html5": true,
+          "format": "wav",
+          "slot": "bgm.title"
+        }
+      ],
+      "errors": []
+    },
+    "realtime": {
+      "event": {
+        "n": 95,
+        "p95": 3,
+        "max": 23
+      },
+      "draw": {
+        "n": 95,
+        "p95": 8,
+        "max": 20
+      },
+      "outputEstimate": {
+        "n": 95,
+        "p95": 35796.902494365095,
+        "max": 37310.902494850336
+      },
+      "timeOrigin": 1797487448338,
+      "firstSample": {
+        "board": "PARARA-1",
+        "chain": 1,
+        "tick": 60,
+        "eventToPlay": 23,
+        "drawToPlay": 20,
+        "drawToOutputEstimate": 180.90249518820872,
+        "outputClock": {
+          "contextTime": 0.18285714199999997,
+          "performanceTime": 477.00000000000006,
+          "currentTime": 0.18575963718820862
+        },
+        "drawAt": 299,
+        "playAt": 319
+      },
+      "lastSample": {
+        "board": "PARARA-5",
+        "chain": 19,
+        "tick": 516,
+        "eventToPlay": 0,
+        "drawToPlay": 0,
+        "drawToOutputEstimate": 37310.902494850336,
+        "outputClock": {
+          "contextTime": 37.308662131,
+          "performanceTime": 74729,
+          "currentTime": 37.31156462585034
+        },
+        "drawAt": 37421,
+        "playAt": 37421
+      }
+    },
+    "failure": [
+      "    if j<0 or j>=len(packets):raise RuntimeError(\"Capture does not cover draw event\")",
+      "RuntimeError: Capture does not cover draw event"
+    ]
+  },
+  "firefox": {
+    "job": 154086312182,
+    "summary": {
+      "stage": "02-L",
+      "crossEngine": {
+        "engine": "firefox",
+        "browserVersion": "144.0.2",
+        "playwright": "1.57.0",
+        "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "scope": "Linux/headless actual engine; not a physical PC or controller"
+      },
+      "results": [
+        {
+          "test": "environment_probe.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "run.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "navigation.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "keyboard.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "render.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se_integration.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se_signal.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "se_realtime.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "bgm.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "bgm_fallback.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "assets.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "asset_ui.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "asset_acceptance.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage_ui.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage_acceptance.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "storage_route_errors.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "route_closure.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "gamepad.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "gamepad_settings.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "accessibility.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "input_latency.py",
+          "exitCode": 0,
+          "result": "PASS"
+        },
+        {
+          "test": "image_display_integration.py",
+          "exitCode": 0,
+          "result": "PASS"
+        }
+      ],
+      "pass": 24,
+      "fail": 0,
+      "chromiumOnly": [
+        "browser_zoom.py",
+        "storage_capacity.py"
+      ],
+      "physical": "NOT_RUN"
+    }
+  },
+  "chromium": {
+    "run": 49988535501,
+    "job": 154086311428,
+    "unitPass": 302,
+    "unitFail": 0,
+    "allRegression": "PASS"
+  },
+  "failureCause": {
+    "confirmed": "The independent PCM gate stopped before matching because its recorded range did not cover the requested draw search window. No captured start/end PTS printed; exact origin shift or preroll absence cannot be distinguished retrospectively.",
+    "fix": "Direct ffprobe Pulse demuxer packet PCM+absolute PTS avoids intermediate muxer timestamp transformation. A separate zero-PCM stream activates the isolated virtual sink. Real packet arrival, absolute clock origin, >=400ms pre-roll and freshness must be verified before browser starts. 650ms post-roll, complete coverage of 95 windows, packet size/monotonicity/gaps checked. No invented timestamps/clock shifts; actual sound still must match each of 95 stock SE waveforms and existing timing p95<=80/max<=150ms. Raw invalid WebKit clock remains logged.",
+    "references": [
+      "https://ffmpeg.org/ffmpeg.html#Advanced-options",
+      "https://ffmpeg.org/ffmpeg-devices.html#pulse",
+      "https://www.ffmpeg.org/ffprobe.html",
+      "https://ffmpeg.org/doxygen/7.0/pulse__audio__dec_8c_source.html"
+    ]
+  },
+  "local": {
+    "syntax": "Python2/2 YAML and 6 shell steps PASS",
+    "synthetic": "Direct 500 packets/256000 samples exact PCM and absolute PTS; 95/95 actual synthetic fixture matches expected 40ms p95/max; partial tail not counted; two insufficient coverage windows, blank PCM and altered packet byte size rejected.",
+    "initialSelftest": "first corrupted-header negative control did not alter fixture because literal size not present; changed to actual first packet size and final rerun PASS",
+    "actualPulse": "Local pactl socket Operation not permitted, actual CI only"
+  },
+  "gate": "02-L remains unpassed, 11/13. Physical PC/audio/controller/performance NOT_RUN. Actual browser reregression required."
+}
