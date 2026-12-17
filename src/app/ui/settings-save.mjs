@@ -11,7 +11,7 @@ export class SettingsSave{
  get writable(){return this.ready&&this.storage.available&&!this.storage.readOnly&&!this.busy;}
  async save(patch){if(!this.writable)throw Error('保存先未確認・保存処理中');this.busy=true;try{const next={...this.settings,...patch};await this.storage.commit({settings:next});this.settings=next;this.onSettings(next);return true;}finally{this.busy=false;}}
  async reset(){return this.save(defaultSettings());}
- async begin(){try{const r=recordOf((await this.storage.rows()).get('record'));if(r.epoch!==this.record.epoch){this.pendingMax=0;this.record=r;}else this.record.score=Math.max(r.score,this.record.score);this.onRecord(this.record.score);}catch(e){this.onWarning(e.message);}this.gameEpoch=this.record.epoch;}
+ async begin(){if(!this.ready||!this.storage.available){this.gameEpoch=this.record.epoch;return;}try{const r=recordOf((await this.storage.rows()).get('record'));if(r.epoch!==this.record.epoch){this.pendingMax=0;this.record=r;}else this.record.score=Math.max(r.score,this.record.score);this.onRecord(this.record.score);}catch(e){this.onWarning(e.message);}this.gameEpoch=this.record.epoch;}
  async result(score){const epoch=this.gameEpoch;if(epoch!==this.record.epoch)return;this.pendingMax=Math.max(this.pendingMax,score);this.record.score=Math.max(this.record.score,score);this.onRecord(this.record.score);
   try{const r=await this.storage.saveScore(this.pendingMax,epoch);if(r.epoch!==this.record.epoch){this.record=r;this.pendingMax=0;}else{this.record.score=Math.max(this.record.score,r.score);if(r.score>=this.pendingMax)this.pendingMax=0;}this.onRecord(this.record.score);}catch(e){this.onWarning('記録未保存：'+e.message);}
  }

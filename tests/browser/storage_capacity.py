@@ -80,12 +80,47 @@ def run():
           const {defaultSettings}=await import('./app/storage/schema.mjs');
           let rejected=null;try{await quotaStore.commit({assets:[['bgm.title',quotaCandidate]],settings:{...defaultSettings(),master:12}});}catch(e){rejected={name:e.name,message:e.message};}
           const rows=await quotaStore.rows();
-          if(rejected?.name!=='QuotaExceededError')throw Error('expected native QuotaExceededError: '+JSON.stringify(rejected));
+          if(rejected?.name!=='QuotaExceededError'||!rejected.message.includes('保存容量が不足'))throw Error('expected native QuotaExceededError and user message: '+JSON.stringify(rejected));
           if(rows.get('meta').revision!==quotaBefore.get('meta').revision||rows.has('asset:bgm.title')||rows.get('settings').master!==39||rows.get('asset:puyo.color.1').blob.size!==quotaBefore.get('asset:puyo.color.1').blob.size)throw Error('quota rollback');
           return {rejected,oldDataPreserved:true};
         }""")
         print(json.dumps({"stage":"02-I","nativeQuota":quota,"quotaConfiguration":quota_info},ensure_ascii=False),flush=True)
+        # The same browser-enforced quota must surface a useful error in the
+        # actual editor and preserve the candidate and all existing product data.
+        def qclick(a):page.locator(".screen:visible [data-action="+a+"]").click()
+        def qscreen(name):page.wait_for_function("(s)=>document.querySelector('#screens').dataset.screen===s",arg=name)
+        def product_rows():
+            return page.evaluate("""async()=>{
+              const {Storage}=await import('./app/storage/store.mjs');const s=new Storage();
+              const rows=await s.rows(),assets={};
+              for(const [k,v] of rows)if(String(k).startsWith('asset:')&&v.mode==='custom'){
+                const a=await crypto.subtle.digest('SHA-256',await v.blob.arrayBuffer());
+                assets[k]={name:v.displayName,bytes:v.blob.size,hash:Array.from(new Uint8Array(a)).join(',')};
+              }s.close();return {assets,meta:rows.get('meta'),settings:rows.get('settings')??null};
+            }""")
+        qclick("settings");qclick("images")
+        page.locator('[data-slot="puyo.color.1"]').click()
+        data=page.request.get(BASE+"assets/puyo/A.png").body()
+        page.locator(".screen:visible [data-file]").set_input_files({"name":"old.png","mimeType":"image/png","buffer":data})
+        page.wait_for_function("document.querySelector('.screen:not([hidden]) [data-meta]')?.textContent.includes('old.png')")
+        page.locator(".screen:visible [data-editor=apply]").click();qscreen("IMAGES")
+        product_before=product_rows()
+        qclick("back");qclick("audio");qclick("bgm")
+        page.locator('[data-slot="bgm.title"]').click()
+        page.locator(".screen:visible [data-file]").set_input_files(str(fixtures/"bgm-16m.wav"))
+        page.wait_for_function("document.querySelector('.screen:not([hidden]) [data-meta]')?.textContent.includes('bgm-16m.wav')")
+        page.locator(".screen:visible [data-editor=apply]").click()
+        page.wait_for_function("document.querySelector('.screen:not([hidden]) [data-message]')?.textContent.includes('保存容量が不足')")
+        assert product_rows()==product_before
+        assert page.locator(".screen:visible [data-editor=apply]").is_enabled()
+        assert "bgm-16m.wav" in page.locator(".screen:visible [data-meta]").inner_text()
         cdp.send("Storage.overrideQuotaForOrigin",{"origin":ORIGIN})
+        page.locator(".screen:visible [data-editor=apply]").click();qscreen("BGM")
+        product_after=product_rows()
+        assert product_after["assets"]["asset:puyo.color.1"]==product_before["assets"]["asset:puyo.color.1"]
+        assert product_after["assets"]["asset:bgm.title"]["bytes"]==16*1024*1024
+        assert product_after["meta"]["revision"]==product_before["meta"]["revision"]+1
+        print(json.dumps({"stage":"02-I","nativeQuotaUI":{"message":True,"oldDataPreserved":True,"candidatePreserved":True,"retryCommitted":True}},ensure_ascii=False),flush=True)
         blocked=page.evaluate("""async()=>{
           const {Storage}=await import('./app/storage/store.mjs');
           const name='blocked-native',warnings=[];
