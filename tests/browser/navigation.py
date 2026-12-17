@@ -80,6 +80,8 @@ def run():
         page.wait_for_function("document.activeElement.dataset.action === 'retry'")
         click("retry");page.locator("#modal [data-yes]").click();screen("READY");screen("PLAY")
         page.keyboard.press("Escape");screen("PAUSE")
+        click("title");page.locator("#modal [data-no]").click();screen("PAUSE")
+        page.wait_for_function("document.activeElement.dataset.action==='title'")
         click("title");page.locator("#modal [data-yes]").click();screen("TITLE")
         click("start");screen("READY")
         assert page.locator("#score").inner_text()=="0"
@@ -130,6 +132,16 @@ def run():
         }""")
         assert restored==actual["r"] and title_score==score,(restored,title_score,score)
         assert page.evaluate("window.recordPuts")==0
+        # RESULT has its own title action (no pause confirmation).
+        click("start");screen("READY");page.clock.run_for(1100);screen("PLAY")
+        page.keyboard.down("ArrowDown")
+        for _ in range(180):
+            page.clock.run_for(1000)
+            if page.locator("#screen-RESULT").is_visible():break
+            page.keyboard.up("ArrowDown");page.clock.run_for(34);page.keyboard.down("ArrowDown")
+        page.keyboard.up("ArrowDown");screen("RESULT")
+        page.wait_for_function("window.recordCompletes===1")
+        click("title");screen("TITLE");assert not page.locator("#modal").is_visible()
         # Inject the documented SecurityError at the browser API boundary.
         # This is a denial-path simulation, not a native permission toggle.
         denied=b.new_page(viewport={"width":1280,"height":720})
@@ -148,6 +160,6 @@ def run():
         denied.wait_for_function("document.querySelector('#screens').dataset.screen==='PLAY'")
         assert not errors,errors
         b.close()
-    print(json.dumps({"stage":"02-D","navigation":"PASS","seedFailurePaths":["TITLE","PAUSE","RESULT"],"errors":errors}))
+    print(json.dumps({"stage":"02-D","navigation":"PASS","seedFailurePaths":["TITLE","PAUSE","RESULT"],"confirmTitleCancel":True,"resultTitle":True,"errors":errors}))
     print(json.dumps({"stage":"02-I","actualResult":actual,"reloadScore":score,"denialSimulation":"play continues with writes disabled","errors":errors}))
 if __name__=="__main__":run()

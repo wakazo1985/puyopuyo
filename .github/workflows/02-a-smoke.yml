@@ -44,6 +44,7 @@ jobs:
           python -m http.server 8000 --bind 127.0.0.1 --directory stage > /tmp/puyopuyo-http.log 2>&1 &
           server_pid=$!
           trap 'kill $server_pid 2>/dev/null || true' EXIT
+          python tests/browser/route_closure.py
           python tests/browser/navigation.py
           python tests/browser/gamepad.py
           python tests/browser/gamepad_settings.py

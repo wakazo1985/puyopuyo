@@ -46,7 +46,7 @@ export function mountSettings(root,service,{confirm,show,updateKeys,onError=()=>
   if(!service)return false;
   if(saving)return true;
   if(a==='apply'&&['VOLUME','DISPLAY'].includes(screen)){const p={};for(const e of root.querySelectorAll('#screen-'+screen+' [data-setting]'))p[e.dataset.setting]=e.type==='checkbox'?e.checked:['master','bgm','se','textScale'].includes(e.dataset.setting)?Number(e.value):e.value;run(()=>service.save(p));return true;}
-  if(screen==='CONTROLS'&&a==='capture'){capturing={ctx:el.dataset.ctx,key:el.dataset.keyAction};keys=null;controls().querySelector('[data-capture]').textContent='新しいキーを押してください（取消可能）';controls().querySelector('[data-cancel-key]').hidden=false;return true;}
+  if(screen==='CONTROLS'&&a==='capture'){capturing={ctx:el.dataset.ctx,key:el.dataset.keyAction};keys=null;controls().querySelector('[data-capture]').textContent='新しいキーを押してください（取消可能）';controls().querySelector('[data-cancel-key]').hidden=false;controls().querySelector('[data-save-keys]').hidden=true;return true;}
   if(a==='cancelKey'){cancel();return true;}
   if(a==='saveKeys'&&keys){run(async()=>{await service.save({keys});cancel();updateKeys();});return true;}
   if(screen==='CONTROLS'&&a==='reset'){confirm({title:'キー設定を初期化しますか？',message:'キーだけ標準へ戻します。',onConfirm:()=>run(async()=>{await service.save({keys:structuredClone(DEFAULTS)});cancel();updateKeys();})});return true;}
