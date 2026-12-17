@@ -3,9 +3,11 @@ No product/audio API replacement. FFmpeg pulse packet PTS uses the host clock
 and actual stream latency; the 95 measured waveforms must match stock SE.
 This is digital virtual-output evidence, never physical speaker latency.
 """
-from array import array
-from itertools import accumulate
-from operator import mul
+import base64
+import zlib
+import hashlib
+import numpy as np
+from scipy.signal import correlate
 from bisect import bisect_right
 import json
 import math
@@ -16,32 +18,38 @@ import subprocess
 import tempfile
 import time
 
-RATE=8000
-FRAGMENT_BYTES=320
-TEMPLATE_SAMPLES=400
+RATE=48000
+CHANNELS=2
+FRAME_BYTES=2*CHANNELS
+FRAGMENT_BYTES=RATE*FRAME_BYTES//50  # 20 ms, native sink format
+TEMPLATE_SAMPLES=RATE*150//1000
+SCORE_MIN=.60
 
 def percentile(values):
     ordered=sorted(values)
     return {"n":len(ordered),"p95":ordered[math.ceil(.95*len(ordered))-1],"max":ordered[-1]}
 
 def match_reference(fragment,reference):
-    """Positive normalized waveform correlation with a real signal energy floor."""
-    data=array("h",fragment);ref=array("h",reference)
-    n=len(ref);ref_energy=sum(x*x for x in ref)
+    """SciPy FFT matched filter, normalized by the actual window energy.
+    Use the complete first 150 ms (or the complete shorter stock clip).
+    Zero lag is the original source's first sample, never its loudest peak.
+    """
+    data=np.asarray(fragment,dtype=np.float64);ref=np.asarray(reference,dtype=np.float64)
+    n=len(ref);ref_energy=float(np.dot(ref,ref))
     if n==0 or ref_energy<n*16:raise RuntimeError("Silent reference")
-    energy=[0,*accumulate(x*x for x in data)]
-    best=None;score=-1
-    for i in range(len(data)-n+1):
-        signal_energy=energy[i+n]-energy[i]
-        if signal_energy<n*16:continue
-        dot=sum(map(mul,ref,data[i:i+n]))
-        if dot<=0:continue
-        correlation=dot*dot/(ref_energy*signal_energy)
-        if correlation>score:
-            best=(i,dot/ref_energy,math.sqrt(signal_energy/n),correlation)
-            score=correlation
-    if best is None:raise RuntimeError("No non-silent positively correlated output")
-    return best
+    energy=np.concatenate(([0.],np.cumsum(data*data)))
+    window_energy=energy[n:]-energy[:-n]
+    dot=correlate(data,ref,mode="valid",method="fft")
+    valid=(window_energy>=n*16)&(dot>0)
+    if not np.any(valid):raise RuntimeError("No non-silent positively correlated output")
+    scores=np.full(len(dot),-1.)
+    scores[valid]=np.minimum(1.,dot[valid]**2/(ref_energy*window_energy[valid]))
+    i=int(np.argmax(scores))
+    return i,float(dot[i]/ref_energy),math.sqrt(window_energy[i]/n),float(scores[i])
+
+def mono_frames(raw):
+    """Preserve native sample alignment; downmix only after timestamped capture."""
+    return np.frombuffer(raw,dtype="<i2").reshape(-1,CHANNELS).astype(np.float64).mean(axis=1)
 
 # Direct packet dump: no muxer, -copyts, or timestamp offset. The timestamp
 # comes from libavdevice's Pulse demuxer, alongside the same packet's PCM.
@@ -63,11 +71,11 @@ def decode_dump(path):
             for match in HEX_LINE.finditer(dump):
                 if int(match.group(1),16)!=len(payload):raise RuntimeError("Pulse packet hex offset mismatch")
                 payload.extend(bytes.fromhex(match.group(2)))
-            if size<=0 or size%2 or len(payload)!=size or not math.isfinite(pts):
+            if size<=0 or size%FRAME_BYTES or len(payload)!=size or not math.isfinite(pts):
                 raise RuntimeError("Pulse packet/sample mismatch "+json.dumps({"declared":size,"decoded":len(payload),"ptsMs":pts}))
             if packets and pts<=packets[-1][0]:
                 raise RuntimeError("Nonmonotonic native Pulse timestamp "+json.dumps({"previous":packets[-1][0],"next":pts}))
-            packets.append((pts,len(raw)//2,size//2));raw.extend(payload)
+            packets.append((pts,len(raw)//FRAME_BYTES,size//FRAME_BYTES));raw.extend(payload)
     return bytes(raw),packets
 
 def epoch_ms():return time.time_ns()/1e6
@@ -97,7 +105,7 @@ class Capture:
             silence_err=self.silence_log.open("wb");self.files.append(silence_err)
             self.silence=subprocess.Popen(["ffmpeg","-nostdin","-hide_banner","-loglevel","warning","-re","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-c:a","pcm_s16le","-f","pulse","-device",sink,"-buffer_duration","20","chain-puzzle-preroll"],stdout=subprocess.DEVNULL,stderr=silence_err)
             err=self.log.open("wb");out=self.path.open("wb");self.files.extend([err,out])
-            self.proc=subprocess.Popen(["stdbuf","-oL","ffprobe","-v","warning","-f","pulse","-sample_rate",str(RATE),"-channels","1","-fragment_size",str(FRAGMENT_BYTES),"-wallclock","1",*DUMP_ARGS,"-i",self.source],stdout=out,stderr=err)
+            self.proc=subprocess.Popen(["stdbuf","-oL","ffprobe","-v","warning","-f","pulse","-sample_rate",str(RATE),"-channels",str(CHANNELS),"-fragment_size",str(FRAGMENT_BYTES),"-wallclock","1",*DUMP_ARGS,"-i",self.source],stdout=out,stderr=err)
             deadline=time.monotonic()+12
             while time.monotonic()<deadline:
                 if self.proc.poll() is not None or self.silence.poll() is not None:
@@ -145,9 +153,9 @@ class Capture:
         first_draw=origin+result["samples"][0]["drawAt"]
         last_draw=origin+result["samples"][-1]["drawAt"]
         gaps=[packets[i+1][0]-(p[0]+p[2]*1000/RATE) for i,p in enumerate(packets[:-1])]
-        coverage={"firstPacketEpochMs":starts[0],"lastPacketEndEpochMs":end_ms,"firstDrawEpochMs":first_draw,"lastDrawEpochMs":last_draw,"packets":len(packets),"sampleCount":len(raw)//2,"maxPacketGapMs":max(gaps,default=0),"maxPacketOverlapMs":max([-g for g in gaps],default=0),"preRoll":self.ready}
+        coverage={"firstPacketEpochMs":starts[0],"lastPacketEndEpochMs":end_ms,"firstDrawEpochMs":first_draw,"lastDrawEpochMs":last_draw,"packets":len(packets),"sampleCount":len(raw)//FRAME_BYTES,"maxPacketGapMs":max(gaps,default=0),"maxPacketOverlapMs":max([-g for g in gaps],default=0),"preRoll":self.ready}
         print(json.dumps({"stage":"02-L","virtualOutputCoverage":coverage},ensure_ascii=False),flush=True)
-        if starts[0]>first_draw-200 or end_ms<last_draw+300:
+        if starts[0]>first_draw-200 or end_ms<last_draw+300+1000*TEMPLATE_SAMPLES/RATE:
             raise RuntimeError("Capture missing required window "+json.dumps(coverage))
         if max(gaps,default=0)>50 or min(gaps,default=0)<-50:
             raise RuntimeError("Native Pulse packet time discontinuity "+json.dumps(coverage))
@@ -170,23 +178,49 @@ class Capture:
         for chain in range(1,20):
             path=Path(root)/"stage"/"puyopuyo"/"assets"/"audio"/"se"/f"chain-{chain:02d}.wav"
             reference=subprocess.check_output(["ffmpeg","-v","error","-i",str(path),"-ar",str(RATE),"-ac","1","-f","s16le","-"])
-            if len(reference)<TEMPLATE_SAMPLES*2:raise RuntimeError("Reference SE shorter than template: "+str(chain))
-            refs[chain]=reference[:TEMPLATE_SAMPLES*2]
-        matches=[];previous=-1
+            ref=np.frombuffer(reference,dtype="<i2").astype(np.float64)
+            if len(ref)<RATE//20:raise RuntimeError("Reference SE shorter than 50ms: "+str(chain))
+            refs[chain]=ref[:TEMPLATE_SAMPLES]
+        matches=[];failures=[];previous=-1
+        mono=mono_frames(raw)
         for sample in result["samples"]:
             target=origin+sample["drawAt"]
-            lo=position(target-200);hi=position(target+300)
-            if hi-lo<TEMPLATE_SAMPLES:raise RuntimeError("Insufficient output window")
             reference=refs[sample["chain"]]
-            segment=raw[lo*2:hi*2]
-            match,factor,rms,correlation=match_reference(segment,reference)
-            index=lo+match
-            # Reject silence, unrelated signals and ambiguous ordering.
-            # Do not derive a timestamp from a requested event without PCM.
-            if correlation<.60 or index<=previous:
-                raise RuntimeError("Unmatched actual output "+json.dumps({"board":sample["board"],"chain":sample["chain"],"factor":factor,"rms":rms,"score":correlation}))
-            previous=index
-            output=stamp(index)
-            matches.append({"board":sample["board"],"chain":sample["chain"],"drawEpochMs":target,"outputEpochMs":output,"absoluteDifferenceMs":abs(output-target),"gain":factor,"rms":rms,"matchScore":correlation})
+            # Search the same full onset window, then retain the whole reference
+            # following each candidate. Packet PTS, not request time, gives lag.
+            lo=position(target-200);hi=position(target+300)+len(reference)
+            if hi>len(mono) or hi-lo<len(reference):raise RuntimeError("Insufficient output window")
+            try:
+                match,factor,rms,correlation=match_reference(mono[lo:hi],reference)
+                index=lo+match;output=stamp(index)
+                initial=mono[index:index+RATE//20]
+                early=reference[:RATE//20]
+                denominator=float(np.dot(initial,initial)*np.dot(early,early))
+                early_score=float(np.dot(initial,early)**2/denominator) if denominator>0 else 0.
+                row={"board":sample["board"],"chain":sample["chain"],"drawEpochMs":target,"outputEpochMs":output,"absoluteDifferenceMs":abs(output-target),"gain":factor,"rms":rms,"matchScore":correlation,"first50msScore":early_score,"referenceMs":len(reference)*1000/RATE}
+                if correlation<SCORE_MIN or index<=previous:
+                    row["failure"]="correlation or chronological order"
+                    failures.append(row)
+                else:
+                    previous=index
+                    matches.append(row)
+            except RuntimeError as e:
+                row={"board":sample["board"],"chain":sample["chain"],"drawEpochMs":target,"failure":str(e)}
+                failures.append(row)
+            # All 95 results, including failing windows, are kept in the job log.
+            print(json.dumps({"stage":"02-L","virtualOutputMatch":row},ensure_ascii=False),flush=True)
+            if "failure" in row and len(failures)<=3:
+                # Recoverable exact runner-generated PCM and native packet map
+                # for offline diagnosis, not a substitute for current evidence.
+                data=raw[lo*FRAME_BYTES:hi*FRAME_BYTES]
+                window_packets=[p for p in packets if p[1]+p[2]>lo and p[1]<hi]
+                enc=base64.b64encode(zlib.compress(data,9)).decode("ascii")
+                key=f"{sample['board']}:{sample['chain']}"
+                chunks=[enc[i:i+4000] for i in range(0,len(enc),4000)]
+                print(json.dumps({"stage":"02-L","failedPCM":{"key":key,"lo":lo,"hi":hi,"rate":RATE,"channels":CHANNELS,"packets":window_packets,"sha256":hashlib.sha256(data).hexdigest(),"chunks":len(chunks)}},ensure_ascii=False),flush=True)
+                for i,chunk in enumerate(chunks):
+                    print(json.dumps({"stage":"02-L","pcmChunk":{"key":key,"i":i,"zlibBase64":chunk}}),flush=True)
+        if failures:
+            raise RuntimeError("Unmatched actual output "+json.dumps({"matched":len(matches),"failed":len(failures),"failures":failures}))
         stats=percentile([m["absoluteDifferenceMs"] for m in matches])
-        return {"source":self.source,"sampleRate":RATE,"fragmentBytes":FRAGMENT_BYTES,"packets":len(packets),"samples":len(raw)//2,"firstPacketEpochMs":starts[0],"lastPacketEpochMs":starts[-1],"matches":matches,"timing":stats,"physical":"NOT_RUN"}
+        return {"source":self.source,"sampleRate":RATE,"channels":CHANNELS,"fragmentBytes":FRAGMENT_BYTES,"packets":len(packets),"samples":len(raw)//FRAME_BYTES,"firstPacketEpochMs":starts[0],"lastPacketEpochMs":starts[-1],"matches":matches,"timing":stats,"physical":"NOT_RUN"}

@@ -40,12 +40,17 @@ jobs:
           python -m playwright install --with-deps ${{ matrix.engine }}
       - name: Validate direct PCM packet decoder and 95-reference matcher
         if: matrix.engine == 'webkit'
-        run: python tests/browser/pulse_capture_selftest.py
+        run: |
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python tests/browser/pulse_capture_selftest.py > /tmp/02-l-synthetic.log 2>&1 || { tail -c 4000 /tmp/02-l-synthetic.log; exit 1; }
+          tail -n 1 /tmp/02-l-synthetic.log
+          python tests/browser/pulse_capture_selftest.py --stock stage/puyopuyo/assets/audio/se > /tmp/02-l-stock-synthetic.log 2>&1 || { tail -c 4000 /tmp/02-l-stock-synthetic.log; exit 1; }
+          tail -n 1 /tmp/02-l-stock-synthetic.log
       - name: Start an actual virtual audio output for the Linux runner
         run: |
           pulseaudio --start --exit-idle-time=-1
           pactl info
-          pactl load-module module-null-sink sink_name=chain_puzzle rate=48000 channels=2
+          pactl load-module module-null-sink sink_name=chain_puzzle rate=48000 channels=2 format=s16le
           pactl set-default-sink chain_puzzle
           pactl list short sinks
           echo "PULSE_SINK=chain_puzzle" >> "$GITHUB_ENV"

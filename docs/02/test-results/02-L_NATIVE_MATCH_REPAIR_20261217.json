@@ -1,0 +1,111 @@
+{
+  "stage": "02-L",
+  "date": "2026-12-17 JST",
+  "inputCommit": "44e523f10fadc0055537e583f3ac334850d13573",
+  "run": 49991202609,
+  "webkit": {
+    "job": 154095017841,
+    "pass": 23,
+    "fail": 1,
+    "failed": "se_realtime.py",
+    "coverage": {
+      "firstPacketEpochMs": 1797488584415.514,
+      "lastPacketEndEpochMs": 1797488624118.685,
+      "firstDrawEpochMs": 1797488586001,
+      "lastDrawEpochMs": 1797488623107,
+      "packets": 2066,
+      "sampleCount": 313156,
+      "maxPacketGapMs": 21.357177734375,
+      "maxPacketOverlapMs": 4.473876953125,
+      "preRoll": {
+        "firstPacketEpochMs": 1797488584415.514,
+        "lastPacketEpochMs": 1797488585053.206,
+        "hostNow": 1797488585315.598,
+        "preRollMs": 637.692138671875,
+        "packets": 23
+      }
+    },
+    "rawTiming": {
+      "event": {
+        "n": 95,
+        "p95": 2.000000000001819,
+        "max": 2.000000000003638
+      },
+      "draw": {
+        "n": 95,
+        "p95": 8.999999999996362,
+        "max": 10
+      },
+      "outputEstimate": {
+        "n": 95,
+        "p95": 35767.902495054426,
+        "max": 37281.90249453968
+      }
+    },
+    "error": {
+      "board": "PARARA-1",
+      "chain": 3,
+      "factor": 0.030111789372730475,
+      "rms": 22.561582391312893,
+      "score": 0.5620731291198953,
+      "threshold": 0.6
+    },
+    "failureScope": "first failure stopped prior matcher; later 92 references not evaluated"
+  },
+  "firefox": {
+    "job": 154095017352,
+    "pass": 24,
+    "fail": 0
+  },
+  "chromium": {
+    "run": 49991202667,
+    "job": 154095014610,
+    "allRegression": "success"
+  },
+  "analysis": {
+    "confirmed": "native packet coverage verified; first 50ms correlation below 0.60",
+    "notConfirmed": "exact reason actual output did not match old template; old capture was discarded on failure",
+    "stockSourceBlobVerified": 19,
+    "sourceEnergy8kHzMono": [
+      {
+        "chain": 3,
+        "first50Rms": 561.7,
+        "max50Rms": 2301.7,
+        "peakTemplateOffsetMs": 161.9
+      },
+      {
+        "chain": 4,
+        "first50Rms": 127.7,
+        "max50Rms": 5543.6,
+        "peakTemplateOffsetMs": 225.8
+      }
+    ],
+    "repair": "capture native 48000Hz/2ch/s16le sink; keep native packet PTS; downmix after recording; stock prefix 150ms (or entire shorter clip); SciPy FFT normalized positive matched filter; offset always source sample 0; same 0.60 correlation and p95<=80ms/max<=150ms gates; all 95 outcomes logged, first 3 failure windows compressed and checksum-logged for deterministic reanalysis",
+    "sources": [
+      "https://www.freedesktop.org/projects/pulseaudio/Documentation/User/Modules/",
+      "https://ffmpeg.org/ffmpeg-devices.html",
+      "https://ffmpeg.org/doxygen/trunk/pulse_8c_source.html",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.correlate.html",
+      "https://pypi.org/project/scipy/1.17.0/",
+      "https://pypi.org/project/numpy/2.3.5/"
+    ]
+  },
+  "local": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "synthetic": {
+      "matches": 95,
+      "maxMs": 40.000244140625,
+      "minScore": 0.9999999999999997
+    },
+    "stockSynthetic": {
+      "matches": 95,
+      "maxMs": 40.000244140625,
+      "minScore": 0.9994405700919564,
+      "scope": "19 verified CC0 Ogg originals decoded to WAV locally; chain.13 production gain guard applied; known 40ms timing, gain .096, deterministic noise; not real playback, exact production WAV hash may differ by FFmpeg build"
+    },
+    "controls": "incomplete last line ignored, 2 missing windows rejected, all-zero PCM rejected, corrupt packet size rejected, unrelated waveform below 0.60; syntax Python2/2 YAML+6 shell steps pass",
+    "actualPulse": "socket Operation not permitted; actual output and physical device remain untested"
+  },
+  "gate": "11/13 unchanged; 02-L NOT PASS; do not start 02-M; naive raw output timestamp invalid on fixed Linux/WebKit; actual CI rerun pending; physical PC/audio/controller/performance NOT_RUN."
+}
