@@ -1,0 +1,1155 @@
+{
+  "date": "2026-12-18 JST",
+  "stage": "01-B",
+  "scope": "offline single-player/CPU replay, local backup, schema and integrity validation; excluded local-human versus, local tournament, character favorites",
+  "repositories": {
+    "m2-md/input-recording-deterministic-replay": {
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "version": "1.0.0",
+      "licenseDeclaration": "MIT",
+      "sourceLicensePath": "LICENSE",
+      "githubLicense": "MIT",
+      "dependencies": {},
+      "peerDependencies": {},
+      "devDependencies": {
+        "@types/node": "^22.0.0",
+        "typescript": "^5.6.0",
+        "vite": "^6.0.0",
+        "vite-node": "^2.1.0",
+        "vitest": "^2.1.0"
+      },
+      "upstreamTestCommand": "vitest run",
+      "licenseStatus": "source license notice confirmed; final integration not yet tested"
+    },
+    "HsienW/natrix": {
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "version": "1.0.0",
+      "licenseDeclaration": "ISC",
+      "sourceLicensePath": "LICENSE",
+      "githubLicense": "MIT",
+      "dependencies": {},
+      "peerDependencies": {},
+      "devDependencies": {
+        "@babel/core": "^7.29.7",
+        "@babel/preset-env": "^7.29.7",
+        "babel-jest": "^30.4.1",
+        "babel-loader": "^10.1.1",
+        "compression-webpack-plugin": "^12.0.0",
+        "css-loader": "^7.1.4",
+        "html-webpack-plugin": "^5.6.8",
+        "jest": "^30.4.2",
+        "jest-environment-jsdom": "^30.4.1",
+        "style-loader": "^4.0.0",
+        "webpack": "^5.109.2",
+        "webpack-cli": "^7.2.2",
+        "webpack-dev-server": "^6.0.0"
+      },
+      "upstreamTestCommand": "jest --runInBand",
+      "licenseStatus": "MIT file / ISC metadata conflict, reference only pending clarification"
+    },
+    "101arrowz/fflate": {
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "version": "0.8.4",
+      "licenseDeclaration": "MIT",
+      "sourceLicensePath": "LICENSE",
+      "githubLicense": "MIT",
+      "dependencies": {},
+      "peerDependencies": {},
+      "devDependencies": {
+        "@parcel/service-worker": "^2.9.3",
+        "@types/node": "^25.8.0",
+        "@types/pako": "*",
+        "@types/react": "^18.2.21",
+        "@types/react-dom": "^18.2.7",
+        "jszip": "^3.10.2",
+        "pako": "^2.2.0",
+        "parcel": "^2.9.3",
+        "preact": "^10.17.1",
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0",
+        "simple-git": "^3.19.1",
+        "terser": "^5.47.1",
+        "tiny-inflate": "*",
+        "ts-node": "^10.9.2",
+        "typedoc": "^0.28.19",
+        "typedoc-plugin-markdown": "^4.11.0",
+        "typescript": "^6.0.3",
+        "uvu": "^0.5.6",
+        "uzip": "*"
+      },
+      "upstreamTestCommand": "TS_NODE_PROJECT=test/tsconfig.json uvu -b -r ts-node/register test",
+      "licenseStatus": "source license notice confirmed; final integration not yet tested"
+    },
+    "fastify/secure-json-parse": {
+      "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+      "version": "4.1.1",
+      "licenseDeclaration": "BSD-3-Clause",
+      "sourceLicensePath": "LICENSE",
+      "githubLicense": "NOASSERTION",
+      "dependencies": {},
+      "peerDependencies": {},
+      "devDependencies": {
+        "airtap": "^5.0.0",
+        "airtap-playwright": "^1.0.1",
+        "c8": "^12.0.0",
+        "eslint": "^9.17.0",
+        "neostandard": "^0.13.0",
+        "playwright": "^1.43.1",
+        "tape": "^5.7.5",
+        "tstyche": "^7.1.0"
+      },
+      "upstreamTestCommand": "c8 --all --include index.js --check-coverage --100 npm run test:unit && npm run test:typescript",
+      "licenseStatus": "source license notice confirmed; final integration not yet tested"
+    },
+    "jsontypedef/json-typedef-js": {
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "version": "0.1.1",
+      "licenseDeclaration": "MIT",
+      "sourceLicensePath": "LICENSE",
+      "githubLicense": "MIT",
+      "dependencies": {},
+      "peerDependencies": {},
+      "devDependencies": {
+        "@types/jest": "^26.0.20",
+        "@types/node": "^13.9.1",
+        "jest": "^26.6.3",
+        "ts-jest": "^26.5.1",
+        "typedoc": "^0.17.4",
+        "typescript": "^3.8.3"
+      },
+      "upstreamTestCommand": "jest",
+      "licenseStatus": "MIT source; separate pinned spec fixture license unresolved, do not adopt test fixture"
+    },
+    "epoberezkin/fast-json-stable-stringify": {
+      "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+      "version": "2.1.0",
+      "licenseDeclaration": "MIT",
+      "sourceLicensePath": "LICENSE",
+      "githubLicense": "NOASSERTION",
+      "dependencies": {},
+      "peerDependencies": {},
+      "devDependencies": {
+        "benchmark": "^2.1.4",
+        "coveralls": "^3.0.0",
+        "eslint": "^6.7.0",
+        "fast-stable-stringify": "latest",
+        "faster-stable-stringify": "latest",
+        "json-stable-stringify": "latest",
+        "nyc": "^14.1.0",
+        "pre-commit": "^1.2.2",
+        "tape": "^4.11.0"
+      },
+      "upstreamTestCommand": "npm run eslint && nyc npm run test-spec",
+      "licenseStatus": "source license notice confirmed; final integration not yet tested"
+    },
+    "feross/base64-js": {
+      "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+      "version": "1.5.1",
+      "licenseDeclaration": "MIT",
+      "sourceLicensePath": "LICENSE",
+      "githubLicense": "MIT",
+      "dependencies": {},
+      "peerDependencies": {},
+      "devDependencies": {
+        "babel-minify": "^0.5.1",
+        "benchmark": "^2.1.4",
+        "browserify": "^17.0.0",
+        "standard": "*",
+        "tape": "^5.4.0"
+      },
+      "upstreamTestCommand": "npm run lint && npm run unit",
+      "licenseStatus": "source license notice confirmed; final integration not yet tested"
+    }
+  },
+  "originals": {
+    "total": 96,
+    "new": 94,
+    "reused": 2,
+    "newByRole": {
+      "metadata/documentation": 27,
+      "source": 27,
+      "license": 6,
+      "upstream-test-or-support": 34
+    }
+  },
+  "files": [
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "cea5f4afb5deb792d78772fa24ad96ebfcd5ef59",
+      "size": 677,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "src/input.ts",
+      "upstreamBlobSha": "d842df59afc92efb6608431ce24d93a0bd2f7fb2",
+      "size": 773,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/src/input.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "src/recording.ts",
+      "upstreamBlobSha": "cfb2b298ae10f3b890e0aaf116512731bd715570",
+      "size": 5471,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/src/recording.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "3f67dcdfeb2eb353a582fc5ccbf101db24a66db3",
+      "size": 6587,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "6658874627ea50949e8e99cf44a4853cc88935d9",
+      "size": 1071,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/LICENSE",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "scripts/make-fixture.ts",
+      "upstreamBlobSha": "cb8a7fdf3bb5b490182242e44bf7a19e53c91816",
+      "size": 1268,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/scripts/make-fixture.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "src/hash.ts",
+      "upstreamBlobSha": "5aa49fb422282b2d0bd5538f5b02b6d428d2fec6",
+      "size": 1523,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/src/hash.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "package-lock.json",
+      "upstreamBlobSha": "ef901ca70fa841f371609d78d5c9126febfd3340",
+      "size": 79769,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/package-lock.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "src/rng.ts",
+      "upstreamBlobSha": "ae56a97daf6cd71639a24552445daab4ba4933d9",
+      "size": 440,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/src/rng.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "test/corruption.test.ts",
+      "upstreamBlobSha": "4580e29bc149136343614ee485bb354436d9fbdf",
+      "size": 1899,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/corruption.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "test/fixtures/canyon-session.json",
+      "upstreamBlobSha": "e075958604b5cfd951fa8957eb2376d15f7bd84a",
+      "size": 11214,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/fixtures/canyon-session.json",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "src/session.ts",
+      "upstreamBlobSha": "3d6f6551ddd4a2267662ffe2faa998b6dfcf52ca",
+      "size": 736,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/src/session.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "test/divergence.test.ts",
+      "upstreamBlobSha": "d638d3e79d42ba4dee6e46a48e539791e4102359",
+      "size": 798,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/divergence.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "src/sim.ts",
+      "upstreamBlobSha": "f35028c61fd3f9cef2d187d0cd28d78017d35cd3",
+      "size": 4220,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/src/sim.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "test/desync.test.ts",
+      "upstreamBlobSha": "ad42a6fabba7f83e3f40a79d9fe7ff49760cc865",
+      "size": 1292,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/desync.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "test/recording.test.ts",
+      "upstreamBlobSha": "80c74382504427d0fd82dc7b277ec277ba35d083",
+      "size": 2950,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/recording.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "test/regression.test.ts",
+      "upstreamBlobSha": "0e971aff58422b984061b5b89a016f04e155783b",
+      "size": 716,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/regression.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "test/traps.test.ts",
+      "upstreamBlobSha": "dbefdf41df1b23027ce5175a6befabdf53137a8e",
+      "size": 528,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/traps.test.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "jest.config.js",
+      "upstreamBlobSha": "87384751f2cac419645606fbb8444ce0e145cde0",
+      "size": 307,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/jest.config.js",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "m2-md/input-recording-deterministic-replay",
+      "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+      "upstreamPath": "tsconfig.json",
+      "upstreamBlobSha": "87c58372a53f215d66eff3116483b924afd31a92",
+      "size": 378,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/tsconfig.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "08c02c2a749982bfade59333c9d897469e3054a8",
+      "size": 1362,
+      "localPath": "docs/01/third_party/natrix/package.json",
+      "reusedExisting": true,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "8a753287e5ca4a3e24dce4635de5ced4d6de2657",
+      "size": 7207,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "197110e59747cf78a65dee3c722e1912853b6435",
+      "size": 1063,
+      "localPath": "docs/01/third_party/natrix/LICENSE",
+      "reusedExisting": true,
+      "role": "license"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": ".babelrc",
+      "upstreamBlobSha": "a29ac9986c16f6d43d17626144d9c312fbe7d0b9",
+      "size": 47,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/.babelrc",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "src/js/random/seeded-rng.js",
+      "upstreamBlobSha": "376afa895e3c9c595dd63705ec89f464433693d8",
+      "size": 1525,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/src/js/random/seeded-rng.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "src/js/state/state-hash.js",
+      "upstreamBlobSha": "c6667a72c4b3ab97d77c4142196612bd41d7fc93",
+      "size": 1413,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/src/js/state/state-hash.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "src/js/replay/command-recorder.js",
+      "upstreamBlobSha": "5db32e0dede6fcc8ce1e39b588705fa4c7bf7ab6",
+      "size": 1018,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/src/js/replay/command-recorder.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "src/js/replay/replay-schema.js",
+      "upstreamBlobSha": "65b90e4c390224cd81ba09dc29c95ad67acb3126",
+      "size": 4938,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/src/js/replay/replay-schema.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "src/js/replay/command-log.js",
+      "upstreamBlobSha": "8b0d1381dc5d4247214c97f4a3642fe41093dbc4",
+      "size": 692,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/src/js/replay/command-log.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "src/js/state/canonical-state.js",
+      "upstreamBlobSha": "c79f4e16e42f9cdc0c946e3205651d62f447bd1d",
+      "size": 2112,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/src/js/state/canonical-state.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "src/js/replay/replay-codec.js",
+      "upstreamBlobSha": "f30a370d9fc750a63ead7aca36d4c8755cfd3045",
+      "size": 844,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/src/js/replay/replay-codec.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "src/js/replay/replay-player.js",
+      "upstreamBlobSha": "565ebdf7d4200e14d542b14fee32617af18835fd",
+      "size": 830,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/src/js/replay/replay-player.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "CHANGELOG.md",
+      "upstreamBlobSha": "bd416f49723ef4d585de8f13f05de765d57b3230",
+      "size": 6828,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/CHANGELOG.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "74cb623133529b04c4c6d2e4610f62983d1c48f3",
+      "size": 3548,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "bd36874f34b9ae537f2bbc383fdf6e320dfafe98",
+      "size": 1069,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/LICENSE",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "edba8260ffa160d34d89b07bd534ea6e13c10d6a",
+      "size": 27596,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "test/replay/command-recorder.test.js",
+      "upstreamBlobSha": "cf0957432a076d9c8bf595dee90296f72ec28447",
+      "size": 2466,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/test/replay/command-recorder.test.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "test/replay/state-hash.test.js",
+      "upstreamBlobSha": "27a88ccf1fbf56acd43a945e175d1fefef2afce4",
+      "size": 2667,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/test/replay/state-hash.test.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "test/fixtures/deterministic-replay-v1.js",
+      "upstreamBlobSha": "3c83004c8a2e62b364db7169e55656f4b67c3f0d",
+      "size": 1805,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/test/fixtures/deterministic-replay-v1.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "HsienW/natrix",
+      "commit": "2a8663e34d8657b770aca3197710fed0d7f3e7cc",
+      "upstreamPath": "test/replay/replay-codec.test.js",
+      "upstreamBlobSha": "cc93582945acde808ed88633d030f4acebfd1f3c",
+      "size": 4330,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/HsienW--natrix/test/replay/replay-codec.test.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "scripts/rewriteBuilds.ts",
+      "upstreamBlobSha": "18d6483af1e9a582dac3b6f3a1c5257df654e6cd",
+      "size": 2902,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/scripts/rewriteBuilds.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "src/node-worker.ts",
+      "upstreamBlobSha": "33dc3a3f4214835d63c20004589235183101a95d",
+      "size": 1513,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/src/node-worker.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "test/0-valid.ts",
+      "upstreamBlobSha": "99516b44c69113c963bd02e28a09e902a1ab11ac",
+      "size": 827,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/test/0-valid.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "src/worker.ts",
+      "upstreamBlobSha": "62904fa3c7ebf2375ffc59239e363d47c1860ffe",
+      "size": 628,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/src/worker.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "scripts/buildUMD.ts",
+      "upstreamBlobSha": "f5c0d67b053fcdcf05648462d09554d8cb8b62c1",
+      "size": 1475,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/scripts/buildUMD.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "src/index.ts",
+      "upstreamBlobSha": "cb3d3eb12b8e92f0e9b8b59a7a90bc3844f084bc",
+      "size": 126157,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/src/index.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "scripts/cpGHPages.ts",
+      "upstreamBlobSha": "e332409f2a6639aac5d576ba4626e2b9052627db",
+      "size": 737,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/scripts/cpGHPages.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "test/1-size.ts",
+      "upstreamBlobSha": "c2cc2471164f9349b5501a06daa318265d6a57da",
+      "size": 925,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/test/1-size.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "test/4-streams.ts",
+      "upstreamBlobSha": "c85887d364e0ef3097c3666284a157f19a1599d0",
+      "size": 41,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/test/4-streams.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "tsconfig.json",
+      "upstreamBlobSha": "00d70d328670d6ca979bc1ab621fd18e626475ca",
+      "size": 342,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/tsconfig.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "test/tsconfig.json",
+      "upstreamBlobSha": "95d126da03f5a90685d305cd00fbdb9570b646ad",
+      "size": 207,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/test/tsconfig.json",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "test/5-async.ts",
+      "upstreamBlobSha": "c3c6c42eec984a6af48dc2cbe809e634355f4f7b",
+      "size": 62,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/test/5-async.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "test/2-perf.ts",
+      "upstreamBlobSha": "71f418df4cb192a7afd24f12108806d0228b2a85",
+      "size": 1446,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/test/2-perf.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "tsconfig.esm.json",
+      "upstreamBlobSha": "a3da577038f359d17a1de26bc3bc81d6621116e5",
+      "size": 134,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/tsconfig.esm.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "test/util.ts",
+      "upstreamBlobSha": "13f74527fb559b458c9047b39682aba9aa2957e3",
+      "size": 6512,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/test/util.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "upstreamPath": "test/3-zip.ts",
+      "upstreamBlobSha": "840a999758acbc800e816e757776b96333e78969",
+      "size": 17,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/101arrowz--fflate/test/3-zip.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "fastify/secure-json-parse",
+      "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+      "upstreamPath": "index.js",
+      "upstreamBlobSha": "c9b41854caf32e45570ae36d7d8fe0ee97be1062",
+      "size": 5712,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/index.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "fastify/secure-json-parse",
+      "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "43151a3033be8673a7349ac1dbbaab0c904176d2",
+      "size": 1850,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "fastify/secure-json-parse",
+      "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+      "upstreamPath": "eslint.config.js",
+      "upstreamBlobSha": "89fd678fe2a82d7fe3be869fffd71b3631c61c6a",
+      "size": 135,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/eslint.config.js",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "fastify/secure-json-parse",
+      "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+      "upstreamPath": "test/index.test.js",
+      "upstreamBlobSha": "8c0c1ada0ddb48f3ac1775ccdb58a23569101740",
+      "size": 21466,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/test/index.test.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "fastify/secure-json-parse",
+      "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+      "upstreamPath": ".airtap.yml",
+      "upstreamBlobSha": "f5fc1fec27a53ca27e19381229046ce03f729317",
+      "size": 98,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/.airtap.yml",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "fastify/secure-json-parse",
+      "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "a9e2ea43f654713663b296cb3aa6e548c7322625",
+      "size": 16303,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "fastify/secure-json-parse",
+      "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "c537188cbc15d1e03c3a6c3c1d2a8c4407a80a91",
+      "size": 1768,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/LICENSE",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "fastify/secure-json-parse",
+      "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+      "upstreamPath": "types/index.d.ts",
+      "upstreamBlobSha": "4ccce045545b698f7ecf0e1c584a9e1ca2f6cf40",
+      "size": 2358,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/types/index.d.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-js",
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "58cafea98dceebfb92c0ecc4570aec0ee0a51048",
+      "size": 5428,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/jsontypedef--json-typedef-js/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-js",
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "upstreamPath": "src/rfc3339.test.ts",
+      "upstreamBlobSha": "6965cc637e6fe34e22853eb44690142a6760cf35",
+      "size": 1365,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/jsontypedef--json-typedef-js/src/rfc3339.test.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-js",
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "upstreamPath": ".gitmodules",
+      "upstreamBlobSha": "3bc1676c9b90f0582c38179c58e6ad076aaf6e11",
+      "size": 118,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/jsontypedef--json-typedef-js/.gitmodules",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-js",
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "a11b8d0d4653ed3850922a1c47292cfb51638ea9",
+      "size": 808,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/jsontypedef--json-typedef-js/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-js",
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "upstreamPath": "src/index.ts",
+      "upstreamBlobSha": "af49772b72e36736e96eac48fd1c524061eb346d",
+      "size": 429,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/jsontypedef--json-typedef-js/src/index.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-js",
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "upstreamPath": "src/index.test.ts",
+      "upstreamBlobSha": "3ec8c3a8641baa66010b940a1159ac1510c4f5db",
+      "size": 1811,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/jsontypedef--json-typedef-js/src/index.test.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "fastify/secure-json-parse",
+      "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+      "upstreamPath": "types/index.tst.ts",
+      "upstreamBlobSha": "3c99893f5cf20091d1256eb6c6b1c2af00ba045a",
+      "size": 1774,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/types/index.tst.ts",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-js",
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "aad4cc3362f0110da96785b290e9dc7f2df8852b",
+      "size": 1090,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/jsontypedef--json-typedef-js/LICENSE",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-js",
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "upstreamPath": "src/rfc3339.ts",
+      "upstreamBlobSha": "012c768f394fef89429980b300043c6bd0dbfc37",
+      "size": 1255,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/jsontypedef--json-typedef-js/src/rfc3339.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-js",
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "upstreamPath": "tsconfig.json",
+      "upstreamBlobSha": "d5222a67767fe0300ae2a31d7e9bb1f167de367c",
+      "size": 226,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/jsontypedef--json-typedef-js/tsconfig.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "epoberezkin/fast-json-stable-stringify",
+      "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "c932223b1e2c2f3ca84e318c83ce4ce5201ebd5b",
+      "size": 1145,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/LICENSE",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "epoberezkin/fast-json-stable-stringify",
+      "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+      "upstreamPath": "index.d.ts",
+      "upstreamBlobSha": "23e46cafc140a3ed99104ba1997f34b2414f9ef4",
+      "size": 110,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/index.d.ts",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-js",
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "upstreamPath": "src/validate.ts",
+      "upstreamBlobSha": "2248e6a8b702a81af59ba960aa0260a0f63e68bc",
+      "size": 12213,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/jsontypedef--json-typedef-js/src/validate.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-js",
+      "commit": "ab4678ad38f05df43a3c16559a7b9ac515e6648c",
+      "upstreamPath": "src/schema.ts",
+      "upstreamBlobSha": "d3685471fc711fd59bc62b930282130b57cc9e6b",
+      "size": 13499,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/jsontypedef--json-typedef-js/src/schema.ts",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "epoberezkin/fast-json-stable-stringify",
+      "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "02cf49ff385b8bd478b67c2e2392f2e392d8926a",
+      "size": 3517,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "epoberezkin/fast-json-stable-stringify",
+      "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+      "upstreamPath": ".eslintrc.yml",
+      "upstreamBlobSha": "1c77b0d479035958b213209cbb1f65092f17496b",
+      "size": 562,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/.eslintrc.yml",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "epoberezkin/fast-json-stable-stringify",
+      "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+      "upstreamPath": "test/str.js",
+      "upstreamBlobSha": "99a9ade18bb85760a173ffbc76e6d51ae0a25eaf",
+      "size": 1126,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/test/str.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "epoberezkin/fast-json-stable-stringify",
+      "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+      "upstreamPath": "test/to-json.js",
+      "upstreamBlobSha": "2fb2cfa3e8754a5d84eab3c61968d4af441ae217",
+      "size": 607,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/test/to-json.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "feross/base64-js",
+      "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "6d52b8acfbe771e96a1b862c620f00efd7d48d1e",
+      "size": 1081,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/LICENSE",
+      "reusedExisting": false,
+      "role": "license"
+    },
+    {
+      "repo": "feross/base64-js",
+      "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "a677b991f8744e715f79c5b95ec28dae2de06140",
+      "size": 1334,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/README.md",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "epoberezkin/fast-json-stable-stringify",
+      "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+      "upstreamPath": "test/cmp.js",
+      "upstreamBlobSha": "4efd6b59721f9f875aa8ec869293fa398569c555",
+      "size": 350,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/test/cmp.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "epoberezkin/fast-json-stable-stringify",
+      "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "754d4d2ed8c9e177491b98059c6e97129da23840",
+      "size": 1295,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "epoberezkin/fast-json-stable-stringify",
+      "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+      "upstreamPath": "test/nested.js",
+      "upstreamBlobSha": "167a358e09a2963784915cf0272b128de8d3d1e5",
+      "size": 1147,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/test/nested.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "epoberezkin/fast-json-stable-stringify",
+      "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+      "upstreamPath": "index.js",
+      "upstreamBlobSha": "c44e6a4137212cc1c577b8499bf963de2eda00e5",
+      "size": 1845,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/index.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "feross/base64-js",
+      "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+      "upstreamPath": "test/big-data.js",
+      "upstreamBlobSha": "09985215ae4052ddfda6e41486e2272f01f7a7f9",
+      "size": 586,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/test/big-data.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "feross/base64-js",
+      "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "4e58d16a21b516d6ff2cbc7132fa29f463befb9b",
+      "size": 1280,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/package.json",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "feross/base64-js",
+      "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+      "upstreamPath": "test/corrupt.js",
+      "upstreamBlobSha": "ecf475c4edb6aeee1969f29e285d86f2197b7851",
+      "size": 310,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/test/corrupt.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "feross/base64-js",
+      "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+      "upstreamPath": "index.d.ts",
+      "upstreamBlobSha": "7d9fa1d97cb668e5abdb88b8effaf28daecd88d9",
+      "size": 161,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/index.d.ts",
+      "reusedExisting": false,
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "feross/base64-js",
+      "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+      "upstreamPath": "index.js",
+      "upstreamBlobSha": "0599f3e4a67e0a0ceba72b6c863dcf1be0db9247",
+      "size": 3932,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/index.js",
+      "reusedExisting": false,
+      "role": "source"
+    },
+    {
+      "repo": "feross/base64-js",
+      "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+      "upstreamPath": "test/url-safe.js",
+      "upstreamBlobSha": "92d2dfa132212e82751b537a0df9184f6254e875",
+      "size": 587,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/test/url-safe.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "feross/base64-js",
+      "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+      "upstreamPath": "test/convert.js",
+      "upstreamBlobSha": "e129c29f1544544f2a39189246a527ae499d1658",
+      "size": 2222,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/test/convert.js",
+      "reusedExisting": false,
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "feross/base64-js",
+      "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+      "upstreamPath": "base64js.min.js",
+      "upstreamBlobSha": "908ac83fd12400f777f5dd4c034e3535e1bbd5ae",
+      "size": 2192,
+      "localPath": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/base64js.min.js",
+      "reusedExisting": false,
+      "role": "source"
+    }
+  ],
+  "unacquiredSeparateSpecFixtures": [
+    {
+      "repo": "jsontypedef/json-typedef-spec",
+      "commit": "7108b38558a5107663a07a83b7fd8b2f45f63a6c",
+      "path": "tests/invalid_schemas.json",
+      "blobSha": "069724aa31b32f8bf50d288e72be747e875bbb2b",
+      "size": 4354,
+      "status": "not archived: no explicit repository license at pinned revision; source JTD test references these fixtures"
+    },
+    {
+      "repo": "jsontypedef/json-typedef-spec",
+      "commit": "7108b38558a5107663a07a83b7fd8b2f45f63a6c",
+      "path": "tests/validation.json",
+      "blobSha": "a0abb6a6cd4dadd1e2a4ea42a6d400334b367a58",
+      "size": 79255,
+      "status": "not archived: no explicit repository license at pinned revision; source JTD test references these fixtures"
+    }
+  ]
+}
