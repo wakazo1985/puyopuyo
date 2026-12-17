@@ -78,3 +78,4 @@ jobs:
 
           python tests/browser/storage_capacity.py
           python tests/browser/gamepad.py
+          python tests/browser/accessibility.py

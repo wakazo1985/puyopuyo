@@ -1,0 +1,74 @@
+"""02-J viewport geometry in real Chromium (PC window sizes).
+DPR is emulated; 200% text scale is not a physical browser zoom measurement.
+"""
+import json
+from playwright.sync_api import sync_playwright
+BASE="http://127.0.0.1:8000/puyopuyo/"
+SIZES=[(320,568),(360,640),(390,844),(768,1024),(1280,720),(1920,1080),(568,320),(844,390),(640,360)]
+def run():
+    results=[];errors=[];dpr=[]
+    with sync_playwright() as p:
+        b=p.chromium.launch()
+        page=b.new_page(viewport={"width":1280,"height":720})
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(BASE);page.locator('#storage-notice[data-ready=true]').wait_for(state='attached')
+        def click(a):page.locator(".screen:visible [data-action="+a+"]").click()
+        def screen(s):page.wait_for_function("(s)=>document.querySelector('#screens').dataset.screen===s",arg=s)
+        def geometry():
+            return page.evaluate("""()=>{
+              const root=document.querySelector('.screen:not([hidden])'),w=innerWidth;
+              const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
+              const targets=[...root.querySelectorAll('button:not([hidden])')].filter(visible).map(e=>{const r=e.getBoundingClientRect();return {text:e.textContent,w:r.width,h:r.height,x:r.left,right:r.right};});
+              return {screen:document.querySelector('#screens').dataset.screen,overflow:document.documentElement.scrollWidth>w+1||root.scrollWidth>root.clientWidth+1,minWidth:Math.min(...targets.map(t=>t.w)),minHeight:Math.min(...targets.map(t=>t.h)),outside:targets.filter(t=>t.x<-.5||t.right>w+.5).map(t=>t.text)};
+            }""")
+        def check(s,seen):
+            screen(s);m=geometry();assert not m["overflow"] and not m["outside"] and m["minWidth"]>=47.9 and m["minHeight"]>=47.9,m;seen.append(m)
+        for w,h in SIZES:
+            for scale in [100,125,150]:
+                page.set_viewport_size({"width":w,"height":h})
+                click("settings");click("display")
+                page.locator('[data-setting=textScale]').select_option(str(scale));click("apply")
+                page.wait_for_function("(s)=>document.documentElement.style.fontSize===(16*s/100)+'px'&&!document.querySelector('#screens').dataset.saving",arg=scale)
+                seen=[];check("DISPLAY",seen);click("back");check("SETTINGS",seen)
+                click("audio");check("AUDIO",seen);click("volume");check("VOLUME",seen)
+                original=page.locator('[data-setting=master]').input_value()
+                page.locator('[data-setting-step=master][data-step="-1"]').click()
+                assert int(page.locator('[data-setting=master]').input_value())==max(0,int(original)-1)
+                page.locator('[data-setting-step=master][data-step="1"]').click()
+                click("back");click("chain");check("CHAIN",seen);click("back");click("normal");check("NORMAL",seen);click("back");click("bgm");check("BGM",seen);click("back");click("back")
+                click("images");check("IMAGES",seen);page.locator('[data-slot="puyo.color.1"]').click();check("EDIT_IMAGE",seen)
+                page.locator(".screen:visible [data-editor=cancel]").click();screen("IMAGES");click("back")
+                click("controls");check("CONTROLS",seen);click("pad");check("PAD_SELECT",seen);click("back");click("back")
+                click("storage");check("STORAGE",seen);click("back");click("back");check("TITLE",seen)
+                click("help");check("HELP",seen);click("back")
+                click("start")
+                page.wait_for_function("document.querySelector('#modal').open||['READY','PLAY'].includes(document.querySelector('#screens').dataset.screen)")
+                if page.locator("#modal").is_visible():
+                    assert "ウィンドウ" in page.locator("#dialog-title").inner_text()
+                    page.locator("#modal [data-no]").click();screen("TITLE");play={"adjustment":True}
+                else:
+                    play=page.evaluate("""()=>{
+                      const b=document.querySelector('#board').getBoundingClientRect(),hud=document.querySelector('.hud').getBoundingClientRect(),s=document.querySelector('#screen-PLAY').getBoundingClientRect();
+                      return {w:b.width,h:b.height,overlap:!(hud.right<=b.left+.5||hud.bottom<=b.top+.5||b.right<=hud.left+.5||b.bottom<=hud.top+.5),fits:s.right<=innerWidth+.5&&s.bottom<=innerHeight+.5};
+                    }""")
+                    assert 119.9<=play["w"]<=240.1 and abs(play["h"]-2*play["w"])<1.1 and not play["overlap"] and play["fits"],(w,h,scale,play)
+                    page.keyboard.press("Escape");screen("PAUSE");click("title");page.locator("#modal [data-yes]").click();screen("TITLE")
+                results.append({"viewport":[w,h],"scale":scale,"screens":seen,"play":play})
+        page.set_viewport_size({"width":320,"height":568})
+        page.evaluate("document.documentElement.style.fontSize='32px'")
+        check("TITLE",[]);click("settings");check("SETTINGS",[]);click("controls");check("CONTROLS",[]);click("back");click("back")
+        page.keyboard.press("Tab")
+        focus=page.evaluate("(()=>{const s=getComputedStyle(document.activeElement);return {style:s.outlineStyle,width:parseFloat(s.outlineWidth)}})()")
+        assert focus["style"]!="none" and focus["width"]>=2,focus
+        for factor in [1,2,3]:
+            ctx=b.new_context(viewport={"width":1280,"height":900},device_scale_factor=factor)
+            tab=ctx.new_page();tab.goto(BASE);tab.locator('#storage-notice[data-ready=true]').wait_for(state='attached')
+            tab.locator("#screen-TITLE [data-action=start]").click()
+            tab.wait_for_function("document.querySelector('#screens').dataset.screen==='PLAY'")
+            data=tab.evaluate("(()=>{const c=document.querySelector('#board');return {css:c.getBoundingClientRect().width,buffer:c.width,dpr:devicePixelRatio}})()")
+            assert abs(data["buffer"]-data["css"]*factor)<=1.5 and data["dpr"]==factor,data
+            dpr.append(data);ctx.close()
+        assert not errors,errors
+        print(json.dumps({"stage":"02-J","accessibility":{"viewportResults":results,"text200Geometry":True,"focus":focus,"dpr":dpr,"errors":errors}},ensure_ascii=False))
+        b.close()
+if __name__=="__main__":run()

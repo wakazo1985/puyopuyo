@@ -39,6 +39,7 @@ const rt=runtime({onResult:score=>settings.result(score),onSE:e=>audio.event(e),
 ui=mountScreens(document.querySelector('#screens'),rt,{audio,pad,settingsService:settings,assetCommit:async assets=>{if(!settings.writable)throw Error('保存先未確認・保存禁止');return storage.commit({assets});}});
 const boot=async()=>{const root=document.querySelector('#screens');root.inert=true;try{const snap=await storage.load();const entries=IDS.map(id=>[id,snap.assets.get(id)??standard()]);const staged=await ui.assets.runtime.prepare(entries);ui.assets.runtime.activate(entries,staged);ui.assets.draft.current=new Map(entries);settings.accept(snap);ui.assets.updateLists();storageNotice.dataset.ready='true';}catch(e){warn('標準設定で続行：'+e.message);}finally{root.inert=false;storageNotice.dataset.loaded='true';ui.refreshSettings();ui.show('TITLE');}};
 await boot();
+if(ready)status.classList.add('sr-only');
 window.addEventListener('focus',async()=>{if(!settings.ready||rt.session.state!=='TITLE')return;try{if(await storage.currentRevision()!==storage.revision)warn('別タブで設定が変更されました。再読み込みしてください。');}catch(e){warn(e.message);}});
 bindKeyboard(rt,document.querySelector('#game-input'));
 // UI focus transitions are handled by native controls; gameplay clock remains sole owner.

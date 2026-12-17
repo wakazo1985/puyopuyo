@@ -2,6 +2,8 @@
 
 現在の作業位置：**02-J｜PC表示・アクセシビリティとゲームパッド（I合格、着手開始）**。
 
+**02-J 追加・PC視認性：** run 49944751554 FAILURE（job 153941557164、dist/app/input/gamepad.mjs ENOENT）。新規ファイルの固定buildコピー一覧漏れを次コミット7a8461eca80529377016d84a8f05eb4e31d87110で修正済み、実再検査中。設定の音量/表示選択にフォーカス移動と決定で操作できる増減ボタン・分かるラベルを追加。48pxボタン、8px間隔、折返し、コントラスト維持のfocus-visible、空通知余白除去と読み上げ用起動通知、軽減環境CSSを接続。実Chromiumで既定9寸法×3文字倍率の各設定画面と盤面/調整案内、320幅200%相当文字拡大・フォーカス・DPR1/2/3を測る試験を追加。200%相当文字サイズと物理ブラウザズームは区別。構文3/3、実CI未確定。物理PC・実パッドはLの担当。原典 https://www.w3.org/WAI/WCAG22/Understanding/reflow 。
+
 **02-J 製品UI接続：** PC機器選択、標準/非標準割当て候補、重複/範囲拒否、2枠編集・削除・中立待ち、取消確認、既存DB保存成功後反映、機器別リセット、説明同期、ポーズ中の明示選択・中立・明示再開、game/menuの選択機器入力、フォーカス喪失・切断の解除、音声許可要求を製品画面に接続。固定原本・ライセンスをビルドコピー一覧に追加。実ChromiumのGamepad APIスナップショット注入＋実DB＋ゲームUI試験をCIへ追加。構文検査済み、製品実CI未確定。物理パッド未検査。残件：実CIによる修正・全PC寸法/操作/アクセシビリティ・全導線・音声拒否回復・既定TC照合、02-J未合格。
 
 **02-J 実装開始**：固定gamepad-managerのradial deadzone・2閾値、starterの入力元OR・edge、bind-managerのprofile/割当、rumble-kitの中立待ちを参照。標準10操作、非標準無推測、signature照合・index非保存、1～2枠重複拒否、NaN/範囲外拒否、切断・再選択・中立、キーボード/パッド独立保持を入力・DBスキーマに実装。固定原典10パスをbuild pinに追加、4 MIT全文の配布必須化。ローカルNode実試験12/12合格（Gamepad APIスナップショット模擬、物理パッドではない）。製品画面・実ブラウザ・PC表示/アクセシビリティはJ継続。原典 https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API 、https://www.w3.org/TR/gamepad/ 。

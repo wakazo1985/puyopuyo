@@ -1,8 +1,9 @@
 import {defaultSettings,defaultRecord,recordOf} from '../storage/schema.mjs';
 import {DEFAULTS,remap} from '../input/actions.mjs';
 import {keyRows} from './help.mjs';
-export const volumeMarkup=['master','bgm','se'].map((k,i)=>'<label>'+['全体','BGM','SE'][i]+' <input type="range" min="0" max="100" step="1" data-setting="'+k+'"><output data-value="'+k+'"></output></label>').join('')+'<label><input type="checkbox" data-setting="mute"> ミュート</label>';
-export const displayMarkup='<label><input type="checkbox" data-setting="symbols"> 色識別記号</label><label>演出軽減 <select data-setting="reducedMotion"><option value="system">OS設定</option><option value="on">オン</option><option value="off">オフ</option></select></label><label>文字倍率 <select data-setting="textScale"><option>100</option><option>125</option><option>150</option></select></label>';
+const stepButtons=(k,label)=>'<button type="button" data-setting-step="'+k+'" data-step="-1" aria-label="'+label+'を下げる">−</button><button type="button" data-setting-step="'+k+'" data-step="1" aria-label="'+label+'を上げる">＋</button>';
+export const volumeMarkup=['master','bgm','se'].map((k,i)=>{const label=['全体','BGM','SE'][i];return '<div class="setting-row"><label>'+label+' <input type="range" min="0" max="100" step="1" data-setting="'+k+'"><output data-value="'+k+'"></output></label>'+stepButtons(k,label)+'</div>';}).join('')+'<label><input type="checkbox" data-setting="mute"> ミュート</label>';
+export const displayMarkup='<label><input type="checkbox" data-setting="symbols"> 色識別記号</label><div class="setting-row"><label>演出軽減 <select data-setting="reducedMotion"><option value="system">OS設定</option><option value="on">オン</option><option value="off">オフ</option></select></label>'+stepButtons('reducedMotion','演出軽減')+'</div><div class="setting-row"><label>文字倍率 <select data-setting="textScale"><option>100</option><option>125</option><option>150</option></select></label>'+stepButtons('textScale','文字倍率')+'</div>';
 export class SettingsSave{
  constructor(storage,{onSettings=()=>{},onRecord=()=>{},onWarning=()=>{}}={}){
   this.storage=storage;this.settings=defaultSettings();this.record=defaultRecord();this.pendingMax=0;this.gameEpoch=0;this.busy=false;this.onSettings=onSettings;this.onRecord=onRecord;this.onWarning=onWarning;this.ready=false;
@@ -46,6 +47,7 @@ export function mountSettings(root,service,{confirm,show,updateKeys,onError=()=>
  window.addEventListener('keydown',e=>{if(!capturing||!controls().matches(':not([hidden])'))return;if(e.code==='Tab')return;e.stopImmediatePropagation();e.preventDefault();if(e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
   try{keys=remap(service.settings.keys,capturing.ctx,capturing.key,e.code);controls().querySelector('[data-capture]').textContent=e.key+' ('+e.code+')：適用待ち';capturing=null;controls().querySelector('[data-save-keys]').hidden=false;}catch(err){controls().querySelector('[data-capture]').textContent='無効または重複：別のキーを入力してください';}
  },true);
+ root.addEventListener('click',e=>{const b=e.target.closest('[data-setting-step]');if(!b||b.disabled||saving)return;const el=b.closest('.setting-row')?.querySelector('[data-setting]');if(!el)return;const delta=Number(b.dataset.step);if(el.type==='range'){el.value=String(Math.max(Number(el.min),Math.min(Number(el.max),Number(el.value)+delta*Number(el.step||1))));}else if(el.tagName==='SELECT'){el.selectedIndex=Math.max(0,Math.min(el.options.length-1,el.selectedIndex+delta));}el.dispatchEvent(new Event('input',{bubbles:true}));});
  root.addEventListener('input',e=>{const key=e.target.dataset.setting,output=root.querySelector('[data-value="'+key+'"]');if(output)output.textContent=e.target.value+'%';});
  return {handle,refresh,cancel,get capturing(){return !!capturing;},get saving(){return saving;}};
 }
