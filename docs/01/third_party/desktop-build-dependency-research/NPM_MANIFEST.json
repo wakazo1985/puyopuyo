@@ -1,0 +1,2751 @@
+{
+  "date": "2026-12-18 JST",
+  "packages": [
+    {
+      "name": "@electron-internal/extract-zip",
+      "version": "1.0.11",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/@electron-internal/extract-zip/-/extract-zip-1.0.11.tgz",
+      "integrity": "sha512-CJnEAEpghOV29cBCQCLUptZOwW4ttzFuSvGsRHwSbbSb03C/mo5crmt8Q3dpS1AC2L/KtYS3I1R+DSAHaUzZjA==",
+      "tarballBytes": 4302491,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "files": [
+        {
+          "path": "npm/electron-internal--extract-zip/1.0.11/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "4cb77d9b1402c24d52f514c73069980c7076a775fe65c306ebd09f557e090e39",
+          "sha": "8dae43bee143060ba4548f45f7742a6e15a99d4c",
+          "bytes": 2087
+        },
+        {
+          "path": "npm/electron-internal--extract-zip/1.0.11/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "edab8abb78d9c5b36944c3e00aebf6a90eb32378993f49ac8a3904007029c629",
+          "sha": "dc1402e83313f575de14f1cfcdf72181d7bf375d",
+          "bytes": 1088
+        }
+      ]
+    },
+    {
+      "name": "@electron/asar",
+      "version": "4.3.4",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/@electron/asar/-/asar-4.3.4.tgz",
+      "integrity": "sha512-wMqBW59rlXFknVi29koZopvKlHBEOy2m48kHagjOGV+oQ8rxMjHmPvfdRVb0J+5j6eRHsoU0WotaBNCaepVLIA==",
+      "tarballBytes": 31309,
+      "licenseFiles": [
+        "LICENSE.md"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "glob": "^14.0.2",
+        "minimatch": "^11.0.1"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "files": [
+        {
+          "path": "npm/electron--asar/4.3.4/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "68821a2323aa01e0d1ffb0aed2cbbc7bb3cfbb7630a6dd1795ae6502cf49de79",
+          "sha": "aa0182d54203536f11e745cb6c1a968e5cacea11",
+          "bytes": 2105
+        },
+        {
+          "path": "npm/electron--asar/4.3.4/LICENSE.md",
+          "upstreamPath": "package/LICENSE.md",
+          "sha256": "d5af8fc171f6f600c0ab4e7597dca398dda80dbe6821ce01cef78e859e7a00f8",
+          "sha": "4d231b4563bb663d982021593c30b36e48070cfd",
+          "bytes": 1055
+        }
+      ]
+    },
+    {
+      "name": "@electron/get",
+      "version": "5.1.1",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/@electron/get/-/get-5.1.1.tgz",
+      "integrity": "sha512-OC6XSVNXlxkG03eeyr24PwAn+omERyFlZVrUPkmtpgcqmF2WKdR3/Z7kNQG7r//wUNYVw34VtECQfFq2/vwTjg==",
+      "tarballBytes": 21475,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "debug": "^4.1.1",
+        "env-paths": "^3.0.0",
+        "graceful-fs": "^4.2.11",
+        "progress": "^2.0.3",
+        "semver": "^7.6.3",
+        "sumchecker": "^3.0.1"
+      },
+      "optionalDependencies": {
+        "undici": "^7.24.4"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "files": [
+        {
+          "path": "npm/electron--get/5.1.1/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "e766a36a6d7feaf1b16426a5e5c5ad3d38d71de2dd32cd03b800b9390e54d20b",
+          "sha": "308b9eca41892f8351bd7347b7979feba7d32ff3",
+          "bytes": 2081
+        },
+        {
+          "path": "npm/electron--get/5.1.1/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "edab8abb78d9c5b36944c3e00aebf6a90eb32378993f49ac8a3904007029c629",
+          "sha": "dc1402e83313f575de14f1cfcdf72181d7bf375d",
+          "bytes": 1088
+        }
+      ]
+    },
+    {
+      "name": "@electron/notarize",
+      "version": "3.1.2",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/@electron/notarize/-/notarize-3.1.2.tgz",
+      "integrity": "sha512-S/EH6W/GTe3XiD4oYHW+6xuUWZWjc9F5gayMrNdmRLv7qG9KRYmYE26+RDgC1hYUZVY3qLpa1VftxuL+sL5VQg==",
+      "tarballBytes": 12780,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "debug": "^4.4.0",
+        "promise-retry": "^2.0.1"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">= 22.12.0"
+      },
+      "files": [
+        {
+          "path": "npm/electron--notarize/3.1.2/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "0770d8b30103734b0e9692878bc788cf918b5b6d4e9fc37d2716b43aebd7f892",
+          "sha": "a75f45e9899262af356ebbf0e0bf2ecc51e4e582",
+          "bytes": 1752
+        },
+        {
+          "path": "npm/electron--notarize/3.1.2/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "60e42db5f32611ac978f4be323cba0511d1375a1af10f32d2a8bba9b291d9de2",
+          "sha": "4e3eb8a21387ff1d842a059ad776ae1b252d62f0",
+          "bytes": 1070
+        }
+      ]
+    },
+    {
+      "name": "@electron/osx-sign",
+      "version": "2.7.2",
+      "inBuildLock": true,
+      "license": "BSD-2-Clause",
+      "tarball": "https://registry.npmjs.org/@electron/osx-sign/-/osx-sign-2.7.2.tgz",
+      "integrity": "sha512-BD5ZyKDzzC1PLzWQCl1nw+X2/ErRCJGEIPwtjfOnCH+8KRLfBe/Vr9khUuEJC5bbrVACl8uO2Q2O/UqOzrcFgw==",
+      "tarballBytes": 76400,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "debug": "^4.3.4",
+        "isbinaryfile": "^4.0.8",
+        "plist": "^3.0.5",
+        "semver": "^7.7.1"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "files": [
+        {
+          "path": "npm/electron--osx-sign/2.7.2/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "8fe4cbcb334fd2db7212d370124ca6cb170d73ce2b536aaac0ebb68fb0d8c6b1",
+          "sha": "80c0e09d72cf1f46d94bc2f4354e7778e13e2a0b",
+          "bytes": 2074
+        },
+        {
+          "path": "npm/electron--osx-sign/2.7.2/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "fe6ac932d2a16058886ab32ce601b50ce2b9d65925305b72227a184185552535",
+          "sha": "740ca28e8558db88c48d21d1caeb3a2c76e8633c",
+          "bytes": 1352
+        }
+      ]
+    },
+    {
+      "name": "@electron/packager",
+      "version": "20.3.1",
+      "inBuildLock": true,
+      "license": "BSD-2-Clause",
+      "tarball": "https://registry.npmjs.org/@electron/packager/-/packager-20.3.1.tgz",
+      "integrity": "sha512-CYg4fnx9GPmNzs1EV7Nnb66Ag58CVYRlIGYTE4hluMUACur7hNZ5JBDh1P59HYA27CUQfOncLlN2Dm/fDZRpbw==",
+      "tarballBytes": 71440,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "@electron-internal/extract-zip": "^1.0.1",
+        "@electron/asar": "^4.0.1",
+        "@electron/get": "^5.0.0",
+        "@electron/notarize": "^3.1.0",
+        "@electron/osx-sign": "^2.2.0",
+        "@electron/universal": "^3.0.1",
+        "@electron/windows-sign": "^2.0.2",
+        "@malept/cross-spawn-promise": "^2.0.0",
+        "debug": "^4.4.1",
+        "filenamify": "^6.0.0",
+        "galactus": "^2.0.2",
+        "graceful-fs": "^4.2.11",
+        "junk": "^4.0.1",
+        "plist": "^3.1.0",
+        "resedit": "^2.0.3",
+        "semver": "^7.7.2",
+        "yargs-parser": "^22.0.0"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">= 22.12.0"
+      },
+      "files": [
+        {
+          "path": "npm/electron--packager/20.3.1/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "9c507017b86b525c803fb72f6d7002eb2cc4ff948a6d7b5b9691acf338650526",
+          "sha": "a383260228df3cab8fc85f6fe000e393577536b6",
+          "bytes": 2693
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "d1c14be05d76cb7894e6a01815996b1ec96a196e9ea9552e1a46b215e9ca7994",
+          "sha": "3f64d56d5069747e42a2a48925b6f85a9319d34a",
+          "bytes": 1313
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/common.js",
+          "upstreamPath": "package/dist/common.js",
+          "sha256": "ef22d75679ff8eb3cdb9ac596af54769ff0a1ff6387e14ad945eb183890d6030",
+          "sha": "c4f39aec6bc7aa39ffead6281e8a250453243c59",
+          "bytes": 6456
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/copy-filter.js",
+          "upstreamPath": "package/dist/copy-filter.js",
+          "sha256": "add9cf0b4ed898d875d56258754563bb168271418a23c0f11ca78217e740145c",
+          "sha": "6c48282de47746af89e1d167ec9f74f63b500309",
+          "bytes": 3249
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/download.js",
+          "upstreamPath": "package/dist/download.js",
+          "sha256": "819f7260972eb8a9f59cda6b676a5e6056f664fa290478779d75f85a175ee32c",
+          "sha": "f23d0ac588100beef778d39c5014f08b50596660",
+          "bytes": 1560
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/index.js",
+          "upstreamPath": "package/dist/index.js",
+          "sha256": "d2369059f4859128cf68278e885e506579527ae7bcc426437c62e3672efbd737",
+          "sha": "55900a1974ca489c189728f80e15208c96108a44",
+          "bytes": 288
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/infer.js",
+          "upstreamPath": "package/dist/infer.js",
+          "sha256": "0576719ffd0bb8f68a98f7abb3b6c7ceb345b402bbb3bd74043c659b9a67edd8",
+          "sha": "e7010474e864fd462f170e1b37b897a99fe6aab2",
+          "bytes": 5881
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/platform.js",
+          "upstreamPath": "package/dist/platform.js",
+          "sha256": "1a6e6ca2d507b27a4e9a629f3d1e2aefa160d19e7dcfb59271e708d59f40808a",
+          "sha": "706648e2514c7acdf8b0f766ad2d3d404eba5ca6",
+          "bytes": 15915
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/prune.js",
+          "upstreamPath": "package/dist/prune.js",
+          "sha256": "abf46f9667cc92ee9effe5dedfe278f455db1352e4d38d85bcc1852901585986",
+          "sha": "36b1278e59b230e8d60ebc3781905d262d0d0166",
+          "bytes": 2121
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/types.js",
+          "upstreamPath": "package/dist/types.js",
+          "sha256": "3a6948e8d71d3456a6b36213c5b3cdc697a6ab23da146e814a01575566fdb305",
+          "sha": "6c8f938a6ccbfe7077dd544e9a98ab96b3e048ff",
+          "bytes": 532
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/win32.js",
+          "upstreamPath": "package/dist/win32.js",
+          "sha256": "16c1f24151277199dea52f7394639d7c58d9feea8ae01899d7e2942bb5e51140",
+          "sha": "3adeb45c149ca65297c9305f727b16d5a54f433e",
+          "bytes": 3875
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/common.d.ts",
+          "upstreamPath": "package/dist/common.d.ts",
+          "sha256": "f0eb3446e40e9c7a8dc37c5f0e620125a3b459f62852d7f18370c47369d44c2a",
+          "sha": "812c13b45d640984e578b6b768f88da8f0850f87",
+          "bytes": 2337
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/copy-filter.d.ts",
+          "upstreamPath": "package/dist/copy-filter.d.ts",
+          "sha256": "2d8e61b3b4088f9c694955ee1620684ff246afe13f5041423e759644c2c9d1ba",
+          "sha": "e629fec0a48fc9035890ffd51afa1f86eacf359f",
+          "bytes": 462
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/download.d.ts",
+          "upstreamPath": "package/dist/download.d.ts",
+          "sha256": "3044f8f9e2f8baf1cc7f2e0165b91332bb7eb3f9322de35bd93bb5a2f742ebe3",
+          "sha": "1dc2d9c6211c64da67c7f918e55039e8006890c5",
+          "bytes": 491
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/index.d.ts",
+          "upstreamPath": "package/dist/index.d.ts",
+          "sha256": "df10455867621913b56a45516fbdc85c0aa94a98f686519947afa27e5ac96e49",
+          "sha": "a1761ef7972bb06a2e0ab0618ff1acb0a46debe3",
+          "bytes": 255
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/infer.d.ts",
+          "upstreamPath": "package/dist/infer.d.ts",
+          "sha256": "b1852c9eeb84fd947775136b921732b95fc7c4405ebad526fe68ca905ebe7811",
+          "sha": "93853e0f4336ea06ac24dcde83a4d5a7b39ea435",
+          "bytes": 333
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/platform.d.ts",
+          "upstreamPath": "package/dist/platform.d.ts",
+          "sha256": "5107ba348a099c9b9a0ada4534e8c21648492d00bf80081e48d1295a61b7ffe9",
+          "sha": "0cd2e5db6cf58a6c448d4f3d24862c272adf350f",
+          "bytes": 3552
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/prune.d.ts",
+          "upstreamPath": "package/dist/prune.d.ts",
+          "sha256": "723c54eff789b32c77ce9b72a0d7871da41c6bcf6f923565623f9c17d701243a",
+          "sha": "722315750048f2eb034b636d1e1fd8e9113293ef",
+          "bytes": 549
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/types.d.ts",
+          "upstreamPath": "package/dist/types.d.ts",
+          "sha256": "932a89b9cf4da85f5cf117523550a2c703747aeec17d46959aa5ab23daea3c82",
+          "sha": "b0bad2056fc0bc4f9fd709ec357e2ae7742d3cfe",
+          "bytes": 34704
+        },
+        {
+          "path": "npm/electron--packager/20.3.1/dist/win32.d.ts",
+          "upstreamPath": "package/dist/win32.d.ts",
+          "sha256": "742329f3b951a23877f187fcac3a4d737318b8830ec1dabd1fe680edbf6e777a",
+          "sha": "93a0d4d416bbbbea3b9072f43845f5d8eab5934a",
+          "bytes": 547
+        }
+      ]
+    },
+    {
+      "name": "@electron/universal",
+      "version": "3.0.6",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/@electron/universal/-/universal-3.0.6.tgz",
+      "integrity": "sha512-MonS1kfkZdSEkLZI0pdR/TCx8ecxwRSFm7sORfwIkDI9UaIbHnk4Mgeqq+Ob9qDQRV8LZ9+hHCmimpA9BRcNxw==",
+      "tarballBytes": 20958,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "@electron/asar": "^4.0.0",
+        "debug": "^4.3.1",
+        "plist": "^3.1.0"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "files": [
+        {
+          "path": "npm/electron--universal/3.0.6/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "4af057f7d8632177a8523dbb800023c8e52a295f409deb308066bd439f2cb476",
+          "sha": "dab89a6b84c031db2dcba37527082f84df3ea15b",
+          "bytes": 2066
+        },
+        {
+          "path": "npm/electron--universal/3.0.6/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "edab8abb78d9c5b36944c3e00aebf6a90eb32378993f49ac8a3904007029c629",
+          "sha": "dc1402e83313f575de14f1cfcdf72181d7bf375d",
+          "bytes": 1088
+        }
+      ]
+    },
+    {
+      "name": "@electron/windows-sign",
+      "version": "2.1.0",
+      "inBuildLock": true,
+      "license": "BSD-2-Clause",
+      "tarball": "https://registry.npmjs.org/@electron/windows-sign/-/windows-sign-2.1.0.tgz",
+      "integrity": "sha512-hyRE175pWNxU3R0k7B7Zwm4KpSgK/Ql+7yqUPRfnYc9K06uVPJDLvXH6oXpl/RAKbLu0Y114xuH6BdjDhF/pKA==",
+      "tarballBytes": 246476,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "debug": "^4.3.4",
+        "graceful-fs": "^4.2.11",
+        "postject": "^1.0.0-alpha.6"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "files": [
+        {
+          "path": "npm/electron--windows-sign/2.1.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "815b62cd5e5b2a35ba06597a31cfbf08158da4b6699f1afe1cf08c203bdd10bc",
+          "sha": "a9c0612352b4db734475abfe1cf4b648ad3bcd57",
+          "bytes": 2017
+        },
+        {
+          "path": "npm/electron--windows-sign/2.1.0/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "270871b2e9e4f2db0caa58205bac8453b469f993a4821676f712003cac63ef8b",
+          "sha": "74b094a939d9a7119a4c40e91dd15d501447b434",
+          "bytes": 1315
+        }
+      ]
+    },
+    {
+      "name": "@isaacs/nonrecursive-glob-match",
+      "version": "1.1.0",
+      "inBuildLock": true,
+      "license": "BlueOak-1.0.0",
+      "tarball": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+      "tarballBytes": 106359,
+      "licenseFiles": [
+        "LICENSE.md"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {},
+      "files": [
+        {
+          "path": "npm/isaacs--nonrecursive-glob-match/1.1.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "8c5a050303b8ac93b506cbd1e67cc8e1a77b331b8fb16309581f4e4c97b20f60",
+          "sha": "dd913c6e982849eb035229ebff94c344bf0f1a98",
+          "bytes": 1370
+        },
+        {
+          "path": "npm/isaacs--nonrecursive-glob-match/1.1.0/LICENSE.md",
+          "upstreamPath": "package/LICENSE.md",
+          "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+          "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+          "bytes": 1552
+        }
+      ]
+    },
+    {
+      "name": "@malept/cross-spawn-promise",
+      "version": "2.0.0",
+      "inBuildLock": true,
+      "license": "Apache-2.0",
+      "tarball": "https://registry.npmjs.org/@malept/cross-spawn-promise/-/cross-spawn-promise-2.0.0.tgz",
+      "integrity": "sha512-1DpKU0Z5ThltBwjNySMC14g0CkbyhCaz9FkhxqNsZI6uAPJXFS8cMXlBKo26FJ8ZuW6S9GCMcR9IO5k2X5/9Fg==",
+      "tarballBytes": 8110,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "cross-spawn": "^7.0.1"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">= 12.13.0"
+      },
+      "files": [
+        {
+          "path": "npm/malept--cross-spawn-promise/2.0.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "87fca35e475d57cb607a0f54aa0600e1d88f3d2739f24405a1cd2792d9c1836f",
+          "sha": "47f44317b3119fe506e6ff605fd61f35f0afecff",
+          "bytes": 2659
+        },
+        {
+          "path": "npm/malept--cross-spawn-promise/2.0.0/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358
+        }
+      ]
+    },
+    {
+      "name": "@xmldom/xmldom",
+      "version": "0.9.12",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/@xmldom/xmldom/-/xmldom-0.9.12.tgz",
+      "integrity": "sha512-5AXjrcMClTryPe9LgZrygpB1lj7s0S9E0+W+AHaVKAVyHanafK86iPSvG5xHVSp/jC+VH1UXu0TAEmY279xH7A==",
+      "tarballBytes": 109708,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=14.6"
+      },
+      "files": [
+        {
+          "path": "npm/xmldom--xmldom/0.9.12/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "b61c2dd342e0e1abb800302ec62c0b06ae7a07cd9b907c88428ff80100f64c6a",
+          "sha": "c8a8a0b17dfd5ed94eceece73b61323e0c7d99a3",
+          "bytes": 2253
+        },
+        {
+          "path": "npm/xmldom--xmldom/0.9.12/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "4da724fc305d81606b245b324d4d2586916b9d248b23d82183df753ace0fdf71",
+          "sha": "b95f5698c645e44ecf09ee09a0a44ee6437e23a1",
+          "bytes": 1298
+        }
+      ]
+    },
+    {
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
+      "integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
+      "tarballBytes": 4199,
+      "licenseFiles": [
+        "LICENSE.md"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": "18 || 20 || >=22"
+      },
+      "files": [
+        {
+          "path": "npm/balanced-match/4.0.4/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "c984e6ae5c41fac085a07a732b665b22e0a26f28b61c692ba18ff458a8ecc95a",
+          "sha": "48f1a638d0b67d3187e9d6dbaee454df4b302f23",
+          "bytes": 1596
+        },
+        {
+          "path": "npm/balanced-match/4.0.4/LICENSE.md",
+          "upstreamPath": "package/LICENSE.md",
+          "sha256": "d408f38ffa3355c5faec517153295338892eb0f1ea43f57874bb23c6075979b5",
+          "sha": "61ece8cc92afb41fdb1552ec1f72ac147b9eaceb",
+          "bytes": 1155
+        }
+      ]
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
+      "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
+      "tarballBytes": 4109,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {},
+      "files": [
+        {
+          "path": "npm/base64-js/1.5.1/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "9758f3ab8c45e07bb9a368e32f9a8b3729623bbf47cbbb205b32d674ab2a91f0",
+          "sha": "c3972e39f2be5d735a25578c1f9adcc3b26e8068",
+          "bytes": 1115
+        },
+        {
+          "path": "npm/base64-js/1.5.1/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1",
+          "sha": "6d52b8acfbe771e96a1b862c620f00efd7d48d1e",
+          "bytes": 1081
+        }
+      ]
+    },
+    {
+      "name": "brace-expansion",
+      "version": "5.1.5",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.5.tgz",
+      "integrity": "sha512-+yXzsV+RwvCAGqV8W0WILg2cuoFtwpbbgup8JMlffopXf4sr/IJIewUK3tzaoO7oapMGKT4OEBFOh6bvxIy3rA==",
+      "tarballBytes": 41007,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "balanced-match": "^4.0.2"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": "20 || >=22"
+      },
+      "files": [
+        {
+          "path": "npm/brace-expansion/5.1.5/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "4edb63048b2b068c2eb0281d4ff9ff0e96f8a599e5797b839e05bb2da06e07f4",
+          "sha": "f3397b04a42c5c442fb780d333af6d3fd846af41",
+          "bytes": 1556
+        },
+        {
+          "path": "npm/brace-expansion/5.1.5/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "9c63a23124d68cd30cd316a94a1a0bca34f032786df6df69fc4b5f136bac8d2e",
+          "sha": "46e7b75c91ced041ae473299398af2b0472dc352",
+          "bytes": 1144
+        }
+      ]
+    },
+    {
+      "name": "commander",
+      "version": "9.5.0",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/commander/-/commander-9.5.0.tgz",
+      "integrity": "sha512-KRs7WVDKg86PWiuAqhDrAQnTXZKraVcCc6vFdL14qrZ/DcWwuRo7VoiYXalXO7S5GKpqYiVEwCbgFDfxNHKJBQ==",
+      "tarballBytes": 44526,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": "^12.20.0 || >=14"
+      },
+      "files": [
+        {
+          "path": "npm/commander/9.5.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "a1f1a163d7958e8b8cbb5fe56f7dbf90b084c301725a523fa0335d1296e469b7",
+          "sha": "60f5ccefd95cf63d054bb7c500142059f593cee1",
+          "bytes": 2150
+        },
+        {
+          "path": "npm/commander/9.5.0/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b",
+          "sha": "10f997ab104594695189c3fca8fa6c65ae9ccdd6",
+          "bytes": 1098
+        }
+      ]
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.1.2",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+      "tarballBytes": 8790,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "path-key": "^3.1.0",
+        "shebang-command": "^2.0.0",
+        "which": "^2.0.1"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">= 8"
+      },
+      "files": [
+        {
+          "path": "npm/cross-spawn/7.1.2/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "850ebd56954d0f17e10835c7c733e2a2d49bfa6db5ae53853994ede1cd70e7f5",
+          "sha": "38ca4d95996c8f7ad4b96064b4a978641e675e1d",
+          "bytes": 1582
+        },
+        {
+          "path": "npm/cross-spawn/7.1.2/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "aaa78451b6fecd1b9c4594c796c133c0e90cad100372ff8bc6de615e9ef9adf1",
+          "sha": "8407b9a30f51b0da9eaac366bdde18d900e951ba",
+          "bytes": 1105
+        }
+      ]
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+      "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
+      "tarballBytes": 13449,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "ms": "^2.1.3"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=6.0"
+      },
+      "files": [
+        {
+          "path": "npm/debug/4.4.3/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "ea8e33d63fe5f3a4c36609b6c3df8e2ef1f8b8ba2fc3a2e1e53cb27291f384af",
+          "sha": "ee8abb523dbe0ad51949ad8f864207164f38b051",
+          "bytes": 1479
+        },
+        {
+          "path": "npm/debug/4.4.3/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "3a61c6c96caf5c1d9b623fb9b04c822b783dfcb78aa7e49c76a3f643e6ed7f95",
+          "sha": "1a9820e262b26b60fe71a4dcd9bc9cfd0a01f26e",
+          "bytes": 1139
+        }
+      ]
+    },
+    {
+      "name": "env-paths",
+      "version": "3.0.0",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/env-paths/-/env-paths-3.0.0.tgz",
+      "integrity": "sha512-dtJUTepzMW3Lm/NPxRf3wP4642UWhjL2sQxc+ym2YMj1m/H2zDNQOlezafzkHwn6sMstjHTwG6iQQsctDW/b1A==",
+      "tarballBytes": 3254,
+      "licenseFiles": [
+        "license"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": "^12.20.0 || ^14.13.1 || >=16.0.0"
+      },
+      "files": [
+        {
+          "path": "npm/env-paths/3.0.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "6a9454f1f16668647f1624ba2ca8612b048c70eb9a6843ee621271af4f5fe80f",
+          "sha": "5ceadb9953ce3092bbef8ad5349d35b252b6bb6a",
+          "bytes": 838
+        },
+        {
+          "path": "npm/env-paths/3.0.0/license",
+          "upstreamPath": "package/license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+          "bytes": 1117
+        }
+      ]
+    },
+    {
+      "name": "err-code",
+      "version": "2.0.3",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/err-code/-/err-code-2.0.3.tgz",
+      "integrity": "sha512-2bmlRpNKBxT/CRmPOlyISQpNj+qSeYvcym/uT0Jx2bMOlKLtSy1ZmLuVxSEKKyor/N5yhvp/ZiG1oE3DEYMSFA==",
+      "tarballBytes": 3433,
+      "licenseFiles": [
+        "README.md"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {},
+      "files": [
+        {
+          "path": "npm/err-code/2.0.3/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "ff5360c17c3e197fc4a4a4fa0d07640292556d585a49c8651fd198e926d47bcc",
+          "sha": "8c6007b394559ae43b05191ce45f9d57223bfc7b",
+          "bytes": 844
+        },
+        {
+          "path": "npm/err-code/2.0.3/README.md",
+          "upstreamPath": "package/README.md",
+          "sha256": "2d89bcf41bb06b2eddbe129a75abd418ef92a5f633accec609fd22a4843a5a93",
+          "sha": "5afdab00c93482e513bb53ea363995816723f3d3",
+          "bytes": 2482
+        },
+        {
+          "path": "npm/err-code/2.0.3/index.js",
+          "upstreamPath": "package/index.js",
+          "sha256": "d523ab544dd4e8d0b4b48e7d47c37addd2d53d28a98fe799ed63862ae1efb6db",
+          "sha": "9ff3e9c5de4c2c439d679610086a531eed94fc71",
+          "bytes": 933
+        }
+      ]
+    },
+    {
+      "name": "filename-reserved-regex",
+      "version": "3.0.0",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/filename-reserved-regex/-/filename-reserved-regex-3.0.0.tgz",
+      "integrity": "sha512-hn4cQfU6GOT/7cFHXBqeBg2TbrMBgdD0kcjLhvSQYYwm3s4B6cjvBfb7nBALJLAXqmU5xajSa7X2NnUud/VCdw==",
+      "tarballBytes": 1721,
+      "licenseFiles": [
+        "license"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": "^12.20.0 || ^14.13.1 || >=16.0.0"
+      },
+      "files": [
+        {
+          "path": "npm/filename-reserved-regex/3.0.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "7a2465c252ee1b9e999452863568d4e0ce2bafe528c6a9844fdda2538ad81c36",
+          "sha": "2f31acd1bd9d215b1dba6b26f24a85ecd839284e",
+          "bytes": 710
+        },
+        {
+          "path": "npm/filename-reserved-regex/3.0.0/license",
+          "upstreamPath": "package/license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+          "bytes": 1117
+        }
+      ]
+    },
+    {
+      "name": "filenamify",
+      "version": "6.0.0",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/filenamify/-/filenamify-6.0.0.tgz",
+      "integrity": "sha512-vqIlNogKeyD3yzrm0yhRMQg8hOVwYcYRfjEoODd49iCprMn4HL85gK3HcykQE53EPIpX3HcAbGA5ELQv216dAQ==",
+      "tarballBytes": 3248,
+      "licenseFiles": [
+        "license"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "filename-reserved-regex": "^3.0.0"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=16"
+      },
+      "files": [
+        {
+          "path": "npm/filenamify/6.0.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "b440aabd9f2a060135fd56e1d57c5dbdbb3c6d973c1e4b801b23e897c659a114",
+          "sha": "91cd8302013687f763d012147ade6188c992abdc",
+          "bytes": 943
+        },
+        {
+          "path": "npm/filenamify/6.0.0/license",
+          "upstreamPath": "package/license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+          "bytes": 1117
+        }
+      ]
+    },
+    {
+      "name": "flora-colossus",
+      "version": "3.0.2",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/flora-colossus/-/flora-colossus-3.0.2.tgz",
+      "integrity": "sha512-Jk78K/Tzt6saxQPGChlJw69xuFGpWyTSAS8EdU0h/FyXwD2K46yNOXmo6nRHcZ9ooekyBAzMkwmiGNt7wOC5zg==",
+      "tarballBytes": 6365,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "debug": "^4.4.1"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "files": [
+        {
+          "path": "npm/flora-colossus/3.0.2/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "4fc7d86772ea15bef23a5d61fc24eaa93ab408ec9b2c23a72e7a81fa864e991b",
+          "sha": "9e12031732b0fd547c68fc0a851d646f4d828b8d",
+          "bytes": 1061
+        },
+        {
+          "path": "npm/flora-colossus/3.0.2/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "4fc9f82d6b7f17c1ebe80270e09ee5a21e4c3c17f7020481df897e927348845f",
+          "sha": "13e78af35785cbd87628bfd8a1c83e92d5b15f5e",
+          "bytes": 1079
+        }
+      ]
+    },
+    {
+      "name": "galactus",
+      "version": "2.0.2",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/galactus/-/galactus-2.0.2.tgz",
+      "integrity": "sha512-HmKyTFGomdAchz4umx8MwBnrnfFmdpwiTyGA4ZOF7rya2Lmgbc9qate4yweInL+0gUBVImhaz12SBGpW3SY4Yg==",
+      "tarballBytes": 3806,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "debug": "^4.4.1",
+        "flora-colossus": "^3.0.2"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "files": [
+        {
+          "path": "npm/galactus/2.0.2/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "e2466adfc8c8a0cd54aa97c072f53ff33f3290f6fce9ab368caf275568d9065f",
+          "sha": "fb55eb8dbd12370d9fb4232c555d36173edf4ab2",
+          "bytes": 1426
+        },
+        {
+          "path": "npm/galactus/2.0.2/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "7de64735d720d26ad552f65730c288c8710ebf7321a0befe99ca109eb69eb57a",
+          "sha": "c56627c604f6220f6768b5cfd6309f0cd2ddbd48",
+          "bytes": 1079
+        }
+      ]
+    },
+    {
+      "name": "glob",
+      "version": "14.0.9",
+      "inBuildLock": true,
+      "license": "BlueOak-1.0.0",
+      "tarball": "https://registry.npmjs.org/glob/-/glob-14.0.9.tgz",
+      "integrity": "sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==",
+      "tarballBytes": 459058,
+      "licenseFiles": [
+        "LICENSE.md"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "minimatch": "^11.0.8",
+        "minipass": "^7.1.3",
+        "path-scurry": "^3.0.0"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": "18 || 20 || >=22"
+      },
+      "files": [
+        {
+          "path": "npm/glob/14.0.9/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "aee7641b127560fdcca23b84e7c33fb8665d09cc502fa2773ea32195c915062c",
+          "sha": "6c6f8021c5e28011a9499789496b0752428c04a6",
+          "bytes": 3099
+        },
+        {
+          "path": "npm/glob/14.0.9/LICENSE.md",
+          "upstreamPath": "package/LICENSE.md",
+          "sha256": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09",
+          "sha": "881248b6d7f0ca2c4f65c41c0af5e02bb0680601",
+          "bytes": 1764
+        }
+      ]
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "inBuildLock": true,
+      "license": "BlueOak-1.0.0",
+      "tarball": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.12.tgz",
+      "integrity": "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==",
+      "tarballBytes": 9935,
+      "licenseFiles": [
+        "LICENSE.md"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {},
+      "files": [
+        {
+          "path": "npm/graceful-fs/4.2.12/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "7cc365c012febc9c44ef6d998b49d749840c852d91db3302b19eb6eca07ead3d",
+          "sha": "6ba7512c30aab09c992d5579ae21ea820dca5081",
+          "bytes": 1007
+        },
+        {
+          "path": "npm/graceful-fs/4.2.12/LICENSE.md",
+          "upstreamPath": "package/LICENSE.md",
+          "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+          "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+          "bytes": 1552
+        }
+      ]
+    },
+    {
+      "name": "isbinaryfile",
+      "version": "4.0.10",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/isbinaryfile/-/isbinaryfile-4.0.10.tgz",
+      "integrity": "sha512-iHrqe5shvBUcFbmZq9zOQHBoeOhZJu6RQGrDpBgenUm/Am+F3JM2MgQj+rK3Z601fzrL5gLZWtAPH2OBaSVcyw==",
+      "tarballBytes": 4387,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">= 8.0.0"
+      },
+      "files": [
+        {
+          "path": "npm/isbinaryfile/4.0.10/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "30d837e9d4eb836296420df73ff85de663ff210dc1d1b9043fbf145f45fb280a",
+          "sha": "9fbedbd979fd224314b9c69ca459b79e25847915",
+          "bytes": 1600
+        },
+        {
+          "path": "npm/isbinaryfile/4.0.10/LICENSE.txt",
+          "upstreamPath": "package/LICENSE.txt",
+          "sha256": "2eedc70f2242aaf269e86e2c85eabeb875dc524d187d5953016b24091d26a843",
+          "sha": "e5bf8e8ea4795ffade6b87cb0f50450672f595cb",
+          "bytes": 1074
+        }
+      ]
+    },
+    {
+      "name": "isexe",
+      "version": "2.0.0",
+      "inBuildLock": true,
+      "license": "ISC",
+      "tarball": "https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz",
+      "integrity": "sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==",
+      "tarballBytes": 3756,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {},
+      "files": [
+        {
+          "path": "npm/isexe/2.0.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "395c2af9abeeaafe7391974c1eacfb2a2bdeef187f21c3f5582c49e0368e59bf",
+          "sha": "e452689442f2018bfa2b9ef3885cf4ce6a6e7912",
+          "bytes": 786
+        },
+        {
+          "path": "npm/isexe/2.0.0/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+          "sha": "19129e315fe593965a2fdd50ec0d1253bcbd2ece",
+          "bytes": 765
+        }
+      ]
+    },
+    {
+      "name": "junk",
+      "version": "4.0.1",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/junk/-/junk-4.0.1.tgz",
+      "integrity": "sha512-Qush0uP+G8ZScpGMZvHUiRfI0YBWuB3gVBYlI0v0vvOJt5FLicco+IkP0a50LqTTQhmts/m6tP5SWE+USyIvcQ==",
+      "tarballBytes": 2091,
+      "licenseFiles": [
+        "license"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=12.20"
+      },
+      "files": [
+        {
+          "path": "npm/junk/4.0.1/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "d161bf749a7628d95cd3322d6bbb12533dab8fad6620694ae653fd40cca4f5ce",
+          "sha": "3816dbb64e7823dc44c799904c2cb6105c6af00d",
+          "bytes": 768
+        },
+        {
+          "path": "npm/junk/4.0.1/license",
+          "upstreamPath": "package/license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+          "bytes": 1117
+        }
+      ]
+    },
+    {
+      "name": "lru-cache",
+      "version": "11.6.0",
+      "inBuildLock": true,
+      "license": "BlueOak-1.0.0",
+      "tarball": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.6.0.tgz",
+      "integrity": "sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==",
+      "tarballBytes": 829195,
+      "licenseFiles": [
+        "LICENSE.md"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": "20 || >=22"
+      },
+      "files": [
+        {
+          "path": "npm/lru-cache/11.6.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "6c18c7358201ebc8b5410f0f10903dfe5725ede358b10347a09021de5fae969f",
+          "sha": "34635d6eebfbeabc4a3b9a7741a330b58ab41815",
+          "bytes": 5523
+        },
+        {
+          "path": "npm/lru-cache/11.6.0/LICENSE.md",
+          "upstreamPath": "package/LICENSE.md",
+          "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+          "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+          "bytes": 1552
+        }
+      ]
+    },
+    {
+      "name": "minimatch",
+      "version": "11.0.13",
+      "inBuildLock": true,
+      "license": "BlueOak-1.0.0",
+      "tarball": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.13.tgz",
+      "integrity": "sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==",
+      "tarballBytes": 126518,
+      "licenseFiles": [
+        "LICENSE.md"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+        "brace-expansion": "^5.0.12"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": "20 || >=22"
+      },
+      "files": [
+        {
+          "path": "npm/minimatch/11.0.13/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "90eedcc472ad13e40628ac380da63781196ef0b198fa9d632a6388b3a0e57af0",
+          "sha": "3bf890940bab6f9a2d83bf632593726f6190ebe8",
+          "bytes": 2027
+        },
+        {
+          "path": "npm/minimatch/11.0.13/LICENSE.md",
+          "upstreamPath": "package/LICENSE.md",
+          "sha256": "2c7c5d22ed5a8ee968c64757710979afcd77438c48b4a265b94e615babd8a901",
+          "sha": "8cb5cc6e616c0d9259b4965f9d2ce8528e4d2828",
+          "bytes": 1550
+        }
+      ]
+    },
+    {
+      "name": "minipass",
+      "version": "7.1.3",
+      "inBuildLock": true,
+      "license": "BlueOak-1.0.0",
+      "tarball": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+      "integrity": "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==",
+      "tarballBytes": 83605,
+      "licenseFiles": [
+        "LICENSE.md"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=16 || 14 >=14.17"
+      },
+      "files": [
+        {
+          "path": "npm/minipass/7.1.3/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "b8ab116187d5e9375d494f17437eb862cbee4b329c21f15412c6a5170ec2f55c",
+          "sha": "800f215cb02c01bbf5cb206ecfcac6783fbcfd9e",
+          "bytes": 1904
+        },
+        {
+          "path": "npm/minipass/7.1.3/LICENSE.md",
+          "upstreamPath": "package/LICENSE.md",
+          "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+          "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+          "bytes": 1552
+        }
+      ]
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+      "tarballBytes": 2967,
+      "licenseFiles": [
+        "license.md"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {},
+      "files": [
+        {
+          "path": "npm/ms/2.1.3/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "1a6b4d9739790c0b94ab96c8cc0507e281c164c311ff4fbf5e57fb8d26290b40",
+          "sha": "49971890df8e2b9a4a5f4909fbd6678b862d8a50",
+          "bytes": 732
+        },
+        {
+          "path": "npm/ms/2.1.3/license.md",
+          "upstreamPath": "package/license.md",
+          "sha256": "1662fae9b5314d11cf51284e2dcd1f006a354f7343f08712a730fcff9a359801",
+          "sha": "fa5d39b6213f8a5e142b643575f99d9149cc71c6",
+          "bytes": 1079
+        }
+      ]
+    },
+    {
+      "name": "path-key",
+      "version": "3.1.1",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz",
+      "integrity": "sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==",
+      "tarballBytes": 2258,
+      "licenseFiles": [
+        "license"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=8"
+      },
+      "files": [
+        {
+          "path": "npm/path-key/3.1.1/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "25594dab72681c910d9cc919263a4daf27d77a75e0d2c26a4d958d6d6b798f86",
+          "sha": "c8cbd383afc9550502c254ec6b96e46137e8d26b",
+          "bytes": 650
+        },
+        {
+          "path": "npm/path-key/3.1.1/license",
+          "upstreamPath": "package/license",
+          "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+          "sha": "e7af2f77107d73046421ef56c4684cbfdd3c1e89",
+          "bytes": 1109
+        }
+      ]
+    },
+    {
+      "name": "path-scurry",
+      "version": "3.0.3",
+      "inBuildLock": true,
+      "license": "BlueOak-1.0.0",
+      "tarball": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.3.tgz",
+      "integrity": "sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==",
+      "tarballBytes": 106766,
+      "licenseFiles": [
+        "LICENSE.md"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "lru-cache": "^11.0.0",
+        "minipass": "^7.1.2"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": "18 || 20 || >=22"
+      },
+      "files": [
+        {
+          "path": "npm/path-scurry/3.0.3/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "a16a52d9dcaeaec622ac9e19acffbfde95a7cc23ed6d623bdbb4b02c0e9f9a31",
+          "sha": "b2a02d5adc55d553ad17fa2ec1adfd39b8cb0337",
+          "bytes": 1918
+        },
+        {
+          "path": "npm/path-scurry/3.0.3/LICENSE.md",
+          "upstreamPath": "package/LICENSE.md",
+          "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+          "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+          "bytes": 1552
+        }
+      ]
+    },
+    {
+      "name": "pe-library",
+      "version": "1.0.1",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/pe-library/-/pe-library-1.0.1.tgz",
+      "integrity": "sha512-nh39Mo1eGWmZS7y+mK/dQIqg7S1lp38DpRxkyoHf0ZcUs/HDc+yyTjuOtTvSMZHmfSLuSQaX945u05Y2Q6UWZg==",
+      "tarballBytes": 24163,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=14",
+        "npm": ">=7"
+      },
+      "files": [
+        {
+          "path": "npm/pe-library/1.0.1/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "ad87e170f07c15484e84752df97496df61a1ee726eca4780e50bc443b74dc526",
+          "sha": "6d9b3952ea13ecc7d0890def86f13de4464b8ae9",
+          "bytes": 2108
+        },
+        {
+          "path": "npm/pe-library/1.0.1/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "ad05317184b8cd78a770c1f55e386f600fd23feb88596c797ceb3ccd49f7d6bc",
+          "sha": "125d33a4fd372b0fd2f5373954ff9b682a87cf1a",
+          "bytes": 1060
+        }
+      ]
+    },
+    {
+      "name": "plist",
+      "version": "3.1.1",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/plist/-/plist-3.1.1.tgz",
+      "integrity": "sha512-ZIfcLJC+7E7FBFnDxm9MPmt7D+DidyQ26lewieO75AdhA2ayMtsJSES0iWzqJQbcVRSrTufQoy0DR94xHue0oA==",
+      "tarballBytes": 223793,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "@xmldom/xmldom": "^0.9.10",
+        "base64-js": "^1.5.1",
+        "xmlbuilder": "^15.1.1"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=10.4.0"
+      },
+      "files": [
+        {
+          "path": "npm/plist/3.1.1/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "6a07914d8275bc531d255902c5f8d63d07979c3b3cfbbc92bec90444365871c3",
+          "sha": "5c2f0939be03b786f1f3b843ae376d1d88d867cc",
+          "bytes": 911
+        },
+        {
+          "path": "npm/plist/3.1.1/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "3677dc86e6e5f119b500c308cc24cf533e2eb44c41050ea64584e049e5b70161",
+          "sha": "92e3423af3dee7ef30a1c0e8a33c52e35a3cde53",
+          "bytes": 1107
+        }
+      ]
+    },
+    {
+      "name": "postject",
+      "version": "1.0.0-alpha.6",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/postject/-/postject-1.0.0-alpha.6.tgz",
+      "integrity": "sha512-b9Eb8h2eVqNE8edvKdwqkrY6O7kAwmI8kcnBv1NScolYJbo59XUF0noFq+lxbC1yN20bmC0WBEbDC5H/7ASb0A==",
+      "tarballBytes": 1405830,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "commander": "^9.4.0"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=14.0.0"
+      },
+      "files": [
+        {
+          "path": "npm/postject/1.0.0-alpha.6/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "3b98182548c0ddbd955d9a0b9fe21f6bf09106d261465ac1e1f6d842026f9d7f",
+          "sha": "bbf82a5f4612929b11803752545a3f34c4647ec5",
+          "bytes": 1422
+        },
+        {
+          "path": "npm/postject/1.0.0-alpha.6/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "6546657539feb5b454f400db317e71fa39ff5cd048fa5d78ae0ada2df72f1ea7",
+          "sha": "862f444f43150ad1b91afcfd2d5a5643ed8f83e2",
+          "bytes": 13409
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "version": "2.0.3",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/progress/-/progress-2.0.3.tgz",
+      "integrity": "sha512-7PiHtLll5LdnKIMw100I+8xJXR5gW2QwWYkT6iJva0bXitZKa/XMrSbdmg3r2Xnaidz9Qumd0VPaMrZlF9V9sA==",
+      "tarballBytes": 6000,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=0.4.0"
+      },
+      "files": [
+        {
+          "path": "npm/progress/2.0.3/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "3f58cfd421f075cda1017006c3cd287d0ad925466cb04af14caf0ee55c1ac54d",
+          "sha": "bb81fa0bcd2b1db16396a604a7eb184fa548cc09",
+          "bytes": 616
+        },
+        {
+          "path": "npm/progress/2.0.3/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "d7d2a7786de7c7cfd96f920c6f12927d74e1d2a861ca4498bf465c3bc3f4c21c",
+          "sha": "4608b3947f0a70bee0587e1d100b2fb4e0b30ce4",
+          "bytes": 1098
+        }
+      ]
+    },
+    {
+      "name": "promise-retry",
+      "version": "2.0.1",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/promise-retry/-/promise-retry-2.0.1.tgz",
+      "integrity": "sha512-y+WKFlBR8BGXnsNlIHFGPZmyDf3DFMoLhaflAnyZgV6rG6xu+JwesTo2Q9R6XwYmtmwAFCkAk3e35jEdoeh/3g==",
+      "tarballBytes": 4101,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "err-code": "^2.0.2",
+        "retry": "^0.12.0"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=10"
+      },
+      "files": [
+        {
+          "path": "npm/promise-retry/2.0.1/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "71c2995725304ffa82e03be2c21e83f3b7c0c557846df88aaed0f2b9fa75d911",
+          "sha": "6842de823fd198c5b4dd954ba150eeaa8ade116b",
+          "bytes": 843
+        },
+        {
+          "path": "npm/promise-retry/2.0.1/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "b1344bd78ebcbf8a359225ec444d038a653c6a5f9ecf405a50d4a5c11fbf27d1",
+          "sha": "db5e914de1f58578883e1fe92964b466a8223df8",
+          "bytes": 1056
+        }
+      ]
+    },
+    {
+      "name": "resedit",
+      "version": "2.0.3",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/resedit/-/resedit-2.0.3.tgz",
+      "integrity": "sha512-oTeemxwoMuxxTYxXUwjkrOPfngTQehlv0/HoYFNkB4uzsP1Un1A9nI8JQKGOFkxpqkC7qkMs0lUsGrvUlbLNUA==",
+      "tarballBytes": 40470,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "pe-library": "^1.0.1"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=14",
+        "npm": ">=7"
+      },
+      "files": [
+        {
+          "path": "npm/resedit/2.0.3/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "a0c0d185f686353f3f9c7f909c1bc66ea8264b81cb9730540f0e596bd634e084",
+          "sha": "7479af3ff10171d9ad00ff14be244795457a2adf",
+          "bytes": 2642
+        },
+        {
+          "path": "npm/resedit/2.0.3/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "ad05317184b8cd78a770c1f55e386f600fd23feb88596c797ceb3ccd49f7d6bc",
+          "sha": "125d33a4fd372b0fd2f5373954ff9b682a87cf1a",
+          "bytes": 1060
+        }
+      ]
+    },
+    {
+      "name": "retry",
+      "version": "0.12.0",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/retry/-/retry-0.12.0.tgz",
+      "integrity": "sha512-9LkiTwjUh6rT555DtE9rTX+BKByPfrMzEAtnlEtdEwr3Nkffwiihqe2bWADg+OQRjt9gl6ICdmB/ZFDCGAtSow==",
+      "tarballBytes": 10431,
+      "licenseFiles": [
+        "License"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">= 4"
+      },
+      "files": [
+        {
+          "path": "npm/retry/0.12.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "c0733eb226e2a6572c7c9c2bc8b4a0efabe233971b0dee1e6d62c6898257e1da",
+          "sha": "73c7259707aeef1741613da3260f43035999361f",
+          "bytes": 1022
+        },
+        {
+          "path": "npm/retry/0.12.0/License",
+          "upstreamPath": "package/License",
+          "sha256": "01ad164273e8e095abc9dbd1c21e194594a671af7d528cb43ee7b4c903ba7da3",
+          "sha": "0b58de379fb308e471aa7db8dbad306712d39e18",
+          "bytes": 1139
+        }
+      ]
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "inBuildLock": true,
+      "license": "ISC",
+      "tarball": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "tarballBytes": 33566,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=10"
+      },
+      "files": [
+        {
+          "path": "npm/semver/7.8.6/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "0a3f93689bb0be4e2fcdabc585da62ae24695f1abefc6974d68968c8918af381",
+          "sha": "80bf748cd0496b848965680bac8807ff9bd26750",
+          "bytes": 1661
+        },
+        {
+          "path": "npm/semver/7.8.6/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+          "sha": "19129e315fe593965a2fdd50ec0d1253bcbd2ece",
+          "bytes": 765
+        }
+      ]
+    },
+    {
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz",
+      "integrity": "sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==",
+      "tarballBytes": 1506,
+      "licenseFiles": [
+        "license"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "shebang-regex": "^3.0.0"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=8"
+      },
+      "files": [
+        {
+          "path": "npm/shebang-command/2.0.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "44de390ae5ed6c5f9758b8b9c90b93fa53977d5361731600429f1de08f4b3f30",
+          "sha": "18e3c04638cb6825284a0e0fa6ff81997db8fc42",
+          "bytes": 558
+        },
+        {
+          "path": "npm/shebang-command/2.0.0/license",
+          "upstreamPath": "package/license",
+          "sha256": "69dee148a2cc470554dfa7142e830662062394d0fe67cddd379aba90dc60d6b3",
+          "sha": "db6bc32cc7c44e86102035b2fb75ba8d05123f3f",
+          "bytes": 1116
+        }
+      ]
+    },
+    {
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz",
+      "integrity": "sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==",
+      "tarballBytes": 1503,
+      "licenseFiles": [
+        "license"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=8"
+      },
+      "files": [
+        {
+          "path": "npm/shebang-regex/3.0.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "b8018c6b8cc9900dfd1ac18a54956ba34c453fdc2da5e5fe555ee8f04133a1c5",
+          "sha": "00ab30feeefe8968eda2be6808633384dc74cc46",
+          "bytes": 582
+        },
+        {
+          "path": "npm/shebang-regex/3.0.0/license",
+          "upstreamPath": "package/license",
+          "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+          "sha": "e7af2f77107d73046421ef56c4684cbfdd3c1e89",
+          "bytes": 1109
+        }
+      ]
+    },
+    {
+      "name": "sumchecker",
+      "version": "3.0.1",
+      "inBuildLock": true,
+      "license": "Apache-2.0",
+      "tarball": "https://registry.npmjs.org/sumchecker/-/sumchecker-3.0.1.tgz",
+      "integrity": "sha512-MvjXzkz/BOfyVDkG0oFOtBxHX2u3gKbMHIF/dXblZsgD3BWOFLmHovIpZY7BykJdAjcqRCBi1WYBNdEC9yI7vg==",
+      "tarballBytes": 87152,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "debug": "^4.1.0"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">= 8.0"
+      },
+      "files": [
+        {
+          "path": "npm/sumchecker/3.0.1/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "e71de8670a389774675e6cb84cb4d196331b714600b6fb916948f8b61b651545",
+          "sha": "737a53f94fad6f82f49d8e901f60c97b46e29249",
+          "bytes": 1766
+        },
+        {
+          "path": "npm/sumchecker/3.0.1/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358
+        }
+      ]
+    },
+    {
+      "name": "typescript",
+      "version": "5.8.3",
+      "inBuildLock": true,
+      "license": "Apache-2.0",
+      "tarball": "https://registry.npmjs.org/typescript/-/typescript-5.8.3.tgz",
+      "integrity": "sha512-p1diW6TqL9L07nNxvRMM7hMMw4c5XOo/1ibL4aAIGmSAt9slTE1Xgw5KWuof2uTOvCg9BY7ZRi+GaF+7sfgPeQ==",
+      "tarballBytes": 4250436,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=14.17"
+      },
+      "files": [
+        {
+          "path": "npm/typescript/5.8.3/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "ebb0ce176c85ac13ce82f5be7e6f15114732ba0f064ccc893fd9051426d35d3a",
+          "sha": "282058f4484f3bddd060fbb21c04e05500c2a286",
+          "bytes": 3615
+        },
+        {
+          "path": "npm/typescript/5.8.3/LICENSE.txt",
+          "upstreamPath": "package/LICENSE.txt",
+          "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+          "sha": "8746124b277914d0f0fd9cf4aef2ed3b587143d9",
+          "bytes": 9197
+        }
+      ]
+    },
+    {
+      "name": "undici",
+      "version": "7.30.5",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/undici/-/undici-7.30.5.tgz",
+      "integrity": "sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==",
+      "tarballBytes": 418218,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": true,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=20.18.1"
+      },
+      "files": [
+        {
+          "path": "npm/undici/7.30.5/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "30829efd458e2997164cbb94847b9bed167b78c4066b5c7b0d0a42244bfe2820",
+          "sha": "aa1f10708eb089be56be83d4ee584ae659acc4d5",
+          "bytes": 6333
+        },
+        {
+          "path": "npm/undici/7.30.5/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
+          "sha": "e7323bb52ec35279e2df7d728a6dd5a10b99afd8",
+          "bytes": 1090
+        }
+      ]
+    },
+    {
+      "name": "which",
+      "version": "2.0.2",
+      "inBuildLock": true,
+      "license": "ISC",
+      "tarball": "https://registry.npmjs.org/which/-/which-2.0.2.tgz",
+      "integrity": "sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==",
+      "tarballBytes": 4496,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "isexe": "^2.0.0"
+      },
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">= 8"
+      },
+      "files": [
+        {
+          "path": "npm/which/2.0.2/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "43010039ed5e89f7186960be682b3cb5cda5ab6cdfb06cbfd4f081cf0e7b4260",
+          "sha": "97ad7fbabc52b54b1d9c4c50236c3a81d78218a7",
+          "bytes": 1043
+        },
+        {
+          "path": "npm/which/2.0.2/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+          "sha": "19129e315fe593965a2fdd50ec0d1253bcbd2ece",
+          "bytes": 765
+        }
+      ]
+    },
+    {
+      "name": "xmlbuilder",
+      "version": "15.1.1",
+      "inBuildLock": true,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/xmlbuilder/-/xmlbuilder-15.1.1.tgz",
+      "integrity": "sha512-yMqGBqtXyeN1e3TGYvgNgDVZ3j84W4cwkOXQswghol6APgZWaff9lnbvN7MHYJOiXsvGPXtjTYJEiC9J2wv9Eg==",
+      "tarballBytes": 62870,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=8.0"
+      },
+      "files": [
+        {
+          "path": "npm/xmlbuilder/15.1.1/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "8a34e6b05d7b47fc7105969b7600e8c39346f196c9abb898910b56ce359a8885",
+          "sha": "8a06b1834da474f0ab444275e52aea47fc00b063",
+          "bytes": 1205
+        },
+        {
+          "path": "npm/xmlbuilder/15.1.1/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "e368bc4263b466cf98c225af15e300549e00da8859416a4536109e9654d434a8",
+          "sha": "9fb97002a2928586a33381cf889caca4fa69c50a",
+          "bytes": 1101
+        }
+      ]
+    },
+    {
+      "name": "yargs-parser",
+      "version": "22.0.1",
+      "inBuildLock": true,
+      "license": "ISC",
+      "tarball": "https://registry.npmjs.org/yargs-parser/-/yargs-parser-22.0.1.tgz",
+      "integrity": "sha512-gkUDz4TQOR0uDZku22nSnyeaCEpfoKlTKLGH1T5dpNU25rDX185GjC0y2xupfLAX0V+cxwjAoqREmh9XWqv5vQ==",
+      "tarballBytes": 27854,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": "^20.19.0 || ^22.12.0 || >=23"
+      },
+      "files": [
+        {
+          "path": "npm/yargs-parser/22.0.1/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "4c1cd34f877b4e338ae24907e3857616fe3bb9047f359c11ebaa3488f97c0808",
+          "sha": "15ff43a5d58b82fdc3ac966cf0c7659157ac0b6e",
+          "bytes": 2150
+        },
+        {
+          "path": "npm/yargs-parser/22.0.1/LICENSE.txt",
+          "upstreamPath": "package/LICENSE.txt",
+          "sha256": "365496ca1f56da40b23c9815fc40fa9005847b2f8f8fd1c1a4929ef25ec8cd1d",
+          "sha": "836440bef7cf14841c05b0f8635e580c91327fc4",
+          "bytes": 731
+        }
+      ]
+    },
+    {
+      "name": "fsevents",
+      "version": "2.3.2",
+      "inBuildLock": false,
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.2.tgz",
+      "integrity": "sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==",
+      "tarballBytes": 22066,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": "^8.16.0 || ^10.6.0 || >=11.0.0"
+      },
+      "files": [
+        {
+          "path": "npm/fsevents/2.3.2/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "80914b12dba592ca926d9e6aae0bf6fdc35d871f756a9b34804b98944fac4506",
+          "sha": "af6da84ae62dc775b07321cebb8d6bd9c82e3cc3",
+          "bytes": 1348
+        },
+        {
+          "path": "npm/fsevents/2.3.2/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "2a8a5d6197bb97a018b8a190dd3ed853d750ca87c8e80c17aad41d6c6ff448e1",
+          "sha": "5d70441c371fa1e78dc774719f0b5b1d1a183bea",
+          "bytes": 1133
+        }
+      ]
+    },
+    {
+      "name": "playwright",
+      "version": "1.57.0",
+      "inBuildLock": false,
+      "license": "Apache-2.0",
+      "tarball": "https://registry.npmjs.org/playwright/-/playwright-1.57.0.tgz",
+      "integrity": "sha512-ilYQj1s8sr2ppEJ2YVadYBN0Mb3mdo9J0wQ+UuDhzYqURwSoW4n1Xs5vs7ORwgDGmyEh33tRMeS8KhdkMoLXQw==",
+      "tarballBytes": 871339,
+      "licenseFiles": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {
+        "playwright-core": "1.57.0"
+      },
+      "optionalDependencies": {
+        "fsevents": "2.3.2"
+      },
+      "engines": {
+        "node": ">=18"
+      },
+      "files": [
+        {
+          "path": "npm/playwright/1.57.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "07726a5a20b29123d85311af7d11b7de6bf00ddd03121d3c9061995043ebd261",
+          "sha": "a81f8b31c258d0c2e16246ae5108bf7e630c2825",
+          "bytes": 2238
+        },
+        {
+          "path": "npm/playwright/1.57.0/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+          "sha": "df112373eb2e23e459bf93ec412be1764dc5a38b",
+          "bytes": 11601
+        },
+        {
+          "path": "npm/playwright/1.57.0/NOTICE",
+          "upstreamPath": "package/NOTICE",
+          "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+          "sha": "814ec1696f7ad36c1b524fb6adeef14b4b367fec",
+          "bytes": 254
+        }
+      ]
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.57.0",
+      "inBuildLock": false,
+      "license": "Apache-2.0",
+      "tarball": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.57.0.tgz",
+      "integrity": "sha512-agTcKlMw/mjBWOnD6kFZttAAGHgi/Nw0CZ2o6JqWSbMlI219lAFLZZCyqByTsvVAJq5XA5H8cA6PrvBRpBWEuQ==",
+      "tarballBytes": 1987032,
+      "licenseFiles": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "optional": false,
+      "os": null,
+      "dependencies": {},
+      "optionalDependencies": {},
+      "engines": {
+        "node": ">=18"
+      },
+      "files": [
+        {
+          "path": "npm/playwright-core/1.57.0/package.json",
+          "upstreamPath": "package/package.json",
+          "sha256": "6d38907778eb872e37e8da93b430b011c3dfbe8848c4214becb7effdc0aff1d6",
+          "sha": "18f055d414cdd4ccc974e24c40771319dc7b6603",
+          "bytes": 1454
+        },
+        {
+          "path": "npm/playwright-core/1.57.0/LICENSE",
+          "upstreamPath": "package/LICENSE",
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+          "sha": "df112373eb2e23e459bf93ec412be1764dc5a38b",
+          "bytes": 11601
+        },
+        {
+          "path": "npm/playwright-core/1.57.0/NOTICE",
+          "upstreamPath": "package/NOTICE",
+          "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+          "sha": "814ec1696f7ad36c1b524fb6adeef14b4b367fec",
+          "bytes": 254
+        }
+      ]
+    }
+  ],
+  "buildLockPackages": 50,
+  "windowsPlaywrightRequired": 2,
+  "optionalNonWindows": 1,
+  "dryRun": "both passed, ignore-scripts; not actual product test",
+  "files": [
+    {
+      "path": "build-dryrun.log",
+      "sha": "8b3299b8d3198bfcd2922550f9a82dc8b43872ef",
+      "bytes": 1334
+    },
+    {
+      "path": "npm/balanced-match/4.0.4/LICENSE.md",
+      "sha": "61ece8cc92afb41fdb1552ec1f72ac147b9eaceb",
+      "bytes": 1155
+    },
+    {
+      "path": "npm/balanced-match/4.0.4/package.json",
+      "sha": "48f1a638d0b67d3187e9d6dbaee454df4b302f23",
+      "bytes": 1596
+    },
+    {
+      "path": "npm/base64-js/1.5.1/LICENSE",
+      "sha": "6d52b8acfbe771e96a1b862c620f00efd7d48d1e",
+      "bytes": 1081
+    },
+    {
+      "path": "npm/base64-js/1.5.1/package.json",
+      "sha": "c3972e39f2be5d735a25578c1f9adcc3b26e8068",
+      "bytes": 1115
+    },
+    {
+      "path": "npm/brace-expansion/5.1.5/LICENSE",
+      "sha": "46e7b75c91ced041ae473299398af2b0472dc352",
+      "bytes": 1144
+    },
+    {
+      "path": "npm/brace-expansion/5.1.5/package.json",
+      "sha": "f3397b04a42c5c442fb780d333af6d3fd846af41",
+      "bytes": 1556
+    },
+    {
+      "path": "npm/commander/9.5.0/LICENSE",
+      "sha": "10f997ab104594695189c3fca8fa6c65ae9ccdd6",
+      "bytes": 1098
+    },
+    {
+      "path": "npm/commander/9.5.0/package.json",
+      "sha": "60f5ccefd95cf63d054bb7c500142059f593cee1",
+      "bytes": 2150
+    },
+    {
+      "path": "npm/cross-spawn/7.1.2/LICENSE",
+      "sha": "8407b9a30f51b0da9eaac366bdde18d900e951ba",
+      "bytes": 1105
+    },
+    {
+      "path": "npm/cross-spawn/7.1.2/package.json",
+      "sha": "38ca4d95996c8f7ad4b96064b4a978641e675e1d",
+      "bytes": 1582
+    },
+    {
+      "path": "npm/debug/4.4.3/LICENSE",
+      "sha": "1a9820e262b26b60fe71a4dcd9bc9cfd0a01f26e",
+      "bytes": 1139
+    },
+    {
+      "path": "npm/debug/4.4.3/package.json",
+      "sha": "ee8abb523dbe0ad51949ad8f864207164f38b051",
+      "bytes": 1479
+    },
+    {
+      "path": "npm/electron--asar/4.3.4/LICENSE.md",
+      "sha": "4d231b4563bb663d982021593c30b36e48070cfd",
+      "bytes": 1055
+    },
+    {
+      "path": "npm/electron--asar/4.3.4/package.json",
+      "sha": "aa0182d54203536f11e745cb6c1a968e5cacea11",
+      "bytes": 2105
+    },
+    {
+      "path": "npm/electron--get/5.1.1/LICENSE",
+      "sha": "dc1402e83313f575de14f1cfcdf72181d7bf375d",
+      "bytes": 1088
+    },
+    {
+      "path": "npm/electron--get/5.1.1/package.json",
+      "sha": "308b9eca41892f8351bd7347b7979feba7d32ff3",
+      "bytes": 2081
+    },
+    {
+      "path": "npm/electron--notarize/3.1.2/LICENSE",
+      "sha": "4e3eb8a21387ff1d842a059ad776ae1b252d62f0",
+      "bytes": 1070
+    },
+    {
+      "path": "npm/electron--notarize/3.1.2/package.json",
+      "sha": "a75f45e9899262af356ebbf0e0bf2ecc51e4e582",
+      "bytes": 1752
+    },
+    {
+      "path": "npm/electron--osx-sign/2.7.2/LICENSE",
+      "sha": "740ca28e8558db88c48d21d1caeb3a2c76e8633c",
+      "bytes": 1352
+    },
+    {
+      "path": "npm/electron--osx-sign/2.7.2/package.json",
+      "sha": "80c0e09d72cf1f46d94bc2f4354e7778e13e2a0b",
+      "bytes": 2074
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/LICENSE",
+      "sha": "3f64d56d5069747e42a2a48925b6f85a9319d34a",
+      "bytes": 1313
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/common.d.ts",
+      "sha": "812c13b45d640984e578b6b768f88da8f0850f87",
+      "bytes": 2337
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/common.js",
+      "sha": "c4f39aec6bc7aa39ffead6281e8a250453243c59",
+      "bytes": 6456
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/copy-filter.d.ts",
+      "sha": "e629fec0a48fc9035890ffd51afa1f86eacf359f",
+      "bytes": 462
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/copy-filter.js",
+      "sha": "6c48282de47746af89e1d167ec9f74f63b500309",
+      "bytes": 3249
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/download.d.ts",
+      "sha": "1dc2d9c6211c64da67c7f918e55039e8006890c5",
+      "bytes": 491
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/download.js",
+      "sha": "f23d0ac588100beef778d39c5014f08b50596660",
+      "bytes": 1560
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/index.d.ts",
+      "sha": "a1761ef7972bb06a2e0ab0618ff1acb0a46debe3",
+      "bytes": 255
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/index.js",
+      "sha": "55900a1974ca489c189728f80e15208c96108a44",
+      "bytes": 288
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/infer.d.ts",
+      "sha": "93853e0f4336ea06ac24dcde83a4d5a7b39ea435",
+      "bytes": 333
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/infer.js",
+      "sha": "e7010474e864fd462f170e1b37b897a99fe6aab2",
+      "bytes": 5881
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/platform.d.ts",
+      "sha": "0cd2e5db6cf58a6c448d4f3d24862c272adf350f",
+      "bytes": 3552
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/platform.js",
+      "sha": "706648e2514c7acdf8b0f766ad2d3d404eba5ca6",
+      "bytes": 15915
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/prune.d.ts",
+      "sha": "722315750048f2eb034b636d1e1fd8e9113293ef",
+      "bytes": 549
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/prune.js",
+      "sha": "36b1278e59b230e8d60ebc3781905d262d0d0166",
+      "bytes": 2121
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/types.d.ts",
+      "sha": "b0bad2056fc0bc4f9fd709ec357e2ae7742d3cfe",
+      "bytes": 34704
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/types.js",
+      "sha": "6c8f938a6ccbfe7077dd544e9a98ab96b3e048ff",
+      "bytes": 532
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/win32.d.ts",
+      "sha": "93a0d4d416bbbbea3b9072f43845f5d8eab5934a",
+      "bytes": 547
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/dist/win32.js",
+      "sha": "3adeb45c149ca65297c9305f727b16d5a54f433e",
+      "bytes": 3875
+    },
+    {
+      "path": "npm/electron--packager/20.3.1/package.json",
+      "sha": "a383260228df3cab8fc85f6fe000e393577536b6",
+      "bytes": 2693
+    },
+    {
+      "path": "npm/electron--universal/3.0.6/LICENSE",
+      "sha": "dc1402e83313f575de14f1cfcdf72181d7bf375d",
+      "bytes": 1088
+    },
+    {
+      "path": "npm/electron--universal/3.0.6/package.json",
+      "sha": "dab89a6b84c031db2dcba37527082f84df3ea15b",
+      "bytes": 2066
+    },
+    {
+      "path": "npm/electron--windows-sign/2.1.0/LICENSE",
+      "sha": "74b094a939d9a7119a4c40e91dd15d501447b434",
+      "bytes": 1315
+    },
+    {
+      "path": "npm/electron--windows-sign/2.1.0/package.json",
+      "sha": "a9c0612352b4db734475abfe1cf4b648ad3bcd57",
+      "bytes": 2017
+    },
+    {
+      "path": "npm/electron-internal--extract-zip/1.0.11/LICENSE",
+      "sha": "dc1402e83313f575de14f1cfcdf72181d7bf375d",
+      "bytes": 1088
+    },
+    {
+      "path": "npm/electron-internal--extract-zip/1.0.11/package.json",
+      "sha": "8dae43bee143060ba4548f45f7742a6e15a99d4c",
+      "bytes": 2087
+    },
+    {
+      "path": "npm/env-paths/3.0.0/license",
+      "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+      "bytes": 1117
+    },
+    {
+      "path": "npm/env-paths/3.0.0/package.json",
+      "sha": "5ceadb9953ce3092bbef8ad5349d35b252b6bb6a",
+      "bytes": 838
+    },
+    {
+      "path": "npm/err-code/2.0.3/README.md",
+      "sha": "5afdab00c93482e513bb53ea363995816723f3d3",
+      "bytes": 2482
+    },
+    {
+      "path": "npm/err-code/2.0.3/index.js",
+      "sha": "9ff3e9c5de4c2c439d679610086a531eed94fc71",
+      "bytes": 933
+    },
+    {
+      "path": "npm/err-code/2.0.3/package.json",
+      "sha": "8c6007b394559ae43b05191ce45f9d57223bfc7b",
+      "bytes": 844
+    },
+    {
+      "path": "npm/filename-reserved-regex/3.0.0/license",
+      "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+      "bytes": 1117
+    },
+    {
+      "path": "npm/filename-reserved-regex/3.0.0/package.json",
+      "sha": "2f31acd1bd9d215b1dba6b26f24a85ecd839284e",
+      "bytes": 710
+    },
+    {
+      "path": "npm/filenamify/6.0.0/license",
+      "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+      "bytes": 1117
+    },
+    {
+      "path": "npm/filenamify/6.0.0/package.json",
+      "sha": "91cd8302013687f763d012147ade6188c992abdc",
+      "bytes": 943
+    },
+    {
+      "path": "npm/flora-colossus/3.0.2/LICENSE",
+      "sha": "13e78af35785cbd87628bfd8a1c83e92d5b15f5e",
+      "bytes": 1079
+    },
+    {
+      "path": "npm/flora-colossus/3.0.2/package.json",
+      "sha": "9e12031732b0fd547c68fc0a851d646f4d828b8d",
+      "bytes": 1061
+    },
+    {
+      "path": "npm/fsevents/2.3.2/LICENSE",
+      "sha": "5d70441c371fa1e78dc774719f0b5b1d1a183bea",
+      "bytes": 1133
+    },
+    {
+      "path": "npm/fsevents/2.3.2/package.json",
+      "sha": "af6da84ae62dc775b07321cebb8d6bd9c82e3cc3",
+      "bytes": 1348
+    },
+    {
+      "path": "npm/galactus/2.0.2/LICENSE",
+      "sha": "c56627c604f6220f6768b5cfd6309f0cd2ddbd48",
+      "bytes": 1079
+    },
+    {
+      "path": "npm/galactus/2.0.2/package.json",
+      "sha": "fb55eb8dbd12370d9fb4232c555d36173edf4ab2",
+      "bytes": 1426
+    },
+    {
+      "path": "npm/glob/14.0.9/LICENSE.md",
+      "sha": "881248b6d7f0ca2c4f65c41c0af5e02bb0680601",
+      "bytes": 1764
+    },
+    {
+      "path": "npm/glob/14.0.9/package.json",
+      "sha": "6c6f8021c5e28011a9499789496b0752428c04a6",
+      "bytes": 3099
+    },
+    {
+      "path": "npm/graceful-fs/4.2.12/LICENSE.md",
+      "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+      "bytes": 1552
+    },
+    {
+      "path": "npm/graceful-fs/4.2.12/package.json",
+      "sha": "6ba7512c30aab09c992d5579ae21ea820dca5081",
+      "bytes": 1007
+    },
+    {
+      "path": "npm/isaacs--nonrecursive-glob-match/1.1.0/LICENSE.md",
+      "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+      "bytes": 1552
+    },
+    {
+      "path": "npm/isaacs--nonrecursive-glob-match/1.1.0/package.json",
+      "sha": "dd913c6e982849eb035229ebff94c344bf0f1a98",
+      "bytes": 1370
+    },
+    {
+      "path": "npm/isbinaryfile/4.0.10/LICENSE.txt",
+      "sha": "e5bf8e8ea4795ffade6b87cb0f50450672f595cb",
+      "bytes": 1074
+    },
+    {
+      "path": "npm/isbinaryfile/4.0.10/package.json",
+      "sha": "9fbedbd979fd224314b9c69ca459b79e25847915",
+      "bytes": 1600
+    },
+    {
+      "path": "npm/isexe/2.0.0/LICENSE",
+      "sha": "19129e315fe593965a2fdd50ec0d1253bcbd2ece",
+      "bytes": 765
+    },
+    {
+      "path": "npm/isexe/2.0.0/package.json",
+      "sha": "e452689442f2018bfa2b9ef3885cf4ce6a6e7912",
+      "bytes": 786
+    },
+    {
+      "path": "npm/junk/4.0.1/license",
+      "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+      "bytes": 1117
+    },
+    {
+      "path": "npm/junk/4.0.1/package.json",
+      "sha": "3816dbb64e7823dc44c799904c2cb6105c6af00d",
+      "bytes": 768
+    },
+    {
+      "path": "npm/lru-cache/11.6.0/LICENSE.md",
+      "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+      "bytes": 1552
+    },
+    {
+      "path": "npm/lru-cache/11.6.0/package.json",
+      "sha": "34635d6eebfbeabc4a3b9a7741a330b58ab41815",
+      "bytes": 5523
+    },
+    {
+      "path": "npm/malept--cross-spawn-promise/2.0.0/LICENSE",
+      "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "bytes": 11358
+    },
+    {
+      "path": "npm/malept--cross-spawn-promise/2.0.0/package.json",
+      "sha": "47f44317b3119fe506e6ff605fd61f35f0afecff",
+      "bytes": 2659
+    },
+    {
+      "path": "npm/minimatch/11.0.13/LICENSE.md",
+      "sha": "8cb5cc6e616c0d9259b4965f9d2ce8528e4d2828",
+      "bytes": 1550
+    },
+    {
+      "path": "npm/minimatch/11.0.13/package.json",
+      "sha": "3bf890940bab6f9a2d83bf632593726f6190ebe8",
+      "bytes": 2027
+    },
+    {
+      "path": "npm/minipass/7.1.3/LICENSE.md",
+      "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+      "bytes": 1552
+    },
+    {
+      "path": "npm/minipass/7.1.3/package.json",
+      "sha": "800f215cb02c01bbf5cb206ecfcac6783fbcfd9e",
+      "bytes": 1904
+    },
+    {
+      "path": "npm/ms/2.1.3/license.md",
+      "sha": "fa5d39b6213f8a5e142b643575f99d9149cc71c6",
+      "bytes": 1079
+    },
+    {
+      "path": "npm/ms/2.1.3/package.json",
+      "sha": "49971890df8e2b9a4a5f4909fbd6678b862d8a50",
+      "bytes": 732
+    },
+    {
+      "path": "npm/path-key/3.1.1/license",
+      "sha": "e7af2f77107d73046421ef56c4684cbfdd3c1e89",
+      "bytes": 1109
+    },
+    {
+      "path": "npm/path-key/3.1.1/package.json",
+      "sha": "c8cbd383afc9550502c254ec6b96e46137e8d26b",
+      "bytes": 650
+    },
+    {
+      "path": "npm/path-scurry/3.0.3/LICENSE.md",
+      "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+      "bytes": 1552
+    },
+    {
+      "path": "npm/path-scurry/3.0.3/package.json",
+      "sha": "b2a02d5adc55d553ad17fa2ec1adfd39b8cb0337",
+      "bytes": 1918
+    },
+    {
+      "path": "npm/pe-library/1.0.1/LICENSE",
+      "sha": "125d33a4fd372b0fd2f5373954ff9b682a87cf1a",
+      "bytes": 1060
+    },
+    {
+      "path": "npm/pe-library/1.0.1/package.json",
+      "sha": "6d9b3952ea13ecc7d0890def86f13de4464b8ae9",
+      "bytes": 2108
+    },
+    {
+      "path": "npm/playwright/1.57.0/LICENSE",
+      "sha": "df112373eb2e23e459bf93ec412be1764dc5a38b",
+      "bytes": 11601
+    },
+    {
+      "path": "npm/playwright/1.57.0/NOTICE",
+      "sha": "814ec1696f7ad36c1b524fb6adeef14b4b367fec",
+      "bytes": 254
+    },
+    {
+      "path": "npm/playwright/1.57.0/package.json",
+      "sha": "a81f8b31c258d0c2e16246ae5108bf7e630c2825",
+      "bytes": 2238
+    },
+    {
+      "path": "npm/playwright-core/1.57.0/LICENSE",
+      "sha": "df112373eb2e23e459bf93ec412be1764dc5a38b",
+      "bytes": 11601
+    },
+    {
+      "path": "npm/playwright-core/1.57.0/NOTICE",
+      "sha": "814ec1696f7ad36c1b524fb6adeef14b4b367fec",
+      "bytes": 254
+    },
+    {
+      "path": "npm/playwright-core/1.57.0/package.json",
+      "sha": "18f055d414cdd4ccc974e24c40771319dc7b6603",
+      "bytes": 1454
+    },
+    {
+      "path": "npm/plist/3.1.1/LICENSE",
+      "sha": "92e3423af3dee7ef30a1c0e8a33c52e35a3cde53",
+      "bytes": 1107
+    },
+    {
+      "path": "npm/plist/3.1.1/package.json",
+      "sha": "5c2f0939be03b786f1f3b843ae376d1d88d867cc",
+      "bytes": 911
+    },
+    {
+      "path": "npm/postject/1.0.0-alpha.6/LICENSE",
+      "sha": "862f444f43150ad1b91afcfd2d5a5643ed8f83e2",
+      "bytes": 13409
+    },
+    {
+      "path": "npm/postject/1.0.0-alpha.6/package.json",
+      "sha": "bbf82a5f4612929b11803752545a3f34c4647ec5",
+      "bytes": 1422
+    },
+    {
+      "path": "npm/progress/2.0.3/LICENSE",
+      "sha": "4608b3947f0a70bee0587e1d100b2fb4e0b30ce4",
+      "bytes": 1098
+    },
+    {
+      "path": "npm/progress/2.0.3/package.json",
+      "sha": "bb81fa0bcd2b1db16396a604a7eb184fa548cc09",
+      "bytes": 616
+    },
+    {
+      "path": "npm/promise-retry/2.0.1/LICENSE",
+      "sha": "db5e914de1f58578883e1fe92964b466a8223df8",
+      "bytes": 1056
+    },
+    {
+      "path": "npm/promise-retry/2.0.1/package.json",
+      "sha": "6842de823fd198c5b4dd954ba150eeaa8ade116b",
+      "bytes": 843
+    },
+    {
+      "path": "npm/resedit/2.0.3/LICENSE",
+      "sha": "125d33a4fd372b0fd2f5373954ff9b682a87cf1a",
+      "bytes": 1060
+    },
+    {
+      "path": "npm/resedit/2.0.3/package.json",
+      "sha": "7479af3ff10171d9ad00ff14be244795457a2adf",
+      "bytes": 2642
+    },
+    {
+      "path": "npm/retry/0.12.0/License",
+      "sha": "0b58de379fb308e471aa7db8dbad306712d39e18",
+      "bytes": 1139
+    },
+    {
+      "path": "npm/retry/0.12.0/package.json",
+      "sha": "73c7259707aeef1741613da3260f43035999361f",
+      "bytes": 1022
+    },
+    {
+      "path": "npm/semver/7.8.6/LICENSE",
+      "sha": "19129e315fe593965a2fdd50ec0d1253bcbd2ece",
+      "bytes": 765
+    },
+    {
+      "path": "npm/semver/7.8.6/package.json",
+      "sha": "80bf748cd0496b848965680bac8807ff9bd26750",
+      "bytes": 1661
+    },
+    {
+      "path": "npm/shebang-command/2.0.0/license",
+      "sha": "db6bc32cc7c44e86102035b2fb75ba8d05123f3f",
+      "bytes": 1116
+    },
+    {
+      "path": "npm/shebang-command/2.0.0/package.json",
+      "sha": "18e3c04638cb6825284a0e0fa6ff81997db8fc42",
+      "bytes": 558
+    },
+    {
+      "path": "npm/shebang-regex/3.0.0/license",
+      "sha": "e7af2f77107d73046421ef56c4684cbfdd3c1e89",
+      "bytes": 1109
+    },
+    {
+      "path": "npm/shebang-regex/3.0.0/package.json",
+      "sha": "00ab30feeefe8968eda2be6808633384dc74cc46",
+      "bytes": 582
+    },
+    {
+      "path": "npm/sumchecker/3.0.1/LICENSE",
+      "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "bytes": 11358
+    },
+    {
+      "path": "npm/sumchecker/3.0.1/package.json",
+      "sha": "737a53f94fad6f82f49d8e901f60c97b46e29249",
+      "bytes": 1766
+    },
+    {
+      "path": "npm/typescript/5.8.3/LICENSE.txt",
+      "sha": "8746124b277914d0f0fd9cf4aef2ed3b587143d9",
+      "bytes": 9197
+    },
+    {
+      "path": "npm/typescript/5.8.3/package.json",
+      "sha": "282058f4484f3bddd060fbb21c04e05500c2a286",
+      "bytes": 3615
+    },
+    {
+      "path": "npm/undici/7.30.5/LICENSE",
+      "sha": "e7323bb52ec35279e2df7d728a6dd5a10b99afd8",
+      "bytes": 1090
+    },
+    {
+      "path": "npm/undici/7.30.5/package.json",
+      "sha": "aa1f10708eb089be56be83d4ee584ae659acc4d5",
+      "bytes": 6333
+    },
+    {
+      "path": "npm/which/2.0.2/LICENSE",
+      "sha": "19129e315fe593965a2fdd50ec0d1253bcbd2ece",
+      "bytes": 765
+    },
+    {
+      "path": "npm/which/2.0.2/package.json",
+      "sha": "97ad7fbabc52b54b1d9c4c50236c3a81d78218a7",
+      "bytes": 1043
+    },
+    {
+      "path": "npm/xmlbuilder/15.1.1/LICENSE",
+      "sha": "9fb97002a2928586a33381cf889caca4fa69c50a",
+      "bytes": 1101
+    },
+    {
+      "path": "npm/xmlbuilder/15.1.1/package.json",
+      "sha": "8a06b1834da474f0ab444275e52aea47fc00b063",
+      "bytes": 1205
+    },
+    {
+      "path": "npm/xmldom--xmldom/0.9.12/LICENSE",
+      "sha": "b95f5698c645e44ecf09ee09a0a44ee6437e23a1",
+      "bytes": 1298
+    },
+    {
+      "path": "npm/xmldom--xmldom/0.9.12/package.json",
+      "sha": "c8a8a0b17dfd5ed94eceece73b61323e0c7d99a3",
+      "bytes": 2253
+    },
+    {
+      "path": "npm/yargs-parser/22.0.1/LICENSE.txt",
+      "sha": "836440bef7cf14841c05b0f8635e580c91327fc4",
+      "bytes": 731
+    },
+    {
+      "path": "npm/yargs-parser/22.0.1/package.json",
+      "sha": "15ff43a5d58b82fdc3ac966cf0c7659157ac0b6e",
+      "bytes": 2150
+    },
+    {
+      "path": "playwright-dryrun.log",
+      "sha": "618f9ff1a66f78156565034597af6a6c72928570",
+      "bytes": 226
+    },
+    {
+      "path": "playwright-lock.json",
+      "sha": "6e3b87a74bdd27cda4059257f3498e1c71a266c5",
+      "bytes": 1773
+    }
+  ]
+}
