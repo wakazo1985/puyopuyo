@@ -3,6 +3,7 @@
 最終更新：2026-12-18 JST。対象：wakazo1985/puyopuyo main。
 
 ## 現行の作業位置（2026-12-18）
+- **01-C｜素材の全棚卸し・調達・差し替え仕様：権利確認済み比較原本・音声候補追加。** [採取原本台帳](assets/research-20261218/SOURCE_MANIFEST.json)。Kenney原本/証拠81、Sparklin Labs/ambientCG原本/証拠23、VOICEVOX Nemo規約8（生成音声の条件・固定版）。Sparklin Labsの6曲はVorbis stereo 44.1kHz、22.588～30.000秒。画像・音声の構造確認、試聴と製品制作は02。方向別ムードボード・全素材/イベント・差し替え仕様の照合が残るため01-C継続。
 - **01-C｜素材の全棚卸し・調達・差し替え仕様：許諾済み素材原本の中間保存。** [Kenney 8パック原本台帳](assets/research-20261218/KENNEY_MANIFEST.json)。既存48素材・38枠のGit Blob SHA一致。背景・UI・VFX・SE・英語ボイス比較用の原本と各パックCC0通知・配布ZIPハッシュを取得。製品素材制作・採用決定・試聴・表示検査は未実施。01-C継続、01-D以降停止。
 - **01-B｜公開コード・技術・ライブラリの調査：資料合格（保存後再取得照合で確定）。** [固定版・権利・最終検査](BUILD_DEPENDENCY_CLOSURE_20261218.md)・[93 ID対応](FEATURE_CODE_APPLICATION_TRACE_20261218.json)。既存577/577原本参照、旧66/66、アンカー58/58、選定113/113一致。実CI lock50/50、53配布原本SHA512/ライセンス照合、2 lock dry-run成功、追加アーカイブ151点（原本143、生成8）。8 IDの開発依存残件解消。製品・CI・既存試験・ロードマップ変更なし、製品動作検査なし。**次の作業位置：01-C｜素材の全棚卸し・調達・差し替え仕様。** 01全体未完了、02/03停止。
 - **01-B｜公開コード・技術・ライブラリの調査：npm固定版とライセンス原本の回収（中間保存）。** [53パッケージ原本台帳](third_party/desktop-build-dependency-research/NPM_MANIFEST.json)。配布tarball SHA-512/名称/版/ライセンス53/53一致、実CI lock50/50、Windows用Playwright再生成lock2必須＋非Windows任意1、両lock dry-run成功。原本127（package metadata/ライセンス・通知/選定ソース）、lockとログを保存。製品・CI・既存検査無変更。残る上流部分利用境界と依存最終照合を行うまで01-B未合格。

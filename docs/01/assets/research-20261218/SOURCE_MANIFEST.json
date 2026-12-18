@@ -1,0 +1,1840 @@
+{
+  "date": "2026-12-18 JST",
+  "files": [
+    {
+      "path": "kenney/background-elements/License.txt",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements",
+      "license": "CC0-1.0",
+      "role": "rights",
+      "bytes": 623,
+      "sha256": "1cef3b5b7e9e7aac47ec0967077134b2ebbe221b2e3eaa1afeee0815eab57e2e",
+      "sha": "52dbb96a86dfa4044cf521a7bc2613881dbace94",
+      "packSha256": "31ffecec57bd51263f68e96e288ad06ac28eb1dfb41edb06b006a1b42cc10e41",
+      "originalPath": "License.txt"
+    },
+    {
+      "path": "kenney/background-elements/Sample.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 64496,
+      "sha256": "de4e739d6daece0a3f6913072f8c4406146b52731349bf7cf1e905d41de12fa0",
+      "sha": "3cc108711119a8d7c304de8df00c560e0f2186e0",
+      "packSha256": "31ffecec57bd51263f68e96e288ad06ac28eb1dfb41edb06b006a1b42cc10e41",
+      "originalPath": "Sample.png",
+      "format": "PNG",
+      "size": [
+        918,
+        515
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "kenney/background-elements/PNG/Flat/sky.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 5762,
+      "sha256": "3dda74eb9caad5148dc8e7f8010ee97592be266f218c23e2763a723fb57e4465",
+      "sha": "69d67d6bb725573d166e06d27aca43b07f9b4294",
+      "packSha256": "31ffecec57bd51263f68e96e288ad06ac28eb1dfb41edb06b006a1b42cc10e41",
+      "originalPath": "PNG/Flat/sky.png",
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "kenney/background-elements/PNG/Flat/clouds1.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 4661,
+      "sha256": "06e23273d0492bd9bdb2767404fafee6155cfe5f58a79dc09fe94e633514b86f",
+      "sha": "84886bed2fccbe925798139f69bc7d976298a693",
+      "packSha256": "31ffecec57bd51263f68e96e288ad06ac28eb1dfb41edb06b006a1b42cc10e41",
+      "originalPath": "PNG/Flat/clouds1.png",
+      "format": "PNG",
+      "size": [
+        1001,
+        206
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "kenney/background-elements/PNG/Flat/hills1.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 2577,
+      "sha256": "1264021ed5a69b214d22dfa6562a6bed54ee0f9c374bfafa5f9165cabdf63800",
+      "sha": "9ba08d49d5a5593d1c98434ed788237c28d02cd4",
+      "packSha256": "31ffecec57bd51263f68e96e288ad06ac28eb1dfb41edb06b006a1b42cc10e41",
+      "originalPath": "PNG/Flat/hills1.png",
+      "format": "PNG",
+      "size": [
+        1001,
+        128
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "kenney/background-elements/PNG/Flat/mountain1.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 2434,
+      "sha256": "93a043382bd62029d11981df7e32542f1c68b7dd90c9f7f7e7026c00a83027b9",
+      "sha": "5be1f6b8bfd87edc83a3a4b6900442ffefb4c3d8",
+      "packSha256": "31ffecec57bd51263f68e96e288ad06ac28eb1dfb41edb06b006a1b42cc10e41",
+      "originalPath": "PNG/Flat/mountain1.png",
+      "format": "PNG",
+      "size": [
+        286,
+        306
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "kenney/background-elements/PNG/Flat/house_front_short.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 617,
+      "sha256": "1a7031cfbe8f9a46f9b4ce64964f2cdbcf8a0558f172c51ba6b63a06c29c5ba5",
+      "sha": "024f33677731a5cfdd945f79fb810871366f8590",
+      "packSha256": "31ffecec57bd51263f68e96e288ad06ac28eb1dfb41edb06b006a1b42cc10e41",
+      "originalPath": "PNG/Flat/house_front_short.png",
+      "format": "PNG",
+      "size": [
+        102,
+        115
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "kenney/background-elements/PNG/Flat/tower.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 1145,
+      "sha256": "fcfab9d27a26f40eda0b4aab6367ad892f334dd21628d2ed4bd977660c7d019b",
+      "sha": "47e77030244aa9bc1c42cae23ac98855f60b8090",
+      "packSha256": "31ffecec57bd51263f68e96e288ad06ac28eb1dfb41edb06b006a1b42cc10e41",
+      "originalPath": "PNG/Flat/tower.png",
+      "format": "PNG",
+      "size": [
+        66,
+        227
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "kenney/background-elements/archive-provenance.json",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements",
+      "license": "metadata (research)",
+      "role": "provenance",
+      "bytes": 327,
+      "sha256": "74e221ee62b4da69c7b44a58bc65a2ba551716fd7781a209cc94074bf9b0e87a",
+      "sha": "690b8755f2b21b2ea25399830feb5846b523cdc4"
+    },
+    {
+      "path": "kenney/background-elements-redux/License.txt",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "CC0-1.0",
+      "role": "rights",
+      "bytes": 618,
+      "sha256": "44637b9af0ca8d2f4a5d74ab026de721ddd261f5da97f55aba6024ba513afeef",
+      "sha": "e2464070de618cbfba70315aa686ec17a835a48c",
+      "packSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "originalPath": "License.txt"
+    },
+    {
+      "path": "kenney/background-elements-redux/PNG/Retina/cloud1.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 4048,
+      "sha256": "d1b46bbad9f7b68d6a939c5a9978115066e88c26f225492c573fa9a1afea933d",
+      "sha": "1b882d0c2c1ccf82838625015382f98845e50694",
+      "packSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "originalPath": "PNG/Retina/cloud1.png",
+      "format": "PNG",
+      "size": [
+        406,
+        242
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/background-elements-redux/PNG/Retina/cloud5.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 4116,
+      "sha256": "50c40c67541e372df40ccec2540a0c5dd4b4b771924e2568b6e0e30639232306",
+      "sha": "db4b28683d534f137eb8bda7072cce50ec551c5e",
+      "packSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "originalPath": "PNG/Retina/cloud5.png",
+      "format": "PNG",
+      "size": [
+        406,
+        242
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/background-elements-redux/PNG/Retina/house1.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 7497,
+      "sha256": "2df0f4bfbc3bb2f44b2e5c56245bc06a7324bc7c1e4d0dd8c982f8193a45f6c3",
+      "sha": "74ce42c3f77684c2e5e4b6f95a166cfb6e557bc5",
+      "packSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "originalPath": "PNG/Retina/house1.png",
+      "format": "PNG",
+      "size": [
+        415,
+        448
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/background-elements-redux/PNG/Retina/houseSmall1.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 1743,
+      "sha256": "424a30b6d3d85bc6ad1aca52ec910099a89f32c80a338ca40478981234455ae6",
+      "sha": "59d665eab7e6032e65d1d375115875953797bb8e",
+      "packSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "originalPath": "PNG/Retina/houseSmall1.png",
+      "format": "PNG",
+      "size": [
+        150,
+        100
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/background-elements-redux/PNG/Retina/tower.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 2548,
+      "sha256": "74f64f96666a6b32c4faa7c8c9b0b9db08ab72ac30d108922ed33d3c7b5f77f5",
+      "sha": "21654727c05031458603ef085835d482ca9603ad",
+      "packSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "originalPath": "PNG/Retina/tower.png",
+      "format": "PNG",
+      "size": [
+        146,
+        490
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/background-elements-redux/PNG/Retina/castleSmall.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 2224,
+      "sha256": "821c3fffd43f9f33d529ba7de9890e41f37415423ccf01fc01f566cb74dca7ca",
+      "sha": "c866e93d38ecc7446558cb9169b0b0b7d1124dcf",
+      "packSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "originalPath": "PNG/Retina/castleSmall.png",
+      "format": "PNG",
+      "size": [
+        216,
+        170
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/background-elements-redux/PNG/Retina/treeSmall_green1.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 1200,
+      "sha256": "aaf927a7ec780bf65d31268070cdf6e111bd0d949b9c4cf8af2592b6224ee7b7",
+      "sha": "05f283bbec3e60f932d8e457f92255af7fff1baa",
+      "packSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "originalPath": "PNG/Retina/treeSmall_green1.png",
+      "format": "PNG",
+      "size": [
+        40,
+        86
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/background-elements-redux/PNG/Retina/treeOrange.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 5423,
+      "sha256": "d0c1bf4535472d8fa2694c94f5d7ff38ea2bd5e795437b1e18379840b7e6d5c5",
+      "sha": "3b3665e6a506bd59f435bc05455b6d9f1c28a3cc",
+      "packSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "originalPath": "PNG/Retina/treeOrange.png",
+      "format": "PNG",
+      "size": [
+        202,
+        518
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/background-elements-redux/PNG/Retina/moonFull.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 2976,
+      "sha256": "702df7411edde20b43ddef4a60792324e07136995b127e234d4a44c7f7fdd613",
+      "sha": "ae9f83cc216a2dcea5507273273b9772d6b63817",
+      "packSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "originalPath": "PNG/Retina/moonFull.png",
+      "format": "PNG",
+      "size": [
+        168,
+        168
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/background-elements-redux/PNG/Retina/sun.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 2467,
+      "sha256": "d30cae7cfd9b5f3a1812b5d898f28a2cf296c8fd9098fbb24c4a16c2ef5b74cb",
+      "sha": "115829917de25b2e2b306fa257d3d714f6d6d307",
+      "packSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "originalPath": "PNG/Retina/sun.png",
+      "format": "PNG",
+      "size": [
+        168,
+        168
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/background-elements-redux/archive-provenance.json",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "license": "metadata (research)",
+      "role": "provenance",
+      "bytes": 366,
+      "sha256": "0aba91a80906c8f501135437d874539f4f3bad7364ab39e0bc98c0d5b82b8c49",
+      "sha": "6eee42a31a11e76bdf79645f7b87f572e5df8b81"
+    },
+    {
+      "path": "kenney/space-shooter-redux/license.txt",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/space-shooter-redux",
+      "license": "CC0-1.0",
+      "role": "rights",
+      "bytes": 516,
+      "sha256": "fffb016252fce3351324f14ff0dca457bbcd9e01f56dda97a1c8a84edf4a789c",
+      "sha": "1201ab52aac1b555543f0c28082d3cfa83f8eed4",
+      "packSha256": "0edbe0ab5cda6c44901d8c42f150268fdfa0c8d48492098669f37e9c296929b5",
+      "originalPath": "license.txt"
+    },
+    {
+      "path": "kenney/space-shooter-redux/Backgrounds/black.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/space-shooter-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 2515,
+      "sha256": "6143af24d9b7441ca36c7197f34a8d428d0a885d9589afbd44ad9211e721464c",
+      "sha": "82ddab9929d487d90df750a56ce44981a515fcc9",
+      "packSha256": "0edbe0ab5cda6c44901d8c42f150268fdfa0c8d48492098669f37e9c296929b5",
+      "originalPath": "Backgrounds/black.png",
+      "format": "PNG",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "kenney/space-shooter-redux/Backgrounds/blue.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/space-shooter-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 2760,
+      "sha256": "7319c35e25ab5a3fdfd85e9fb4b72bb56f3975bf316fa5389284d3f3d49cc8ad",
+      "sha": "47642cd5dc30d0438045e7b5738262c787773fe5",
+      "packSha256": "0edbe0ab5cda6c44901d8c42f150268fdfa0c8d48492098669f37e9c296929b5",
+      "originalPath": "Backgrounds/blue.png",
+      "format": "PNG",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "kenney/space-shooter-redux/Backgrounds/darkPurple.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/space-shooter-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 2880,
+      "sha256": "8245e3d8c5341981135b1699de877fdc994e52cc180ad63ebc18948f63241e61",
+      "sha": "d9c3fd42dc38bbc1e9fa407a0790598114f1e5d6",
+      "packSha256": "0edbe0ab5cda6c44901d8c42f150268fdfa0c8d48492098669f37e9c296929b5",
+      "originalPath": "Backgrounds/darkPurple.png",
+      "format": "PNG",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "kenney/space-shooter-redux/Backgrounds/purple.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/space-shooter-redux",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 3132,
+      "sha256": "d0739fc3ed0d3c14226ba7cb58d3afec1564f7a5101b1544f8b372e7d5ac18a5",
+      "sha": "5e861776999d6934f5b824dae4c5629f8bd550da",
+      "packSha256": "0edbe0ab5cda6c44901d8c42f150268fdfa0c8d48492098669f37e9c296929b5",
+      "originalPath": "Backgrounds/purple.png",
+      "format": "PNG",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "kenney/space-shooter-redux/archive-provenance.json",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/space-shooter-redux",
+      "license": "metadata (research)",
+      "role": "provenance",
+      "bytes": 342,
+      "sha256": "e7faa06432575de73570b7b8811f15c3cdd2703aed9a77ebf08e8d75ea30bf4e",
+      "sha": "fc4dc37499a3de60fca0efcd6a7581c696596e8c"
+    },
+    {
+      "path": "kenney/particle-pack/License.txt",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "role": "rights",
+      "bytes": 651,
+      "sha256": "f9e70b81d8cc07c4e07c9f2eff1d94fd371a06070b18cb67c651c41158ec2975",
+      "sha": "e88c0fd22182b6dde2dc78b5841b328c47c7944a",
+      "packSha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "originalPath": "License.txt"
+    },
+    {
+      "path": "kenney/particle-pack/PNG (Transparent)/circle_02.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 43380,
+      "sha256": "8a2112a6a5610c7cdcbfe8af0a5162b42dfb3431c63f494743945337b7981e51",
+      "sha": "a4c3140275ec501cf2fb78df1ac8905d9e44d1e7",
+      "packSha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "originalPath": "PNG (Transparent)/circle_02.png",
+      "format": "PNG",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/particle-pack/PNG (Transparent)/light_01.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 93470,
+      "sha256": "caedcc5df5bcac4470244d2520d6a64b45b20c1ccf4d918da516c55e3fa365a6",
+      "sha": "71f8f0f9ce3cc88bd9188dae224c68741c9ed0b6",
+      "packSha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "originalPath": "PNG (Transparent)/light_01.png",
+      "format": "PNG",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/particle-pack/PNG (Transparent)/magic_01.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 81687,
+      "sha256": "398479ea280c8161d0b6d509ca97eefb27e989c7832b404abcb65faae3e922ff",
+      "sha": "3c69391e1c9801c11cad46f56447ff1c873e573c",
+      "packSha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "originalPath": "PNG (Transparent)/magic_01.png",
+      "format": "PNG",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/particle-pack/PNG (Transparent)/magic_04.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 50082,
+      "sha256": "8255a4a3bd9209a0d3a45f0636524ff0d2953adc7d6819041703107379ab63ba",
+      "sha": "3c5092c088f511617c84eca53ca84f476b88c2e0",
+      "packSha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "originalPath": "PNG (Transparent)/magic_04.png",
+      "format": "PNG",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/particle-pack/PNG (Transparent)/spark_07.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 40968,
+      "sha256": "216101e7b54c627b4aa780649a21f0ef9146d2566f52699284d091ef00825a26",
+      "sha": "70fbfaeba0ec2491b3ec539a750806c1287f5d67",
+      "packSha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "originalPath": "PNG (Transparent)/spark_07.png",
+      "format": "PNG",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/particle-pack/PNG (Transparent)/star_01.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 42118,
+      "sha256": "3ba3999c944a0767677449412d306c1f230daa1743b31f929533cf77a22ecf5d",
+      "sha": "a012cf7902727a4010ec47a164c5ab3823ce0d43",
+      "packSha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "originalPath": "PNG (Transparent)/star_01.png",
+      "format": "PNG",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/particle-pack/PNG (Transparent)/trace_01.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 38406,
+      "sha256": "34de69bc3f665b23fe9bed15f388efd8e8e4dc1a99f2fc5db9ba8715c525711f",
+      "sha": "d44941146b1d6bdd506c45aa618c803dee5314d5",
+      "packSha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "originalPath": "PNG (Transparent)/trace_01.png",
+      "format": "PNG",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/particle-pack/PNG (Transparent)/smoke_03.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 39737,
+      "sha256": "a71f8abcac64f8d73a94625cc9a10033dbeafa7eaea750560cba0daa73fe8752",
+      "sha": "909717ab5c5e5d58842fa5401bf07764d6194074",
+      "packSha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "originalPath": "PNG (Transparent)/smoke_03.png",
+      "format": "PNG",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/particle-pack/PNG (Transparent)/slash_02.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 38224,
+      "sha256": "a79a9e297790e6126b78d41015a3045cda3f1863b421c88321d2442ed6f9032e",
+      "sha": "59ae0d46423af064ed05cd7507580c574e8b2b08",
+      "packSha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "originalPath": "PNG (Transparent)/slash_02.png",
+      "format": "PNG",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/particle-pack/archive-provenance.json",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/particle-pack",
+      "license": "metadata (research)",
+      "role": "provenance",
+      "bytes": 304,
+      "sha256": "4acfc6b5118860bda15429747d9048e3729b807a54a48096de48651cb2bd6dc2",
+      "sha": "8cb95a434e7f0c4095c01d5eb93cf0096dabafec"
+    },
+    {
+      "path": "kenney/ui-pack/License.txt",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "role": "rights",
+      "bytes": 565,
+      "sha256": "69f7eaa5e05913b4d09cf5848f75390b5c3c9a409ef8555777803d9ca0c171fb",
+      "sha": "a8334da095dea694756ae286fdb3d70a50dbdc83",
+      "packSha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "originalPath": "License.txt"
+    },
+    {
+      "path": "kenney/ui-pack/Sample.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 30629,
+      "sha256": "653c84028dd03c368ec35451689585756b6a1f2d9a5e37b4986eeca2637d4fb0",
+      "sha": "6f3a49ea921ed51542587f80ad4eaebef4a735b0",
+      "packSha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "originalPath": "Sample.png",
+      "format": "PNG",
+      "size": [
+        918,
+        515
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/ui-pack/PNG/Blue/Default/button_rectangle_border.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 338,
+      "sha256": "eb7405e75b9aeddad0b6f0a81f61b142a38b21896f508decf6623c7ab47dbcd3",
+      "sha": "16d9e628461991f9423e6d60f695b818428c5882",
+      "packSha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "originalPath": "PNG/Blue/Default/button_rectangle_border.png",
+      "format": "PNG",
+      "size": [
+        192,
+        64
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/ui-pack/PNG/Blue/Default/button_rectangle_depth_gloss.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 373,
+      "sha256": "a17548efecebe7cb8bb7bc6e71510b4a9a7dbbc31accfe0a2e3e565bf58b5839",
+      "sha": "4704ea48451fd196ce6623335a62434674fbde05",
+      "packSha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "originalPath": "PNG/Blue/Default/button_rectangle_depth_gloss.png",
+      "format": "PNG",
+      "size": [
+        192,
+        64
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/ui-pack/PNG/Blue/Default/button_rectangle_flat.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 315,
+      "sha256": "83084c953e57d7506f90600df77f36a8c6156abea0b8ea0e4b3885a596cee2c8",
+      "sha": "ed62fec1a38b2f861b65bf24b4c9aa6612d98e7c",
+      "packSha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "originalPath": "PNG/Blue/Default/button_rectangle_flat.png",
+      "format": "PNG",
+      "size": [
+        192,
+        64
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/ui-pack/PNG/Blue/Default/icon_checkmark.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 377,
+      "sha256": "82a5c1c3dfe9a704e9f5f220c9510b622c77c2207c226b41728978c2335b1f3b",
+      "sha": "2f60e31c7733e20eee837d702992fe2c65277237",
+      "packSha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "originalPath": "PNG/Blue/Default/icon_checkmark.png",
+      "format": "PNG",
+      "size": [
+        20,
+        18
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/ui-pack/PNG/Blue/Default/icon_cross.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 350,
+      "sha256": "32eea5ea58f44f15c82691cad35406b32dfad7c3c1152d633dcd74a25e430d48",
+      "sha": "7ba66e5093185d71e136e398a7efaf5688bd4779",
+      "packSha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "originalPath": "PNG/Blue/Default/icon_cross.png",
+      "format": "PNG",
+      "size": [
+        18,
+        18
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/ui-pack/PNG/Blue/Default/arrow_basic_e.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 422,
+      "sha256": "5517436e154ef58b64ae46ebac37ab1b8a8df8ef3e9220b4154e78acde0221da",
+      "sha": "804ee888ea040ef1ce56cb774ede2d99a74e9aae",
+      "packSha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "originalPath": "PNG/Blue/Default/arrow_basic_e.png",
+      "format": "PNG",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/ui-pack/PNG/Blue/Default/slide_horizontal_color.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 383,
+      "sha256": "5e4336d1d816aefd6a17441ea190bacdab54705b560b59f0e54f5449f46c8798",
+      "sha": "ec8a3fe5a29b3ca605337f16eb13112682869dcd",
+      "packSha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "originalPath": "PNG/Blue/Default/slide_horizontal_color.png",
+      "format": "PNG",
+      "size": [
+        96,
+        16
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/ui-pack/PNG/Blue/Default/slide_horizontal_grey.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 383,
+      "sha256": "a80f54d81912dcac6827b8b71bb81f6b8b8a0c190573006aee9612d6bbd91618",
+      "sha": "176c0bb44aeac0d17e110128560e11aa1d91aa70",
+      "packSha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "originalPath": "PNG/Blue/Default/slide_horizontal_grey.png",
+      "format": "PNG",
+      "size": [
+        96,
+        16
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/ui-pack/PNG/Blue/Default/slide_hangle.png",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 295,
+      "sha256": "17c026426e4981ae0cb10f597da20e1d732273a515b4976c79057a5673d06f48",
+      "sha": "6a6ab85121a916d593802a85416b85c8809afe73",
+      "packSha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "originalPath": "PNG/Blue/Default/slide_hangle.png",
+      "format": "PNG",
+      "size": [
+        24,
+        32
+      ],
+      "mode": "P"
+    },
+    {
+      "path": "kenney/ui-pack/archive-provenance.json",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "license": "metadata (research)",
+      "role": "provenance",
+      "bytes": 280,
+      "sha256": "829b5d63024544a5d6faf1c46e4c14dbed8e108360f52d2a1e12034be9f64379",
+      "sha": "331ea3518691ec878b0396fd3bd35d8eba7276c4"
+    },
+    {
+      "path": "kenney/digital-audio/License.txt",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "rights",
+      "bytes": 482,
+      "sha256": "654d24e000d1c3b2a1d2264151f49e273e8a26d24e26e9bffc2aeb48cea93815",
+      "sha": "29ebaed1882906604b110b33c8067c6066e6b31e",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "License.txt"
+    },
+    {
+      "path": "kenney/digital-audio/Audio/powerUp1.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 9011,
+      "sha256": "8c361b624b560c0bc30ea3063b71212bc30caebf425c9df2481c13b25561485c",
+      "sha": "ffacb8d6b7759d21c6be572f4baca989bff7febb",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/powerUp1.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 1.201633
+    },
+    {
+      "path": "kenney/digital-audio/Audio/powerUp2.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 5577,
+      "sha256": "83786b43d828a399e14ac20604b63a60ca05385977f5477d00304c2adc696204",
+      "sha": "7872a4bdbdc4cae4f7e9a4902c524135ec0258e1",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/powerUp2.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 0.470204
+    },
+    {
+      "path": "kenney/digital-audio/Audio/powerUp3.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 9043,
+      "sha256": "59e7591f7a068882767bc1fd61edabf479b78787466d3a70bc49dfa0533777d2",
+      "sha": "4e8e6894537a96bcf641f49cfec91c731dd2f7ed",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/powerUp3.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 1.149388
+    },
+    {
+      "path": "kenney/digital-audio/Audio/powerUp4.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 6288,
+      "sha256": "df6992456056af760815460b66d2ca1c3a07c200cca26325db5820b90104d177",
+      "sha": "dc4d60901a75194c2df29cd4bf28d22440e01054",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/powerUp4.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 0.548571
+    },
+    {
+      "path": "kenney/digital-audio/Audio/powerUp5.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 5652,
+      "sha256": "528e7245a1b61c6fd94bcb8df1d747e6e9b76dce58a36e44be992cf9e09884f8",
+      "sha": "1bd2c276c54814ce2af8b847c23bf867d2d88d7b",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/powerUp5.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 0.444082
+    },
+    {
+      "path": "kenney/digital-audio/Audio/powerUp6.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 5607,
+      "sha256": "d1007bc67852cc767fad077a6b7ee016c0eb3d52a2032f1496726d7ab590e22d",
+      "sha": "6a384ebedc287225f5c74866d5f27353fa19ed87",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/powerUp6.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 0.444082
+    },
+    {
+      "path": "kenney/digital-audio/Audio/highUp.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 6135,
+      "sha256": "cbc1c3c7ccf5d7903818144a4c3f5b2ed2385095792f29d8d7c76360ba4fa559",
+      "sha": "6e74c696034451e5914ed89ee5f8e7746d2e2018",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/highUp.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 0.548571
+    },
+    {
+      "path": "kenney/digital-audio/Audio/highDown.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 5803,
+      "sha256": "cdbea353b2e435b4f869c7b045af81079c5d5eb81cfbbc805013ccc3a7a0f36a",
+      "sha": "b6538f83267221a468a85cee4611c58ef737b9de",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/highDown.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 0.522449
+    },
+    {
+      "path": "kenney/digital-audio/Audio/phaseJump1.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 6733,
+      "sha256": "c60069ed7108678dd6a1306404d168a93cc2575cda37b06add9dd6c4d46352a3",
+      "sha": "9461fd74e20d7af87bb9f3a9650f8c3239239871",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/phaseJump1.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 0.470204
+    },
+    {
+      "path": "kenney/digital-audio/Audio/twoTone1.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 7362,
+      "sha256": "8732f14d6398407a8f1df77b986c2099cfd88f6583e1272cb60497cb2fe8da1d",
+      "sha": "82653ade96f46c9930449fd14deabf9828043c06",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/twoTone1.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 0.72381
+    },
+    {
+      "path": "kenney/digital-audio/Audio/zapThreeToneUp.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 9590,
+      "sha256": "52da0ff5e219179df4521b38276abde0ed6ba27e0cf030b0d1209b8857406eff",
+      "sha": "cd560be81af946e66ae92c98fe68aa5da447d4a9",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/zapThreeToneUp.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 1.201633
+    },
+    {
+      "path": "kenney/digital-audio/Audio/zapThreeToneDown.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 9936,
+      "sha256": "272e60bc62a1685f990fa50d163c3cb7f85073c1c3f89e3c3409e7ec938703c5",
+      "sha": "98e8e0d9cf7fd1f52fdb87953c843cd9605e853e",
+      "packSha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "originalPath": "Audio/zapThreeToneDown.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 1.332245
+    },
+    {
+      "path": "kenney/digital-audio/archive-provenance.json",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "metadata (research)",
+      "role": "provenance",
+      "bytes": 301,
+      "sha256": "037d777e0424088bcdec8b24b7925383c3370e8c1e62d5c269e58e4210918a74",
+      "sha": "96b1a31335764d9757d59079d97b4d9a852779c1"
+    },
+    {
+      "path": "kenney/impact-sounds/License.txt",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "role": "rights",
+      "bytes": 608,
+      "sha256": "b49aa9c56b04528b95913de13e506a0f7c5e807b9925db9bfef86af1f91120db",
+      "sha": "4890fe524751b66f08c31ceeeb8074b50445c461",
+      "packSha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "originalPath": "License.txt"
+    },
+    {
+      "path": "kenney/impact-sounds/Audio/impactGeneric_light_000.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 5827,
+      "sha256": "f0e982611e97512fee5f777986b67e8b435434b601f94992ec044f7e89fb5acb",
+      "sha": "d0a32de2dfbe38e19e0297a047c7dfc77a7ab487",
+      "packSha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "originalPath": "Audio/impactGeneric_light_000.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 0.138685
+    },
+    {
+      "path": "kenney/impact-sounds/Audio/impactGlass_light_000.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 6526,
+      "sha256": "d750cf88097d0c3e69920e6e14496e1444e1a9da01aa4cca8f5ec8cb44c57b4f",
+      "sha": "d59cffe03da391e6e7b802185c7990f2f2504557",
+      "packSha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "originalPath": "Audio/impactGlass_light_000.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 0.209592
+    },
+    {
+      "path": "kenney/impact-sounds/Audio/impactGlass_medium_000.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 8400,
+      "sha256": "9252d50bfb85edb17d6073c4a7806e10cdb9de56d3dbfc93a4b9727146d2df6d",
+      "sha": "e056cdb741e0cc7ae2760dd06ea9556feebe9c19",
+      "packSha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "originalPath": "Audio/impactGlass_medium_000.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 0.543356
+    },
+    {
+      "path": "kenney/impact-sounds/Audio/impactBell_heavy_000.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 13915,
+      "sha256": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "sha": "20299c4ce77ffd2110cf6c768111afe787e3f043",
+      "packSha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "originalPath": "Audio/impactBell_heavy_000.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 1.480181
+    },
+    {
+      "path": "kenney/impact-sounds/Audio/impactMetal_light_000.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 7651,
+      "sha256": "33b5e6e37c6e9d54e07bf5a89b12c76e879f40c1ea83cdd82714df1d6f9fec6d",
+      "sha": "7d49262cc9f69eb517cf644f61940ace16714f22",
+      "packSha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "originalPath": "Audio/impactMetal_light_000.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 0.351474
+    },
+    {
+      "path": "kenney/impact-sounds/Audio/impactSoft_medium_000.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 5351,
+      "sha256": "7d3ba0bb5e60a11b5d3e558c141303dcf494256675fbf753c0d252d2cf0481e3",
+      "sha": "bf1027b541bfe16cc80af24807ca9bce271c267a",
+      "packSha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "originalPath": "Audio/impactSoft_medium_000.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 0.118005
+    },
+    {
+      "path": "kenney/impact-sounds/Audio/impactWood_light_000.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "role": "reference-or-permitted-alternative",
+      "bytes": 6343,
+      "sha256": "eb45e35b4bed784d3f120de4afec4b0d6ac09d9e143cce8cfcb7d739e1b1f3c3",
+      "sha": "4bf6be62febf1de5f13b8bf33151118d8bb56c34",
+      "packSha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "originalPath": "Audio/impactWood_light_000.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 0.265601
+    },
+    {
+      "path": "kenney/impact-sounds/archive-provenance.json",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "metadata (research)",
+      "role": "provenance",
+      "bytes": 302,
+      "sha256": "e63fed2f6715fcf0d934005c288ae958d162de08c5bbc3e9ea108a3bb88996a2",
+      "sha": "5de4e37aabd962a89224e53281cc9498286d532b"
+    },
+    {
+      "path": "kenney/voiceover-pack/License.txt",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/voiceover-pack",
+      "license": "CC0-1.0",
+      "role": "rights",
+      "bytes": 486,
+      "sha256": "57d021b53ab176ba287ee0e32abe3a31df86a2449715bf437789cf9779cc1d4e",
+      "sha": "b2492d2fef8136129e03d23375131201e0a6edd5",
+      "packSha256": "a5194df2f05f7ec439a8d4c1a7c20ba12ffe700d363a0733ae6fa826846af458",
+      "originalPath": "License.txt"
+    },
+    {
+      "path": "kenney/voiceover-pack/Female/ready.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/voiceover-pack",
+      "license": "CC0-1.0",
+      "role": "reference-only-English-voice",
+      "bytes": 7313,
+      "sha256": "4a49258fab1f84b00d0060e1535218b22a3b4bba61ef4d989b82e4cab15d69b3",
+      "sha": "56f2668ccd58eb4d933334a0a47cbb8e10478487",
+      "packSha256": "a5194df2f05f7ec439a8d4c1a7c20ba12ffe700d363a0733ae6fa826846af458",
+      "originalPath": "Female/ready.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 0.496644
+    },
+    {
+      "path": "kenney/voiceover-pack/Female/you_win.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/voiceover-pack",
+      "license": "CC0-1.0",
+      "role": "reference-only-English-voice",
+      "bytes": 10736,
+      "sha256": "18907e24f8cbd0751831eed8d2dd1c2501ed587da6a7451404edf0876aa56150",
+      "sha": "e34318e9513d0680eccc6e120c9aef93975becdb",
+      "packSha256": "a5194df2f05f7ec439a8d4c1a7c20ba12ffe700d363a0733ae6fa826846af458",
+      "originalPath": "Female/you_win.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 0.939569
+    },
+    {
+      "path": "kenney/voiceover-pack/Female/power_up.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/voiceover-pack",
+      "license": "CC0-1.0",
+      "role": "reference-only-English-voice",
+      "bytes": 9356,
+      "sha256": "badaeb219467b3ffadcd6a8a20761e81613820c16432813a38468488a14c4fe3",
+      "sha": "26d4c36e1fe8e363f1804f764f1a08859a99e488",
+      "packSha256": "a5194df2f05f7ec439a8d4c1a7c20ba12ffe700d363a0733ae6fa826846af458",
+      "originalPath": "Female/power_up.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 0.76059
+    },
+    {
+      "path": "kenney/voiceover-pack/Male/ready.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/voiceover-pack",
+      "license": "CC0-1.0",
+      "role": "reference-only-English-voice",
+      "bytes": 7644,
+      "sha256": "64e189a22bcf6768a46d34bdade886e7698502d1e2864a9407c29638199c5f1c",
+      "sha": "0b4ea3f0498863badc0eee4aa2fd54abad8e5085",
+      "packSha256": "a5194df2f05f7ec439a8d4c1a7c20ba12ffe700d363a0733ae6fa826846af458",
+      "originalPath": "Male/ready.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 0.690544
+    },
+    {
+      "path": "kenney/voiceover-pack/Male/you_lose.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/voiceover-pack",
+      "license": "CC0-1.0",
+      "role": "reference-only-English-voice",
+      "bytes": 11538,
+      "sha256": "6544b106f384eea4dd4c3e885b708c0b2781311381db317527d47118ed15a0c0",
+      "sha": "73048d3233dfbb753cbb1863df9fdef5d877feff",
+      "packSha256": "a5194df2f05f7ec439a8d4c1a7c20ba12ffe700d363a0733ae6fa826846af458",
+      "originalPath": "Male/you_lose.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 1.36907
+    },
+    {
+      "path": "kenney/voiceover-pack/Male/power_up.ogg",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/voiceover-pack",
+      "license": "CC0-1.0",
+      "role": "reference-only-English-voice",
+      "bytes": 8472,
+      "sha256": "49ae4c253ec3ee63c26015959031eee8dd771c1c1ae4913a05ebf7d8fc2ac2e0",
+      "sha": "e3840e49ccc648e19fa2f5f04eb78932d257c188",
+      "packSha256": "a5194df2f05f7ec439a8d4c1a7c20ba12ffe700d363a0733ae6fa826846af458",
+      "originalPath": "Male/power_up.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 1
+      },
+      "duration": 0.797302
+    },
+    {
+      "path": "kenney/voiceover-pack/archive-provenance.json",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/voiceover-pack",
+      "license": "metadata (research)",
+      "role": "provenance",
+      "bytes": 307,
+      "sha256": "6f79e8fbbd5109837168177fe7a0edf0450f7c18c13afca495c0de7798c135a3",
+      "sha": "e3dcd48abdae1f95726f271ce309223787b24f9c"
+    },
+    {
+      "path": "superpowers/LICENSE.txt",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/LICENSE.txt",
+      "license": "CC0-1.0",
+      "role": "rights-document",
+      "bytes": 6555,
+      "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "sha": "670154e3538863b2d9891fd5483160fbdfc89164",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "LICENSE.txt"
+    },
+    {
+      "path": "superpowers/README.md",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/README.md",
+      "license": "CC0-1.0",
+      "role": "rights-document",
+      "bytes": 3743,
+      "sha256": "210e3d9edc0530c8893d28ebc8e65f0285144aad4f0ba556f2ba5c18aa0e033e",
+      "sha": "c0fdef9ee719eee967381a1e7e964f09fcabff6b",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "README.md"
+    },
+    {
+      "path": "superpowers/backgrounds/README.md",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/backgrounds/README.md",
+      "license": "CC0-1.0",
+      "role": "rights-document",
+      "bytes": 287,
+      "sha256": "341c03630ef521fd1fe3b32b17b59734768c5fa8753f98113969c14f4bb4eb56",
+      "sha": "7db05d509852fbb17c4c67d7ebfef1c6cfc92b68",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "backgrounds/README.md"
+    },
+    {
+      "path": "superpowers/rpg-battle-system/README.md",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/rpg-battle-system/README.md",
+      "license": "CC0-1.0",
+      "role": "rights-document",
+      "bytes": 338,
+      "sha256": "1f823ccd5231efdbc04f38177ec7d4961c8a914e8d65072d8ce78de1d484790d",
+      "sha": "b10c86612cda1e4b6840815d975a7c4bc83c8ae9",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "rpg-battle-system/README.md"
+    },
+    {
+      "path": "superpowers/backgrounds/backgrounds/5.png",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/backgrounds/backgrounds/5.png",
+      "license": "CC0-1.0",
+      "role": "moodboard-reference-only",
+      "bytes": 5252,
+      "sha256": "d4ea46c8cb67ab8b7af6537bd81ddb901bc641ec167d083ca104b1c5c005e432",
+      "sha": "f1a68e937854d19b8238d08fde6d756c6147aaeb",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "backgrounds/backgrounds/5.png",
+      "format": "PNG",
+      "size": [
+        137,
+        89
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "superpowers/backgrounds/backgrounds/7.png",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/backgrounds/backgrounds/7.png",
+      "license": "CC0-1.0",
+      "role": "moodboard-reference-only",
+      "bytes": 5102,
+      "sha256": "5ea4c7a1139b1c7cdafe90e6f26917e0f2460648a56fc5cc336ce6b979235d51",
+      "sha": "1713c46637c4ce1d44aa2017383bd0a8c0c5495b",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "backgrounds/backgrounds/7.png",
+      "format": "PNG",
+      "size": [
+        137,
+        89
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "superpowers/backgrounds/backgrounds/8.png",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/backgrounds/backgrounds/8.png",
+      "license": "CC0-1.0",
+      "role": "moodboard-reference-only",
+      "bytes": 4893,
+      "sha256": "0e9ee41c5088e10633c0b180906d884b89dd7514b452c5ced0a79c6a1a4268c3",
+      "sha": "7deb0bd402b7ebd404a4cb0a4497d0c13e8d2785",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "backgrounds/backgrounds/8.png",
+      "format": "PNG",
+      "size": [
+        137,
+        89
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "superpowers/backgrounds/backgrounds/14.png",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/backgrounds/backgrounds/14.png",
+      "license": "CC0-1.0",
+      "role": "moodboard-reference-only",
+      "bytes": 5954,
+      "sha256": "36281c91bf2805b3ded114ccd70f0b013a56f688bf57c905f7abdd273f33f505",
+      "sha": "e3b0244d1d0e923f07298258ea1a9277bc95b499",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "backgrounds/backgrounds/14.png",
+      "format": "PNG",
+      "size": [
+        137,
+        89
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "superpowers/backgrounds/backgrounds/15.png",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/backgrounds/backgrounds/15.png",
+      "license": "CC0-1.0",
+      "role": "moodboard-reference-only",
+      "bytes": 5794,
+      "sha256": "9148ce791f314ed3958470fdea5272afa2f7a699361a87a44dd902acb3138931",
+      "sha": "8587db2022494f76bb40c2a022940c1a3920000d",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "backgrounds/backgrounds/15.png",
+      "format": "PNG",
+      "size": [
+        137,
+        89
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "superpowers/backgrounds/backgrounds/17.png",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/backgrounds/backgrounds/17.png",
+      "license": "CC0-1.0",
+      "role": "moodboard-reference-only",
+      "bytes": 4976,
+      "sha256": "6d0314bc73c5ec5e4e7fabcbbb8d331eea985fd7be5375fb7e0df4170de5c6b4",
+      "sha": "3bafe2ac73e4907e7f760776bfb17058f0132a4c",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "backgrounds/backgrounds/17.png",
+      "format": "PNG",
+      "size": [
+        137,
+        89
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "superpowers/backgrounds/backgrounds/21.png",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/backgrounds/backgrounds/21.png",
+      "license": "CC0-1.0",
+      "role": "moodboard-reference-only",
+      "bytes": 4750,
+      "sha256": "e93eb1c613c8ee266b3e7119a050c29404e1966d6b91bb596306ad9d5e03e745",
+      "sha": "8a4db8fa88132227a838093565d677f46bc5bd27",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "backgrounds/backgrounds/21.png",
+      "format": "PNG",
+      "size": [
+        137,
+        89
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "superpowers/backgrounds/backgrounds/24.png",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/backgrounds/backgrounds/24.png",
+      "license": "CC0-1.0",
+      "role": "moodboard-reference-only",
+      "bytes": 6131,
+      "sha256": "143c2e42c032439da57bc3e4a84e21b76efec181fa742345276d43dbcbff9730",
+      "sha": "a4e71c22d1dcfbc19152220cb9afd5d6b546976c",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "backgrounds/backgrounds/24.png",
+      "format": "PNG",
+      "size": [
+        137,
+        89
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "superpowers/backgrounds/backgrounds/31.png",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/backgrounds/backgrounds/31.png",
+      "license": "CC0-1.0",
+      "role": "moodboard-reference-only",
+      "bytes": 5616,
+      "sha256": "2b2b9273b2c96051fb0f4a4cfa5a24ace490a90f6f3e663d32a2853ce456c04d",
+      "sha": "6b22916e6e75f90026ebbd3f039c07bdd232accc",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "backgrounds/backgrounds/31.png",
+      "format": "PNG",
+      "size": [
+        137,
+        89
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "superpowers/backgrounds/backgrounds/37.png",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/backgrounds/backgrounds/37.png",
+      "license": "CC0-1.0",
+      "role": "moodboard-reference-only",
+      "bytes": 5911,
+      "sha256": "c7918326151d3d070817bf014308f59a8bc80d488a75cddee1fdbd7289adbc62",
+      "sha": "b581a6d34f56886d43401a510e24742f3a3ae7d9",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "backgrounds/backgrounds/37.png",
+      "format": "PNG",
+      "size": [
+        137,
+        89
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "superpowers/rpg-battle-system/music/theme-4.ogg",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/rpg-battle-system/music/theme-4.ogg",
+      "license": "CC0-1.0",
+      "role": "music-alternative-candidate",
+      "bytes": 401326,
+      "sha256": "4cbe9ff8098b71d924ac15243b5dbe4fd32d6cf0c986c087e075e2eba87f93c5",
+      "sha": "1165e1bc4eac332c933f0b6294cbc7698775c4bb",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "rpg-battle-system/music/theme-4.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 28.8
+    },
+    {
+      "path": "superpowers/rpg-battle-system/music/theme-5.ogg",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/rpg-battle-system/music/theme-5.ogg",
+      "license": "CC0-1.0",
+      "role": "music-alternative-candidate",
+      "bytes": 366787,
+      "sha256": "66028cd20a78e61178cd6c57130fe8a224b5b138861ed1badcb908c6ff021314",
+      "sha": "a34cfb1a868ee44949292733b842875a51c1e8d1",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "rpg-battle-system/music/theme-5.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 24
+    },
+    {
+      "path": "superpowers/rpg-battle-system/music/theme-11.ogg",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/rpg-battle-system/music/theme-11.ogg",
+      "license": "CC0-1.0",
+      "role": "music-alternative-candidate",
+      "bytes": 586967,
+      "sha256": "3a0026adc252d1ac95f7ebb2d4071ea919fb11074bd8fb9bf1daf8487b23e04b",
+      "sha": "b474c582664ba9023c0ec236cf0e2d9814f6b699",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "rpg-battle-system/music/theme-11.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 28.8
+    },
+    {
+      "path": "superpowers/rpg-battle-system/music/theme-12.ogg",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/rpg-battle-system/music/theme-12.ogg",
+      "license": "CC0-1.0",
+      "role": "music-alternative-candidate",
+      "bytes": 610623,
+      "sha256": "e3d1f657c0c74c8fd3d9e31d92dfb75469cec0f3c6fd30345f34e792f100ac18",
+      "sha": "689c9ca79882b757cdba0593a3d20ef134b77ec9",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "rpg-battle-system/music/theme-12.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 30
+    },
+    {
+      "path": "superpowers/rpg-battle-system/music/theme-14.ogg",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/rpg-battle-system/music/theme-14.ogg",
+      "license": "CC0-1.0",
+      "role": "music-alternative-candidate",
+      "bytes": 460739,
+      "sha256": "f14441f881acda0e557348b646cf48073ace426669f6e04522b68a2dade731db",
+      "sha": "dca883e892d91f3460933f935d24fe6b3ee96d54",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "rpg-battle-system/music/theme-14.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 22.588231
+    },
+    {
+      "path": "superpowers/rpg-battle-system/music/theme-15.ogg",
+      "author": "Sparklin Labs / Pixel-boy (repository credit)",
+      "source": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/rpg-battle-system/music/theme-15.ogg",
+      "license": "CC0-1.0",
+      "role": "music-alternative-candidate",
+      "bytes": 522326,
+      "sha256": "2f395f79fd19ad3df224d7cf62cac313e4a375703022e6b66c6679271be395ca",
+      "sha": "4f90f8cd8413509557fa4b7af661bfbed6b49fe5",
+      "commit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "originalPath": "rpg-battle-system/music/theme-15.ogg",
+      "audio": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "duration": 25.6
+    },
+    {
+      "path": "ambientCG/Paper001-color-preview.jpg",
+      "author": "ambientCG",
+      "source": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Paper001/Paper001_SQ_Color.jpg?15383",
+      "license": "CC0-1.0 (asset preview)",
+      "role": "moodboard-reference-only; no product adoption",
+      "bytes": 378299,
+      "sha256": "6aec3849cb38ffa0805af75e31663431294c98f99b9fb308be2bd628efaa974c",
+      "sha": "ca4318430c17a6c06e5fa096d95c381203026cb2",
+      "format": "JPEG",
+      "size": [
+        2048,
+        1201
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "ambientCG/metadata.json",
+      "author": "ambientCG",
+      "source": "https://ambientcg.com/api/v2/full_json?id=Paper001",
+      "license": "provenance; document only",
+      "role": "rights-metadata",
+      "bytes": 7485,
+      "sha256": "19d5919036598e8444961207c88bf873b7d5aa4bd8e82f5418b2c5192fdb12c8",
+      "sha": "8cac74c3579f0b6261603220705896f692ec76f1"
+    },
+    {
+      "path": "ambientCG/license.html",
+      "author": "ambientCG",
+      "source": "https://docs.ambientcg.com/license/",
+      "license": "provenance; document only",
+      "role": "rights-metadata",
+      "bytes": 34349,
+      "sha256": "86d690c1384e979c84fcb607c66dcd4802ff75f917a2fbef1658add632d1b11b",
+      "sha": "bd9f7de6f54cf0f38e392010831047edc29b2a37"
+    }
+  ],
+  "packages": [
+    {
+      "source": "https://kenney.nl/assets/background-elements",
+      "title": "Background Elements &middot; Kenney",
+      "sha256": "31ffecec57bd51263f68e96e288ad06ac28eb1dfb41edb06b006a1b42cc10e41",
+      "zipBytes": 1062506,
+      "license": "CC0-1.0",
+      "downloadId": "6173736574732f6261636b67726f756e642d656c656d656e7473",
+      "count": 140
+    },
+    {
+      "source": "https://kenney.nl/assets/background-elements-redux",
+      "title": "Background Elements Remastered &middot; Kenney",
+      "sha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568",
+      "zipBytes": 1039383,
+      "license": "CC0-1.0",
+      "downloadId": "6173736574732f6261636b67726f756e642d656c656d656e74732d72656d61737465726564",
+      "count": 178
+    },
+    {
+      "source": "https://kenney.nl/assets/space-shooter-redux",
+      "title": "Space Shooter Remastered &middot; Kenney",
+      "sha256": "0edbe0ab5cda6c44901d8c42f150268fdfa0c8d48492098669f37e9c296929b5",
+      "zipBytes": 1108777,
+      "license": "CC0-1.0",
+      "downloadId": "6173736574732f73706163652d73686f6f7465722d72656d61737465726564",
+      "count": 327
+    },
+    {
+      "source": "https://kenney.nl/assets/particle-pack",
+      "title": "Particle Pack &middot; Kenney",
+      "sha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "zipBytes": 15001764,
+      "license": "CC0-1.0",
+      "downloadId": "6173736574732f7061727469636c652d7061636b",
+      "count": 200
+    },
+    {
+      "source": "https://kenney.nl/assets/ui-pack",
+      "title": "UI Pack &middot; Kenney",
+      "sha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "zipBytes": 1229750,
+      "license": "CC0-1.0",
+      "downloadId": "6173736574732f75692d7061636b",
+      "count": 1343
+    },
+    {
+      "source": "https://kenney.nl/assets/digital-audio",
+      "title": "Digital Audio &middot; Kenney",
+      "sha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "zipBytes": 990367,
+      "license": "CC0-1.0",
+      "downloadId": "6173736574732f6469676974616c2d617564696f",
+      "count": 68
+    },
+    {
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "title": "Impact Sounds &middot; Kenney",
+      "sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "zipBytes": 800850,
+      "license": "CC0-1.0",
+      "downloadId": "6173736574732f696d706163742d736f756e6473",
+      "count": 134
+    },
+    {
+      "source": "https://kenney.nl/assets/voiceover-pack",
+      "title": "Voiceover Pack &middot; Kenney",
+      "sha256": "a5194df2f05f7ec439a8d4c1a7c20ba12ffe700d363a0733ae6fa826846af458",
+      "zipBytes": 1851632,
+      "license": "CC0-1.0",
+      "downloadId": "6173736574732f766f6963656f7665722d7061636b",
+      "count": 101
+    }
+  ],
+  "voicevoxNemo": {
+    "repo": "VOICEVOX/voicevox_resource",
+    "ref": "220c978b81c02419831bc84644ba5f2ded877131",
+    "terms": [
+      {
+        "sourcePath": "voicevox_nemo/character_info/女声1_abccafa5-174f-44d8-b70c-c41eebb3061c/policy.md",
+        "sha": "ffa3d72469bf6c379d50fa5fbeeb056d41839b11"
+      },
+      {
+        "sourcePath": "voicevox_nemo/character_info/女声2_a601bf4a-d986-468d-a394-345f4e1e7ae1/policy.md",
+        "sha": "a53b556897d5965ad97e4b99270930ef63f9a3e1"
+      },
+      {
+        "sourcePath": "voicevox_nemo/character_info/女声3_be15f40d-a95a-4fb3-b298-a59fdd727af1/policy.md",
+        "sha": "dbb3b53adbdb8ce0fb63cefadd11e389d53248d8"
+      },
+      {
+        "sourcePath": "voicevox_nemo/character_info/男声1_2171909e-d2d1-4bbb-aa45-442c12732665/policy.md",
+        "sha": "48163bc3ecfcd3bb89e12c9962fd490142acc7c4"
+      },
+      {
+        "sourcePath": "voicevox_nemo/character_info/男声2_7ecc7a17-1465-4b22-a3b5-842a110ff55e/policy.md",
+        "sha": "0f70364fa130ce6f7315326810f0f0f468219d58"
+      },
+      {
+        "sourcePath": "voicevox_nemo/character_info/男声3_627b3e92-32c5-4c2f-860a-a5553d3d6662/policy.md",
+        "sha": "2260f52305ea25e12d79f9688ebcda103279c082"
+      },
+      {
+        "sourcePath": "voicevox_nemo/engine/README.md",
+        "sha": "232b613d5c84023933ebd7fd2eb590e24ec941a7"
+      },
+      {
+        "sourcePath": "voicevox_nemo/engine/engine_manifest_assets/terms_of_service.md",
+        "sha": "31944a140803007c61213f2557b3898d816f8102"
+      }
+    ],
+    "officialTerms": "https://voicevox.hiroshiba.jp/nemo/term/",
+    "note": "generated audio license only, no source voice samples/icons copied; 02 offline generation, retain VOICEVOX Nemo credit, no model redistribution or machine learning; candidate voice identities only"
+  },
+  "ambientCG": {
+    "note": "1K ZIP download 403; official color preview is available and saved as mood reference only, production paper texture specified independently."
+  }
+}
