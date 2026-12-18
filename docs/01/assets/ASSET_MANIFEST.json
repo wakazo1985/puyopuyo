@@ -1841,5 +1841,644 @@
     "ui": 15,
     "metadataInLimits": 38,
     "missingTestIds": []
+  },
+  "currentScope20261218": {
+    "status": "現行素材指定（製品未制作）",
+    "counts": {
+      "legacySlots": 38,
+      "legacySamples": 48,
+      "legacyUI": 15,
+      "legacyUIStates": 61,
+      "features": 93,
+      "retained": 89,
+      "excluded": 4,
+      "screenFamilies": 30,
+      "characters": 6,
+      "reactions": 60,
+      "voiceScripts": 72,
+      "characterBGMCandidates": 6,
+      "stages": 7,
+      "backgroundLayers": 21,
+      "staticStageComposites": 7,
+      "connectionStates": 80,
+      "coreStates": 10,
+      "eventEffects": 18,
+      "newSE": 12,
+      "characterSE": 6,
+      "storyChapters": 30,
+      "storyDialogues": 60,
+      "tutorials": 14,
+      "achievementIcons": 7,
+      "newReplacementCandidates": 54,
+      "newSourceAndRights": 104,
+      "media": 82,
+      "rightsEvidence": 22,
+      "voicePolicies": 8,
+      "moodboards": 3
+    },
+    "catalog": "CURRENT_ASSET_CATALOG_20261218.json",
+    "rawManifest": "research-20261218/SOURCE_MANIFEST.json",
+    "moodboard": "../ASSET_MOODBOARD_20261218.md",
+    "decisions": "../ASSET_FINAL_SELECTION_20261218.md",
+    "legacyNonAdopted": "旧nonAdoptedは採否履歴、現在の追加採用を否定するものではない",
+    "newReplacement": [
+      {
+        "id": "bg.stage.common",
+        "key": "asset:bg.stage.common",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.stage.rino",
+        "key": "asset:bg.stage.rino",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.stage.sera",
+        "key": "asset:bg.stage.sera",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.stage.pom",
+        "key": "asset:bg.stage.pom",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.stage.miha",
+        "key": "asset:bg.stage.miha",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.stage.val",
+        "key": "asset:bg.stage.val",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.stage.neu",
+        "key": "asset:bg.stage.neu",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.boot",
+        "key": "asset:bg.screen.boot",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.title",
+        "key": "asset:bg.screen.title",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.main",
+        "key": "asset:bg.screen.main",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.mode",
+        "key": "asset:bg.screen.mode",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.setup",
+        "key": "asset:bg.screen.setup",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.character",
+        "key": "asset:bg.screen.character",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.stage",
+        "key": "asset:bg.screen.stage",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.editor",
+        "key": "asset:bg.screen.editor",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.daily",
+        "key": "asset:bg.screen.daily",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.records",
+        "key": "asset:bg.screen.records",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.achievements",
+        "key": "asset:bg.screen.achievements",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.settings",
+        "key": "asset:bg.screen.settings",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.help",
+        "key": "asset:bg.screen.help",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.credits",
+        "key": "asset:bg.screen.credits",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.backup",
+        "key": "asset:bg.screen.backup",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bg.screen.resume",
+        "key": "asset:bg.screen.resume",
+        "format": "PNG",
+        "maxMiB": 8,
+        "maxDimensions": [
+          2048,
+          2048
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "board.background",
+        "key": "asset:board.background",
+        "format": "PNG",
+        "maxMiB": 2,
+        "maxDimensions": [
+          1024,
+          1024
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "char.rino.base",
+        "key": "asset:char.rino.base",
+        "format": "PNG",
+        "maxMiB": 2,
+        "maxDimensions": [
+          1024,
+          1024
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "char.sera.base",
+        "key": "asset:char.sera.base",
+        "format": "PNG",
+        "maxMiB": 2,
+        "maxDimensions": [
+          1024,
+          1024
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "char.pom.base",
+        "key": "asset:char.pom.base",
+        "format": "PNG",
+        "maxMiB": 2,
+        "maxDimensions": [
+          1024,
+          1024
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "char.miha.base",
+        "key": "asset:char.miha.base",
+        "format": "PNG",
+        "maxMiB": 2,
+        "maxDimensions": [
+          1024,
+          1024
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "char.val.base",
+        "key": "asset:char.val.base",
+        "format": "PNG",
+        "maxMiB": 2,
+        "maxDimensions": [
+          1024,
+          1024
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "char.neu.base",
+        "key": "asset:char.neu.base",
+        "format": "PNG",
+        "maxMiB": 2,
+        "maxDimensions": [
+          1024,
+          1024
+        ],
+        "seconds": null,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bgm.character.rino",
+        "key": "asset:bgm.character.rino",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 16,
+        "maxDimensions": null,
+        "seconds": 180,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bgm.character.sera",
+        "key": "asset:bgm.character.sera",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 16,
+        "maxDimensions": null,
+        "seconds": 180,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bgm.character.pom",
+        "key": "asset:bgm.character.pom",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 16,
+        "maxDimensions": null,
+        "seconds": 180,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bgm.character.miha",
+        "key": "asset:bgm.character.miha",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 16,
+        "maxDimensions": null,
+        "seconds": 180,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bgm.character.val",
+        "key": "asset:bgm.character.val",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 16,
+        "maxDimensions": null,
+        "seconds": 180,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "bgm.character.neu",
+        "key": "asset:bgm.character.neu",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 16,
+        "maxDimensions": null,
+        "seconds": 180,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.attack",
+        "key": "asset:se.attack",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.receive",
+        "key": "asset:se.receive",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.cancel",
+        "key": "asset:se.cancel",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.garbage",
+        "key": "asset:se.garbage",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.ability.ready",
+        "key": "asset:se.ability.ready",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.ability.invalid",
+        "key": "asset:se.ability.invalid",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.fusion.reserve",
+        "key": "asset:se.fusion.reserve",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.fusion.commit",
+        "key": "asset:se.fusion.commit",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.fusion.invalid",
+        "key": "asset:se.fusion.invalid",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.draw",
+        "key": "asset:se.draw",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.tutorial.goal",
+        "key": "asset:se.tutorial.goal",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.round",
+        "key": "asset:se.round",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.ability.rino",
+        "key": "asset:se.ability.rino",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.ability.sera",
+        "key": "asset:se.ability.sera",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.ability.pom",
+        "key": "asset:se.ability.pom",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.ability.miha",
+        "key": "asset:se.ability.miha",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.ability.val",
+        "key": "asset:se.ability.val",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      },
+      {
+        "id": "se.ability.neu",
+        "key": "asset:se.ability.neu",
+        "format": "WAV PCM16/MP3/Ogg Vorbis",
+        "maxMiB": 2,
+        "maxDimensions": null,
+        "seconds": 5,
+        "fallback": "標準→安全な基本描画/無音、旧データ保持"
+      }
+    ],
+    "checks": {
+      "legacySlots": true,
+      "legacySource": true,
+      "legacyUI": true,
+      "legacyStateCount": true,
+      "uniqueScreenIds": true,
+      "allLegacyStateMapped": true,
+      "allCharResponses": true,
+      "allVoices": true,
+      "stageLayers": true,
+      "masks": true,
+      "cores": true,
+      "chapterCount": true,
+      "tutorials": true,
+      "featureCount": true,
+      "excludedCount": true,
+      "storageIDs": true,
+      "mediaRefs": true,
+      "rights": true,
+      "legacyFeatureCodes": true
+    }
   }
 }
