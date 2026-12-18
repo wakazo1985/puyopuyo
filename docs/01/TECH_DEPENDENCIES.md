@@ -67,3 +67,7 @@
 | 02-M | 静的GitHub Pages手動公開 | gh-pages include/excludeと静的配布テストを参照のみ。npm自動deployは採用しない。 | 既存HTTP試験6/6の記録。公開・実製品distは02/03。 |
 
 01-B調査・選定合格、02未着手。次は01-C。原本台帳283/283と対応参照70/70をtree照合、今回製品試験0件。
+
+
+## 2026-12-18｜01-B 最終資料判定（旧未合格記録の更新）
+[実CI依存・公開原本・権利・適用境界と最終照合](BUILD_DEPENDENCY_CLOSURE_20261218.md)。成功ビルド実lock50/50、配布tarball53/53 SHA512とライセンス一致、Windows Playwright再生成lock必須2/任意非Windows1、両lock dry-run成功。Node・FFmpeg・Electron/Chromium通知を保存。既存577/577、旧66/66、アンカー58/58、選定113/113一致、93 IDの未対応0。01-B資料合格（保存後照合で確定）、製品・CI・既存試験の変更/実行なし。次は01-C。旧ブラウザ配布・非採用CPU等は現行条件ではない。

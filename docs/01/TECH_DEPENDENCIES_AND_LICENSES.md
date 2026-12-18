@@ -12,3 +12,7 @@
 
 
 **上記は旧選定履歴。現行の依存・権利は [TECH_DEPENDENCIES.md](TECH_DEPENDENCIES.md) および [再収集後の確定採否](TECH_RESELECTION_FINAL_20261216.json) を正本とする。**
+
+
+## 2026-12-18｜01-B 最終資料判定（旧未合格記録の更新）
+[実CI依存・公開原本・権利・適用境界と最終照合](BUILD_DEPENDENCY_CLOSURE_20261218.md)。成功ビルド実lock50/50、配布tarball53/53 SHA512とライセンス一致、Windows Playwright再生成lock必須2/任意非Windows1、両lock dry-run成功。Node・FFmpeg・Electron/Chromium通知を保存。既存577/577、旧66/66、アンカー58/58、選定113/113一致、93 IDの未対応0。01-B資料合格（保存後照合で確定）、製品・CI・既存試験の変更/実行なし。次は01-C。旧ブラウザ配布・非採用CPU等は現行条件ではない。

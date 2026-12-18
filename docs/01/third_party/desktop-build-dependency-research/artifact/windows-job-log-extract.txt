@@ -1,0 +1,5 @@
+2026-12-17T07:30:33.3785098Z   node-version: 22.16.0
+2026-12-17T07:30:41.9588145Z node: v22.16.0
+2026-12-17T07:30:48.8807242Z ##[group]Run npm install --no-save --no-package-lock playwright@1.57.0
+2026-12-17T07:30:48.8807793Z [36;1mnpm install --no-save --no-package-lock playwright@1.57.0[0m
+2026-12-17T07:30:52.1818850Z added 2 packages in 2s

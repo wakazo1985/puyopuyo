@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-18 JST",
+  "upstreamOriginals": [
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/upstream/nodejs/node/v22.16.0/LICENSE",
+      "sha": "966aeac83d37bb5d9bc31200b24f770aeb119d6a",
+      "upstream": {
+        "repository_full_name": "nodejs/node",
+        "ref": "v22.16.0",
+        "path": "LICENSE"
+      }
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/upstream/nodejs/node/v22.16.0/README.md",
+      "sha": "a199de3cb9aa1617347a4cd634b80f1f25993d37",
+      "upstream": {
+        "repository_full_name": "nodejs/node",
+        "ref": "v22.16.0",
+        "path": "README.md"
+      }
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/upstream/nodejs/node/v22.16.0/doc/api/crypto.md",
+      "sha": "33c6283171fc2b57f54b858fd04ab816735d2473",
+      "upstream": {
+        "repository_full_name": "nodejs/node",
+        "ref": "v22.16.0",
+        "path": "doc/api/crypto.md"
+      }
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/upstream/nodejs/node/v22.16.0/doc/api/test.md",
+      "sha": "a9703998c5cf25b9ff741670605394cc2733611d",
+      "upstream": {
+        "repository_full_name": "nodejs/node",
+        "ref": "v22.16.0",
+        "path": "doc/api/test.md"
+      }
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/upstream/nodejs/node/v22.16.0/doc/api/worker_threads.md",
+      "sha": "38ad4771bf81eaf1a63cdabab2c96a871f369406",
+      "upstream": {
+        "repository_full_name": "nodejs/node",
+        "ref": "v22.16.0",
+        "path": "doc/api/worker_threads.md"
+      }
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/upstream/FFmpeg/FFmpeg/n6.1.1/LICENSE.md",
+      "sha": "613070e1b631a919a74c862f2a75a0f249a631ff",
+      "upstream": {
+        "repository_full_name": "FFmpeg/FFmpeg",
+        "ref": "n6.1.1",
+        "path": "LICENSE.md"
+      }
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/upstream/FFmpeg/FFmpeg/n6.1.1/COPYING.GPLv2",
+      "sha": "d159169d1050894d3ea3b98e1c965c4058208fe1",
+      "upstream": {
+        "repository_full_name": "FFmpeg/FFmpeg",
+        "ref": "n6.1.1",
+        "path": "COPYING.GPLv2"
+      }
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/upstream/FFmpeg/FFmpeg/n6.1.1/COPYING.GPLv3",
+      "sha": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+      "upstream": {
+        "repository_full_name": "FFmpeg/FFmpeg",
+        "ref": "n6.1.1",
+        "path": "COPYING.GPLv3"
+      }
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/upstream/FFmpeg/FFmpeg/n6.1.1/COPYING.LGPLv2.1",
+      "sha": "58af0d3787aec7d6f8d833535d64879156e7ec23",
+      "upstream": {
+        "repository_full_name": "FFmpeg/FFmpeg",
+        "ref": "n6.1.1",
+        "path": "COPYING.LGPLv2.1"
+      }
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/upstream/FFmpeg/FFmpeg/n6.1.1/COPYING.LGPLv3",
+      "sha": "65c5ca88a67c30becee01c5a8816d964b03862f9",
+      "upstream": {
+        "repository_full_name": "FFmpeg/FFmpeg",
+        "ref": "n6.1.1",
+        "path": "COPYING.LGPLv3"
+      }
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/upstream/ubuntu/ffmpeg_6.1.1-3ubuntu5_amd64/copyright",
+      "sha": "a3cb0808b4b812a14ea88a45f65ad8e3edacd42d",
+      "sha256": "2be0250f940dc7137c2fb48abdfa3aa09c5900c7e3614127306f0774309d182f",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/universe/f/ffmpeg/ffmpeg_6.1.1-3ubuntu5_amd64.deb",
+      "debSha256": "1a23baace5f2688a47e28119aedae6993cd638e6279a7227dfc52d9a337a1c17",
+      "dpkg": "Package: ffmpeg\nVersion: 7:6.1.1-3ubuntu5\nArchitecture: amd64\nDepends: libavcodec60 (>= 7:6.1), libavdevice60 (>= 7:6.0), libavfilter9 (>= 7:6.0), libavformat60 (>= 7:6.0), libavutil58 (>= 7:6.0), libc6 (>= 2.35), libpostproc57 (>= 7:6.0), libsdl2-2.0-0 (>= 2.0.12), libswresample4 (>= 7:6.0), libswscale7 (>= 7:6.0)\n"
+    }
+  ],
+  "ubuntu": {
+    "package": "Package: ffmpeg\nVersion: 7:6.1.1-3ubuntu5\nArchitecture: amd64\nDepends: libavcodec60 (>= 7:6.1), libavdevice60 (>= 7:6.0), libavfilter9 (>= 7:6.0), libavformat60 (>= 7:6.0), libavutil58 (>= 7:6.0), libc6 (>= 2.35), libpostproc57 (>= 7:6.0), libsdl2-2.0-0 (>= 2.0.12), libswresample4 (>= 7:6.0), libswscale7 (>= 7:6.0)\n",
+    "buildJobLog": 154127527803,
+    "licenseMode": "GPL-enabled development host tool, no FFmpeg executable shipped; no claim of LGPL-only binary",
+    "hostQualification": "actual build log records version; exact pre-installed libc6 patch version not in log; OS packages are host not game runtime"
+  },
+  "errCode": {
+    "npm": "2.0.3",
+    "releaseCommit": "92511d41a6a926c94c9d11493404867b1e92a77a",
+    "readmeGitBlob": "5afdab00c93482e513bb53ea363995816723f3d3",
+    "notice": "no standalone LICENSE in tarball, explicit MIT grant in README and package.json, build-tool only"
+  }
+}

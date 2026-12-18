@@ -15,17 +15,19 @@
     "legacyMatchedSelectedFiles": 66,
     "legacyDirectEdges": 59,
     "legacyDirectUnresolved": 0,
-    "additionalOriginals": 63
+    "additionalOriginals": 63,
+    "currentArchiveReferences": 577,
+    "currentArchiveMatched": 577,
+    "buildDependencyPackages": 53,
+    "newDependencyArchiveFiles": 151
   },
   "gate": {
-    "status": "未合格",
+    "status": "資料合格（保存後再取得照合で確定）",
     "mapped": 93,
     "unmapped": 0,
-    "remaining": [
-      "既存CIの開発依存（@electron/packager@20.3.1, typescript@5.8.3, playwright@1.57.0）の実際の推移バージョン・権利台帳固定。上流Yarn lockとCI npmの一致は未確認。",
-      "旧採用コードの開発依存・新規部分採用の変換入力範囲を上流 test fixture/個々の版/依存に再照合。候補非採用の不足fixtureは製品必須依存と混同しない。"
-    ],
-    "notRun": "製品・上流テスト未実行。01中は資料原本・採用方式の選定のみ。"
+    "remaining": [],
+    "notRun": "製品・上流テスト未実行。lock dry-runのみ。01-C以降未判定。",
+    "evidence": "docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md"
   },
   "packets": {
     "CPU": {
@@ -392,7 +394,7 @@
         "tests/desktop/windows-smoke.mjs",
         "tests/desktop/windows-realtime.mjs"
       ],
-      "selection": "既存デスクトップ構成採用維持。upstream yarn.lockとCI npm解決は別。CI lock・配布dev依存とライセンス全閉包は未確定。C++/Chromiumをソースビルドしない。"
+      "selection": "既存デスクトップ構成採用維持。実CI npm lock 50版・Windows Playwright再生成lock 2＋OS任意1・配布Electron/Chromium権利・開発用Node/FFmpeg原本を固定。C++/Chromiumのソースビルドなし。02で製品検査。"
     }
   },
   "sourceIndex": {
@@ -2285,9 +2287,8 @@
         "tests/unit/desktop-content.test.mjs"
       ],
       "method": "既存部品を継承、指定packetの差分のみ",
-      "unresolved": [
-        "開発時npm lock／ライセンス閉包"
-      ]
+      "unresolved": [],
+      "dependencyEvidence": "docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md"
     },
     {
       "id": "TEST-049",
@@ -2403,9 +2404,8 @@
         "tests/unit/desktop-content.test.mjs"
       ],
       "method": "既存部品を継承、指定packetの差分のみ",
-      "unresolved": [
-        "開発時npm lock／ライセンス閉包"
-      ]
+      "unresolved": [],
+      "dependencyEvidence": "docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md"
     },
     {
       "id": "TEST-055",
@@ -2427,9 +2427,8 @@
         "tests/desktop/windows-acceptance.mjs"
       ],
       "method": "既存部品を継承、指定packetの差分のみ",
-      "unresolved": [
-        "開発時npm lock／ライセンス閉包"
-      ]
+      "unresolved": [],
+      "dependencyEvidence": "docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md"
     },
     {
       "id": "SHIP-056",
@@ -2447,9 +2446,8 @@
         "tests/desktop/windows-smoke.mjs"
       ],
       "method": "既存部品を継承、指定packetの差分のみ",
-      "unresolved": [
-        "開発時npm lock／ライセンス閉包"
-      ]
+      "unresolved": [],
+      "dependencyEvidence": "docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md"
     },
     {
       "id": "SHIP-057",
@@ -2467,9 +2465,8 @@
         "tests/unit/scope.test.mjs"
       ],
       "method": "既存部品を継承、指定packetの差分のみ",
-      "unresolved": [
-        "開発時npm lock／ライセンス閉包"
-      ]
+      "unresolved": [],
+      "dependencyEvidence": "docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md"
     },
     {
       "id": "SHIP-058",
@@ -2488,9 +2485,8 @@
         "tests/browser/navigation.py"
       ],
       "method": "既存部品を継承、指定packetの差分のみ",
-      "unresolved": [
-        "開発時npm lock／ライセンス閉包"
-      ]
+      "unresolved": [],
+      "dependencyEvidence": "docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md"
     },
     {
       "id": "SHIP-059",
@@ -2507,9 +2503,8 @@
         "tests/unit/desktop-content.test.mjs"
       ],
       "method": "既存部品を継承、指定packetの差分のみ",
-      "unresolved": [
-        "開発時npm lock／ライセンス閉包"
-      ]
+      "unresolved": [],
+      "dependencyEvidence": "docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md"
     },
     {
       "id": "PLAN-060",
@@ -3455,9 +3450,8 @@
         "tests/desktop/windows-realtime.mjs"
       ],
       "method": "既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。／既存FLOW、navigation、入力マッピングを共通選択状態へ拡張。roving-tabindexの方向・無効項目処理だけ参照、DOM独立イベント二重化禁止。／既存固定Electron 45.8.0/Packager20.3.1、secure chainpuzzle origin・許可パス・CSP・nodeIntegrationなし。構成ファイル/同梱SHA・Windows検査を維持。",
-      "unresolved": [
-        "開発時npm lock／ライセンス閉包"
-      ]
+      "unresolved": [],
+      "dependencyEvidence": "docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md"
     },
     {
       "id": "A-F32",
@@ -3491,5 +3485,647 @@
       "method": "既存盤面4近傍走査を小群取得に適合し、別ruleVersionで可視2/3質量群・予約アンカー・核エンコード・重力・消去質量を適用。通常セルと得点は保持。／6能力のゲージ／発動／効果期限・無効・解除を既存Session状態とイベントに追加。同期tick・一回処理を優先。ソース参照の遷移ガード・lifecycleを利用、任意Promiseやタイマーを論理へ導入しない。／両者の解決イベント→同tick集約、旧受信FIFO→相互相殺→新受信登録→次tick以降安全境界、最大12個/波。送受状態はシリアライズ可能な配列と列カーソル、結果一回。／AutotileのcomputeMaskと上下左右4ビット・色groupを固定可視セルへ適合、16形状の描画レイヤーとピース画像・記号保持。",
       "unresolved": []
     }
-  ]
+  ],
+  "buildDependencyEvidence": {
+    "report": "docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md",
+    "archiveCount": 151,
+    "originalCount": 143,
+    "artifacts": [
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/HOST_MANIFEST.json",
+        "sha": "c9be8bc5cfc840090726073581f8eeec5c6308eb"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/NPM_MANIFEST.json",
+        "sha": "2433dcff44ad0bccdb8b38a290479b7548adc032"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/artifact/LICENSE",
+        "sha": "536d54efc3fd36ff7e079f82ce55f82c887758cd"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/artifact/LICENSES.chromium.html.gz",
+        "sha": "fc3110834e5ad464a6ec902a7e1df2f464440ea0"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/artifact/artifact-provenance.json",
+        "sha": "247a1f919189121454fbbc60e46bd219104e673f"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/artifact/build-dependencies.json",
+        "sha": "3c7204025b40c51707c3763db150868aac0e5f66"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/artifact/build-job-log-extract.txt",
+        "sha": "8de0203ce0844e653fdada9dd9bba35f928e5a4e"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/artifact/build-package-lock.json",
+        "sha": "10633e1ad28c3bdabd0baf1021250b2d768108a5"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/artifact/desktop-build.json",
+        "sha": "9728ca92e160ac7ddf4bda10374ab4a54beb8f45"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/artifact/windows-job-log-extract.txt",
+        "sha": "600446699c4e4b9557bc6a650c22c776066a782f"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/build-dryrun.log",
+        "sha": "8b3299b8d3198bfcd2922550f9a82dc8b43872ef"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/balanced-match/4.0.4/LICENSE.md",
+        "sha": "61ece8cc92afb41fdb1552ec1f72ac147b9eaceb"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/balanced-match/4.0.4/package.json",
+        "sha": "48f1a638d0b67d3187e9d6dbaee454df4b302f23"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/base64-js/1.5.1/LICENSE",
+        "sha": "6d52b8acfbe771e96a1b862c620f00efd7d48d1e"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/base64-js/1.5.1/package.json",
+        "sha": "c3972e39f2be5d735a25578c1f9adcc3b26e8068"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/brace-expansion/5.1.5/LICENSE",
+        "sha": "46e7b75c91ced041ae473299398af2b0472dc352"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/brace-expansion/5.1.5/package.json",
+        "sha": "f3397b04a42c5c442fb780d333af6d3fd846af41"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/commander/9.5.0/LICENSE",
+        "sha": "10f997ab104594695189c3fca8fa6c65ae9ccdd6"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/commander/9.5.0/package.json",
+        "sha": "60f5ccefd95cf63d054bb7c500142059f593cee1"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/cross-spawn/7.1.2/LICENSE",
+        "sha": "8407b9a30f51b0da9eaac366bdde18d900e951ba"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/cross-spawn/7.1.2/package.json",
+        "sha": "38ca4d95996c8f7ad4b96064b4a978641e675e1d"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/debug/4.4.3/LICENSE",
+        "sha": "1a9820e262b26b60fe71a4dcd9bc9cfd0a01f26e"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/debug/4.4.3/package.json",
+        "sha": "ee8abb523dbe0ad51949ad8f864207164f38b051"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--asar/4.3.4/LICENSE.md",
+        "sha": "4d231b4563bb663d982021593c30b36e48070cfd"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--asar/4.3.4/package.json",
+        "sha": "aa0182d54203536f11e745cb6c1a968e5cacea11"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--get/5.1.1/LICENSE",
+        "sha": "dc1402e83313f575de14f1cfcdf72181d7bf375d"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--get/5.1.1/package.json",
+        "sha": "308b9eca41892f8351bd7347b7979feba7d32ff3"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--notarize/3.1.2/LICENSE",
+        "sha": "4e3eb8a21387ff1d842a059ad776ae1b252d62f0"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--notarize/3.1.2/package.json",
+        "sha": "a75f45e9899262af356ebbf0e0bf2ecc51e4e582"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--osx-sign/2.7.2/LICENSE",
+        "sha": "740ca28e8558db88c48d21d1caeb3a2c76e8633c"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--osx-sign/2.7.2/package.json",
+        "sha": "80c0e09d72cf1f46d94bc2f4354e7778e13e2a0b"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/LICENSE",
+        "sha": "3f64d56d5069747e42a2a48925b6f85a9319d34a"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/common.d.ts",
+        "sha": "812c13b45d640984e578b6b768f88da8f0850f87"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/common.js",
+        "sha": "c4f39aec6bc7aa39ffead6281e8a250453243c59"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/copy-filter.d.ts",
+        "sha": "e629fec0a48fc9035890ffd51afa1f86eacf359f"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/copy-filter.js",
+        "sha": "6c48282de47746af89e1d167ec9f74f63b500309"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/download.d.ts",
+        "sha": "1dc2d9c6211c64da67c7f918e55039e8006890c5"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/download.js",
+        "sha": "f23d0ac588100beef778d39c5014f08b50596660"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/index.d.ts",
+        "sha": "a1761ef7972bb06a2e0ab0618ff1acb0a46debe3"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/index.js",
+        "sha": "55900a1974ca489c189728f80e15208c96108a44"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/infer.d.ts",
+        "sha": "93853e0f4336ea06ac24dcde83a4d5a7b39ea435"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/infer.js",
+        "sha": "e7010474e864fd462f170e1b37b897a99fe6aab2"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/platform.d.ts",
+        "sha": "0cd2e5db6cf58a6c448d4f3d24862c272adf350f"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/platform.js",
+        "sha": "706648e2514c7acdf8b0f766ad2d3d404eba5ca6"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/prune.d.ts",
+        "sha": "722315750048f2eb034b636d1e1fd8e9113293ef"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/prune.js",
+        "sha": "36b1278e59b230e8d60ebc3781905d262d0d0166"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/types.d.ts",
+        "sha": "b0bad2056fc0bc4f9fd709ec357e2ae7742d3cfe"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/types.js",
+        "sha": "6c8f938a6ccbfe7077dd544e9a98ab96b3e048ff"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/win32.d.ts",
+        "sha": "93a0d4d416bbbbea3b9072f43845f5d8eab5934a"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/dist/win32.js",
+        "sha": "3adeb45c149ca65297c9305f727b16d5a54f433e"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--packager/20.3.1/package.json",
+        "sha": "a383260228df3cab8fc85f6fe000e393577536b6"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--universal/3.0.6/LICENSE",
+        "sha": "dc1402e83313f575de14f1cfcdf72181d7bf375d"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--universal/3.0.6/package.json",
+        "sha": "dab89a6b84c031db2dcba37527082f84df3ea15b"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--windows-sign/2.1.0/LICENSE",
+        "sha": "74b094a939d9a7119a4c40e91dd15d501447b434"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron--windows-sign/2.1.0/package.json",
+        "sha": "a9c0612352b4db734475abfe1cf4b648ad3bcd57"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron-internal--extract-zip/1.0.11/LICENSE",
+        "sha": "dc1402e83313f575de14f1cfcdf72181d7bf375d"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/electron-internal--extract-zip/1.0.11/package.json",
+        "sha": "8dae43bee143060ba4548f45f7742a6e15a99d4c"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/env-paths/3.0.0/license",
+        "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/env-paths/3.0.0/package.json",
+        "sha": "5ceadb9953ce3092bbef8ad5349d35b252b6bb6a"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/err-code/2.0.3/README.md",
+        "sha": "5afdab00c93482e513bb53ea363995816723f3d3"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/err-code/2.0.3/index.js",
+        "sha": "9ff3e9c5de4c2c439d679610086a531eed94fc71"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/err-code/2.0.3/package.json",
+        "sha": "8c6007b394559ae43b05191ce45f9d57223bfc7b"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/filename-reserved-regex/3.0.0/license",
+        "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/filename-reserved-regex/3.0.0/package.json",
+        "sha": "2f31acd1bd9d215b1dba6b26f24a85ecd839284e"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/filenamify/6.0.0/license",
+        "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/filenamify/6.0.0/package.json",
+        "sha": "91cd8302013687f763d012147ade6188c992abdc"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/flora-colossus/3.0.2/LICENSE",
+        "sha": "13e78af35785cbd87628bfd8a1c83e92d5b15f5e"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/flora-colossus/3.0.2/package.json",
+        "sha": "9e12031732b0fd547c68fc0a851d646f4d828b8d"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/fsevents/2.3.2/LICENSE",
+        "sha": "5d70441c371fa1e78dc774719f0b5b1d1a183bea"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/fsevents/2.3.2/package.json",
+        "sha": "af6da84ae62dc775b07321cebb8d6bd9c82e3cc3"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/galactus/2.0.2/LICENSE",
+        "sha": "c56627c604f6220f6768b5cfd6309f0cd2ddbd48"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/galactus/2.0.2/package.json",
+        "sha": "fb55eb8dbd12370d9fb4232c555d36173edf4ab2"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/glob/14.0.9/LICENSE.md",
+        "sha": "881248b6d7f0ca2c4f65c41c0af5e02bb0680601"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/glob/14.0.9/package.json",
+        "sha": "6c6f8021c5e28011a9499789496b0752428c04a6"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/graceful-fs/4.2.12/LICENSE.md",
+        "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/graceful-fs/4.2.12/package.json",
+        "sha": "6ba7512c30aab09c992d5579ae21ea820dca5081"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/isaacs--nonrecursive-glob-match/1.1.0/LICENSE.md",
+        "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/isaacs--nonrecursive-glob-match/1.1.0/package.json",
+        "sha": "dd913c6e982849eb035229ebff94c344bf0f1a98"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/isbinaryfile/4.0.10/LICENSE.txt",
+        "sha": "e5bf8e8ea4795ffade6b87cb0f50450672f595cb"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/isbinaryfile/4.0.10/package.json",
+        "sha": "9fbedbd979fd224314b9c69ca459b79e25847915"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/isexe/2.0.0/LICENSE",
+        "sha": "19129e315fe593965a2fdd50ec0d1253bcbd2ece"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/isexe/2.0.0/package.json",
+        "sha": "e452689442f2018bfa2b9ef3885cf4ce6a6e7912"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/junk/4.0.1/license",
+        "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/junk/4.0.1/package.json",
+        "sha": "3816dbb64e7823dc44c799904c2cb6105c6af00d"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/lru-cache/11.6.0/LICENSE.md",
+        "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/lru-cache/11.6.0/package.json",
+        "sha": "34635d6eebfbeabc4a3b9a7741a330b58ab41815"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/malept--cross-spawn-promise/2.0.0/LICENSE",
+        "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/malept--cross-spawn-promise/2.0.0/package.json",
+        "sha": "47f44317b3119fe506e6ff605fd61f35f0afecff"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/minimatch/11.0.13/LICENSE.md",
+        "sha": "8cb5cc6e616c0d9259b4965f9d2ce8528e4d2828"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/minimatch/11.0.13/package.json",
+        "sha": "3bf890940bab6f9a2d83bf632593726f6190ebe8"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/minipass/7.1.3/LICENSE.md",
+        "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/minipass/7.1.3/package.json",
+        "sha": "800f215cb02c01bbf5cb206ecfcac6783fbcfd9e"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/ms/2.1.3/license.md",
+        "sha": "fa5d39b6213f8a5e142b643575f99d9149cc71c6"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/ms/2.1.3/package.json",
+        "sha": "49971890df8e2b9a4a5f4909fbd6678b862d8a50"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/path-key/3.1.1/license",
+        "sha": "e7af2f77107d73046421ef56c4684cbfdd3c1e89"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/path-key/3.1.1/package.json",
+        "sha": "c8cbd383afc9550502c254ec6b96e46137e8d26b"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/path-scurry/3.0.3/LICENSE.md",
+        "sha": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/path-scurry/3.0.3/package.json",
+        "sha": "b2a02d5adc55d553ad17fa2ec1adfd39b8cb0337"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/pe-library/1.0.1/LICENSE",
+        "sha": "125d33a4fd372b0fd2f5373954ff9b682a87cf1a"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/pe-library/1.0.1/package.json",
+        "sha": "6d9b3952ea13ecc7d0890def86f13de4464b8ae9"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/playwright-core/1.57.0/LICENSE",
+        "sha": "df112373eb2e23e459bf93ec412be1764dc5a38b"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/playwright-core/1.57.0/NOTICE",
+        "sha": "814ec1696f7ad36c1b524fb6adeef14b4b367fec"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/playwright-core/1.57.0/package.json",
+        "sha": "18f055d414cdd4ccc974e24c40771319dc7b6603"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/playwright/1.57.0/LICENSE",
+        "sha": "df112373eb2e23e459bf93ec412be1764dc5a38b"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/playwright/1.57.0/NOTICE",
+        "sha": "814ec1696f7ad36c1b524fb6adeef14b4b367fec"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/playwright/1.57.0/package.json",
+        "sha": "a81f8b31c258d0c2e16246ae5108bf7e630c2825"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/plist/3.1.1/LICENSE",
+        "sha": "92e3423af3dee7ef30a1c0e8a33c52e35a3cde53"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/plist/3.1.1/package.json",
+        "sha": "5c2f0939be03b786f1f3b843ae376d1d88d867cc"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/postject/1.0.0-alpha.6/LICENSE",
+        "sha": "862f444f43150ad1b91afcfd2d5a5643ed8f83e2"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/postject/1.0.0-alpha.6/package.json",
+        "sha": "bbf82a5f4612929b11803752545a3f34c4647ec5"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/progress/2.0.3/LICENSE",
+        "sha": "4608b3947f0a70bee0587e1d100b2fb4e0b30ce4"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/progress/2.0.3/package.json",
+        "sha": "bb81fa0bcd2b1db16396a604a7eb184fa548cc09"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/promise-retry/2.0.1/LICENSE",
+        "sha": "db5e914de1f58578883e1fe92964b466a8223df8"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/promise-retry/2.0.1/package.json",
+        "sha": "6842de823fd198c5b4dd954ba150eeaa8ade116b"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/resedit/2.0.3/LICENSE",
+        "sha": "125d33a4fd372b0fd2f5373954ff9b682a87cf1a"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/resedit/2.0.3/package.json",
+        "sha": "7479af3ff10171d9ad00ff14be244795457a2adf"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/retry/0.12.0/License",
+        "sha": "0b58de379fb308e471aa7db8dbad306712d39e18"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/retry/0.12.0/package.json",
+        "sha": "73c7259707aeef1741613da3260f43035999361f"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/semver/7.8.6/LICENSE",
+        "sha": "19129e315fe593965a2fdd50ec0d1253bcbd2ece"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/semver/7.8.6/package.json",
+        "sha": "80bf748cd0496b848965680bac8807ff9bd26750"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/shebang-command/2.0.0/license",
+        "sha": "db6bc32cc7c44e86102035b2fb75ba8d05123f3f"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/shebang-command/2.0.0/package.json",
+        "sha": "18e3c04638cb6825284a0e0fa6ff81997db8fc42"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/shebang-regex/3.0.0/license",
+        "sha": "e7af2f77107d73046421ef56c4684cbfdd3c1e89"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/shebang-regex/3.0.0/package.json",
+        "sha": "00ab30feeefe8968eda2be6808633384dc74cc46"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/sumchecker/3.0.1/LICENSE",
+        "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/sumchecker/3.0.1/package.json",
+        "sha": "737a53f94fad6f82f49d8e901f60c97b46e29249"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/typescript/5.8.3/LICENSE.txt",
+        "sha": "8746124b277914d0f0fd9cf4aef2ed3b587143d9"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/typescript/5.8.3/package.json",
+        "sha": "282058f4484f3bddd060fbb21c04e05500c2a286"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/undici/7.30.5/LICENSE",
+        "sha": "e7323bb52ec35279e2df7d728a6dd5a10b99afd8"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/undici/7.30.5/package.json",
+        "sha": "aa1f10708eb089be56be83d4ee584ae659acc4d5"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/which/2.0.2/LICENSE",
+        "sha": "19129e315fe593965a2fdd50ec0d1253bcbd2ece"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/which/2.0.2/package.json",
+        "sha": "97ad7fbabc52b54b1d9c4c50236c3a81d78218a7"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/xmlbuilder/15.1.1/LICENSE",
+        "sha": "9fb97002a2928586a33381cf889caca4fa69c50a"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/xmlbuilder/15.1.1/package.json",
+        "sha": "8a06b1834da474f0ab444275e52aea47fc00b063"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/xmldom--xmldom/0.9.12/LICENSE",
+        "sha": "b95f5698c645e44ecf09ee09a0a44ee6437e23a1"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/xmldom--xmldom/0.9.12/package.json",
+        "sha": "c8a8a0b17dfd5ed94eceece73b61323e0c7d99a3"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/yargs-parser/22.0.1/LICENSE.txt",
+        "sha": "836440bef7cf14841c05b0f8635e580c91327fc4"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/npm/yargs-parser/22.0.1/package.json",
+        "sha": "15ff43a5d58b82fdc3ac966cf0c7659157ac0b6e"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/playwright-dryrun.log",
+        "sha": "618f9ff1a66f78156565034597af6a6c72928570"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/playwright-lock.json",
+        "sha": "6e3b87a74bdd27cda4059257f3498e1c71a266c5"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/upstream/FFmpeg/FFmpeg/n6.1.1/COPYING.GPLv2",
+        "sha": "d159169d1050894d3ea3b98e1c965c4058208fe1"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/upstream/FFmpeg/FFmpeg/n6.1.1/COPYING.GPLv3",
+        "sha": "94a9ed024d3859793618152ea559a168bbcbb5e2"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/upstream/FFmpeg/FFmpeg/n6.1.1/COPYING.LGPLv2.1",
+        "sha": "58af0d3787aec7d6f8d833535d64879156e7ec23"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/upstream/FFmpeg/FFmpeg/n6.1.1/COPYING.LGPLv3",
+        "sha": "65c5ca88a67c30becee01c5a8816d964b03862f9"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/upstream/FFmpeg/FFmpeg/n6.1.1/LICENSE.md",
+        "sha": "613070e1b631a919a74c862f2a75a0f249a631ff"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/upstream/nodejs/node/v22.16.0/LICENSE",
+        "sha": "966aeac83d37bb5d9bc31200b24f770aeb119d6a"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/upstream/nodejs/node/v22.16.0/README.md",
+        "sha": "a199de3cb9aa1617347a4cd634b80f1f25993d37"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/upstream/nodejs/node/v22.16.0/doc/api/crypto.md",
+        "sha": "33c6283171fc2b57f54b858fd04ab816735d2473"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/upstream/nodejs/node/v22.16.0/doc/api/test.md",
+        "sha": "a9703998c5cf25b9ff741670605394cc2733611d"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/upstream/nodejs/node/v22.16.0/doc/api/worker_threads.md",
+        "sha": "38ad4771bf81eaf1a63cdabab2c96a871f369406"
+      },
+      {
+        "path": "docs/01/third_party/desktop-build-dependency-research/upstream/ubuntu/ffmpeg_6.1.1-3ubuntu5_amd64/copyright",
+        "sha": "a3cb0808b4b812a14ea88a45f65ad8e3edacd42d"
+      }
+    ],
+    "checks": {
+      "archiveReferences": {
+        "total": 577,
+        "matched": 577,
+        "missing": []
+      },
+      "legacy": {
+        "total": 66,
+        "matched": 66,
+        "missing": []
+      },
+      "anchors": {
+        "total": 58,
+        "matched": 58,
+        "missing": []
+      },
+      "selected": {
+        "total": 113,
+        "matched": 113,
+        "missing": []
+      },
+      "featureMissing": [],
+      "directEdges": {
+        "files": 66,
+        "matched": 66,
+        "edges": 59,
+        "saved": 54,
+        "excludedOrGenerated": 5,
+        "unresolved": 0
+      }
+    }
+  }
 }
