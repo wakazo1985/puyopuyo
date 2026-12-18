@@ -1,0 +1,41 @@
+{
+  "artifact": {
+    "id": 17090933685,
+    "node_id": "MDg6QXJ0aWZhY3QxNzA5MDkzMzY4NQ==",
+    "name": "windows-x64-test-candidate",
+    "size_in_bytes": 178401214,
+    "url": "https://api.github.com/repos/wakazo1985/puyopuyo/actions/artifacts/17090933685",
+    "archive_download_url": "https://api.github.com/repos/wakazo1985/puyopuyo/actions/artifacts/17090933685/zip",
+    "expired": false,
+    "digest": "sha256:0f57a6f6687714ba70d06cb2d88d3ea92bc218ac7cb9da3ae4c05f68432c496a",
+    "created_at": "2026-12-17T07:30:19Z",
+    "updated_at": "2026-12-17T07:30:19Z",
+    "expires_at": "2026-12-18T07:30:08Z",
+    "workflow_run": {
+      "id": 50001147982,
+      "repository_id": 1498542054,
+      "head_repository_id": 1498542054,
+      "head_branch": "main",
+      "head_sha": "b525b932593d1234cb013f34ca746327cb8959ea"
+    }
+  },
+  "successfulJobs": [
+    {
+      "id": 154127527803,
+      "name": "Build Windows x64 desktop candidate",
+      "conclusion": "success",
+      "head_sha": "b525b932593d1234cb013f34ca746327cb8959ea",
+      "html_url": "https://github.com/wakazo1985/puyopuyo/actions/runs/50001147982/job/154127527803"
+    },
+    {
+      "id": 154127997115,
+      "name": "Run packaged EXE on Windows",
+      "conclusion": "success",
+      "head_sha": "b525b932593d1234cb013f34ca746327cb8959ea",
+      "html_url": "https://github.com/wakazo1985/puyopuyo/actions/runs/50001147982/job/154127997115"
+    }
+  ],
+  "sha256Verified": "0f57a6f6687714ba70d06cb2d88d3ea92bc218ac7cb9da3ae4c05f68432c496a",
+  "sizeVerified": 178401214,
+  "chromiumLicenseGzip": "reversible gzip; original digest from desktop-build.json"
+}
