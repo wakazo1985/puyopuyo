@@ -1,0 +1,633 @@
+{
+  "date": "2026-12-18 JST",
+  "stage": "01-B",
+  "purpose": "固定Windowsホスト・CPU分離比較・整合値の実コード/上流検査",
+  "files": [
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "WebCryptoAPI/digest/digest_test_data.js",
+      "upstreamBlobSha": "f088e02a087021f30fc7cbf946ed38c313209b85",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest_test_data.js",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "workers/Worker-structure-message.html",
+      "upstreamBlobSha": "9eb12dc6c55bc8252ee92746259ef10f4b9a08be",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/Worker-structure-message.html",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "workers/Worker-terminate-forever-during-evaluation.html",
+      "upstreamBlobSha": "ab66f29289f21d6821a3edccdec9ff3512f86919",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/Worker-terminate-forever-during-evaluation.html",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "WebCryptoAPI/digest/digest.https.any.js",
+      "upstreamBlobSha": "d22b41702b6dd39893960954efebdfbc6cf8e67d",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest.https.any.js",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "WebCryptoAPI/digest/digest.js",
+      "upstreamBlobSha": "ab1453c58aeecd53cdce3fd3dbaea8a3ac4f17ed",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest.js",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "workers/Worker-terminate-forever.html",
+      "upstreamBlobSha": "3528bb6246dd9abd03b68702a1bb12a5616cadce",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/Worker-terminate-forever.html",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "workers/support/Worker-run-forever-during-dynamic-import.js",
+      "upstreamBlobSha": "62840bd5b4ffad5e9b122a9971f271c1d9604abe",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/support/Worker-run-forever-during-dynamic-import.js",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "workers/support/Worker-structure-message.js",
+      "upstreamBlobSha": "81cd98243b4d6d21977da64d8fa858747b6ddbe3",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/support/Worker-structure-message.js",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "workers/support/Worker-run-forever-during-importScripts.js",
+      "upstreamBlobSha": "6a3083f382158dbe9bbfa744f7afe25e19bccca6",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/support/Worker-run-forever-during-importScripts.js",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "workers/support/Worker-run-forever-during-top-level-await.js",
+      "upstreamBlobSha": "a1c8b32b619753941999c7f41e9169816c396d36",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/support/Worker-run-forever-during-top-level-await.js",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "workers/support/Worker-run-forever.js",
+      "upstreamBlobSha": "2d822d407f4c83fe7321cbd4cb1168626de05eea",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/support/Worker-run-forever.js",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "WebCryptoAPI/util/helpers.js",
+      "upstreamBlobSha": "86a4a79f0b9d42ba48cba399de05c87940d0f5a3",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/util/helpers.js",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "web-platform-tests/wpt",
+      "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+      "upstreamPath": "workers/support/Worker-run-forever-during-nested-importScripts.js",
+      "upstreamBlobSha": "aae86a0b055346f8439cbec4f98df8d08d472368",
+      "localPath": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/support/Worker-run-forever-during-nested-importScripts.js",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": ".yarnrc.yml",
+      "upstreamBlobSha": "337cebca716dd6de632d1048c14e1a957aa98891",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/.yarnrc.yml",
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/mac.ts",
+      "upstreamBlobSha": "4fc92bd201394321bb91b2785be20d7bd930c80a",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/mac.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "package.json",
+      "upstreamBlobSha": "28b3596ec4558474c247450869a2299813da71f6",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/package.json",
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/cli.ts",
+      "upstreamBlobSha": "0398c88c3c52651efbbf7019a88f23169732f23c",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/cli.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/icon-composer.ts",
+      "upstreamBlobSha": "9628233833c12d7223ffa533f8c19a331c92a803",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/icon-composer.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/linux.ts",
+      "upstreamBlobSha": "4e71f5e1bcc9a403bd56a2622c743a5e9aaaf93b",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/linux.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/hooks.ts",
+      "upstreamBlobSha": "d76c7b9e54e453a6a4ad6990b2f5b70821a9fcb9",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/hooks.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/copy-filter.ts",
+      "upstreamBlobSha": "9b03f2f736910796774cb0ee3c074b03a6439c7d",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/copy-filter.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/download.ts",
+      "upstreamBlobSha": "8cef9e63b82cd4c8a4f086b3a78568dd9c70c309",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/download.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/common.ts",
+      "upstreamBlobSha": "063f96f34383ab05fb10d71f01abc9b71c49781d",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/common.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "3f64d56d5069747e42a2a48925b6f85a9319d34a",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/LICENSE",
+      "role": "license"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/platform.ts",
+      "upstreamBlobSha": "5739ef2bd4d552e8608be4f6b46a4faeb36d5bcf",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/platform.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/packager.ts",
+      "upstreamBlobSha": "fbc1e395d38d52d4af19caa4c6c11aa9ff756346",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/packager.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/infer.ts",
+      "upstreamBlobSha": "101de7f4eb2a5e1f762cb77dfdd317785a9e2517",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/infer.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/index.ts",
+      "upstreamBlobSha": "b25e6e054ff83a1c54aac71e4473c1ebb334e824",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/index.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "README.md",
+      "upstreamBlobSha": "0a1761ac31f18f1d1df6f8d8eb539dbfe6024e22",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/README.md",
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/unzip.ts",
+      "upstreamBlobSha": "d6f8079a0210042dd39f8053eec0dcd6a1b5086c",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/unzip.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/win32.ts",
+      "upstreamBlobSha": "709efe14613c194001fe04f2f4e4f684c4ef436d",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/win32.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/universal.ts",
+      "upstreamBlobSha": "c66c3ece9a0d07c0bcb1f0758dbb1fed9d1ff36a",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/universal.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/resedit.ts",
+      "upstreamBlobSha": "4c18e05aded448fc2c66b3901174f9c72c9197c5",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/resedit.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/types.ts",
+      "upstreamBlobSha": "50b8acbd137f44e70c769be09aff1bdf693f8372",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/types.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/infer.spec.ts",
+      "upstreamBlobSha": "04d7aa8c84e3e296d8073aeacc042af876ccf902",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/infer.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/resedit.spec.ts",
+      "upstreamBlobSha": "d7a7b8f66fffef9247d081fed060f086ebc707e1",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/resedit.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/sanitize-package-json.ts",
+      "upstreamBlobSha": "8b076161f5a90ddeb560cf3dfda4dc7837d781f9",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/sanitize-package-json.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/targets.ts",
+      "upstreamBlobSha": "3e56cb1d475e1d7035f84322ee9101514e678186",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/targets.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/prune.ts",
+      "upstreamBlobSha": "8b2f3b115b50c6fbe16dcdf6b23f34e0085ce698",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/prune.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/common.spec.ts",
+      "upstreamBlobSha": "ff24b4345c2ef4a391c448d672ee6c4024ac06a5",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/common.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/prune.spec.ts",
+      "upstreamBlobSha": "0ac8eb577366a3f6db81271a0dae2a58ea481ffc",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/prune.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "src/util.ts",
+      "upstreamBlobSha": "4d40280403f079d3b0b5d2c97f995829f31fccef",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/src/util.ts",
+      "role": "source"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/copy-filter.spec.ts",
+      "upstreamBlobSha": "64dfce5c4be9801fd952358900bfabe43d163f4d",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/copy-filter.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/platform.spec.ts",
+      "upstreamBlobSha": "e7d7fb3c474a749e7846f395d45e37c4208f7424",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/platform.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/packager.spec.ts",
+      "upstreamBlobSha": "e7e1d37f3b2d467ed1b5b4ed8dfab0918d0c059d",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/packager.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "vitest.config.ts",
+      "upstreamBlobSha": "8e8b535731507fd102c7ba5a1ec6f751668a8e1d",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/vitest.config.ts",
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/unzip.spec.ts",
+      "upstreamBlobSha": "00d5cc4e2cbdb2f7a777b2c6ac9b86fe5cd0ee9a",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/unzip.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/vitest.setup.ts",
+      "upstreamBlobSha": "07430c5dec0ef48d7511cefb54e6d6d97e63ef60",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/vitest.setup.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/vitest.d.ts",
+      "upstreamBlobSha": "4cf8bf1320b0eaa17932b9fbc027e109a66820a8",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/vitest.d.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "tsconfig.json",
+      "upstreamBlobSha": "fbb8831e50aa9ce585108059e8aaa161360448b4",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/tsconfig.json",
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/targets.spec.ts",
+      "upstreamBlobSha": "e98a2e8626574b648138f208fc3aab55969ce763",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/targets.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/utils.ts",
+      "upstreamBlobSha": "c498f8405a13abb74a6fdb2c1a88c86aad86e865",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/utils.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "test/sanitize-package-json.spec.ts",
+      "upstreamBlobSha": "5319c6dab81c774b5294d219e33d51d6c01d64c1",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/test/sanitize-package-json.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/packager",
+      "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+      "upstreamPath": "yarn.lock",
+      "upstreamBlobSha": "02ef2e496aeafc1133ecf64dff9f208bae6e9958",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--packager/yarn.lock",
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "electron/electron",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "upstreamPath": "docs/tutorial/context-isolation.md",
+      "upstreamBlobSha": "3f264b04f6ca8da12bef22e17989b20c049fed27",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--electron/docs/tutorial/context-isolation.md",
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "electron/electron",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "upstreamPath": "docs/tutorial/sandbox.md",
+      "upstreamBlobSha": "bdff284b50b46ed48339d677124c4ac83f30db06",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--electron/docs/tutorial/sandbox.md",
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "electron/electron",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "upstreamPath": "docs/api/protocol.md",
+      "upstreamBlobSha": "ce408076ae194fc1a5cfff987429fd20d6bbf1cb",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--electron/docs/api/protocol.md",
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "electron/electron",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "upstreamPath": "LICENSE",
+      "upstreamBlobSha": "536d54efc3fd36ff7e079f82ce55f82c887758cd",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--electron/LICENSE",
+      "role": "license"
+    },
+    {
+      "repo": "electron/electron",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "upstreamPath": "shell/browser/api/electron_api_protocol.cc",
+      "upstreamBlobSha": "96e4a3b38e31c33300d612f1bc928264da69c777",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--electron/shell/browser/api/electron_api_protocol.cc",
+      "role": "source"
+    },
+    {
+      "repo": "electron/electron",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "upstreamPath": "docs/tutorial/security.md",
+      "upstreamBlobSha": "1f4a6161b6c55660525f0c9ae01ee67a1060df34",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--electron/docs/tutorial/security.md",
+      "role": "metadata/documentation"
+    },
+    {
+      "repo": "electron/electron",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "upstreamPath": "spec/security-warnings.spec.ts",
+      "upstreamBlobSha": "cde3236b7bbbb73444094fdb0e3d02e148c6636d",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--electron/spec/security-warnings.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/electron",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "upstreamPath": "spec/api-net-custom-protocols.spec.ts",
+      "upstreamBlobSha": "6ece9f5a0e034239ab3d221ea98e7f5766adceb6",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--electron/spec/api-net-custom-protocols.spec.ts",
+      "role": "upstream-test-or-support"
+    },
+    {
+      "repo": "electron/electron",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "upstreamPath": "spec/api-protocol.spec.ts",
+      "upstreamBlobSha": "d324f85261ff2c63ad174b3baad026da345bd4c3",
+      "localPath": "docs/01/third_party/runtime-boundary-research/electron--electron/spec/api-protocol.spec.ts",
+      "role": "upstream-test-or-support"
+    }
+  ],
+  "reusedWPT": [
+    {
+      "path": "docs/01/third_party/wpt-indexeddb/LICENSE.md",
+      "sha": "39c46d03ac2988226f949ee7ab3c7347d5481bd8"
+    },
+    {
+      "path": "docs/01/third_party/wpt-indexeddb/resources/testharness.js",
+      "sha": "dd841a084662637b32b7f064b1816ab0b35f89d1"
+    },
+    {
+      "path": "docs/01/third_party/wpt-indexeddb/resources/testharnessreport.js",
+      "sha": "405a2d8b06f00fe8292e0e9d5b917e193cfd416c"
+    }
+  ],
+  "packagerUpstreamLock": [
+    {
+      "name": "@electron-internal/extract-zip",
+      "range": "^1.0.1",
+      "key": "\"@electron-internal/extract-zip@npm:^1.0.1\":",
+      "resolved": "version: 1.0.1"
+    },
+    {
+      "name": "@electron/asar",
+      "range": "^4.0.1",
+      "key": "\"@electron/asar@npm:^4.0.0, @electron/asar@npm:^4.0.1\":",
+      "resolved": "version: 4.0.1"
+    },
+    {
+      "name": "@electron/get",
+      "range": "^5.0.0",
+      "key": "\"@electron/get@npm:^5.0.0\":",
+      "resolved": "version: 5.0.0"
+    },
+    {
+      "name": "@electron/notarize",
+      "range": "^3.1.0",
+      "key": "\"@electron/notarize@npm:^3.1.0\":",
+      "resolved": "version: 3.1.0"
+    },
+    {
+      "name": "@electron/osx-sign",
+      "range": "^2.2.0",
+      "key": "\"@electron/osx-sign@npm:^2.2.0\":",
+      "resolved": "version: 2.2.0"
+    },
+    {
+      "name": "@electron/universal",
+      "range": "^3.0.1",
+      "key": "\"@electron/universal@npm:^3.0.1\":",
+      "resolved": "version: 3.0.1"
+    },
+    {
+      "name": "@electron/windows-sign",
+      "range": "^2.0.2",
+      "key": "\"@electron/windows-sign@npm:^2.0.2\":",
+      "resolved": "version: 2.0.2"
+    },
+    {
+      "name": "@malept/cross-spawn-promise",
+      "range": "^2.0.0",
+      "key": "\"@malept/cross-spawn-promise@npm:^2.0.0\":",
+      "resolved": "version: 2.0.0"
+    },
+    {
+      "name": "debug",
+      "range": "^4.4.1",
+      "key": "\"debug@npm:^4.4.0, debug@npm:^4.4.1\":",
+      "resolved": "version: 4.4.1"
+    },
+    {
+      "name": "filenamify",
+      "range": "^6.0.0",
+      "key": "\"filenamify@npm:^6.0.0\":",
+      "resolved": "version: 6.0.0"
+    },
+    {
+      "name": "galactus",
+      "range": "^2.0.2",
+      "key": "\"galactus@npm:^2.0.2\":",
+      "resolved": "version: 2.0.2"
+    },
+    {
+      "name": "graceful-fs",
+      "range": "^4.2.11",
+      "key": "\"graceful-fs@npm:^4.2.11, graceful-fs@npm:^4.2.6\":",
+      "resolved": "version: 4.2.11"
+    },
+    {
+      "name": "junk",
+      "range": "^4.0.1",
+      "key": "\"junk@npm:^4.0.1\":",
+      "resolved": "version: 4.0.1"
+    },
+    {
+      "name": "plist",
+      "range": "^3.1.0",
+      "key": "\"plist@npm:^3.0.5, plist@npm:^3.1.0\":",
+      "resolved": "version: 3.1.0"
+    },
+    {
+      "name": "resedit",
+      "range": "^2.0.3",
+      "key": "\"resedit@npm:^2.0.3\":",
+      "resolved": "version: 2.0.3"
+    },
+    {
+      "name": "semver",
+      "range": "^7.7.2",
+      "key": "\"semver@npm:^7.3.5, semver@npm:^7.6.3, semver@npm:^7.7.1, semver@npm:^7.7.2\":",
+      "resolved": "version: 7.7.2"
+    },
+    {
+      "name": "yargs-parser",
+      "range": "^22.0.0",
+      "key": "\"yargs-parser@npm:^22.0.0\":",
+      "resolved": "version: 22.0.0"
+    }
+  ],
+  "limitations": [
+    "Electron/Packagerは既存の固定コンパイル済みアプリ環境・開発パッケージ利用の根拠として保存。本体を再コンパイルする対象ではない。上流specの全fixture・開発依存は保存対象外、上流全検査未実施。",
+    "Packagerタグv20.3.1の原本package.json versionは0.0.0-development、npm配布tarballとの同一性は未検査。upstream yarn.lockはCI npm installの実際の推移依存を保証しない。"
+  ]
+}

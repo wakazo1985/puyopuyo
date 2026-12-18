@@ -1,0 +1,3495 @@
+{
+  "date": "2026-12-18 JST",
+  "stage": "01-B",
+  "base": "ff9e4aca60e4fae61e84e63a448205ddc7f81eb9",
+  "counts": {
+    "tracked": 93,
+    "old": 61,
+    "additional": 32,
+    "excluded": 4,
+    "retained": 89,
+    "sourceReferencesPriorNewArchives": 514,
+    "matchedPriorNewArchives": 514,
+    "legacyAnchored": 58,
+    "legacySelectedFiles": 66,
+    "legacyMatchedSelectedFiles": 66,
+    "legacyDirectEdges": 59,
+    "legacyDirectUnresolved": 0,
+    "additionalOriginals": 63
+  },
+  "gate": {
+    "status": "未合格",
+    "mapped": 93,
+    "unmapped": 0,
+    "remaining": [
+      "既存CIの開発依存（@electron/packager@20.3.1, typescript@5.8.3, playwright@1.57.0）の実際の推移バージョン・権利台帳固定。上流Yarn lockとCI npmの一致は未確認。",
+      "旧採用コードの開発依存・新規部分採用の変換入力範囲を上流 test fixture/個々の版/依存に再照合。候補非採用の不足fixtureは製品必須依存と混同しない。"
+    ],
+    "notRun": "製品・上流テスト未実行。01中は資料原本・採用方式の選定のみ。"
+  },
+  "packets": {
+    "CPU": {
+      "method": "既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。",
+      "product": [
+        "src/app/core/session.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/index.js",
+        "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/license",
+        "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/package.json",
+        "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/test.js",
+        "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/index.js",
+        "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/LICENSE",
+        "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/package.json",
+        "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/test.js",
+        "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/breadthFirstSearch.js",
+        "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js",
+        "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/LICENSE",
+        "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/Worker-structure-message.html",
+        "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/Worker-terminate-forever.html"
+      ],
+      "test": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/clock.test.mjs"
+      ],
+      "selection": "yocto/tinyqueueは依存なしESM、既存BFSへの差分部品。Graphオブジェクト全体・C++AI・MCTS/別ゲームのルール非採用。WPTは分離比較用でRuntime追加なし。"
+    },
+    "ATTACK": {
+      "method": "両者の解決イベント→同tick集約、旧受信FIFO→相互相殺→新受信登録→次tick以降安全境界、最大12個/波。送受状態はシリアライズ可能な配列と列カーソル、結果一回。",
+      "product": [
+        "src/app/core/session.mjs",
+        "src/app/core/board.mjs",
+        "src/app/core/score.mjs",
+        "src/app/core/clock.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/index.js",
+        "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/test.js",
+        "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/license",
+        "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/index.js",
+        "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/test.js",
+        "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/LICENSE"
+      ],
+      "test": [
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/session-replay.test.mjs"
+      ],
+      "selection": "原本FIFO規則・既存論理順を適合。外部対戦サーバ/別作品ルール非採用。"
+    },
+    "ABILITY": {
+      "method": "6能力のゲージ／発動／効果期限・無効・解除を既存Session状態とイベントに追加。同期tick・一回処理を優先。ソース参照の遷移ガード・lifecycleを利用、任意Promiseやタイマーを論理へ導入しない。",
+      "product": [
+        "src/app/core/session.mjs",
+        "src/app/core/random.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/board.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/dist/state-machine.js",
+        "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/LICENSE",
+        "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/transitions.js",
+        "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/lifecycle.js",
+        "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/errors.js"
+      ],
+      "test": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs"
+      ],
+      "selection": "原本の状態ガードを参照部分使用、ライブラリ全体/他作品固有能力非採用。ランタイム追加なし。"
+    },
+    "FUSION": {
+      "method": "既存盤面4近傍走査を小群取得に適合し、別ruleVersionで可視2/3質量群・予約アンカー・核エンコード・重力・消去質量を適用。通常セルと得点は保持。",
+      "product": [
+        "src/app/core/board.mjs",
+        "src/app/core/rules.mjs",
+        "src/app/core/score.mjs",
+        "src/app/core/session.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/breadthFirstSearch.js",
+        "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js",
+        "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/LICENSE",
+        "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/bitmask.ts",
+        "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/test/autotile.test.ts",
+        "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/LICENSE"
+      ],
+      "test": [
+        "tests/unit/rules.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/score.test.mjs"
+      ],
+      "selection": "既存盤面探索と汎用 BFS を利用。Graphology本体/Go/Godotを移植せず、視覚bitmaskを論理判定に流用しない。新規ルールの製品実装は02。"
+    },
+    "NAV": {
+      "method": "既存FLOW、navigation、入力マッピングを共通選択状態へ拡張。roving-tabindexの方向・無効項目処理だけ参照、DOM独立イベント二重化禁止。",
+      "product": [
+        "src/app/ui/flow.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/ui/navigation.mjs",
+        "src/app/input/actions.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/roving-tabindex.js",
+        "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/roving-tabindex.test.js",
+        "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/LICENSE"
+      ],
+      "test": [
+        "tests/unit/ui-flow.test.mjs",
+        "tests/browser/navigation.py",
+        "tests/browser/gamepad.py"
+      ],
+      "selection": "既存DOM・padを維持。custom element全体は非導入。"
+    },
+    "ANIM": {
+      "method": "Tween ESMをvisual-only Groupに利用、画面退出/軽減で停止、6人の反応は論理event/sequenceID、背景・人物・HUD層を分離。直接操作可、論理clock/乱数不変。",
+      "product": [
+        "src/app/render/effects.mjs",
+        "src/app/render/board.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/main.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/dist/tween.esm.js",
+        "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/LICENSE",
+        "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/tests.ts",
+        "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/test/unit/nodeunitheadless.cjs",
+        "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/package.json"
+      ],
+      "test": [
+        "tests/unit/render.test.mjs",
+        "tests/browser/render.py",
+        "tests/browser/accessibility.py"
+      ],
+      "selection": "Tween ESM単体（importなし・依存なし、MIT）同梱候補を選定。Kontra全面置換、d3-contour新依存なし。素材固有物は01-C/02。"
+    },
+    "MASK": {
+      "method": "AutotileのcomputeMaskと上下左右4ビット・色groupを固定可視セルへ適合、16形状の描画レイヤーとピース画像・記号保持。",
+      "product": [
+        "src/app/render/board.mjs",
+        "src/app/render/effects.mjs",
+        "src/app/core/board.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/bitmask.ts",
+        "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/types.ts",
+        "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/profiles/path-fourWay.ts",
+        "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/test/autotile.test.ts",
+        "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/LICENSE",
+        "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/package.json"
+      ],
+      "test": [
+        "tests/unit/render.test.mjs",
+        "tests/browser/image_display_integration.py"
+      ],
+      "selection": "bitmask純関数/型・4方向対応のみ移植。TSを既存ビルドに適合、テーマや地形素材は流用しない。"
+    },
+    "FIT": {
+      "method": "object-fit-mathのfitAndPositionから背景 cover/anchor の式を適合、立ち絵/ピースの既存contain維持。背景差替えは既存プレビュー・保存。",
+      "product": [
+        "src/app/render/fitToBounds.mjs",
+        "src/app/render/board.mjs",
+        "src/app/ui/asset-editor.mjs",
+        "src/app/storage/store.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/fitter.ts",
+        "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/types.ts",
+        "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/test/index.ts",
+        "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/test/fixtures.json",
+        "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/LICENSE",
+        "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/package.json"
+      ],
+      "test": [
+        "tests/browser/image_display_integration.py",
+        "tests/browser/asset_ui.py",
+        "tests/browser/render.py"
+      ],
+      "selection": "fitterの型参照のみ、TS純関数の限定利用。fixture 2880件。既存描画を全面置換しない。"
+    },
+    "REPLAY": {
+      "method": "採用するのは固定版RLE encode/runsLengthの原理、入力を逐次bounded復号、版/seed/tick/両者入力/状態 hash。ファイル完了/再生を記録と分離。",
+      "product": [
+        "src/app/core/session.mjs",
+        "src/app/core/random.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/storage/schema.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/src/recording.ts",
+        "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/recording.test.ts",
+        "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/corruption.test.ts",
+        "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/divergence.test.ts",
+        "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/LICENSE",
+        "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/package.json",
+        "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest.https.any.js",
+        "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest_test_data.js",
+        "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest.js"
+      ],
+      "test": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/browser/storage.py"
+      ],
+      "selection": "他ゲームのsim/inputビット・mulberry32・FNV整合単独利用なし。RLE純関数部分のTS適合、既存PRNG・正規化SHA256。入力型・上限を既存schemaに接続。"
+    },
+    "SAVE": {
+      "method": "既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。",
+      "product": [
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/index.js",
+        "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/test/index.test.js",
+        "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/LICENSE",
+        "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/package.json",
+        "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/index.js",
+        "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/test/nested.js",
+        "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/test/cmp.js",
+        "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/LICENSE",
+        "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/package.json",
+        "docs/01/third_party/replay-backup-validation-research/feross--base64-js/base64js.min.js",
+        "docs/01/third_party/replay-backup-validation-research/feross--base64-js/test/corrupt.js",
+        "docs/01/third_party/replay-backup-validation-research/feross--base64-js/test/convert.js",
+        "docs/01/third_party/replay-backup-validation-research/feross--base64-js/LICENSE",
+        "docs/01/third_party/replay-backup-validation-research/feross--base64-js/package.json",
+        "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest.js",
+        "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest_test_data.js",
+        "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/util/helpers.js"
+      ],
+      "test": [
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py"
+      ],
+      "selection": "CJS2本を公開済み関数の限定ESM変換（Buffer無しガード）・UMD同梱、原本/変換SHA保持。JS実行依存なし。復号厳格化は02。ZIP/JTD/Natrixは非採用。"
+    },
+    "TUTOR": {
+      "method": "既存FLOW/Sessionの操作・終了イベントを14課題の固定目標、完了ラッチ、世代照合、取消、再試行へ接続。時計は論理tick。",
+      "product": [
+        "src/app/ui/help.mjs",
+        "src/app/ui/flow.mjs",
+        "src/app/core/session.mjs",
+        "src/app/core/clock.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/completion.ts",
+        "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/lifecycle.ts",
+        "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/action-steps.test.ts",
+        "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/lifecycle.test.ts",
+        "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/utils.ts",
+        "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/license",
+        "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/package.json"
+      ],
+      "test": [
+        "tests/unit/ui-flow.test.mjs",
+        "tests/unit/rules.test.mjs",
+        "tests/unit/clock.test.mjs"
+      ],
+      "selection": "完了ラッチ・世代/abortの参考部分だけ使用、DOM overlay・windowタイマーはゲーム論理に非導入、既存部品維持。"
+    },
+    "DAILY": {
+      "method": "Windowsローカル日付YYYY-MM-DDに固定版を加えた既定seed式、既存xorshift維持。taneのdayKey/日付境界の検証を参照。",
+      "product": [
+        "src/app/core/random.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/core/session.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/daily.ts",
+        "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/daily.test.ts",
+        "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/seeds.ts",
+        "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/random.ts",
+        "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/LICENSE",
+        "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/package.json"
+      ],
+      "test": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules.test.mjs"
+      ],
+      "selection": "daily.tsの日付境界の限定参照。UTC既定・mulberry32・React peerを導入しない。"
+    },
+    "STATS": {
+      "method": "固定の実績判定・既存結果イベント・一意recordID、再生や重複イベントは非加算。ネット順位・解放条件なし。",
+      "product": [
+        "src/app/core/session.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/ui/screens.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/logic.js",
+        "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/LICENSE",
+        "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/tests/tests.js",
+        "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/comparison/greaterThanEquals.json",
+        "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/comparison/strictEquals.json",
+        "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/control/and.json",
+        "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/LICENSE"
+      ],
+      "test": [
+        "tests/browser/storage.py",
+        "tests/unit/session-replay.test.mjs"
+      ],
+      "selection": "比較演算の原本参照＋既存固定条件。汎用式エンジン・遠隔fixture・ユーザー任意式の実行なし。"
+    },
+    "AUDIO": {
+      "method": "既存Howlerとevent routingを維持、キャラvoice独立、WebAudio 1ch explicit/speakers（L/R平均）と字幕独立イベント。HTML5 fallbackで同等モノラルと断定しない。",
+      "product": [
+        "src/app/audio/manager.mjs",
+        "src/app/audio/bgm.mjs",
+        "src/app/audio/se.mjs",
+        "src/app/storage/schema.mjs"
+      ],
+      "source": [
+        "docs/01/third_party/howler-2.2.4/dist/howler.core.min.js",
+        "docs/01/third_party/howler-2.2.4/LICENSE.md",
+        "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/resources/mixing-rules.js",
+        "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/the-audio-api/the-audionode-interface/audionode-channel-rules.html",
+        "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/the-audio-api/the-gainnode-interface/gain-basic.html"
+      ],
+      "test": [
+        "tests/unit/se.test.mjs",
+        "tests/unit/bgm.test.mjs",
+        "tests/browser/se_realtime.py",
+        "tests/browser/bgm.py"
+      ],
+      "selection": "新規音声エンジンなし。WPTは期待値。mono指定時のHTML5経路の扱いと実音は02合格条件。"
+    },
+    "WIN": {
+      "method": "既存固定Electron 45.8.0/Packager20.3.1、secure chainpuzzle origin・許可パス・CSP・nodeIntegrationなし。構成ファイル/同梱SHA・Windows検査を維持。",
+      "product": [
+        "desktop/main.mjs",
+        "desktop/content.mjs",
+        "desktop/package.json",
+        "scripts/build.mjs",
+        "scripts/package-desktop.mjs",
+        ".github/workflows/02-l-cross-engine.yml"
+      ],
+      "source": [
+        "docs/01/third_party/runtime-boundary-research/electron--packager/LICENSE",
+        "docs/01/third_party/runtime-boundary-research/electron--packager/package.json",
+        "docs/01/third_party/runtime-boundary-research/electron--packager/yarn.lock",
+        "docs/01/third_party/runtime-boundary-research/electron--packager/src/packager.ts",
+        "docs/01/third_party/runtime-boundary-research/electron--packager/src/win32.ts",
+        "docs/01/third_party/runtime-boundary-research/electron--packager/src/platform.ts",
+        "docs/01/third_party/runtime-boundary-research/electron--packager/test/packager.spec.ts",
+        "docs/01/third_party/runtime-boundary-research/electron--electron/LICENSE",
+        "docs/01/third_party/runtime-boundary-research/electron--electron/docs/api/protocol.md",
+        "docs/01/third_party/runtime-boundary-research/electron--electron/docs/tutorial/security.md",
+        "docs/01/third_party/runtime-boundary-research/electron--electron/shell/browser/api/electron_api_protocol.cc",
+        "docs/01/third_party/runtime-boundary-research/electron--electron/spec/api-protocol.spec.ts"
+      ],
+      "test": [
+        "tests/unit/desktop-content.test.mjs",
+        "tests/desktop/windows-acceptance.mjs",
+        "tests/desktop/windows-smoke.mjs",
+        "tests/desktop/windows-realtime.mjs"
+      ],
+      "selection": "既存デスクトップ構成採用維持。upstream yarn.lockとCI npm解決は別。CI lock・配布dev依存とライセンス全閉包は未確定。C++/Chromiumをソースビルドしない。"
+    }
+  },
+  "sourceIndex": {
+    "CPU": [
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/index.js",
+        "sha": "627ed535f3163b37f2e3b208a23788fd0a715eba",
+        "upstream": {
+          "repo": "sindresorhus/yocto-queue",
+          "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+          "path": "index.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/license",
+        "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+        "upstream": {
+          "repo": "sindresorhus/yocto-queue",
+          "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+          "path": "license"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/package.json",
+        "sha": "e9963ac06226563b55c958f9b925c996502771a9",
+        "upstream": {
+          "repo": "sindresorhus/yocto-queue",
+          "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+          "path": "package.json"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/test.js",
+        "sha": "1ed25bfc91dc47f148a57838fd814bf790f3e007",
+        "upstream": {
+          "repo": "sindresorhus/yocto-queue",
+          "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+          "path": "test.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/index.js",
+        "sha": "813c9eb8539fcc78918e0835c852153a4a159478",
+        "upstream": {
+          "repo": "mourner/tinyqueue",
+          "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+          "path": "index.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/LICENSE",
+        "sha": "2b7cd9d34ce49efe275c407edad891f7db085052",
+        "upstream": {
+          "repo": "mourner/tinyqueue",
+          "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/package.json",
+        "sha": "b283506ecd425a5c7476033700dded7e7655c536",
+        "upstream": {
+          "repo": "mourner/tinyqueue",
+          "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+          "path": "package.json"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/test.js",
+        "sha": "cca97a32907dadace151774d4f8bce279356f9ca",
+        "upstream": {
+          "repo": "mourner/tinyqueue",
+          "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+          "path": "test.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/breadthFirstSearch.js",
+        "sha": "d4b955ece6fb939ba319d15c80962612c9aa655b",
+        "upstream": {
+          "repo": "trekhleb/javascript-algorithms",
+          "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+          "path": "src/algorithms/graph/breadth-first-search/breadthFirstSearch.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js",
+        "sha": "c9bff22fb06bdf9fd3f447c60b5e3892bb4cfe82",
+        "upstream": {
+          "repo": "trekhleb/javascript-algorithms",
+          "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+          "path": "src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/LICENSE",
+        "sha": "e7885bd74b46f9e23f1ad796fdc1d89250a99fe4",
+        "upstream": {
+          "repo": "trekhleb/javascript-algorithms",
+          "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/Worker-structure-message.html",
+        "sha": "9eb12dc6c55bc8252ee92746259ef10f4b9a08be",
+        "upstream": {
+          "repo": "web-platform-tests/wpt",
+          "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+          "path": "workers/Worker-structure-message.html"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/Worker-terminate-forever.html",
+        "sha": "3528bb6246dd9abd03b68702a1bb12a5616cadce",
+        "upstream": {
+          "repo": "web-platform-tests/wpt",
+          "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+          "path": "workers/Worker-terminate-forever.html"
+        }
+      }
+    ],
+    "ATTACK": [
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/index.js",
+        "sha": "627ed535f3163b37f2e3b208a23788fd0a715eba",
+        "upstream": {
+          "repo": "sindresorhus/yocto-queue",
+          "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+          "path": "index.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/test.js",
+        "sha": "1ed25bfc91dc47f148a57838fd814bf790f3e007",
+        "upstream": {
+          "repo": "sindresorhus/yocto-queue",
+          "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+          "path": "test.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/license",
+        "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+        "upstream": {
+          "repo": "sindresorhus/yocto-queue",
+          "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+          "path": "license"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/index.js",
+        "sha": "813c9eb8539fcc78918e0835c852153a4a159478",
+        "upstream": {
+          "repo": "mourner/tinyqueue",
+          "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+          "path": "index.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/test.js",
+        "sha": "cca97a32907dadace151774d4f8bce279356f9ca",
+        "upstream": {
+          "repo": "mourner/tinyqueue",
+          "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+          "path": "test.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/LICENSE",
+        "sha": "2b7cd9d34ce49efe275c407edad891f7db085052",
+        "upstream": {
+          "repo": "mourner/tinyqueue",
+          "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+          "path": "LICENSE"
+        }
+      }
+    ],
+    "ABILITY": [
+      {
+        "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/dist/state-machine.js",
+        "sha": "b8b9e379a7890021cfc34c34d367ea86daa961f4",
+        "upstream": {
+          "repo": "jakesgordon/javascript-state-machine",
+          "commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+          "path": "dist/state-machine.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/LICENSE",
+        "sha": "b01dd40697c1d7e1b941c6681f179093e1087b09",
+        "upstream": {
+          "repo": "jakesgordon/javascript-state-machine",
+          "commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/transitions.js",
+        "sha": "942a3b41e220763668a425967e958dcb73d7267b",
+        "upstream": {
+          "repo": "jakesgordon/javascript-state-machine",
+          "commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+          "path": "test/transitions.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/lifecycle.js",
+        "sha": "347ebf42c6efce3c1df0628658333807612001ba",
+        "upstream": {
+          "repo": "jakesgordon/javascript-state-machine",
+          "commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+          "path": "test/lifecycle.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/errors.js",
+        "sha": "fb852ca5be9578f93cb3a531fe7fa0deedcd63fc",
+        "upstream": {
+          "repo": "jakesgordon/javascript-state-machine",
+          "commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+          "path": "test/errors.js"
+        }
+      }
+    ],
+    "FUSION": [
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/breadthFirstSearch.js",
+        "sha": "d4b955ece6fb939ba319d15c80962612c9aa655b",
+        "upstream": {
+          "repo": "trekhleb/javascript-algorithms",
+          "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+          "path": "src/algorithms/graph/breadth-first-search/breadthFirstSearch.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js",
+        "sha": "c9bff22fb06bdf9fd3f447c60b5e3892bb4cfe82",
+        "upstream": {
+          "repo": "trekhleb/javascript-algorithms",
+          "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+          "path": "src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/LICENSE",
+        "sha": "e7885bd74b46f9e23f1ad796fdc1d89250a99fe4",
+        "upstream": {
+          "repo": "trekhleb/javascript-algorithms",
+          "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/bitmask.ts",
+        "sha": "38e3153a0bf41503da39a0931f3182db0f036e61",
+        "upstream": {
+          "repo": "syropian/autotile",
+          "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+          "path": "src/core/bitmask.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/test/autotile.test.ts",
+        "sha": "96a5d932240c5ddef2714efda0f7df051a60d529",
+        "upstream": {
+          "repo": "syropian/autotile",
+          "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+          "path": "test/autotile.test.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/LICENSE",
+        "sha": "34176c0d0de33fe21d5950e486cff919b4eb1d20",
+        "upstream": {
+          "repo": "syropian/autotile",
+          "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+          "path": "LICENSE"
+        }
+      }
+    ],
+    "NAV": [
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/roving-tabindex.js",
+        "sha": "e429dfc281cbe89f9b3a741d9ab2d39c8ddf7420",
+        "upstream": {
+          "repo": "jakelazaroff/roving-tabindex",
+          "commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+          "path": "roving-tabindex.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/roving-tabindex.test.js",
+        "sha": "172593ef5dcf29f3127c62e00c0442018b006ff9",
+        "upstream": {
+          "repo": "jakelazaroff/roving-tabindex",
+          "commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+          "path": "roving-tabindex.test.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/LICENSE",
+        "sha": "7a84cbf3b53fcf9493fc8fa0c799981153922067",
+        "upstream": {
+          "repo": "jakelazaroff/roving-tabindex",
+          "commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+          "path": "LICENSE"
+        }
+      }
+    ],
+    "ANIM": [
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/dist/tween.esm.js",
+        "sha": "62b641f51dc9dc8c2baa0ec909c471c14eca34d7",
+        "upstream": {
+          "repo": "tweenjs/tween.js",
+          "commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+          "path": "dist/tween.esm.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/LICENSE",
+        "sha": "0de4f0b667617bcd4a7619c1a0c6b29a8d229442",
+        "upstream": {
+          "repo": "tweenjs/tween.js",
+          "commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/tests.ts",
+        "sha": "7302e32365cd134dff10af400886c5a209e7df12",
+        "upstream": {
+          "repo": "tweenjs/tween.js",
+          "commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+          "path": "src/tests.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/test/unit/nodeunitheadless.cjs",
+        "sha": "d5dff2a84894319891018898ec6f0c29d6a4b609",
+        "upstream": {
+          "repo": "tweenjs/tween.js",
+          "commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+          "path": "test/unit/nodeunitheadless.cjs"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/package.json",
+        "sha": "b1a32c7cabbdf0176b83e013200ee8245e87fafa",
+        "upstream": {
+          "repo": "tweenjs/tween.js",
+          "commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+          "path": "package.json"
+        }
+      }
+    ],
+    "MASK": [
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/bitmask.ts",
+        "sha": "38e3153a0bf41503da39a0931f3182db0f036e61",
+        "upstream": {
+          "repo": "syropian/autotile",
+          "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+          "path": "src/core/bitmask.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/types.ts",
+        "sha": "ab7d9e2eb20a5b754403aacfc2e3c879a743500a",
+        "upstream": {
+          "repo": "syropian/autotile",
+          "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+          "path": "src/core/types.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/profiles/path-fourWay.ts",
+        "sha": "29f477603e32a2445b2b0b2732b7bd8cdbe570c6",
+        "upstream": {
+          "repo": "syropian/autotile",
+          "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+          "path": "src/profiles/path-fourWay.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/test/autotile.test.ts",
+        "sha": "96a5d932240c5ddef2714efda0f7df051a60d529",
+        "upstream": {
+          "repo": "syropian/autotile",
+          "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+          "path": "test/autotile.test.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/LICENSE",
+        "sha": "34176c0d0de33fe21d5950e486cff919b4eb1d20",
+        "upstream": {
+          "repo": "syropian/autotile",
+          "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/package.json",
+        "sha": "79e70f57ddbf7cf2fd591075fe6451e87e781d47",
+        "upstream": {
+          "repo": "syropian/autotile",
+          "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+          "path": "package.json"
+        }
+      }
+    ],
+    "FIT": [
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/fitter.ts",
+        "sha": "b44cdba05aa202480770184a7d3ef18aabb76e3d",
+        "upstream": {
+          "repo": "nrkn/object-fit-math",
+          "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+          "path": "src/fitter.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/types.ts",
+        "sha": "fccaf78e72e830b0738b046ff5602adf55d33ef2",
+        "upstream": {
+          "repo": "nrkn/object-fit-math",
+          "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+          "path": "src/types.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/test/index.ts",
+        "sha": "25d45a31e0597c444e1347df562aca02f691dafe",
+        "upstream": {
+          "repo": "nrkn/object-fit-math",
+          "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+          "path": "src/test/index.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/test/fixtures.json",
+        "sha": "3bf198b11b7fdc502e736fd96613b09050db9b0c",
+        "upstream": {
+          "repo": "nrkn/object-fit-math",
+          "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+          "path": "src/test/fixtures.json"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/LICENSE",
+        "sha": "59e78a9c80712f62bece70f1dccac82bd0784277",
+        "upstream": {
+          "repo": "nrkn/object-fit-math",
+          "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/package.json",
+        "sha": "8550f7709fcca412b437527ec4a4f644e5806b86",
+        "upstream": {
+          "repo": "nrkn/object-fit-math",
+          "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+          "path": "package.json"
+        }
+      }
+    ],
+    "REPLAY": [
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/src/recording.ts",
+        "sha": "cfb2b298ae10f3b890e0aaf116512731bd715570",
+        "upstream": {
+          "repo": "m2-md/input-recording-deterministic-replay",
+          "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+          "path": "src/recording.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/recording.test.ts",
+        "sha": "80c74382504427d0fd82dc7b277ec277ba35d083",
+        "upstream": {
+          "repo": "m2-md/input-recording-deterministic-replay",
+          "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+          "path": "test/recording.test.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/corruption.test.ts",
+        "sha": "4580e29bc149136343614ee485bb354436d9fbdf",
+        "upstream": {
+          "repo": "m2-md/input-recording-deterministic-replay",
+          "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+          "path": "test/corruption.test.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/divergence.test.ts",
+        "sha": "d638d3e79d42ba4dee6e46a48e539791e4102359",
+        "upstream": {
+          "repo": "m2-md/input-recording-deterministic-replay",
+          "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+          "path": "test/divergence.test.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/LICENSE",
+        "sha": "6658874627ea50949e8e99cf44a4853cc88935d9",
+        "upstream": {
+          "repo": "m2-md/input-recording-deterministic-replay",
+          "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/package.json",
+        "sha": "cea5f4afb5deb792d78772fa24ad96ebfcd5ef59",
+        "upstream": {
+          "repo": "m2-md/input-recording-deterministic-replay",
+          "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+          "path": "package.json"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest.https.any.js",
+        "sha": "d22b41702b6dd39893960954efebdfbc6cf8e67d",
+        "upstream": {
+          "repo": "web-platform-tests/wpt",
+          "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+          "path": "WebCryptoAPI/digest/digest.https.any.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest_test_data.js",
+        "sha": "f088e02a087021f30fc7cbf946ed38c313209b85",
+        "upstream": {
+          "repo": "web-platform-tests/wpt",
+          "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+          "path": "WebCryptoAPI/digest/digest_test_data.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest.js",
+        "sha": "ab1453c58aeecd53cdce3fd3dbaea8a3ac4f17ed",
+        "upstream": {
+          "repo": "web-platform-tests/wpt",
+          "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+          "path": "WebCryptoAPI/digest/digest.js"
+        }
+      }
+    ],
+    "SAVE": [
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/index.js",
+        "sha": "c9b41854caf32e45570ae36d7d8fe0ee97be1062",
+        "upstream": {
+          "repo": "fastify/secure-json-parse",
+          "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+          "path": "index.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/test/index.test.js",
+        "sha": "8c0c1ada0ddb48f3ac1775ccdb58a23569101740",
+        "upstream": {
+          "repo": "fastify/secure-json-parse",
+          "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+          "path": "test/index.test.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/LICENSE",
+        "sha": "c537188cbc15d1e03c3a6c3c1d2a8c4407a80a91",
+        "upstream": {
+          "repo": "fastify/secure-json-parse",
+          "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/package.json",
+        "sha": "43151a3033be8673a7349ac1dbbaab0c904176d2",
+        "upstream": {
+          "repo": "fastify/secure-json-parse",
+          "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+          "path": "package.json"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/index.js",
+        "sha": "c44e6a4137212cc1c577b8499bf963de2eda00e5",
+        "upstream": {
+          "repo": "epoberezkin/fast-json-stable-stringify",
+          "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+          "path": "index.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/test/nested.js",
+        "sha": "167a358e09a2963784915cf0272b128de8d3d1e5",
+        "upstream": {
+          "repo": "epoberezkin/fast-json-stable-stringify",
+          "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+          "path": "test/nested.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/test/cmp.js",
+        "sha": "4efd6b59721f9f875aa8ec869293fa398569c555",
+        "upstream": {
+          "repo": "epoberezkin/fast-json-stable-stringify",
+          "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+          "path": "test/cmp.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/LICENSE",
+        "sha": "c932223b1e2c2f3ca84e318c83ce4ce5201ebd5b",
+        "upstream": {
+          "repo": "epoberezkin/fast-json-stable-stringify",
+          "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/package.json",
+        "sha": "754d4d2ed8c9e177491b98059c6e97129da23840",
+        "upstream": {
+          "repo": "epoberezkin/fast-json-stable-stringify",
+          "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+          "path": "package.json"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/base64js.min.js",
+        "sha": "908ac83fd12400f777f5dd4c034e3535e1bbd5ae",
+        "upstream": {
+          "repo": "feross/base64-js",
+          "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+          "path": "base64js.min.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/test/corrupt.js",
+        "sha": "ecf475c4edb6aeee1969f29e285d86f2197b7851",
+        "upstream": {
+          "repo": "feross/base64-js",
+          "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+          "path": "test/corrupt.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/test/convert.js",
+        "sha": "e129c29f1544544f2a39189246a527ae499d1658",
+        "upstream": {
+          "repo": "feross/base64-js",
+          "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+          "path": "test/convert.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/LICENSE",
+        "sha": "6d52b8acfbe771e96a1b862c620f00efd7d48d1e",
+        "upstream": {
+          "repo": "feross/base64-js",
+          "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/package.json",
+        "sha": "4e58d16a21b516d6ff2cbc7132fa29f463befb9b",
+        "upstream": {
+          "repo": "feross/base64-js",
+          "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+          "path": "package.json"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest.js",
+        "sha": "ab1453c58aeecd53cdce3fd3dbaea8a3ac4f17ed",
+        "upstream": {
+          "repo": "web-platform-tests/wpt",
+          "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+          "path": "WebCryptoAPI/digest/digest.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest_test_data.js",
+        "sha": "f088e02a087021f30fc7cbf946ed38c313209b85",
+        "upstream": {
+          "repo": "web-platform-tests/wpt",
+          "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+          "path": "WebCryptoAPI/digest/digest_test_data.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/util/helpers.js",
+        "sha": "86a4a79f0b9d42ba48cba399de05c87940d0f5a3",
+        "upstream": {
+          "repo": "web-platform-tests/wpt",
+          "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+          "path": "WebCryptoAPI/util/helpers.js"
+        }
+      }
+    ],
+    "TUTOR": [
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/completion.ts",
+        "sha": "3b2e105090944c4f4f3b9540d554d9194b4b9cfc",
+        "upstream": {
+          "repo": "nilbuild/driver.js",
+          "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+          "path": "packages/driver/src/tour/completion.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/lifecycle.ts",
+        "sha": "2c739a518665bc856ff7ef13a43144b51a1762c6",
+        "upstream": {
+          "repo": "nilbuild/driver.js",
+          "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+          "path": "packages/driver/src/tour/lifecycle.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/action-steps.test.ts",
+        "sha": "6781595ceaff2912ff83cc8d65f1ba3bf04bb1ba",
+        "upstream": {
+          "repo": "nilbuild/driver.js",
+          "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+          "path": "packages/driver/tests/tour/action-steps.test.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/lifecycle.test.ts",
+        "sha": "2bd33491a6c87323a487e2fc90faeadf0cfea0dd",
+        "upstream": {
+          "repo": "nilbuild/driver.js",
+          "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+          "path": "packages/driver/tests/tour/lifecycle.test.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/utils.ts",
+        "sha": "25cd50e44ad8b4b6820f55b372914bae310542a9",
+        "upstream": {
+          "repo": "nilbuild/driver.js",
+          "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+          "path": "packages/driver/tests/utils.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/license",
+        "sha": "7ceaeef6ddb796075f089375c5953463b0e0db52",
+        "upstream": {
+          "repo": "nilbuild/driver.js",
+          "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+          "path": "packages/driver/license"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/package.json",
+        "sha": "17c15b00b8bb841e6cc758276e31d0480a206c95",
+        "upstream": {
+          "repo": "nilbuild/driver.js",
+          "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+          "path": "packages/driver/package.json"
+        }
+      }
+    ],
+    "DAILY": [
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/daily.ts",
+        "sha": "645830629594ff2807ac71ed62a5e1c9666091e8",
+        "upstream": {
+          "repo": "johnmorrisdotca/tane",
+          "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+          "path": "src/daily.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/daily.test.ts",
+        "sha": "7f4710427d28f45405c7fc6b73301de462d8fd80",
+        "upstream": {
+          "repo": "johnmorrisdotca/tane",
+          "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+          "path": "src/daily.test.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/seeds.ts",
+        "sha": "5dad422a20d6158e56d639f5486724de45b13197",
+        "upstream": {
+          "repo": "johnmorrisdotca/tane",
+          "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+          "path": "src/seeds.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/random.ts",
+        "sha": "f6d862c51601b1a57f60066933d747388e11ff86",
+        "upstream": {
+          "repo": "johnmorrisdotca/tane",
+          "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+          "path": "src/random.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/LICENSE",
+        "sha": "4e437e376251f43361be6c158c905bcfb6990feb",
+        "upstream": {
+          "repo": "johnmorrisdotca/tane",
+          "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/package.json",
+        "sha": "93f7d684e6ad446823475e64686019e51ea7f915",
+        "upstream": {
+          "repo": "johnmorrisdotca/tane",
+          "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+          "path": "package.json"
+        }
+      }
+    ],
+    "STATS": [
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/logic.js",
+        "sha": "3d238d5ffc7ef4997a6192aaf434eba5ecf88f4a",
+        "upstream": {
+          "repo": "jwadhams/json-logic-js",
+          "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+          "path": "logic.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/LICENSE",
+        "sha": "18366c5cb598ef937c1f5654946a0f83edb1df8b",
+        "upstream": {
+          "repo": "jwadhams/json-logic-js",
+          "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/tests/tests.js",
+        "sha": "96798f5132e004229d057f4735327a9028cae4e5",
+        "upstream": {
+          "repo": "jwadhams/json-logic-js",
+          "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+          "path": "tests/tests.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/comparison/greaterThanEquals.json",
+        "sha": "b1000a5777b471f4fc7248b02e2d5817cb213d85",
+        "upstream": {
+          "repo": "json-logic/compat-tables",
+          "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+          "path": "suites/comparison/greaterThanEquals.json"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/comparison/strictEquals.json",
+        "sha": "bf5d961e3d4a55dda6a9c7ee14cdf37a1d777441",
+        "upstream": {
+          "repo": "json-logic/compat-tables",
+          "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+          "path": "suites/comparison/strictEquals.json"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/control/and.json",
+        "sha": "35af9418334532266771d7fa3b004a8da83c4663",
+        "upstream": {
+          "repo": "json-logic/compat-tables",
+          "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+          "path": "suites/control/and.json"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/LICENSE",
+        "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "upstream": {
+          "repo": "json-logic/compat-tables",
+          "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+          "path": "LICENSE"
+        }
+      }
+    ],
+    "AUDIO": [
+      {
+        "path": "docs/01/third_party/howler-2.2.4/dist/howler.core.min.js",
+        "sha": "3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31",
+        "upstream": null
+      },
+      {
+        "path": "docs/01/third_party/howler-2.2.4/LICENSE.md",
+        "sha": "29686f511f6fbe01c49365d7cea7469180fe89b3",
+        "upstream": null
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/resources/mixing-rules.js",
+        "sha": "e06a1468a3b8eea60c4f603b05bf474e8d6cbe9d",
+        "upstream": {
+          "repo": "web-platform-tests/wpt",
+          "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+          "path": "webaudio/resources/mixing-rules.js"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/the-audio-api/the-audionode-interface/audionode-channel-rules.html",
+        "sha": "9067e6869bcf682e4f3f945d567a2d8a300d9f4b",
+        "upstream": {
+          "repo": "web-platform-tests/wpt",
+          "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+          "path": "webaudio/the-audio-api/the-audionode-interface/audionode-channel-rules.html"
+        }
+      },
+      {
+        "path": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/the-audio-api/the-gainnode-interface/gain-basic.html",
+        "sha": "de2ba11a7f30c3ca386e25f9fa10ff5375cddaef",
+        "upstream": {
+          "repo": "web-platform-tests/wpt",
+          "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+          "path": "webaudio/the-audio-api/the-gainnode-interface/gain-basic.html"
+        }
+      }
+    ],
+    "WIN": [
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--packager/LICENSE",
+        "sha": "3f64d56d5069747e42a2a48925b6f85a9319d34a",
+        "upstream": {
+          "repo": "electron/packager",
+          "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--packager/package.json",
+        "sha": "28b3596ec4558474c247450869a2299813da71f6",
+        "upstream": {
+          "repo": "electron/packager",
+          "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+          "path": "package.json"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--packager/yarn.lock",
+        "sha": "02ef2e496aeafc1133ecf64dff9f208bae6e9958",
+        "upstream": {
+          "repo": "electron/packager",
+          "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+          "path": "yarn.lock"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--packager/src/packager.ts",
+        "sha": "fbc1e395d38d52d4af19caa4c6c11aa9ff756346",
+        "upstream": {
+          "repo": "electron/packager",
+          "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+          "path": "src/packager.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--packager/src/win32.ts",
+        "sha": "709efe14613c194001fe04f2f4e4f684c4ef436d",
+        "upstream": {
+          "repo": "electron/packager",
+          "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+          "path": "src/win32.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--packager/src/platform.ts",
+        "sha": "5739ef2bd4d552e8608be4f6b46a4faeb36d5bcf",
+        "upstream": {
+          "repo": "electron/packager",
+          "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+          "path": "src/platform.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--packager/test/packager.spec.ts",
+        "sha": "e7e1d37f3b2d467ed1b5b4ed8dfab0918d0c059d",
+        "upstream": {
+          "repo": "electron/packager",
+          "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+          "path": "test/packager.spec.ts"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--electron/LICENSE",
+        "sha": "536d54efc3fd36ff7e079f82ce55f82c887758cd",
+        "upstream": {
+          "repo": "electron/electron",
+          "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+          "path": "LICENSE"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--electron/docs/api/protocol.md",
+        "sha": "ce408076ae194fc1a5cfff987429fd20d6bbf1cb",
+        "upstream": {
+          "repo": "electron/electron",
+          "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+          "path": "docs/api/protocol.md"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--electron/docs/tutorial/security.md",
+        "sha": "1f4a6161b6c55660525f0c9ae01ee67a1060df34",
+        "upstream": {
+          "repo": "electron/electron",
+          "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+          "path": "docs/tutorial/security.md"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--electron/shell/browser/api/electron_api_protocol.cc",
+        "sha": "96e4a3b38e31c33300d612f1bc928264da69c777",
+        "upstream": {
+          "repo": "electron/electron",
+          "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+          "path": "shell/browser/api/electron_api_protocol.cc"
+        }
+      },
+      {
+        "path": "docs/01/third_party/runtime-boundary-research/electron--electron/spec/api-protocol.spec.ts",
+        "sha": "d324f85261ff2c63ad174b3baad026da345bd4c3",
+        "upstream": {
+          "repo": "electron/electron",
+          "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+          "path": "spec/api-protocol.spec.ts"
+        }
+      }
+    ]
+  },
+  "features": [
+    {
+      "id": "RULE-001",
+      "name": "盤面",
+      "scope": "02必須",
+      "legacy": "02-B",
+      "packets": [],
+      "existing": [
+        "src/app/core/board.mjs"
+      ],
+      "tests": [
+        "tests/unit/rules.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "RULE-002",
+      "name": "組ぷよ",
+      "scope": "02必須",
+      "legacy": "02-B",
+      "packets": [
+        "DAILY"
+      ],
+      "existing": [
+        "src/app/core/random.mjs",
+        "src/app/core/rules.mjs"
+      ],
+      "tests": [
+        "tests/unit/rules-boundaries.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "RULE-003",
+      "name": "操作状態",
+      "scope": "02必須",
+      "legacy": "02-B",
+      "packets": [
+        "CPU"
+      ],
+      "existing": [
+        "src/app/core/pair.mjs"
+      ],
+      "tests": [
+        "tests/unit/rules-boundaries.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "RULE-004",
+      "name": "消去",
+      "scope": "02必須",
+      "legacy": "02-B",
+      "packets": [
+        "FUSION"
+      ],
+      "existing": [
+        "src/app/core/board.mjs"
+      ],
+      "tests": [
+        "tests/unit/rules.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "RULE-005",
+      "name": "連鎖",
+      "scope": "02必須",
+      "legacy": "02-B",
+      "packets": [
+        "FUSION"
+      ],
+      "existing": [
+        "src/app/core/session.mjs"
+      ],
+      "tests": [
+        "tests/unit/rules.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "RULE-006",
+      "name": "得点",
+      "scope": "02必須",
+      "legacy": "02-B",
+      "packets": [
+        "ATTACK",
+        "FUSION"
+      ],
+      "existing": [
+        "src/app/core/score.mjs"
+      ],
+      "tests": [
+        "tests/unit/score.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "RULE-007",
+      "name": "ゲーム状態",
+      "scope": "02必須",
+      "legacy": "02-C",
+      "packets": [
+        "NAV",
+        "REPLAY"
+      ],
+      "existing": [
+        "src/app/core/session.mjs",
+        "src/app/core/clock.mjs"
+      ],
+      "tests": [
+        "tests/unit/session-replay.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "RULE-008",
+      "name": "難易度",
+      "scope": "採用",
+      "legacy": "02-C",
+      "packets": [
+        "CPU",
+        "TUTOR"
+      ],
+      "existing": [
+        "src/app/core/clock.mjs",
+        "src/app/core/rules.mjs"
+      ],
+      "tests": [
+        "tests/unit/clock.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "RULE-009",
+      "name": "モード",
+      "scope": "採用",
+      "legacy": "02-D",
+      "packets": [
+        "NAV",
+        "TUTOR",
+        "DAILY"
+      ],
+      "existing": [
+        "src/app/ui/flow.mjs"
+      ],
+      "tests": [
+        "tests/unit/ui-flow.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "RULE-010",
+      "name": "対戦",
+      "scope": "部分採用",
+      "legacy": "02-B",
+      "packets": [
+        "CPU",
+        "ATTACK",
+        "ABILITY",
+        "FUSION"
+      ],
+      "existing": [
+        "src/app/core/session.mjs"
+      ],
+      "tests": [
+        "tests/unit/session-replay.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "UI-011",
+      "name": "タイトル",
+      "scope": "02必須",
+      "legacy": "02-D",
+      "packets": [
+        "ANIM",
+        "NAV",
+        "FIT"
+      ],
+      "existing": [
+        "src/app/ui/screens.mjs"
+      ],
+      "tests": [
+        "tests/unit/ui-flow.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "UI-012",
+      "name": "ゲーム画面",
+      "scope": "02必須",
+      "legacy": "02-E",
+      "packets": [
+        "CPU",
+        "ANIM",
+        "MASK"
+      ],
+      "existing": [
+        "src/app/render/board.mjs"
+      ],
+      "tests": [
+        "tests/unit/render.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "UI-013",
+      "name": "ゲーム結果",
+      "scope": "02必須",
+      "legacy": "02-D",
+      "packets": [
+        "STATS",
+        "REPLAY",
+        "NAV"
+      ],
+      "existing": [
+        "src/app/ui/screens.mjs"
+      ],
+      "tests": [
+        "tests/unit/ui-flow.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "UI-014",
+      "name": "設定画面",
+      "scope": "02必須",
+      "legacy": "02-D",
+      "packets": [
+        "SAVE",
+        "NAV"
+      ],
+      "existing": [
+        "src/app/ui/settings-save.mjs"
+      ],
+      "tests": [
+        "tests/browser/storage_ui.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "UI-015",
+      "name": "説明画面",
+      "scope": "02必須",
+      "legacy": "02-D",
+      "packets": [
+        "TUTOR",
+        "NAV"
+      ],
+      "existing": [
+        "src/app/ui/help.mjs"
+      ],
+      "tests": [
+        "tests/browser/navigation.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "UI-016",
+      "name": "エラー画面",
+      "scope": "02必須",
+      "legacy": "02-D",
+      "packets": [
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/ui/dialog.mjs"
+      ],
+      "tests": [
+        "tests/unit/dialog.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "UI-017",
+      "name": "アクセシビリティ",
+      "scope": "02必須",
+      "legacy": "02-D",
+      "packets": [
+        "ANIM",
+        "NAV",
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/ui/navigation.mjs"
+      ],
+      "tests": [
+        "tests/browser/accessibility.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "UI-018",
+      "name": "多言語",
+      "scope": "対象外",
+      "method": "不採用確認のみ、追加実装/収集なし",
+      "packets": [],
+      "existing": [],
+      "tests": []
+    },
+    {
+      "id": "AUDIO-019",
+      "name": "連鎖別SE",
+      "scope": "02必須",
+      "legacy": "02-F",
+      "packets": [
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/audio/se.mjs"
+      ],
+      "tests": [
+        "tests/unit/se.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "AUDIO-020",
+      "name": "SE管理",
+      "scope": "02必須",
+      "legacy": "02-F",
+      "packets": [
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/audio/manager.mjs"
+      ],
+      "tests": [
+        "tests/browser/se_integration.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "AUDIO-021",
+      "name": "SE差し替え",
+      "scope": "02必須",
+      "legacy": "02-H",
+      "packets": [
+        "SAVE",
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/ui/asset-editor.mjs"
+      ],
+      "tests": [
+        "tests/browser/asset_ui.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "AUDIO-022",
+      "name": "高連鎖時",
+      "scope": "02必須",
+      "legacy": "02-F",
+      "packets": [
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/audio/se.mjs"
+      ],
+      "tests": [
+        "tests/unit/se.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "AUDIO-023",
+      "name": "多重再生",
+      "scope": "02必須",
+      "legacy": "02-F",
+      "packets": [
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/audio/manager.mjs"
+      ],
+      "tests": [
+        "tests/browser/se_realtime.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "AUDIO-024",
+      "name": "BGM",
+      "scope": "02必須",
+      "legacy": "02-G",
+      "packets": [
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/audio/bgm.mjs"
+      ],
+      "tests": [
+        "tests/unit/bgm.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "AUDIO-025",
+      "name": "BGM差し替え",
+      "scope": "02必須",
+      "legacy": "02-G",
+      "packets": [
+        "AUDIO",
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/audio/bgm.mjs",
+        "src/app/ui/asset-editor.mjs"
+      ],
+      "tests": [
+        "tests/browser/bgm.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "AUDIO-026",
+      "name": "音量",
+      "scope": "02必須",
+      "legacy": "02-G",
+      "packets": [
+        "AUDIO",
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/audio/manager.mjs",
+        "src/app/storage/schema.mjs"
+      ],
+      "tests": [
+        "tests/browser/bgm.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "AUDIO-027",
+      "name": "自動再生制限",
+      "scope": "02必須",
+      "legacy": "02-F",
+      "packets": [
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/audio/activation.mjs"
+      ],
+      "tests": [
+        "tests/browser/se.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "AUDIO-028",
+      "name": "ファイル検証",
+      "scope": "02必須",
+      "legacy": "02-H",
+      "packets": [
+        "SAVE",
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/assets/validate.mjs"
+      ],
+      "tests": [
+        "tests/browser/asset_acceptance.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "AUDIO-029",
+      "name": "ボイス",
+      "scope": "採用",
+      "legacy": "02-F",
+      "packets": [
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/audio/manager.mjs"
+      ],
+      "tests": [
+        "tests/browser/se_integration.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "IMG-030",
+      "name": "色別ぷよ",
+      "scope": "02必須",
+      "legacy": "02-H",
+      "packets": [
+        "MASK",
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/assets/draft.mjs",
+        "src/app/ui/asset-editor.mjs"
+      ],
+      "tests": [
+        "tests/browser/image_display_integration.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "IMG-031",
+      "name": "状態別ぷよ",
+      "scope": "02必須",
+      "legacy": "02-E",
+      "packets": [
+        "MASK",
+        "FUSION"
+      ],
+      "existing": [
+        "src/app/render/board.mjs",
+        "src/app/render/effects.mjs"
+      ],
+      "tests": [
+        "tests/unit/render.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "IMG-032",
+      "name": "画像品質",
+      "scope": "02必須",
+      "legacy": "02-E",
+      "packets": [
+        "FIT"
+      ],
+      "existing": [
+        "src/app/render/fitToBounds.mjs"
+      ],
+      "tests": [
+        "tests/browser/render.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "IMG-033",
+      "name": "画像エラー",
+      "scope": "02必須",
+      "legacy": "02-H",
+      "packets": [
+        "SAVE",
+        "FIT"
+      ],
+      "existing": [
+        "src/app/assets/validate.mjs",
+        "src/app/assets/resolve.mjs"
+      ],
+      "tests": [
+        "tests/browser/asset_acceptance.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "IMG-034",
+      "name": "タイトル素材",
+      "scope": "02必須",
+      "legacy": "02-D",
+      "packets": [
+        "ANIM",
+        "FIT",
+        "NAV"
+      ],
+      "existing": [
+        "src/app/ui/screens.mjs"
+      ],
+      "tests": [
+        "tests/browser/render.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "IMG-035",
+      "name": "演出素材",
+      "scope": "02必須",
+      "legacy": "02-E",
+      "packets": [
+        "ANIM",
+        "MASK"
+      ],
+      "existing": [
+        "src/app/render/effects.mjs"
+      ],
+      "tests": [
+        "tests/unit/render.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "IMG-036",
+      "name": "一括テーマ",
+      "scope": "採用",
+      "legacy": "02-H",
+      "packets": [
+        "SAVE",
+        "FIT"
+      ],
+      "existing": [
+        "src/app/ui/asset-batch.mjs"
+      ],
+      "tests": [
+        "tests/browser/asset_ui.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "IMG-037",
+      "name": "ユーザー背景",
+      "scope": "採用",
+      "legacy": "02-E",
+      "packets": [
+        "FIT",
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/ui/asset-editor.mjs",
+        "src/app/render/fitToBounds.mjs"
+      ],
+      "tests": [
+        "tests/browser/image_display_integration.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "INPUT-038",
+      "name": "PC操作",
+      "scope": "02必須",
+      "legacy": "02-C",
+      "packets": [
+        "NAV"
+      ],
+      "existing": [
+        "src/app/input/keyboard.mjs",
+        "src/app/input/actions.mjs"
+      ],
+      "tests": [
+        "tests/browser/keyboard.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "INPUT-039",
+      "name": "キー設定",
+      "scope": "02必須",
+      "legacy": "02-C",
+      "packets": [
+        "NAV",
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/input/actions.mjs",
+        "src/app/ui/settings-save.mjs"
+      ],
+      "tests": [
+        "tests/browser/keyboard.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "INPUT-040",
+      "name": "連続入力",
+      "scope": "02必須",
+      "legacy": "02-C",
+      "packets": [
+        "CPU"
+      ],
+      "existing": [
+        "src/app/input/actions.mjs"
+      ],
+      "tests": [
+        "tests/browser/input_latency.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "INPUT-041",
+      "name": "フォーカス",
+      "scope": "02必須",
+      "legacy": "02-D",
+      "packets": [
+        "NAV"
+      ],
+      "existing": [
+        "src/app/ui/navigation.mjs",
+        "src/app/input/keyboard.mjs"
+      ],
+      "tests": [
+        "tests/browser/navigation.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "INPUT-042",
+      "name": "スマホ操作",
+      "scope": "対象外",
+      "method": "不採用確認のみ、追加実装/収集なし",
+      "packets": [],
+      "existing": [],
+      "tests": []
+    },
+    {
+      "id": "INPUT-043",
+      "name": "ゲームパッド",
+      "scope": "02必須",
+      "legacy": "02-J",
+      "packets": [
+        "NAV"
+      ],
+      "existing": [
+        "src/app/input/gamepad.mjs",
+        "src/app/input/gamepad-profile.mjs",
+        "src/app/ui/gamepad-settings.mjs"
+      ],
+      "tests": [
+        "tests/browser/gamepad.py",
+        "tests/browser/gamepad_settings.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "SET-044",
+      "name": "設定保存",
+      "scope": "02必須",
+      "legacy": "02-I",
+      "packets": [
+        "SAVE",
+        "STATS"
+      ],
+      "existing": [
+        "src/app/storage/store.mjs",
+        "src/app/storage/schema.mjs"
+      ],
+      "tests": [
+        "tests/browser/storage.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "SET-045",
+      "name": "画像・音声保存",
+      "scope": "02必須",
+      "legacy": "02-I",
+      "packets": [
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/storage/store.mjs",
+        "src/app/assets/validate.mjs"
+      ],
+      "tests": [
+        "tests/browser/storage_capacity.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "SET-046",
+      "name": "破損時復旧",
+      "scope": "02必須",
+      "legacy": "02-I",
+      "packets": [
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/storage/migration.mjs"
+      ],
+      "tests": [
+        "tests/browser/storage_route_errors.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "SET-047",
+      "name": "設定輸出入",
+      "scope": "採用",
+      "legacy": "02-I",
+      "packets": [
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/storage/store.mjs",
+        "src/app/storage/schema.mjs"
+      ],
+      "tests": [
+        "tests/browser/storage_acceptance.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "SET-048",
+      "name": "個人データ",
+      "scope": "02必須",
+      "legacy": "02-I",
+      "packets": [
+        "SAVE",
+        "WIN"
+      ],
+      "existing": [
+        "src/app/storage/schema.mjs",
+        "desktop/content.mjs"
+      ],
+      "tests": [
+        "tests/unit/desktop-content.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": [
+        "開発時npm lock／ライセンス閉包"
+      ]
+    },
+    {
+      "id": "TEST-049",
+      "name": "盤面テスト",
+      "scope": "02必須",
+      "legacy": "02-L",
+      "packets": [
+        "CPU",
+        "FUSION",
+        "ATTACK"
+      ],
+      "existing": [
+        "src/app/core/rules.mjs"
+      ],
+      "tests": [
+        "tests/unit/rules.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "TEST-050",
+      "name": "表示テスト",
+      "scope": "02必須",
+      "legacy": "02-L",
+      "packets": [
+        "ANIM",
+        "FIT",
+        "NAV",
+        "MASK"
+      ],
+      "existing": [
+        "src/app/render/board.mjs"
+      ],
+      "tests": [
+        "tests/browser/render.py",
+        "tests/browser/accessibility.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "TEST-051",
+      "name": "音声テスト",
+      "scope": "02必須",
+      "legacy": "02-L",
+      "packets": [
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/audio/manager.mjs"
+      ],
+      "tests": [
+        "tests/browser/se_realtime.py",
+        "tests/browser/bgm.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "TEST-052",
+      "name": "差し替えテスト",
+      "scope": "02必須",
+      "legacy": "02-L",
+      "packets": [
+        "SAVE",
+        "FIT"
+      ],
+      "existing": [
+        "src/app/ui/asset-editor.mjs"
+      ],
+      "tests": [
+        "tests/browser/asset_acceptance.py",
+        "tests/browser/storage_acceptance.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "TEST-053",
+      "name": "操作テスト",
+      "scope": "02必須",
+      "legacy": "02-L",
+      "packets": [
+        "CPU",
+        "NAV"
+      ],
+      "existing": [
+        "src/app/input/actions.mjs"
+      ],
+      "tests": [
+        "tests/browser/keyboard.py",
+        "tests/browser/gamepad.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": []
+    },
+    {
+      "id": "TEST-054",
+      "name": "障害系テスト",
+      "scope": "02必須",
+      "legacy": "02-L",
+      "packets": [
+        "SAVE",
+        "WIN"
+      ],
+      "existing": [
+        "src/app/storage/migration.mjs"
+      ],
+      "tests": [
+        "tests/browser/storage_route_errors.py",
+        "tests/unit/desktop-content.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": [
+        "開発時npm lock／ライセンス閉包"
+      ]
+    },
+    {
+      "id": "TEST-055",
+      "name": "回帰テスト",
+      "scope": "02必須",
+      "legacy": "02-L",
+      "packets": [
+        "WIN",
+        "CPU",
+        "SAVE",
+        "ANIM",
+        "AUDIO"
+      ],
+      "existing": [
+        "scripts/build.mjs"
+      ],
+      "tests": [
+        "tests/unit/smoke.test.mjs",
+        "tests/desktop/windows-acceptance.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": [
+        "開発時npm lock／ライセンス閉包"
+      ]
+    },
+    {
+      "id": "SHIP-056",
+      "name": "公開方式",
+      "scope": "02必須",
+      "legacy": null,
+      "packets": [
+        "WIN"
+      ],
+      "existing": [
+        "desktop/main.mjs",
+        "scripts/package-desktop.mjs"
+      ],
+      "tests": [
+        "tests/desktop/windows-smoke.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": [
+        "開発時npm lock／ライセンス閉包"
+      ]
+    },
+    {
+      "id": "SHIP-057",
+      "name": "権利",
+      "scope": "02必須",
+      "legacy": null,
+      "packets": [
+        "WIN"
+      ],
+      "existing": [
+        "src/THIRD_PARTY_NOTICES.md",
+        "docs/01/TECH_DEPENDENCIES_AND_LICENSES.md"
+      ],
+      "tests": [
+        "tests/unit/scope.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": [
+        "開発時npm lock／ライセンス閉包"
+      ]
+    },
+    {
+      "id": "SHIP-058",
+      "name": "操作マニュアル",
+      "scope": "02必須",
+      "legacy": null,
+      "packets": [
+        "NAV",
+        "WIN"
+      ],
+      "existing": [
+        "docs/02/WINDOWS_DESKTOP_TARGET.md",
+        "src/app/ui/help.mjs"
+      ],
+      "tests": [
+        "tests/browser/navigation.py"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": [
+        "開発時npm lock／ライセンス閉包"
+      ]
+    },
+    {
+      "id": "SHIP-059",
+      "name": "無料運用",
+      "scope": "02必須",
+      "legacy": null,
+      "packets": [
+        "WIN"
+      ],
+      "existing": [
+        "desktop/content.mjs"
+      ],
+      "tests": [
+        "tests/unit/desktop-content.test.mjs"
+      ],
+      "method": "既存部品を継承、指定packetの差分のみ",
+      "unresolved": [
+        "開発時npm lock／ライセンス閉包"
+      ]
+    },
+    {
+      "id": "PLAN-060",
+      "name": "02詳細ロードマップ",
+      "scope": "02必須",
+      "legacy": null,
+      "packets": [],
+      "existing": [
+        "ROADMAP_02.md",
+        "ROADMAP_01.md"
+      ],
+      "tests": [
+        "docs/01/REQUIREMENT_TEST_TRACE.md"
+      ],
+      "method": "資料・後続ゲートで再照合（制作ソース対象外）",
+      "unresolved": []
+    },
+    {
+      "id": "PLAN-061",
+      "name": "01証拠と照合",
+      "scope": "02必須",
+      "legacy": null,
+      "packets": [],
+      "existing": [
+        "docs/01/APPROVED_SCOPE_RULE_TRACE_20261218.md",
+        "docs/01/CODE_DEPENDENCY_FINAL_20261216.json"
+      ],
+      "tests": [
+        "docs/01/REQUIREMENT_TEST_TRACE.md"
+      ],
+      "method": "資料・後続ゲートで再照合（制作ソース対象外）",
+      "unresolved": []
+    },
+    {
+      "id": "A-F01",
+      "name": "CPU対戦・対戦用進行",
+      "scope": "必須",
+      "packets": [
+        "CPU",
+        "ATTACK",
+        "NAV"
+      ],
+      "existing": [
+        "src/app/core/session.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/core/board.mjs",
+        "src/app/core/score.mjs",
+        "src/app/ui/flow.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/ui/navigation.mjs"
+      ],
+      "tests": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/clock.test.mjs",
+        "tests/unit/ui-flow.test.mjs",
+        "tests/browser/navigation.py",
+        "tests/browser/gamepad.py"
+      ],
+      "method": "既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。／両者の解決イベント→同tick集約、旧受信FIFO→相互相殺→新受信登録→次tick以降安全境界、最大12個/波。送受状態はシリアライズ可能な配列と列カーソル、結果一回。／既存FLOW、navigation、入力マッピングを共通選択状態へ拡張。roving-tabindexの方向・無効項目処理だけ参照、DOM独立イベント二重化禁止。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F02",
+      "name": "モード選択・対戦準備",
+      "scope": "必須",
+      "packets": [
+        "NAV"
+      ],
+      "existing": [
+        "src/app/ui/flow.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/ui/navigation.mjs",
+        "src/app/input/actions.mjs"
+      ],
+      "tests": [
+        "tests/unit/ui-flow.test.mjs",
+        "tests/browser/navigation.py",
+        "tests/browser/gamepad.py"
+      ],
+      "method": "既存FLOW、navigation、入力マッピングを共通選択状態へ拡張。roving-tabindexの方向・無効項目処理だけ参照、DOM独立イベント二重化禁止。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F03",
+      "name": "対戦妨害・攻撃管理",
+      "scope": "必須範囲",
+      "packets": [
+        "ATTACK",
+        "CPU"
+      ],
+      "existing": [
+        "src/app/core/session.mjs",
+        "src/app/core/board.mjs",
+        "src/app/core/score.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/input/actions.mjs"
+      ],
+      "tests": [
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/clock.test.mjs"
+      ],
+      "method": "両者の解決イベント→同tick集約、旧受信FIFO→相互相殺→新受信登録→次tick以降安全境界、最大12個/波。送受状態はシリアライズ可能な配列と列カーソル、結果一回。／既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F04",
+      "name": "複数キャラ選択と情報",
+      "scope": "必須",
+      "packets": [
+        "NAV",
+        "ANIM"
+      ],
+      "existing": [
+        "src/app/ui/flow.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/ui/navigation.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/render/effects.mjs",
+        "src/app/render/board.mjs",
+        "src/app/main.mjs"
+      ],
+      "tests": [
+        "tests/unit/ui-flow.test.mjs",
+        "tests/browser/navigation.py",
+        "tests/browser/gamepad.py",
+        "tests/unit/render.test.mjs",
+        "tests/browser/render.py",
+        "tests/browser/accessibility.py"
+      ],
+      "method": "既存FLOW、navigation、入力マッピングを共通選択状態へ拡張。roving-tabindexの方向・無効項目処理だけ参照、DOM独立イベント二重化禁止。／Tween ESMをvisual-only Groupに利用、画面退出/軽減で停止、6人の反応は論理event/sequenceID、背景・人物・HUD層を分離。直接操作可、論理clock/乱数不変。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F05",
+      "name": "キャラごとの固有表現",
+      "scope": "必須",
+      "packets": [
+        "ANIM",
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/render/effects.mjs",
+        "src/app/render/board.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/main.mjs",
+        "src/app/audio/manager.mjs",
+        "src/app/audio/bgm.mjs",
+        "src/app/audio/se.mjs",
+        "src/app/storage/schema.mjs"
+      ],
+      "tests": [
+        "tests/unit/render.test.mjs",
+        "tests/browser/render.py",
+        "tests/browser/accessibility.py",
+        "tests/unit/se.test.mjs",
+        "tests/unit/bgm.test.mjs",
+        "tests/browser/se_realtime.py",
+        "tests/browser/bgm.py"
+      ],
+      "method": "Tween ESMをvisual-only Groupに利用、画面退出/軽減で停止、6人の反応は論理event/sequenceID、背景・人物・HUD層を分離。直接操作可、論理clock/乱数不変。／既存Howlerとevent routingを維持、キャラvoice独立、WebAudio 1ch explicit/speakers（L/R平均）と字幕独立イベント。HTML5 fallbackで同等モノラルと断定しない。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F06",
+      "name": "タイトルの動的演出",
+      "scope": "必須",
+      "packets": [
+        "ANIM",
+        "FIT",
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/render/effects.mjs",
+        "src/app/render/board.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/main.mjs",
+        "src/app/render/fitToBounds.mjs",
+        "src/app/ui/asset-editor.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/audio/manager.mjs",
+        "src/app/audio/bgm.mjs",
+        "src/app/audio/se.mjs",
+        "src/app/storage/schema.mjs"
+      ],
+      "tests": [
+        "tests/unit/render.test.mjs",
+        "tests/browser/render.py",
+        "tests/browser/accessibility.py",
+        "tests/browser/image_display_integration.py",
+        "tests/browser/asset_ui.py",
+        "tests/unit/se.test.mjs",
+        "tests/unit/bgm.test.mjs",
+        "tests/browser/se_realtime.py",
+        "tests/browser/bgm.py"
+      ],
+      "method": "Tween ESMをvisual-only Groupに利用、画面退出/軽減で停止、6人の反応は論理event/sequenceID、背景・人物・HUD層を分離。直接操作可、論理clock/乱数不変。／object-fit-mathのfitAndPositionから背景 cover/anchor の式を適合、立ち絵/ピースの既存contain維持。背景差替えは既存プレビュー・保存。／既存Howlerとevent routingを維持、キャラvoice独立、WebAudio 1ch explicit/speakers（L/R平均）と字幕独立イベント。HTML5 fallbackで同等モノラルと断定しない。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F07",
+      "name": "ピース同色接続・動き",
+      "scope": "必須",
+      "packets": [
+        "MASK",
+        "ANIM"
+      ],
+      "existing": [
+        "src/app/render/board.mjs",
+        "src/app/render/effects.mjs",
+        "src/app/core/board.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/main.mjs"
+      ],
+      "tests": [
+        "tests/unit/render.test.mjs",
+        "tests/browser/image_display_integration.py",
+        "tests/browser/render.py",
+        "tests/browser/accessibility.py"
+      ],
+      "method": "AutotileのcomputeMaskと上下左右4ビット・色groupを固定可視セルへ適合、16形状の描画レイヤーとピース画像・記号保持。／Tween ESMをvisual-only Groupに利用、画面退出/軽減で停止、6人の反応は論理event/sequenceID、背景・人物・HUD層を分離。直接操作可、論理clock/乱数不変。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F08",
+      "name": "全画面の背景・デザイン",
+      "scope": "必須",
+      "packets": [
+        "FIT",
+        "ANIM",
+        "NAV"
+      ],
+      "existing": [
+        "src/app/render/fitToBounds.mjs",
+        "src/app/render/board.mjs",
+        "src/app/ui/asset-editor.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/render/effects.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/main.mjs",
+        "src/app/ui/flow.mjs",
+        "src/app/ui/navigation.mjs",
+        "src/app/input/actions.mjs"
+      ],
+      "tests": [
+        "tests/browser/image_display_integration.py",
+        "tests/browser/asset_ui.py",
+        "tests/browser/render.py",
+        "tests/unit/render.test.mjs",
+        "tests/browser/accessibility.py",
+        "tests/unit/ui-flow.test.mjs",
+        "tests/browser/navigation.py",
+        "tests/browser/gamepad.py"
+      ],
+      "method": "object-fit-mathのfitAndPositionから背景 cover/anchor の式を適合、立ち絵/ピースの既存contain維持。背景差替えは既存プレビュー・保存。／Tween ESMをvisual-only Groupに利用、画面退出/軽減で停止、6人の反応は論理event/sequenceID、背景・人物・HUD層を分離。直接操作可、論理clock/乱数不変。／既存FLOW、navigation、入力マッピングを共通選択状態へ拡張。roving-tabindexの方向・無効項目処理だけ参照、DOM独立イベント二重化禁止。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F09",
+      "name": "全イベント演出・プレイヤー対CPU HUD",
+      "scope": "必須",
+      "packets": [
+        "CPU",
+        "ANIM",
+        "AUDIO",
+        "NAV"
+      ],
+      "existing": [
+        "src/app/core/session.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/render/effects.mjs",
+        "src/app/render/board.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/main.mjs",
+        "src/app/audio/manager.mjs",
+        "src/app/audio/bgm.mjs",
+        "src/app/audio/se.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/ui/flow.mjs",
+        "src/app/ui/navigation.mjs"
+      ],
+      "tests": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/clock.test.mjs",
+        "tests/unit/render.test.mjs",
+        "tests/browser/render.py",
+        "tests/browser/accessibility.py",
+        "tests/unit/se.test.mjs",
+        "tests/unit/bgm.test.mjs",
+        "tests/browser/se_realtime.py",
+        "tests/browser/bgm.py",
+        "tests/unit/ui-flow.test.mjs",
+        "tests/browser/navigation.py",
+        "tests/browser/gamepad.py"
+      ],
+      "method": "既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。／Tween ESMをvisual-only Groupに利用、画面退出/軽減で停止、6人の反応は論理event/sequenceID、背景・人物・HUD層を分離。直接操作可、論理clock/乱数不変。／既存Howlerとevent routingを維持、キャラvoice独立、WebAudio 1ch explicit/speakers（L/R平均）と字幕独立イベント。HTML5 fallbackで同等モノラルと断定しない。／既存FLOW、navigation、入力マッピングを共通選択状態へ拡張。roving-tabindexの方向・無効項目処理だけ参照、DOM独立イベント二重化禁止。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F10",
+      "name": "対戦・キャラ設定とセーブ",
+      "scope": "必須範囲",
+      "packets": [
+        "SAVE",
+        "STATS"
+      ],
+      "existing": [
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs",
+        "src/app/core/session.mjs",
+        "src/app/ui/screens.mjs"
+      ],
+      "tests": [
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py",
+        "tests/browser/storage.py",
+        "tests/unit/session-replay.test.mjs"
+      ],
+      "method": "既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。／固定の実績判定・既存結果イベント・一意recordID、再生や重複イベントは非加算。ネット順位・解放条件なし。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F11",
+      "name": "ローカル2人対戦",
+      "scope": "対象外（ユーザー明示削除）",
+      "packets": [],
+      "existing": [],
+      "tests": [],
+      "method": "非採用。人対人/ネット対戦を追加しない",
+      "unresolved": []
+    },
+    {
+      "id": "A-F12",
+      "name": "連鎖・初心者練習／対話型チュートリアル",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "TUTOR",
+        "CPU"
+      ],
+      "existing": [
+        "src/app/ui/help.mjs",
+        "src/app/ui/flow.mjs",
+        "src/app/core/session.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/input/actions.mjs"
+      ],
+      "tests": [
+        "tests/unit/ui-flow.test.mjs",
+        "tests/unit/rules.test.mjs",
+        "tests/unit/clock.test.mjs",
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs"
+      ],
+      "method": "既存FLOW/Sessionの操作・終了イベントを14課題の固定目標、完了ラッチ、世代照合、取消、再試行へ接続。時計は論理tick。／既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F13",
+      "name": "時間制限・手数制限・スコア競争",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "TUTOR",
+        "STATS"
+      ],
+      "existing": [
+        "src/app/ui/help.mjs",
+        "src/app/ui/flow.mjs",
+        "src/app/core/session.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/ui/screens.mjs"
+      ],
+      "tests": [
+        "tests/unit/ui-flow.test.mjs",
+        "tests/unit/rules.test.mjs",
+        "tests/unit/clock.test.mjs",
+        "tests/browser/storage.py",
+        "tests/unit/session-replay.test.mjs"
+      ],
+      "method": "既存FLOW/Sessionの操作・終了イベントを14課題の固定目標、完了ラッチ、世代照合、取消、再試行へ接続。時計は論理tick。／固定の実績判定・既存結果イベント・一意recordID、再生や重複イベントは非加算。ネット順位・解放条件なし。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F14",
+      "name": "キャラ別ストーリー・勝ち抜き・ラウンド戦",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "CPU",
+        "NAV",
+        "TUTOR",
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/core/session.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/ui/flow.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/ui/navigation.mjs",
+        "src/app/ui/help.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs"
+      ],
+      "tests": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/clock.test.mjs",
+        "tests/unit/ui-flow.test.mjs",
+        "tests/browser/navigation.py",
+        "tests/browser/gamepad.py",
+        "tests/unit/rules.test.mjs",
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py"
+      ],
+      "method": "既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。／既存FLOW、navigation、入力マッピングを共通選択状態へ拡張。roving-tabindexの方向・無効項目処理だけ参照、DOM独立イベント二重化禁止。／既存FLOW/Sessionの操作・終了イベントを14課題の固定目標、完了ラッチ、世代照合、取消、再試行へ接続。時計は論理tick。／既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F15",
+      "name": "速度・色数・アシスト切替",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "CPU",
+        "FUSION",
+        "TUTOR"
+      ],
+      "existing": [
+        "src/app/core/session.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/core/board.mjs",
+        "src/app/core/rules.mjs",
+        "src/app/core/score.mjs",
+        "src/app/ui/help.mjs",
+        "src/app/ui/flow.mjs"
+      ],
+      "tests": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/clock.test.mjs",
+        "tests/unit/rules.test.mjs",
+        "tests/unit/score.test.mjs",
+        "tests/unit/ui-flow.test.mjs"
+      ],
+      "method": "既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。／既存盤面4近傍走査を小群取得に適合し、別ruleVersionで可視2/3質量群・予約アンカー・核エンコード・重力・消去質量を適用。通常セルと得点は保持。／既存FLOW/Sessionの操作・終了イベントを14課題の固定目標、完了ラッチ、世代照合、取消、再試行へ接続。時計は論理tick。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F16",
+      "name": "動的難度調整・キャラ別CPU戦術",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "CPU",
+        "ABILITY",
+        "TUTOR"
+      ],
+      "existing": [
+        "src/app/core/session.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/core/random.mjs",
+        "src/app/core/board.mjs",
+        "src/app/ui/help.mjs",
+        "src/app/ui/flow.mjs"
+      ],
+      "tests": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/clock.test.mjs",
+        "tests/unit/ui-flow.test.mjs",
+        "tests/unit/rules.test.mjs"
+      ],
+      "method": "既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。／6能力のゲージ／発動／効果期限・無効・解除を既存Session状態とイベントに追加。同期tick・一回処理を優先。ソース参照の遷移ガード・lifecycleを利用、任意Promiseやタイマーを論理へ導入しない。／既存FLOW/Sessionの操作・終了イベントを14課題の固定目標、完了ラッチ、世代照合、取消、再試行へ接続。時計は論理tick。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F17",
+      "name": "キャラ固有の特殊能力",
+      "scope": "必須（ユーザー明示）",
+      "packets": [
+        "ABILITY",
+        "ATTACK",
+        "CPU"
+      ],
+      "existing": [
+        "src/app/core/session.mjs",
+        "src/app/core/random.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/board.mjs",
+        "src/app/core/score.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs"
+      ],
+      "tests": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/clock.test.mjs"
+      ],
+      "method": "6能力のゲージ／発動／効果期限・無効・解除を既存Session状態とイベントに追加。同期tick・一回処理を優先。ソース参照の遷移ガード・lifecycleを利用、任意Promiseやタイマーを論理へ導入しない。／両者の解決イベント→同tick集約、旧受信FIFO→相互相殺→新受信登録→次tick以降安全境界、最大12個/波。送受状態はシリアライズ可能な配列と列カーソル、結果一回。／既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F18",
+      "name": "ボイス、字幕、キャラ別音楽",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "AUDIO",
+        "ANIM"
+      ],
+      "existing": [
+        "src/app/audio/manager.mjs",
+        "src/app/audio/bgm.mjs",
+        "src/app/audio/se.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/render/effects.mjs",
+        "src/app/render/board.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/main.mjs"
+      ],
+      "tests": [
+        "tests/unit/se.test.mjs",
+        "tests/unit/bgm.test.mjs",
+        "tests/browser/se_realtime.py",
+        "tests/browser/bgm.py",
+        "tests/unit/render.test.mjs",
+        "tests/browser/render.py",
+        "tests/browser/accessibility.py"
+      ],
+      "method": "既存Howlerとevent routingを維持、キャラvoice独立、WebAudio 1ch explicit/speakers（L/R平均）と字幕独立イベント。HTML5 fallbackで同等モノラルと断定しない。／Tween ESMをvisual-only Groupに利用、画面退出/軽減で停止、6人の反応は論理event/sequenceID、背景・人物・HUD層を分離。直接操作可、論理clock/乱数不変。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F19",
+      "name": "背景停止・演出軽減・情報アクセシビリティ",
+      "scope": "既存必須拡張",
+      "packets": [
+        "ANIM",
+        "NAV",
+        "AUDIO"
+      ],
+      "existing": [
+        "src/app/render/effects.mjs",
+        "src/app/render/board.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/main.mjs",
+        "src/app/ui/flow.mjs",
+        "src/app/ui/navigation.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/audio/manager.mjs",
+        "src/app/audio/bgm.mjs",
+        "src/app/audio/se.mjs",
+        "src/app/storage/schema.mjs"
+      ],
+      "tests": [
+        "tests/unit/render.test.mjs",
+        "tests/browser/render.py",
+        "tests/browser/accessibility.py",
+        "tests/unit/ui-flow.test.mjs",
+        "tests/browser/navigation.py",
+        "tests/browser/gamepad.py",
+        "tests/unit/se.test.mjs",
+        "tests/unit/bgm.test.mjs",
+        "tests/browser/se_realtime.py",
+        "tests/browser/bgm.py"
+      ],
+      "method": "Tween ESMをvisual-only Groupに利用、画面退出/軽減で停止、6人の反応は論理event/sequenceID、背景・人物・HUD層を分離。直接操作可、論理clock/乱数不変。／既存FLOW、navigation、入力マッピングを共通選択状態へ拡張。roving-tabindexの方向・無効項目処理だけ参照、DOM独立イベント二重化禁止。／既存Howlerとevent routingを維持、キャラvoice独立、WebAudio 1ch explicit/speakers（L/R平均）と字幕独立イベント。HTML5 fallbackで同等モノラルと断定しない。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F20",
+      "name": "ステージ／背景選択、キャラ・外観テーマ差し替え",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "FIT",
+        "SAVE",
+        "ANIM"
+      ],
+      "existing": [
+        "src/app/render/fitToBounds.mjs",
+        "src/app/render/board.mjs",
+        "src/app/ui/asset-editor.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs",
+        "src/app/render/effects.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/main.mjs"
+      ],
+      "tests": [
+        "tests/browser/image_display_integration.py",
+        "tests/browser/asset_ui.py",
+        "tests/browser/render.py",
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py",
+        "tests/unit/render.test.mjs",
+        "tests/browser/accessibility.py"
+      ],
+      "method": "object-fit-mathのfitAndPositionから背景 cover/anchor の式を適合、立ち絵/ピースの既存contain維持。背景差替えは既存プレビュー・保存。／既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。／Tween ESMをvisual-only Groupに利用、画面退出/軽減で停止、6人の反応は論理event/sequenceID、背景・人物・HUD層を分離。直接操作可、論理clock/乱数不変。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F21",
+      "name": "問題エディタ・自作問題共有コード",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "FUSION",
+        "CPU",
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/core/board.mjs",
+        "src/app/core/rules.mjs",
+        "src/app/core/score.mjs",
+        "src/app/core/session.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs"
+      ],
+      "tests": [
+        "tests/unit/rules.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/score.test.mjs",
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/clock.test.mjs",
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py"
+      ],
+      "method": "既存盤面4近傍走査を小群取得に適合し、別ruleVersionで可視2/3質量群・予約アンカー・核エンコード・重力・消去質量を適用。通常セルと得点は保持。／既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。／既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F22",
+      "name": "日替わり課題・同一seed挑戦",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "DAILY",
+        "REPLAY"
+      ],
+      "existing": [
+        "src/app/core/random.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/core/session.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs"
+      ],
+      "tests": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules.test.mjs",
+        "tests/browser/storage.py"
+      ],
+      "method": "Windowsローカル日付YYYY-MM-DDに固定版を加えた既定seed式、既存xorshift維持。taneのdayKey/日付境界の検証を参照。／採用するのは固定版RLE encode/runsLengthの原理、入力を逐次bounded復号、版/seed/tick/両者入力/状態 hash。ファイル完了/再生を記録と分離。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F23",
+      "name": "リプレイ・戦績／統計・記録比較",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "REPLAY",
+        "STATS",
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/core/session.mjs",
+        "src/app/core/random.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs"
+      ],
+      "tests": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/browser/storage.py",
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py"
+      ],
+      "method": "採用するのは固定版RLE encode/runsLengthの原理、入力を逐次bounded復号、版/seed/tick/両者入力/状態 hash。ファイル完了/再生を記録と分離。／固定の実績判定・既存結果イベント・一意recordID、再生や重複イベントは非加算。ネット順位・解放条件なし。／既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F24",
+      "name": "オンライン対戦・ルーム・オンラインランキング",
+      "scope": "対象外（ユーザー明示）",
+      "packets": [],
+      "existing": [],
+      "tests": [],
+      "method": "非採用。人対人/ネット対戦を追加しない",
+      "unresolved": []
+    },
+    {
+      "id": "A-F25",
+      "name": "協力・チーム・大会・特殊ルール",
+      "scope": "採用（部分除外確定）",
+      "packets": [
+        "FUSION",
+        "ABILITY",
+        "CPU"
+      ],
+      "existing": [
+        "src/app/core/board.mjs",
+        "src/app/core/rules.mjs",
+        "src/app/core/score.mjs",
+        "src/app/core/session.mjs",
+        "src/app/core/random.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs"
+      ],
+      "tests": [
+        "tests/unit/rules.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/score.test.mjs",
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/clock.test.mjs"
+      ],
+      "method": "既存盤面4近傍走査を小群取得に適合し、別ruleVersionで可視2/3質量群・予約アンカー・核エンコード・重力・消去質量を適用。通常セルと得点は保持。／6能力のゲージ／発動／効果期限・無効・解除を既存Session状態とイベントに追加。同期tick・一回処理を優先。ソース参照の遷移ガード・lifecycleを利用、任意Promiseやタイマーを論理へ導入しない。／既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F26",
+      "name": "保存データ・素材・設定の輸出入/バックアップ",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "SAVE",
+        "REPLAY"
+      ],
+      "existing": [
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs",
+        "src/app/core/session.mjs",
+        "src/app/core/random.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs"
+      ],
+      "tests": [
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py",
+        "tests/unit/session-replay.test.mjs",
+        "tests/browser/storage.py"
+      ],
+      "method": "既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。／採用するのは固定版RLE encode/runsLengthの原理、入力を逐次bounded復号、版/seed/tick/両者入力/状態 hash。ファイル完了/再生を記録と分離。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F27",
+      "name": "サウンドのモノラル／個別音量・字幕細分化",
+      "scope": "採用（ユーザー承認）",
+      "packets": [
+        "AUDIO",
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/audio/manager.mjs",
+        "src/app/audio/bgm.mjs",
+        "src/app/audio/se.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs"
+      ],
+      "tests": [
+        "tests/unit/se.test.mjs",
+        "tests/unit/bgm.test.mjs",
+        "tests/browser/se_realtime.py",
+        "tests/browser/bgm.py",
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py"
+      ],
+      "method": "既存Howlerとevent routingを維持、キャラvoice独立、WebAudio 1ch explicit/speakers（L/R平均）と字幕独立イベント。HTML5 fallbackで同等モノラルと断定しない。／既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F28",
+      "name": "キャラクターランダム/前回選択（お気に入り対象外）",
+      "scope": "採用（部分除外確定）",
+      "packets": [
+        "NAV",
+        "SAVE",
+        "DAILY"
+      ],
+      "existing": [
+        "src/app/ui/flow.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/ui/navigation.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs",
+        "src/app/core/random.mjs",
+        "src/app/core/session.mjs"
+      ],
+      "tests": [
+        "tests/unit/ui-flow.test.mjs",
+        "tests/browser/navigation.py",
+        "tests/browser/gamepad.py",
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py",
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/rules.test.mjs"
+      ],
+      "method": "既存FLOW、navigation、入力マッピングを共通選択状態へ拡張。roving-tabindexの方向・無効項目処理だけ参照、DOM独立イベント二重化禁止。／既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。／Windowsローカル日付YYYY-MM-DDに固定版を加えた既定seed式、既存xorshift維持。taneのdayKey/日付境界の検証を参照。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F29",
+      "name": "多言語・実績・アンロック要素",
+      "scope": "採用（部分除外確定）",
+      "packets": [
+        "STATS",
+        "SAVE"
+      ],
+      "existing": [
+        "src/app/core/session.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs"
+      ],
+      "tests": [
+        "tests/browser/storage.py",
+        "tests/unit/session-replay.test.mjs",
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py"
+      ],
+      "method": "固定の実績判定・既存結果イベント・一意recordID、再生や重複イベントは非加算。ネット順位・解放条件なし。／既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F30",
+      "name": "失敗後の中途再開／即時再戦・同条件再挑戦",
+      "scope": "採用（部分除外確定）",
+      "packets": [
+        "REPLAY",
+        "SAVE",
+        "CPU"
+      ],
+      "existing": [
+        "src/app/core/session.mjs",
+        "src/app/core/random.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/input/actions.mjs",
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs",
+        "src/app/core/pair.mjs"
+      ],
+      "tests": [
+        "tests/unit/session-replay.test.mjs",
+        "tests/browser/storage.py",
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/clock.test.mjs"
+      ],
+      "method": "採用するのは固定版RLE encode/runsLengthの原理、入力を逐次bounded復号、版/seed/tick/両者入力/状態 hash。ファイル完了/再生を記録と分離。／既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。／既存Session/Pair/InputBuffer/Clockを二者で独立、CPUは合法BFS→固定予算の有限先読み。FIFOはyocto、評価優先度はtinyqueue、同点は固定キー。現行規定512/1024/2048総展開・64/128/256 per tick。探索状態を論理と分離し分割実行を第一選択（決定性）。専用Workerは測定の比較、非同期結果で勝敗を変えない。",
+      "unresolved": []
+    },
+    {
+      "id": "A-F31",
+      "name": "安全な設定復帰とディスプレイ・入力確認",
+      "scope": "既存必須拡張",
+      "packets": [
+        "SAVE",
+        "NAV",
+        "WIN"
+      ],
+      "existing": [
+        "src/app/storage/schema.mjs",
+        "src/app/storage/store.mjs",
+        "src/app/storage/migration.mjs",
+        "src/app/assets/validate.mjs",
+        "src/app/ui/settings-save.mjs",
+        "src/app/ui/flow.mjs",
+        "src/app/ui/screens.mjs",
+        "src/app/ui/navigation.mjs",
+        "src/app/input/actions.mjs",
+        "desktop/main.mjs",
+        "desktop/content.mjs",
+        "desktop/package.json",
+        "scripts/build.mjs",
+        "scripts/package-desktop.mjs",
+        ".github/workflows/02-l-cross-engine.yml"
+      ],
+      "tests": [
+        "tests/browser/storage_capacity.py",
+        "tests/browser/storage_acceptance.py",
+        "tests/browser/storage_route_errors.py",
+        "tests/unit/ui-flow.test.mjs",
+        "tests/browser/navigation.py",
+        "tests/browser/gamepad.py",
+        "tests/unit/desktop-content.test.mjs",
+        "tests/desktop/windows-acceptance.mjs",
+        "tests/desktop/windows-smoke.mjs",
+        "tests/desktop/windows-realtime.mjs"
+      ],
+      "method": "既存IDB atomic transaction＋版/schema/ID/容量検査、非圧縮JSON manifest＋Base64バイト。secure-json-parseのproto/constructor拒否・stable-stringifyの順序・base64の厳密境界・SHA256。外部送信なし、失敗時旧状態、ZIP未採用。／既存FLOW、navigation、入力マッピングを共通選択状態へ拡張。roving-tabindexの方向・無効項目処理だけ参照、DOM独立イベント二重化禁止。／既存固定Electron 45.8.0/Packager20.3.1、secure chainpuzzle origin・許可パス・CSP・nodeIntegrationなし。構成ファイル/同梱SHA・Windows検査を維持。",
+      "unresolved": [
+        "開発時npm lock／ライセンス閉包"
+      ]
+    },
+    {
+      "id": "A-F32",
+      "name": "論理セルの新規合体ルール",
+      "scope": "必須（ユーザー明示）",
+      "packets": [
+        "FUSION",
+        "ABILITY",
+        "ATTACK",
+        "MASK"
+      ],
+      "existing": [
+        "src/app/core/board.mjs",
+        "src/app/core/rules.mjs",
+        "src/app/core/score.mjs",
+        "src/app/core/session.mjs",
+        "src/app/core/random.mjs",
+        "src/app/core/pair.mjs",
+        "src/app/core/clock.mjs",
+        "src/app/render/board.mjs",
+        "src/app/render/effects.mjs"
+      ],
+      "tests": [
+        "tests/unit/rules.test.mjs",
+        "tests/unit/rules-boundaries.test.mjs",
+        "tests/unit/score.test.mjs",
+        "tests/unit/session-replay.test.mjs",
+        "tests/unit/render.test.mjs",
+        "tests/browser/image_display_integration.py"
+      ],
+      "method": "既存盤面4近傍走査を小群取得に適合し、別ruleVersionで可視2/3質量群・予約アンカー・核エンコード・重力・消去質量を適用。通常セルと得点は保持。／6能力のゲージ／発動／効果期限・無効・解除を既存Session状態とイベントに追加。同期tick・一回処理を優先。ソース参照の遷移ガード・lifecycleを利用、任意Promiseやタイマーを論理へ導入しない。／両者の解決イベント→同tick集約、旧受信FIFO→相互相殺→新受信登録→次tick以降安全境界、最大12個/波。送受状態はシリアライズ可能な配列と列カーソル、結果一回。／AutotileのcomputeMaskと上下左右4ビット・色groupを固定可視セルへ適合、16形状の描画レイヤーとピース画像・記号保持。",
+      "unresolved": []
+    }
+  ]
+}

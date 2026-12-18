@@ -122,3 +122,6 @@ Gridのみでは制作全体のコード収集として不足。回転・連鎖�
 
 ## 2026-12-18 01-B 練習・日替わり・実績・音声原本の追加
 - [詳細・適用先](TUTORIAL_CHALLENGE_AUDIO_SOURCE_RESEARCH_20261218.md)・[版固定実コード](third_party/tutorial-challenge-audio-research/MANIFEST.json)。5リポジトリ98原本、新規95・既存再利用3。driver.jsのイベント順・完了ラッチ/取消、taneの時区分と日付妥当性、jsonlogicの条件評価と独立compat fixture、WPTのモノラル混合期待値を確認。各既存Clock/Session/FLOW/PRNG/AudioManager/schemaへの適用条件を記録。外部fixture/ツールの全試験は行っていない。削除機能の追加収集なし、製品変更なし。01-B未合格。
+
+## 2026-12-18 01-B 全機能への適用・依存照合
+[全93 IDの対応](FEATURE_CODE_APPLICATION_TRACE_20261218.md)・[機械可読台帳](FEATURE_CODE_APPLICATION_TRACE_20261218.json)・[Windows/Worker/SHA固定原本](third_party/runtime-boundary-research/MANIFEST.json)。15選定部品、旧61＋追加32＝93追跡、全体除外4。既存6台帳514/514 SHA、旧66/66選択ファイル一致。追加63点。ソース・利用範囲・試験原本を対応し、全体導入しない比較候補を分離。Windows CIのnpm lockと推移権利の閉包未完、上流Packager yarn.lockの17/17直接依存版は確認。製品未変更、01-B未合格。
