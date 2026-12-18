@@ -1,0 +1,164 @@
+{
+  "phase": "01-C",
+  "date": "2026-12-18 JST",
+  "verifiedCommit": "a42c0ebcb85dd473f99da2ecd3ceecbf7f6f4386",
+  "verifiedTree": "67e04601f8d58e39d3c899b2b4ddb4ad3133583f",
+  "method": "main branch fetch, recursive git tree, content re-fetch for current catalog/manifest, status first 9 lines. Compare expected Git SHA for every selected original, term and modified entry. Compare pre-stage all paths outside docs/01. No product test.",
+  "verification": {
+    "head": true,
+    "treeNotTruncated": true,
+    "entries": 13,
+    "totalEntries": 13,
+    "originals": 104,
+    "totalOriginals": 104,
+    "terms": 8,
+    "totalTerms": 8,
+    "legacySamples": 48,
+    "legacySlots": true,
+    "legacyUI": true,
+    "catalog": true,
+    "manifest": true,
+    "status": true,
+    "externalChanges": 0
+  },
+  "coverage": {
+    "legacySlots": 38,
+    "legacySamples": 48,
+    "legacyUI": 15,
+    "legacyUIStates": 61,
+    "features": 93,
+    "retained": 89,
+    "excluded": 4,
+    "screenFamilies": 30,
+    "characters": 6,
+    "reactions": 60,
+    "voiceScripts": 72,
+    "characterBGMCandidates": 6,
+    "stages": 7,
+    "backgroundLayers": 21,
+    "staticStageComposites": 7,
+    "connectionStates": 80,
+    "coreStates": 10,
+    "eventEffects": 18,
+    "newSE": 12,
+    "characterSE": 6,
+    "storyChapters": 30,
+    "storyDialogues": 60,
+    "tutorials": 14,
+    "achievementIcons": 7,
+    "newReplacementCandidates": 54,
+    "newSourceAndRights": 104,
+    "media": 82,
+    "rightsEvidence": 22,
+    "voicePolicies": 8,
+    "moodboards": 3
+  },
+  "catalogChecks": {
+    "legacySlots": true,
+    "legacySource": true,
+    "legacyUI": true,
+    "legacyStateCount": true,
+    "uniqueScreenIds": true,
+    "allLegacyStateMapped": true,
+    "allCharResponses": true,
+    "allVoices": true,
+    "stageLayers": true,
+    "masks": true,
+    "cores": true,
+    "chapterCount": true,
+    "tutorials": true,
+    "featureCount": true,
+    "excludedCount": true,
+    "storageIDs": true,
+    "mediaRefs": true,
+    "rights": true,
+    "legacyFeatureCodes": true
+  },
+  "entries": [
+    {
+      "path": "docs/01/ASSET_REGISTER.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19df53911af2e9b895efd84daa87d71088e632aa"
+    },
+    {
+      "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+    },
+    {
+      "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31962365cdc38a632df7327980d1bd459c383066"
+    },
+    {
+      "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+    },
+    {
+      "path": "docs/01/VISUAL_DESIGN_SCOPE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a34badee326525f28e709f2d56783164ccd254b"
+    },
+    {
+      "path": "docs/01/ASSET_FINAL_SELECTION_20261218.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec89e5ef7c34cb818711ed50758b8c77056a9cbb"
+    },
+    {
+      "path": "docs/01/ASSET_MOODBOARD_20261218.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e3594710f136b0d4fb3fd679d4f97807fe70d62"
+    },
+    {
+      "path": "docs/01/assets/CURRENT_ASSET_CATALOG_20261218.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "334cc3c42b737f7d72887b47315e59f5fc1148cc"
+    },
+    {
+      "path": "docs/01/assets/ASSET_MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+    },
+    {
+      "path": "docs/01/STATUS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a21621b7bf7404b26bc37034968def12a7e7a4f"
+    },
+    {
+      "path": "docs/01/assets/research-20261218/moodboards/A-moodboard.png",
+      "sha": "f3b22dc7ecba51671298fb69242bc01565f8ebde",
+      "sha256": "5880ab6f3ae6c4a9438d8689b138f6682ec92e762642aa8f71cf428debcf5624",
+      "bytes": 189071,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/01/assets/research-20261218/moodboards/B-moodboard.png",
+      "sha": "0b9b50189c4a398235cbe2b30ee901a7f86a7be8",
+      "sha256": "e01530441c90337ddc03492c605ccd01f3efc24792a9f580567c95516b79ae5d",
+      "bytes": 202016,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/01/assets/research-20261218/moodboards/C-moodboard.png",
+      "sha": "39b574624e37b689169faed9694386b2f57711ac",
+      "sha256": "feca480edea2a49011530645131acff161424e81d846750e83611d3481f6e60d",
+      "bytes": 144012,
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "result": "01-C資料合格。次01-D。製作/試聴/動作/実機未検査、世界観最終承認は01-D。"
+}
