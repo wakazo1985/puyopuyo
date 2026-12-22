@@ -1,3 +1,24 @@
+# 01-E｜Windows実行・物理検査環境
+
+**作業位置：01-E｜検証資料・公開環境・非機能要件の収集（2026-12-22 JST）。** 現行対象 Windows 11 x64 .exe、B「紙とインクの絵本庭園」、プレイヤー対CPU、採用した固有能力・論理合体・全残存機能。01-A～Dの承認範囲・既存原本/数値/旧54テストID維持。オンライン/LAN、人対人、ローカル大会、お気に入り、協力/チーム/3人以上、多言語/解放条件、CPU対戦途中終了後復元、スマホ専用は混入防止のみ。資料と検査データのみ。製品・CI・既存試験ソース・ロードマップ変更なし、02/03停止。
+
+[Windows対象](../02/WINDOWS_DESKTOP_TARGET.md)を優先。Electron 45.8.0 / @electron/packager 20.3.1 / Node22.16.0 / Playwright1.57.0既存固定版を変更しない。セキュリティ更新は03の実版/回帰確認で扱う（無断更新なし）。
+
+| 環境 | 判定範囲 |
+|---|---|
+| Node22.16.0 / node:test | 既存ロジック回帰＋86検査群の該当case、固定board/seed/tick。研究Python参照計算は別記。 |
+| Linux内部Chromium既存CI | 内部回帰、物理端末合格としない。 |
+| Windows Server 2025標準runner | パッケージ済み実exe起動、同梱Chromium、protocol・画面/入力/エラー/メディア/保存再起動、144表示条件の内部viewport検査。ServerはWin11物理代用不可。 |
+| Windows11 x64実PC 60Hz以上（ユーザー実環境＋低性能4thread/4GiBクラス） | 全残存caseの物理部分、6解像度・DPI100/125/150/200の該当物理実測、文字/zoom・resize、CPU強/同期/100入力/物理音声、コントローラー、オフライン・再起動。不足機器/環境はBLOCKED。 |
+| Xbox系標準・PS系・一般PCパッドの実機 | USB/BTの実在接続方式、OS版・機器名・Gamepad.mapping/配列・入力値・接続/切断/中立/再割当・16操作を記録。同梱Chromium Gamepad APIとネイティブXInput利用の主張を区別する。XInput対応実機をチェックするが、ゲームがXInput API直接呼出済みとは扱わない。 |
+| 03公開検査 | 実配布ファイル取得・SHA・クリーンWin11起動・同梱通知・署名有無・公開手順を検査。未署名実行抑止はブロッカーとして扱う。 |
+
+[全検査環境・case](qa-20261222/case-extension.json)と[固定版ソース](qa-20261222/SOURCE_REFERENCE_INDEX.json)参照。標準デバイスの合格・Windows実機の実測は未実施。
+
+---
+
+## 旧仕様・検査証拠（履歴、現行差分と矛盾する場合は上記優先。他は保持）
+
 # 01-E 対象環境・ブラウザ・検証マトリクス（2026-12-16確定設計）
 
 **現行対象の変更（2026-12-17・ユーザー確認済み）：Windows 11 x64用デスクトップ `.exe`。外部ブラウザ（Safari/WebKit・Chrome/Edge/Firefox）とMacは製品対応・必須検証対象外。既存のゲーム本体と固定素材・保存・操作をElectron同梱Chromiumで利用する。旧PCブラウザ/GitHub Pagesの採用記録・実行証拠は履歴として保持し、現行配布/検査の指示として使用しない。現行仕様は [WINDOWS_DESKTOP_TARGET](../02/WINDOWS_DESKTOP_TARGET.md) を優先。**

@@ -1,3 +1,20 @@
+# 01-E｜Windows配布・検査用成果物・費用・安全
+
+**作業位置：01-E｜検証資料・公開環境・非機能要件の収集（2026-12-22 JST）。** 現行対象 Windows 11 x64 .exe、B「紙とインクの絵本庭園」、プレイヤー対CPU、採用した固有能力・論理合体・全残存機能。01-A～Dの承認範囲・既存原本/数値/旧54テストID維持。オンライン/LAN、人対人、ローカル大会、お気に入り、協力/チーム/3人以上、多言語/解放条件、CPU対戦途中終了後復元、スマホ専用は混入防止のみ。資料と検査データのみ。製品・CI・既存試験ソース・ロードマップ変更なし、02/03停止。
+
+正式配布は03のみ。02ではWindows標準runnerで配布候補をpackager生成→検査（exe・同梱DLL・資産・ライセンス・manifest SHA256・OS・実版本体）→Win11実機へ内部artifactとして引き渡す。公開repoの利用条件と標準runner/保存の現在の料金を実行前に確認し、追加契約/課金や署名購入はしない。
+
+- 旧本体・ビルド固定方式を継続、同梱runtimeとゲーム内容/初回読込容量を分ける。配布物に研究原本・QA fixture・ユーザーBlob・機密/ソースマップを混入させない。権利確認済み素材・必要ライセンス/NOTICE・操作説明だけ含める。
+- custom scheme chainpuzzle://local/puyopuyo/ の許可パスのみ、異常URL/encoded traversal/range/host/外部navigation/権限/Nodeアクセス・CSPを[ E-WIN-SECURITY ](qa-20261222/case-extension.json)で検証。実exeのオフライン起動と保存再起動、フォーカス/音/入力を検査。
+- 署名未契約・未署名を正確に記録、利用者のセキュリティ設定を無効化しない。SmartScreen/Smart App Controlで実行阻止ならBLOCKED、許諾された署名/配布手段の判断が必要。正式配布前の説明/操作/再取得確認も03。
+- 既存GitHub Pages方法、外部ブラウザ対応は現行対象外の履歴。課金/サーバ外部通信0、アカウント不要。既存本体・CI・配布設定の実変更なし。
+
+外部根拠：[Electron automated testing](https://www.electronjs.org/docs/latest/tutorial/automated-testing)、[Electron security](https://www.electronjs.org/docs/latest/tutorial/security)、[Microsoft SmartScreen reputation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)、[GitHub Actions billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage)。料金/署名/認証を保証せず実行前再確認。
+
+---
+
+## 旧仕様・検査証拠（履歴、現行差分と矛盾する場合は上記優先。他は保持）
+
 # 01-E GitHub Pages公開方式・費用・検査方針（2026-12-16確定）
 
 **現行対象の変更（2026-12-17・ユーザー確認済み）：Windows 11 x64用デスクトップ `.exe`。外部ブラウザ（Safari/WebKit・Chrome/Edge/Firefox）とMacは製品対応・必須検証対象外。既存のゲーム本体と固定素材・保存・操作をElectron同梱Chromiumで利用する。旧PCブラウザ/GitHub Pagesの採用記録・実行証拠は履歴として保持し、現行配布/検査の指示として使用しない。現行仕様は [WINDOWS_DESKTOP_TARGET](../02/WINDOWS_DESKTOP_TARGET.md) を優先。**

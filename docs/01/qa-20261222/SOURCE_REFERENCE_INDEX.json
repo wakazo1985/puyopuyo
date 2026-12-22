@@ -1,0 +1,1645 @@
+{
+  "stage": "01-E",
+  "purpose": "Fixed original test/implementation references for subsequent product tests. Source archive only; upstream suite not run and not integrated.",
+  "priorPackets": [
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/index.js",
+      "sha": "627ed535f3163b37f2e3b208a23788fd0a715eba",
+      "upstream": {
+        "repo": "sindresorhus/yocto-queue",
+        "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+        "path": "index.js"
+      },
+      "packet": "CPU",
+      "treeSha": "627ed535f3163b37f2e3b208a23788fd0a715eba",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/license",
+      "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+      "upstream": {
+        "repo": "sindresorhus/yocto-queue",
+        "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+        "path": "license"
+      },
+      "packet": "CPU",
+      "treeSha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/package.json",
+      "sha": "e9963ac06226563b55c958f9b925c996502771a9",
+      "upstream": {
+        "repo": "sindresorhus/yocto-queue",
+        "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+        "path": "package.json"
+      },
+      "packet": "CPU",
+      "treeSha": "e9963ac06226563b55c958f9b925c996502771a9",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/test.js",
+      "sha": "1ed25bfc91dc47f148a57838fd814bf790f3e007",
+      "upstream": {
+        "repo": "sindresorhus/yocto-queue",
+        "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+        "path": "test.js"
+      },
+      "packet": "CPU",
+      "treeSha": "1ed25bfc91dc47f148a57838fd814bf790f3e007",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/index.js",
+      "sha": "813c9eb8539fcc78918e0835c852153a4a159478",
+      "upstream": {
+        "repo": "mourner/tinyqueue",
+        "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+        "path": "index.js"
+      },
+      "packet": "CPU",
+      "treeSha": "813c9eb8539fcc78918e0835c852153a4a159478",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/LICENSE",
+      "sha": "2b7cd9d34ce49efe275c407edad891f7db085052",
+      "upstream": {
+        "repo": "mourner/tinyqueue",
+        "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+        "path": "LICENSE"
+      },
+      "packet": "CPU",
+      "treeSha": "2b7cd9d34ce49efe275c407edad891f7db085052",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/package.json",
+      "sha": "b283506ecd425a5c7476033700dded7e7655c536",
+      "upstream": {
+        "repo": "mourner/tinyqueue",
+        "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+        "path": "package.json"
+      },
+      "packet": "CPU",
+      "treeSha": "b283506ecd425a5c7476033700dded7e7655c536",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/test.js",
+      "sha": "cca97a32907dadace151774d4f8bce279356f9ca",
+      "upstream": {
+        "repo": "mourner/tinyqueue",
+        "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+        "path": "test.js"
+      },
+      "packet": "CPU",
+      "treeSha": "cca97a32907dadace151774d4f8bce279356f9ca",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/breadthFirstSearch.js",
+      "sha": "d4b955ece6fb939ba319d15c80962612c9aa655b",
+      "upstream": {
+        "repo": "trekhleb/javascript-algorithms",
+        "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+        "path": "src/algorithms/graph/breadth-first-search/breadthFirstSearch.js"
+      },
+      "packet": "CPU",
+      "treeSha": "d4b955ece6fb939ba319d15c80962612c9aa655b",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js",
+      "sha": "c9bff22fb06bdf9fd3f447c60b5e3892bb4cfe82",
+      "upstream": {
+        "repo": "trekhleb/javascript-algorithms",
+        "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+        "path": "src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js"
+      },
+      "packet": "CPU",
+      "treeSha": "c9bff22fb06bdf9fd3f447c60b5e3892bb4cfe82",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/LICENSE",
+      "sha": "e7885bd74b46f9e23f1ad796fdc1d89250a99fe4",
+      "upstream": {
+        "repo": "trekhleb/javascript-algorithms",
+        "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+        "path": "LICENSE"
+      },
+      "packet": "CPU",
+      "treeSha": "e7885bd74b46f9e23f1ad796fdc1d89250a99fe4",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/Worker-structure-message.html",
+      "sha": "9eb12dc6c55bc8252ee92746259ef10f4b9a08be",
+      "upstream": {
+        "repo": "web-platform-tests/wpt",
+        "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+        "path": "workers/Worker-structure-message.html"
+      },
+      "packet": "CPU",
+      "treeSha": "9eb12dc6c55bc8252ee92746259ef10f4b9a08be",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/workers/Worker-terminate-forever.html",
+      "sha": "3528bb6246dd9abd03b68702a1bb12a5616cadce",
+      "upstream": {
+        "repo": "web-platform-tests/wpt",
+        "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+        "path": "workers/Worker-terminate-forever.html"
+      },
+      "packet": "CPU",
+      "treeSha": "3528bb6246dd9abd03b68702a1bb12a5616cadce",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/index.js",
+      "sha": "627ed535f3163b37f2e3b208a23788fd0a715eba",
+      "upstream": {
+        "repo": "sindresorhus/yocto-queue",
+        "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+        "path": "index.js"
+      },
+      "packet": "ATTACK",
+      "treeSha": "627ed535f3163b37f2e3b208a23788fd0a715eba",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/test.js",
+      "sha": "1ed25bfc91dc47f148a57838fd814bf790f3e007",
+      "upstream": {
+        "repo": "sindresorhus/yocto-queue",
+        "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+        "path": "test.js"
+      },
+      "packet": "ATTACK",
+      "treeSha": "1ed25bfc91dc47f148a57838fd814bf790f3e007",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/sindresorhus/yocto-queue/license",
+      "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+      "upstream": {
+        "repo": "sindresorhus/yocto-queue",
+        "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+        "path": "license"
+      },
+      "packet": "ATTACK",
+      "treeSha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/index.js",
+      "sha": "813c9eb8539fcc78918e0835c852153a4a159478",
+      "upstream": {
+        "repo": "mourner/tinyqueue",
+        "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+        "path": "index.js"
+      },
+      "packet": "ATTACK",
+      "treeSha": "813c9eb8539fcc78918e0835c852153a4a159478",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/test.js",
+      "sha": "cca97a32907dadace151774d4f8bce279356f9ca",
+      "upstream": {
+        "repo": "mourner/tinyqueue",
+        "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+        "path": "test.js"
+      },
+      "packet": "ATTACK",
+      "treeSha": "cca97a32907dadace151774d4f8bce279356f9ca",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/mourner/tinyqueue/LICENSE",
+      "sha": "2b7cd9d34ce49efe275c407edad891f7db085052",
+      "upstream": {
+        "repo": "mourner/tinyqueue",
+        "commit": "6f4349d466d79c6ccd3d243f26356efd65ac5b05",
+        "path": "LICENSE"
+      },
+      "packet": "ATTACK",
+      "treeSha": "2b7cd9d34ce49efe275c407edad891f7db085052",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/dist/state-machine.js",
+      "sha": "b8b9e379a7890021cfc34c34d367ea86daa961f4",
+      "upstream": {
+        "repo": "jakesgordon/javascript-state-machine",
+        "commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+        "path": "dist/state-machine.js"
+      },
+      "packet": "ABILITY",
+      "treeSha": "b8b9e379a7890021cfc34c34d367ea86daa961f4",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/LICENSE",
+      "sha": "b01dd40697c1d7e1b941c6681f179093e1087b09",
+      "upstream": {
+        "repo": "jakesgordon/javascript-state-machine",
+        "commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+        "path": "LICENSE"
+      },
+      "packet": "ABILITY",
+      "treeSha": "b01dd40697c1d7e1b941c6681f179093e1087b09",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/transitions.js",
+      "sha": "942a3b41e220763668a425967e958dcb73d7267b",
+      "upstream": {
+        "repo": "jakesgordon/javascript-state-machine",
+        "commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+        "path": "test/transitions.js"
+      },
+      "packet": "ABILITY",
+      "treeSha": "942a3b41e220763668a425967e958dcb73d7267b",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/lifecycle.js",
+      "sha": "347ebf42c6efce3c1df0628658333807612001ba",
+      "upstream": {
+        "repo": "jakesgordon/javascript-state-machine",
+        "commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+        "path": "test/lifecycle.js"
+      },
+      "packet": "ABILITY",
+      "treeSha": "347ebf42c6efce3c1df0628658333807612001ba",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/ability-fusion-rule-research/jakesgordon/javascript-state-machine/test/errors.js",
+      "sha": "fb852ca5be9578f93cb3a531fe7fa0deedcd63fc",
+      "upstream": {
+        "repo": "jakesgordon/javascript-state-machine",
+        "commit": "2ae84bbbaad13103be43b3e0a24c077002e2301a",
+        "path": "test/errors.js"
+      },
+      "packet": "ABILITY",
+      "treeSha": "fb852ca5be9578f93cb3a531fe7fa0deedcd63fc",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/breadthFirstSearch.js",
+      "sha": "d4b955ece6fb939ba319d15c80962612c9aa655b",
+      "upstream": {
+        "repo": "trekhleb/javascript-algorithms",
+        "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+        "path": "src/algorithms/graph/breadth-first-search/breadthFirstSearch.js"
+      },
+      "packet": "FUSION",
+      "treeSha": "d4b955ece6fb939ba319d15c80962612c9aa655b",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js",
+      "sha": "c9bff22fb06bdf9fd3f447c60b5e3892bb4cfe82",
+      "upstream": {
+        "repo": "trekhleb/javascript-algorithms",
+        "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+        "path": "src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js"
+      },
+      "packet": "FUSION",
+      "treeSha": "c9bff22fb06bdf9fd3f447c60b5e3892bb4cfe82",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/trekhleb/javascript-algorithms/LICENSE",
+      "sha": "e7885bd74b46f9e23f1ad796fdc1d89250a99fe4",
+      "upstream": {
+        "repo": "trekhleb/javascript-algorithms",
+        "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+        "path": "LICENSE"
+      },
+      "packet": "FUSION",
+      "treeSha": "e7885bd74b46f9e23f1ad796fdc1d89250a99fe4",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/bitmask.ts",
+      "sha": "38e3153a0bf41503da39a0931f3182db0f036e61",
+      "upstream": {
+        "repo": "syropian/autotile",
+        "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+        "path": "src/core/bitmask.ts"
+      },
+      "packet": "FUSION",
+      "treeSha": "38e3153a0bf41503da39a0931f3182db0f036e61",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/test/autotile.test.ts",
+      "sha": "96a5d932240c5ddef2714efda0f7df051a60d529",
+      "upstream": {
+        "repo": "syropian/autotile",
+        "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+        "path": "test/autotile.test.ts"
+      },
+      "packet": "FUSION",
+      "treeSha": "96a5d932240c5ddef2714efda0f7df051a60d529",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/LICENSE",
+      "sha": "34176c0d0de33fe21d5950e486cff919b4eb1d20",
+      "upstream": {
+        "repo": "syropian/autotile",
+        "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+        "path": "LICENSE"
+      },
+      "packet": "FUSION",
+      "treeSha": "34176c0d0de33fe21d5950e486cff919b4eb1d20",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/roving-tabindex.js",
+      "sha": "e429dfc281cbe89f9b3a741d9ab2d39c8ddf7420",
+      "upstream": {
+        "repo": "jakelazaroff/roving-tabindex",
+        "commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+        "path": "roving-tabindex.js"
+      },
+      "packet": "NAV",
+      "treeSha": "e429dfc281cbe89f9b3a741d9ab2d39c8ddf7420",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/roving-tabindex.test.js",
+      "sha": "172593ef5dcf29f3127c62e00c0442018b006ff9",
+      "upstream": {
+        "repo": "jakelazaroff/roving-tabindex",
+        "commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+        "path": "roving-tabindex.test.js"
+      },
+      "packet": "NAV",
+      "treeSha": "172593ef5dcf29f3127c62e00c0442018b006ff9",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/jakelazaroff/roving-tabindex/LICENSE",
+      "sha": "7a84cbf3b53fcf9493fc8fa0c799981153922067",
+      "upstream": {
+        "repo": "jakelazaroff/roving-tabindex",
+        "commit": "d48757107513b8a1f7dc591c9fab07a318941494",
+        "path": "LICENSE"
+      },
+      "packet": "NAV",
+      "treeSha": "7a84cbf3b53fcf9493fc8fa0c799981153922067",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/dist/tween.esm.js",
+      "sha": "62b641f51dc9dc8c2baa0ec909c471c14eca34d7",
+      "upstream": {
+        "repo": "tweenjs/tween.js",
+        "commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+        "path": "dist/tween.esm.js"
+      },
+      "packet": "ANIM",
+      "treeSha": "62b641f51dc9dc8c2baa0ec909c471c14eca34d7",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/LICENSE",
+      "sha": "0de4f0b667617bcd4a7619c1a0c6b29a8d229442",
+      "upstream": {
+        "repo": "tweenjs/tween.js",
+        "commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+        "path": "LICENSE"
+      },
+      "packet": "ANIM",
+      "treeSha": "0de4f0b667617bcd4a7619c1a0c6b29a8d229442",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/src/tests.ts",
+      "sha": "7302e32365cd134dff10af400886c5a209e7df12",
+      "upstream": {
+        "repo": "tweenjs/tween.js",
+        "commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+        "path": "src/tests.ts"
+      },
+      "packet": "ANIM",
+      "treeSha": "7302e32365cd134dff10af400886c5a209e7df12",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/test/unit/nodeunitheadless.cjs",
+      "sha": "d5dff2a84894319891018898ec6f0c29d6a4b609",
+      "upstream": {
+        "repo": "tweenjs/tween.js",
+        "commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+        "path": "test/unit/nodeunitheadless.cjs"
+      },
+      "packet": "ANIM",
+      "treeSha": "d5dff2a84894319891018898ec6f0c29d6a4b609",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/tweenjs/tween.js/package.json",
+      "sha": "b1a32c7cabbdf0176b83e013200ee8245e87fafa",
+      "upstream": {
+        "repo": "tweenjs/tween.js",
+        "commit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+        "path": "package.json"
+      },
+      "packet": "ANIM",
+      "treeSha": "b1a32c7cabbdf0176b83e013200ee8245e87fafa",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/bitmask.ts",
+      "sha": "38e3153a0bf41503da39a0931f3182db0f036e61",
+      "upstream": {
+        "repo": "syropian/autotile",
+        "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+        "path": "src/core/bitmask.ts"
+      },
+      "packet": "MASK",
+      "treeSha": "38e3153a0bf41503da39a0931f3182db0f036e61",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/core/types.ts",
+      "sha": "ab7d9e2eb20a5b754403aacfc2e3c879a743500a",
+      "upstream": {
+        "repo": "syropian/autotile",
+        "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+        "path": "src/core/types.ts"
+      },
+      "packet": "MASK",
+      "treeSha": "ab7d9e2eb20a5b754403aacfc2e3c879a743500a",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/src/profiles/path-fourWay.ts",
+      "sha": "29f477603e32a2445b2b0b2732b7bd8cdbe570c6",
+      "upstream": {
+        "repo": "syropian/autotile",
+        "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+        "path": "src/profiles/path-fourWay.ts"
+      },
+      "packet": "MASK",
+      "treeSha": "29f477603e32a2445b2b0b2732b7bd8cdbe570c6",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/test/autotile.test.ts",
+      "sha": "96a5d932240c5ddef2714efda0f7df051a60d529",
+      "upstream": {
+        "repo": "syropian/autotile",
+        "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+        "path": "test/autotile.test.ts"
+      },
+      "packet": "MASK",
+      "treeSha": "96a5d932240c5ddef2714efda0f7df051a60d529",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/LICENSE",
+      "sha": "34176c0d0de33fe21d5950e486cff919b4eb1d20",
+      "upstream": {
+        "repo": "syropian/autotile",
+        "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+        "path": "LICENSE"
+      },
+      "packet": "MASK",
+      "treeSha": "34176c0d0de33fe21d5950e486cff919b4eb1d20",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/syropian/autotile/package.json",
+      "sha": "79e70f57ddbf7cf2fd591075fe6451e87e781d47",
+      "upstream": {
+        "repo": "syropian/autotile",
+        "commit": "dfaa49e1947cffb48abd1ee5b39b8d0d64dd5404",
+        "path": "package.json"
+      },
+      "packet": "MASK",
+      "treeSha": "79e70f57ddbf7cf2fd591075fe6451e87e781d47",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/fitter.ts",
+      "sha": "b44cdba05aa202480770184a7d3ef18aabb76e3d",
+      "upstream": {
+        "repo": "nrkn/object-fit-math",
+        "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+        "path": "src/fitter.ts"
+      },
+      "packet": "FIT",
+      "treeSha": "b44cdba05aa202480770184a7d3ef18aabb76e3d",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/types.ts",
+      "sha": "fccaf78e72e830b0738b046ff5602adf55d33ef2",
+      "upstream": {
+        "repo": "nrkn/object-fit-math",
+        "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+        "path": "src/types.ts"
+      },
+      "packet": "FIT",
+      "treeSha": "fccaf78e72e830b0738b046ff5602adf55d33ef2",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/test/index.ts",
+      "sha": "25d45a31e0597c444e1347df562aca02f691dafe",
+      "upstream": {
+        "repo": "nrkn/object-fit-math",
+        "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+        "path": "src/test/index.ts"
+      },
+      "packet": "FIT",
+      "treeSha": "25d45a31e0597c444e1347df562aca02f691dafe",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/src/test/fixtures.json",
+      "sha": "3bf198b11b7fdc502e736fd96613b09050db9b0c",
+      "upstream": {
+        "repo": "nrkn/object-fit-math",
+        "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+        "path": "src/test/fixtures.json"
+      },
+      "packet": "FIT",
+      "treeSha": "3bf198b11b7fdc502e736fd96613b09050db9b0c",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/LICENSE",
+      "sha": "59e78a9c80712f62bece70f1dccac82bd0784277",
+      "upstream": {
+        "repo": "nrkn/object-fit-math",
+        "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+        "path": "LICENSE"
+      },
+      "packet": "FIT",
+      "treeSha": "59e78a9c80712f62bece70f1dccac82bd0784277",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/nrkn/object-fit-math/package.json",
+      "sha": "8550f7709fcca412b437527ec4a4f644e5806b86",
+      "upstream": {
+        "repo": "nrkn/object-fit-math",
+        "commit": "e334ec3576e0c2a54b7826c4990454576aa93dbb",
+        "path": "package.json"
+      },
+      "packet": "FIT",
+      "treeSha": "8550f7709fcca412b437527ec4a4f644e5806b86",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/src/recording.ts",
+      "sha": "cfb2b298ae10f3b890e0aaf116512731bd715570",
+      "upstream": {
+        "repo": "m2-md/input-recording-deterministic-replay",
+        "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+        "path": "src/recording.ts"
+      },
+      "packet": "REPLAY",
+      "treeSha": "cfb2b298ae10f3b890e0aaf116512731bd715570",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/recording.test.ts",
+      "sha": "80c74382504427d0fd82dc7b277ec277ba35d083",
+      "upstream": {
+        "repo": "m2-md/input-recording-deterministic-replay",
+        "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+        "path": "test/recording.test.ts"
+      },
+      "packet": "REPLAY",
+      "treeSha": "80c74382504427d0fd82dc7b277ec277ba35d083",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/corruption.test.ts",
+      "sha": "4580e29bc149136343614ee485bb354436d9fbdf",
+      "upstream": {
+        "repo": "m2-md/input-recording-deterministic-replay",
+        "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+        "path": "test/corruption.test.ts"
+      },
+      "packet": "REPLAY",
+      "treeSha": "4580e29bc149136343614ee485bb354436d9fbdf",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/test/divergence.test.ts",
+      "sha": "d638d3e79d42ba4dee6e46a48e539791e4102359",
+      "upstream": {
+        "repo": "m2-md/input-recording-deterministic-replay",
+        "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+        "path": "test/divergence.test.ts"
+      },
+      "packet": "REPLAY",
+      "treeSha": "d638d3e79d42ba4dee6e46a48e539791e4102359",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/LICENSE",
+      "sha": "6658874627ea50949e8e99cf44a4853cc88935d9",
+      "upstream": {
+        "repo": "m2-md/input-recording-deterministic-replay",
+        "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+        "path": "LICENSE"
+      },
+      "packet": "REPLAY",
+      "treeSha": "6658874627ea50949e8e99cf44a4853cc88935d9",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/m2-md--input-recording-deterministic-replay/package.json",
+      "sha": "cea5f4afb5deb792d78772fa24ad96ebfcd5ef59",
+      "upstream": {
+        "repo": "m2-md/input-recording-deterministic-replay",
+        "commit": "d3a7a44bd72ada089182d22d984df0e59bc0176f",
+        "path": "package.json"
+      },
+      "packet": "REPLAY",
+      "treeSha": "cea5f4afb5deb792d78772fa24ad96ebfcd5ef59",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest.https.any.js",
+      "sha": "d22b41702b6dd39893960954efebdfbc6cf8e67d",
+      "upstream": {
+        "repo": "web-platform-tests/wpt",
+        "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+        "path": "WebCryptoAPI/digest/digest.https.any.js"
+      },
+      "packet": "REPLAY",
+      "treeSha": "d22b41702b6dd39893960954efebdfbc6cf8e67d",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest_test_data.js",
+      "sha": "f088e02a087021f30fc7cbf946ed38c313209b85",
+      "upstream": {
+        "repo": "web-platform-tests/wpt",
+        "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+        "path": "WebCryptoAPI/digest/digest_test_data.js"
+      },
+      "packet": "REPLAY",
+      "treeSha": "f088e02a087021f30fc7cbf946ed38c313209b85",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest.js",
+      "sha": "ab1453c58aeecd53cdce3fd3dbaea8a3ac4f17ed",
+      "upstream": {
+        "repo": "web-platform-tests/wpt",
+        "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+        "path": "WebCryptoAPI/digest/digest.js"
+      },
+      "packet": "REPLAY",
+      "treeSha": "ab1453c58aeecd53cdce3fd3dbaea8a3ac4f17ed",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/index.js",
+      "sha": "c9b41854caf32e45570ae36d7d8fe0ee97be1062",
+      "upstream": {
+        "repo": "fastify/secure-json-parse",
+        "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+        "path": "index.js"
+      },
+      "packet": "SAVE",
+      "treeSha": "c9b41854caf32e45570ae36d7d8fe0ee97be1062",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/test/index.test.js",
+      "sha": "8c0c1ada0ddb48f3ac1775ccdb58a23569101740",
+      "upstream": {
+        "repo": "fastify/secure-json-parse",
+        "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+        "path": "test/index.test.js"
+      },
+      "packet": "SAVE",
+      "treeSha": "8c0c1ada0ddb48f3ac1775ccdb58a23569101740",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/LICENSE",
+      "sha": "c537188cbc15d1e03c3a6c3c1d2a8c4407a80a91",
+      "upstream": {
+        "repo": "fastify/secure-json-parse",
+        "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+        "path": "LICENSE"
+      },
+      "packet": "SAVE",
+      "treeSha": "c537188cbc15d1e03c3a6c3c1d2a8c4407a80a91",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/fastify--secure-json-parse/package.json",
+      "sha": "43151a3033be8673a7349ac1dbbaab0c904176d2",
+      "upstream": {
+        "repo": "fastify/secure-json-parse",
+        "commit": "17b0c46516eb333de3627cd3a28f61a63ed51106",
+        "path": "package.json"
+      },
+      "packet": "SAVE",
+      "treeSha": "43151a3033be8673a7349ac1dbbaab0c904176d2",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/index.js",
+      "sha": "c44e6a4137212cc1c577b8499bf963de2eda00e5",
+      "upstream": {
+        "repo": "epoberezkin/fast-json-stable-stringify",
+        "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+        "path": "index.js"
+      },
+      "packet": "SAVE",
+      "treeSha": "c44e6a4137212cc1c577b8499bf963de2eda00e5",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/test/nested.js",
+      "sha": "167a358e09a2963784915cf0272b128de8d3d1e5",
+      "upstream": {
+        "repo": "epoberezkin/fast-json-stable-stringify",
+        "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+        "path": "test/nested.js"
+      },
+      "packet": "SAVE",
+      "treeSha": "167a358e09a2963784915cf0272b128de8d3d1e5",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/test/cmp.js",
+      "sha": "4efd6b59721f9f875aa8ec869293fa398569c555",
+      "upstream": {
+        "repo": "epoberezkin/fast-json-stable-stringify",
+        "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+        "path": "test/cmp.js"
+      },
+      "packet": "SAVE",
+      "treeSha": "4efd6b59721f9f875aa8ec869293fa398569c555",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/LICENSE",
+      "sha": "c932223b1e2c2f3ca84e318c83ce4ce5201ebd5b",
+      "upstream": {
+        "repo": "epoberezkin/fast-json-stable-stringify",
+        "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+        "path": "LICENSE"
+      },
+      "packet": "SAVE",
+      "treeSha": "c932223b1e2c2f3ca84e318c83ce4ce5201ebd5b",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/epoberezkin--fast-json-stable-stringify/package.json",
+      "sha": "754d4d2ed8c9e177491b98059c6e97129da23840",
+      "upstream": {
+        "repo": "epoberezkin/fast-json-stable-stringify",
+        "commit": "49e230da2c84247b29ad4de02c9395793caefd15",
+        "path": "package.json"
+      },
+      "packet": "SAVE",
+      "treeSha": "754d4d2ed8c9e177491b98059c6e97129da23840",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/base64js.min.js",
+      "sha": "908ac83fd12400f777f5dd4c034e3535e1bbd5ae",
+      "upstream": {
+        "repo": "feross/base64-js",
+        "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+        "path": "base64js.min.js"
+      },
+      "packet": "SAVE",
+      "treeSha": "908ac83fd12400f777f5dd4c034e3535e1bbd5ae",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/test/corrupt.js",
+      "sha": "ecf475c4edb6aeee1969f29e285d86f2197b7851",
+      "upstream": {
+        "repo": "feross/base64-js",
+        "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+        "path": "test/corrupt.js"
+      },
+      "packet": "SAVE",
+      "treeSha": "ecf475c4edb6aeee1969f29e285d86f2197b7851",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/test/convert.js",
+      "sha": "e129c29f1544544f2a39189246a527ae499d1658",
+      "upstream": {
+        "repo": "feross/base64-js",
+        "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+        "path": "test/convert.js"
+      },
+      "packet": "SAVE",
+      "treeSha": "e129c29f1544544f2a39189246a527ae499d1658",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/LICENSE",
+      "sha": "6d52b8acfbe771e96a1b862c620f00efd7d48d1e",
+      "upstream": {
+        "repo": "feross/base64-js",
+        "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+        "path": "LICENSE"
+      },
+      "packet": "SAVE",
+      "treeSha": "6d52b8acfbe771e96a1b862c620f00efd7d48d1e",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/feross--base64-js/package.json",
+      "sha": "4e58d16a21b516d6ff2cbc7132fa29f463befb9b",
+      "upstream": {
+        "repo": "feross/base64-js",
+        "commit": "cc3e1718a8868aa0bb0d9832fb345ed5ff51c939",
+        "path": "package.json"
+      },
+      "packet": "SAVE",
+      "treeSha": "4e58d16a21b516d6ff2cbc7132fa29f463befb9b",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest.js",
+      "sha": "ab1453c58aeecd53cdce3fd3dbaea8a3ac4f17ed",
+      "upstream": {
+        "repo": "web-platform-tests/wpt",
+        "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+        "path": "WebCryptoAPI/digest/digest.js"
+      },
+      "packet": "SAVE",
+      "treeSha": "ab1453c58aeecd53cdce3fd3dbaea8a3ac4f17ed",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/digest/digest_test_data.js",
+      "sha": "f088e02a087021f30fc7cbf946ed38c313209b85",
+      "upstream": {
+        "repo": "web-platform-tests/wpt",
+        "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+        "path": "WebCryptoAPI/digest/digest_test_data.js"
+      },
+      "packet": "SAVE",
+      "treeSha": "f088e02a087021f30fc7cbf946ed38c313209b85",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/web-platform-tests--wpt/WebCryptoAPI/util/helpers.js",
+      "sha": "86a4a79f0b9d42ba48cba399de05c87940d0f5a3",
+      "upstream": {
+        "repo": "web-platform-tests/wpt",
+        "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+        "path": "WebCryptoAPI/util/helpers.js"
+      },
+      "packet": "SAVE",
+      "treeSha": "86a4a79f0b9d42ba48cba399de05c87940d0f5a3",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/completion.ts",
+      "sha": "3b2e105090944c4f4f3b9540d554d9194b4b9cfc",
+      "upstream": {
+        "repo": "nilbuild/driver.js",
+        "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+        "path": "packages/driver/src/tour/completion.ts"
+      },
+      "packet": "TUTOR",
+      "treeSha": "3b2e105090944c4f4f3b9540d554d9194b4b9cfc",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/src/tour/lifecycle.ts",
+      "sha": "2c739a518665bc856ff7ef13a43144b51a1762c6",
+      "upstream": {
+        "repo": "nilbuild/driver.js",
+        "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+        "path": "packages/driver/src/tour/lifecycle.ts"
+      },
+      "packet": "TUTOR",
+      "treeSha": "2c739a518665bc856ff7ef13a43144b51a1762c6",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/action-steps.test.ts",
+      "sha": "6781595ceaff2912ff83cc8d65f1ba3bf04bb1ba",
+      "upstream": {
+        "repo": "nilbuild/driver.js",
+        "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+        "path": "packages/driver/tests/tour/action-steps.test.ts"
+      },
+      "packet": "TUTOR",
+      "treeSha": "6781595ceaff2912ff83cc8d65f1ba3bf04bb1ba",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/tour/lifecycle.test.ts",
+      "sha": "2bd33491a6c87323a487e2fc90faeadf0cfea0dd",
+      "upstream": {
+        "repo": "nilbuild/driver.js",
+        "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+        "path": "packages/driver/tests/tour/lifecycle.test.ts"
+      },
+      "packet": "TUTOR",
+      "treeSha": "2bd33491a6c87323a487e2fc90faeadf0cfea0dd",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/tests/utils.ts",
+      "sha": "25cd50e44ad8b4b6820f55b372914bae310542a9",
+      "upstream": {
+        "repo": "nilbuild/driver.js",
+        "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+        "path": "packages/driver/tests/utils.ts"
+      },
+      "packet": "TUTOR",
+      "treeSha": "25cd50e44ad8b4b6820f55b372914bae310542a9",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/license",
+      "sha": "7ceaeef6ddb796075f089375c5953463b0e0db52",
+      "upstream": {
+        "repo": "nilbuild/driver.js",
+        "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+        "path": "packages/driver/license"
+      },
+      "packet": "TUTOR",
+      "treeSha": "7ceaeef6ddb796075f089375c5953463b0e0db52",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/nilbuild--driver.js/packages/driver/package.json",
+      "sha": "17c15b00b8bb841e6cc758276e31d0480a206c95",
+      "upstream": {
+        "repo": "nilbuild/driver.js",
+        "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45",
+        "path": "packages/driver/package.json"
+      },
+      "packet": "TUTOR",
+      "treeSha": "17c15b00b8bb841e6cc758276e31d0480a206c95",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/daily.ts",
+      "sha": "645830629594ff2807ac71ed62a5e1c9666091e8",
+      "upstream": {
+        "repo": "johnmorrisdotca/tane",
+        "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+        "path": "src/daily.ts"
+      },
+      "packet": "DAILY",
+      "treeSha": "645830629594ff2807ac71ed62a5e1c9666091e8",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/daily.test.ts",
+      "sha": "7f4710427d28f45405c7fc6b73301de462d8fd80",
+      "upstream": {
+        "repo": "johnmorrisdotca/tane",
+        "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+        "path": "src/daily.test.ts"
+      },
+      "packet": "DAILY",
+      "treeSha": "7f4710427d28f45405c7fc6b73301de462d8fd80",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/seeds.ts",
+      "sha": "5dad422a20d6158e56d639f5486724de45b13197",
+      "upstream": {
+        "repo": "johnmorrisdotca/tane",
+        "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+        "path": "src/seeds.ts"
+      },
+      "packet": "DAILY",
+      "treeSha": "5dad422a20d6158e56d639f5486724de45b13197",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/src/random.ts",
+      "sha": "f6d862c51601b1a57f60066933d747388e11ff86",
+      "upstream": {
+        "repo": "johnmorrisdotca/tane",
+        "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+        "path": "src/random.ts"
+      },
+      "packet": "DAILY",
+      "treeSha": "f6d862c51601b1a57f60066933d747388e11ff86",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/LICENSE",
+      "sha": "4e437e376251f43361be6c158c905bcfb6990feb",
+      "upstream": {
+        "repo": "johnmorrisdotca/tane",
+        "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+        "path": "LICENSE"
+      },
+      "packet": "DAILY",
+      "treeSha": "4e437e376251f43361be6c158c905bcfb6990feb",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/johnmorrisdotca--tane/package.json",
+      "sha": "93f7d684e6ad446823475e64686019e51ea7f915",
+      "upstream": {
+        "repo": "johnmorrisdotca/tane",
+        "commit": "4916f3b5333d8d65e2af2e52ee94e05cd06092c1",
+        "path": "package.json"
+      },
+      "packet": "DAILY",
+      "treeSha": "93f7d684e6ad446823475e64686019e51ea7f915",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/logic.js",
+      "sha": "3d238d5ffc7ef4997a6192aaf434eba5ecf88f4a",
+      "upstream": {
+        "repo": "jwadhams/json-logic-js",
+        "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+        "path": "logic.js"
+      },
+      "packet": "STATS",
+      "treeSha": "3d238d5ffc7ef4997a6192aaf434eba5ecf88f4a",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/LICENSE",
+      "sha": "18366c5cb598ef937c1f5654946a0f83edb1df8b",
+      "upstream": {
+        "repo": "jwadhams/json-logic-js",
+        "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+        "path": "LICENSE"
+      },
+      "packet": "STATS",
+      "treeSha": "18366c5cb598ef937c1f5654946a0f83edb1df8b",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/jwadhams--json-logic-js/tests/tests.js",
+      "sha": "96798f5132e004229d057f4735327a9028cae4e5",
+      "upstream": {
+        "repo": "jwadhams/json-logic-js",
+        "commit": "c5c73601c90b11e98f6846609bac4dec203d1c18",
+        "path": "tests/tests.js"
+      },
+      "packet": "STATS",
+      "treeSha": "96798f5132e004229d057f4735327a9028cae4e5",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/comparison/greaterThanEquals.json",
+      "sha": "b1000a5777b471f4fc7248b02e2d5817cb213d85",
+      "upstream": {
+        "repo": "json-logic/compat-tables",
+        "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+        "path": "suites/comparison/greaterThanEquals.json"
+      },
+      "packet": "STATS",
+      "treeSha": "b1000a5777b471f4fc7248b02e2d5817cb213d85",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/comparison/strictEquals.json",
+      "sha": "bf5d961e3d4a55dda6a9c7ee14cdf37a1d777441",
+      "upstream": {
+        "repo": "json-logic/compat-tables",
+        "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+        "path": "suites/comparison/strictEquals.json"
+      },
+      "packet": "STATS",
+      "treeSha": "bf5d961e3d4a55dda6a9c7ee14cdf37a1d777441",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/suites/control/and.json",
+      "sha": "35af9418334532266771d7fa3b004a8da83c4663",
+      "upstream": {
+        "repo": "json-logic/compat-tables",
+        "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+        "path": "suites/control/and.json"
+      },
+      "packet": "STATS",
+      "treeSha": "35af9418334532266771d7fa3b004a8da83c4663",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/json-logic--compat-tables/LICENSE",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "upstream": {
+        "repo": "json-logic/compat-tables",
+        "commit": "f8fffc3e7e4d1d40c73667a67cda342cea7d68ae",
+        "path": "LICENSE"
+      },
+      "packet": "STATS",
+      "treeSha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/dist/howler.core.min.js",
+      "sha": "3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31",
+      "upstream": null,
+      "packet": "AUDIO",
+      "treeSha": "3901ac4fa38d37aedbf65b836dab7cdeb0bd6f31",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/howler-2.2.4/LICENSE.md",
+      "sha": "29686f511f6fbe01c49365d7cea7469180fe89b3",
+      "upstream": null,
+      "packet": "AUDIO",
+      "treeSha": "29686f511f6fbe01c49365d7cea7469180fe89b3",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/resources/mixing-rules.js",
+      "sha": "e06a1468a3b8eea60c4f603b05bf474e8d6cbe9d",
+      "upstream": {
+        "repo": "web-platform-tests/wpt",
+        "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+        "path": "webaudio/resources/mixing-rules.js"
+      },
+      "packet": "AUDIO",
+      "treeSha": "e06a1468a3b8eea60c4f603b05bf474e8d6cbe9d",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/the-audio-api/the-audionode-interface/audionode-channel-rules.html",
+      "sha": "9067e6869bcf682e4f3f945d567a2d8a300d9f4b",
+      "upstream": {
+        "repo": "web-platform-tests/wpt",
+        "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+        "path": "webaudio/the-audio-api/the-audionode-interface/audionode-channel-rules.html"
+      },
+      "packet": "AUDIO",
+      "treeSha": "9067e6869bcf682e4f3f945d567a2d8a300d9f4b",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/web-platform-tests--wpt/webaudio/the-audio-api/the-gainnode-interface/gain-basic.html",
+      "sha": "de2ba11a7f30c3ca386e25f9fa10ff5375cddaef",
+      "upstream": {
+        "repo": "web-platform-tests/wpt",
+        "commit": "22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8",
+        "path": "webaudio/the-audio-api/the-gainnode-interface/gain-basic.html"
+      },
+      "packet": "AUDIO",
+      "treeSha": "de2ba11a7f30c3ca386e25f9fa10ff5375cddaef",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--packager/LICENSE",
+      "sha": "3f64d56d5069747e42a2a48925b6f85a9319d34a",
+      "upstream": {
+        "repo": "electron/packager",
+        "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+        "path": "LICENSE"
+      },
+      "packet": "WIN",
+      "treeSha": "3f64d56d5069747e42a2a48925b6f85a9319d34a",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--packager/package.json",
+      "sha": "28b3596ec4558474c247450869a2299813da71f6",
+      "upstream": {
+        "repo": "electron/packager",
+        "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+        "path": "package.json"
+      },
+      "packet": "WIN",
+      "treeSha": "28b3596ec4558474c247450869a2299813da71f6",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--packager/yarn.lock",
+      "sha": "02ef2e496aeafc1133ecf64dff9f208bae6e9958",
+      "upstream": {
+        "repo": "electron/packager",
+        "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+        "path": "yarn.lock"
+      },
+      "packet": "WIN",
+      "treeSha": "02ef2e496aeafc1133ecf64dff9f208bae6e9958",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--packager/src/packager.ts",
+      "sha": "fbc1e395d38d52d4af19caa4c6c11aa9ff756346",
+      "upstream": {
+        "repo": "electron/packager",
+        "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+        "path": "src/packager.ts"
+      },
+      "packet": "WIN",
+      "treeSha": "fbc1e395d38d52d4af19caa4c6c11aa9ff756346",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--packager/src/win32.ts",
+      "sha": "709efe14613c194001fe04f2f4e4f684c4ef436d",
+      "upstream": {
+        "repo": "electron/packager",
+        "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+        "path": "src/win32.ts"
+      },
+      "packet": "WIN",
+      "treeSha": "709efe14613c194001fe04f2f4e4f684c4ef436d",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--packager/src/platform.ts",
+      "sha": "5739ef2bd4d552e8608be4f6b46a4faeb36d5bcf",
+      "upstream": {
+        "repo": "electron/packager",
+        "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+        "path": "src/platform.ts"
+      },
+      "packet": "WIN",
+      "treeSha": "5739ef2bd4d552e8608be4f6b46a4faeb36d5bcf",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--packager/test/packager.spec.ts",
+      "sha": "e7e1d37f3b2d467ed1b5b4ed8dfab0918d0c059d",
+      "upstream": {
+        "repo": "electron/packager",
+        "commit": "58238ab4de7d15970b221c6a2bc4abfcf112b66a",
+        "path": "test/packager.spec.ts"
+      },
+      "packet": "WIN",
+      "treeSha": "e7e1d37f3b2d467ed1b5b4ed8dfab0918d0c059d",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--electron/LICENSE",
+      "sha": "536d54efc3fd36ff7e079f82ce55f82c887758cd",
+      "upstream": {
+        "repo": "electron/electron",
+        "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+        "path": "LICENSE"
+      },
+      "packet": "WIN",
+      "treeSha": "536d54efc3fd36ff7e079f82ce55f82c887758cd",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--electron/docs/api/protocol.md",
+      "sha": "ce408076ae194fc1a5cfff987429fd20d6bbf1cb",
+      "upstream": {
+        "repo": "electron/electron",
+        "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+        "path": "docs/api/protocol.md"
+      },
+      "packet": "WIN",
+      "treeSha": "ce408076ae194fc1a5cfff987429fd20d6bbf1cb",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--electron/docs/tutorial/security.md",
+      "sha": "1f4a6161b6c55660525f0c9ae01ee67a1060df34",
+      "upstream": {
+        "repo": "electron/electron",
+        "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+        "path": "docs/tutorial/security.md"
+      },
+      "packet": "WIN",
+      "treeSha": "1f4a6161b6c55660525f0c9ae01ee67a1060df34",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--electron/shell/browser/api/electron_api_protocol.cc",
+      "sha": "96e4a3b38e31c33300d612f1bc928264da69c777",
+      "upstream": {
+        "repo": "electron/electron",
+        "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+        "path": "shell/browser/api/electron_api_protocol.cc"
+      },
+      "packet": "WIN",
+      "treeSha": "96e4a3b38e31c33300d612f1bc928264da69c777",
+      "match": true
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/electron--electron/spec/api-protocol.spec.ts",
+      "sha": "d324f85261ff2c63ad174b3baad026da345bd4c3",
+      "upstream": {
+        "repo": "electron/electron",
+        "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+        "path": "spec/api-protocol.spec.ts"
+      },
+      "packet": "WIN",
+      "treeSha": "d324f85261ff2c63ad174b3baad026da345bd4c3",
+      "match": true
+    }
+  ],
+  "previousMatched": 113,
+  "previousCount": 113,
+  "newDesktopSources": [
+    {
+      "repo": "microsoft/playwright",
+      "tag": "v1.57.0",
+      "commit": "80581972582c9565e141c5fedd3c5fa10cc0e38b",
+      "path": "LICENSE",
+      "sha": "df112373eb2e23e459bf93ec412be1764dc5a38b",
+      "savedPath": "docs/01/third_party/desktop-build-dependency-research/npm/playwright-core/1.57.0/LICENSE",
+      "license": "Apache-2.0",
+      "status": "existing exact original blob reused",
+      "sourceURL": "https://github.com/microsoft/playwright/blob/80581972582c9565e141c5fedd3c5fa10cc0e38b/LICENSE",
+      "role": "license"
+    },
+    {
+      "repo": "electron/electron",
+      "tag": "v45.8.0",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "path": "LICENSE",
+      "sha": "536d54efc3fd36ff7e079f82ce55f82c887758cd",
+      "savedPath": "docs/01/third_party/desktop-build-dependency-research/artifact/LICENSE",
+      "license": "MIT",
+      "status": "existing exact original blob reused",
+      "sourceURL": "https://github.com/electron/electron/blob/b1dad2fdbb528576588ece01aacefa587c9858b1/LICENSE",
+      "role": "license"
+    },
+    {
+      "repo": "electron/electron",
+      "tag": "v45.8.0",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "path": "spec/api-protocol.spec.ts",
+      "sha": "d324f85261ff2c63ad174b3baad026da345bd4c3",
+      "savedPath": "docs/01/third_party/runtime-boundary-research/electron--electron/spec/api-protocol.spec.ts",
+      "license": "MIT",
+      "status": "existing exact original blob reused",
+      "sourceURL": "https://github.com/electron/electron/blob/b1dad2fdbb528576588ece01aacefa587c9858b1/spec/api-protocol.spec.ts",
+      "role": "custom protocol/allowlist/error response test reference"
+    },
+    {
+      "repo": "electron/electron",
+      "tag": "v45.8.0",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "path": "spec/security-warnings.spec.ts",
+      "sha": "cde3236b7bbbb73444094fdb0e3d02e148c6636d",
+      "savedPath": "docs/01/third_party/runtime-boundary-research/electron--electron/spec/security-warnings.spec.ts",
+      "license": "MIT",
+      "status": "existing exact original blob reused",
+      "sourceURL": "https://github.com/electron/electron/blob/b1dad2fdbb528576588ece01aacefa587c9858b1/spec/security-warnings.spec.ts",
+      "role": "security preferences warnings reference"
+    },
+    {
+      "repo": "electron/electron",
+      "tag": "v45.8.0",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "path": "spec/api-net-custom-protocols.spec.ts",
+      "sha": "6ece9f5a0e034239ab3d221ea98e7f5766adceb6",
+      "savedPath": "docs/01/third_party/runtime-boundary-research/electron--electron/spec/api-net-custom-protocols.spec.ts",
+      "license": "MIT",
+      "status": "existing exact original blob reused",
+      "sourceURL": "https://github.com/electron/electron/blob/b1dad2fdbb528576588ece01aacefa587c9858b1/spec/api-net-custom-protocols.spec.ts",
+      "role": "custom protocol/allowlist/error response test reference"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "tag": "v1.57.0",
+      "commit": "80581972582c9565e141c5fedd3c5fa10cc0e38b",
+      "path": "tests/electron/electronTest.ts",
+      "sha": "b2105017a0d566ae66ca75476086bae68ae05993",
+      "savedPath": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electronTest.ts",
+      "license": "Apache-2.0",
+      "status": "original blob prepared, ref update pending",
+      "sourceURL": "https://github.com/microsoft/playwright/blob/80581972582c9565e141c5fedd3c5fa10cc0e38b/tests/electron/electronTest.ts",
+      "role": "fixture lifecycle"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "tag": "v1.57.0",
+      "commit": "80581972582c9565e141c5fedd3c5fa10cc0e38b",
+      "path": "tests/electron/electron-window.spec.ts",
+      "sha": "735b62823a2ec725fbab9f49b1e4781888aebf7e",
+      "savedPath": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electron-window.spec.ts",
+      "license": "Apache-2.0",
+      "status": "original blob prepared, ref update pending",
+      "sourceURL": "https://github.com/microsoft/playwright/blob/80581972582c9565e141c5fedd3c5fa10cc0e38b/tests/electron/electron-window.spec.ts",
+      "role": "window/input/firstWindow test reference"
+    },
+    {
+      "repo": "electron/electron",
+      "tag": "v45.8.0",
+      "commit": "b1dad2fdbb528576588ece01aacefa587c9858b1",
+      "path": "spec/api-screen.spec.ts",
+      "sha": "88a59f8eb0eaebc47b8a488c2f9f34b011fc8b5f",
+      "savedPath": "docs/01/third_party/qa-desktop-20261222/electron/electron/spec/api-screen.spec.ts",
+      "license": "MIT",
+      "status": "original blob prepared, ref update pending",
+      "sourceURL": "https://github.com/electron/electron/blob/b1dad2fdbb528576588ece01aacefa587c9858b1/spec/api-screen.spec.ts",
+      "role": "DPI/monitor/display tests"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "tag": "v1.57.0",
+      "commit": "80581972582c9565e141c5fedd3c5fa10cc0e38b",
+      "path": "tests/electron/electron-window-app.js",
+      "sha": "b2d8ebe758475516d3b4c3bde8e3c991b832cc55",
+      "savedPath": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electron-window-app.js",
+      "license": "Apache-2.0",
+      "status": "original blob prepared, ref update pending",
+      "sourceURL": "https://github.com/microsoft/playwright/blob/80581972582c9565e141c5fedd3c5fa10cc0e38b/tests/electron/electron-window-app.js",
+      "role": "window/input/firstWindow test reference"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "tag": "v1.57.0",
+      "commit": "80581972582c9565e141c5fedd3c5fa10cc0e38b",
+      "path": "tests/electron/electron-app.js",
+      "sha": "da709b60a196d5f1bf893c06c854641f5ae16446",
+      "savedPath": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electron-app.js",
+      "license": "Apache-2.0",
+      "status": "original blob prepared, ref update pending",
+      "sourceURL": "https://github.com/microsoft/playwright/blob/80581972582c9565e141c5fedd3c5fa10cc0e38b/tests/electron/electron-app.js",
+      "role": "launch/close/restart lifecycle"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "tag": "v1.57.0",
+      "commit": "80581972582c9565e141c5fedd3c5fa10cc0e38b",
+      "path": "tests/electron/electron-tracing.spec.ts",
+      "sha": "ffb650645a7d52b36bd5d59c03f932c4619880f8",
+      "savedPath": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electron-tracing.spec.ts",
+      "license": "Apache-2.0",
+      "status": "original blob prepared, ref update pending",
+      "sourceURL": "https://github.com/microsoft/playwright/blob/80581972582c9565e141c5fedd3c5fa10cc0e38b/tests/electron/electron-tracing.spec.ts",
+      "role": "trace/custom-scheme evidence"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "tag": "v1.57.0",
+      "commit": "80581972582c9565e141c5fedd3c5fa10cc0e38b",
+      "path": "tests/electron/electron-app.spec.ts",
+      "sha": "c725752e379c9834d4703a2755f95f17927ffbd6",
+      "savedPath": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electron-app.spec.ts",
+      "license": "Apache-2.0",
+      "status": "original blob prepared, ref update pending",
+      "sourceURL": "https://github.com/microsoft/playwright/blob/80581972582c9565e141c5fedd3c5fa10cc0e38b/tests/electron/electron-app.spec.ts",
+      "role": "launch/close/restart lifecycle"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "tag": "v1.57.0",
+      "commit": "80581972582c9565e141c5fedd3c5fa10cc0e38b",
+      "path": "NOTICE",
+      "sha": "814ec1696f7ad36c1b524fb6adeef14b4b367fec",
+      "savedPath": "docs/01/third_party/desktop-build-dependency-research/npm/playwright-core/1.57.0/NOTICE",
+      "license": "Apache-2.0",
+      "status": "existing exact original blob reused",
+      "sourceURL": "https://github.com/microsoft/playwright/blob/80581972582c9565e141c5fedd3c5fa10cc0e38b/NOTICE",
+      "role": "required upstream notice"
+    }
+  ],
+  "newCount": 13,
+  "existingCount": 6,
+  "caseUse": {
+    "E-CPU-LEGAL": [
+      "CPU"
+    ],
+    "E-CPU-BUDGET": [
+      "CPU"
+    ],
+    "E-VS-ATTACK": [
+      "ATTACK"
+    ],
+    "E-VS-RESULT": [
+      "ATTACK",
+      "CPU",
+      "STATS"
+    ],
+    "E-VS-PAUSE": [
+      "CPU",
+      "NAV"
+    ],
+    "E-ABILITY-6": [
+      "ABILITY"
+    ],
+    "E-FUSION-RESERVE": [
+      "FUSION",
+      "ABILITY"
+    ],
+    "E-FUSION-RESOLVE": [
+      "FUSION",
+      "ATTACK"
+    ],
+    "E-MODE-TRAIN": [
+      "TUTOR",
+      "CPU"
+    ],
+    "E-MODE-LIMIT": [
+      "TUTOR",
+      "STATS"
+    ],
+    "E-MODE-STORY": [
+      "TUTOR",
+      "NAV",
+      "SAVE"
+    ],
+    "E-MODE-PROBLEM": [
+      "FUSION",
+      "CPU",
+      "SAVE"
+    ],
+    "E-MODE-DAILY": [
+      "DAILY",
+      "REPLAY"
+    ],
+    "E-REPLAY": [
+      "REPLAY",
+      "SAVE",
+      "STATS"
+    ],
+    "E-UI-ROUTES": [
+      "NAV"
+    ],
+    "E-UI-SELECTION": [
+      "NAV",
+      "ANIM"
+    ],
+    "E-VIS-SCREEN": [
+      "FIT",
+      "NAV",
+      "WIN"
+    ],
+    "E-VIS-STAGE": [
+      "FIT",
+      "SAVE",
+      "ANIM"
+    ],
+    "E-VIS-PIECE": [
+      "MASK",
+      "ANIM",
+      "FUSION"
+    ],
+    "E-VIS-TITLE": [
+      "ANIM",
+      "FIT",
+      "AUDIO"
+    ],
+    "E-VIS-EVENT": [
+      "ANIM",
+      "AUDIO",
+      "ABILITY"
+    ],
+    "E-AUDIO-VOICE": [
+      "AUDIO",
+      "SAVE"
+    ],
+    "E-AUDIO-CHAIN": [
+      "AUDIO"
+    ],
+    "E-INPUT-ALL": [
+      "NAV",
+      "WIN"
+    ],
+    "E-STORE-ASSET": [
+      "SAVE",
+      "FIT",
+      "AUDIO"
+    ],
+    "E-STORE-SCHEMA": [
+      "SAVE",
+      "STATS"
+    ],
+    "E-STORE-BACKUP": [
+      "SAVE",
+      "REPLAY"
+    ],
+    "E-WIN-PACK": [
+      "WIN"
+    ],
+    "E-WIN-SECURITY": [
+      "WIN"
+    ],
+    "E-WIN-PERF": [
+      "WIN",
+      "CPU",
+      "AUDIO",
+      "FIT"
+    ],
+    "E-EXCLUDE": [],
+    "E-PLAN-TRACE": []
+  },
+  "productTests": 0
+}

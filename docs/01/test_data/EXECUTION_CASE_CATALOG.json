@@ -1537,5 +1537,22 @@
     "previousSourceBlobs": "Historical 01 design references; platform changed by user",
     "physical": "NOT_RUN",
     "browser": "Internal Chromium regression only; actual packaged exe separately"
+  },
+  "current20261222": {
+    "scope": "01-E current full approved scope; plans above retained verbatim as 54 legacy rows; current override takes precedence for six conflicts and extension adds 32 groups",
+    "extension": "../qa-20261222/case-extension.json",
+    "legacyCount": 54,
+    "newGroups": 32,
+    "totalGroups": 86,
+    "requirements": 93,
+    "productPass": 0,
+    "overrideIds": [
+      "TC-M01",
+      "TC-M02",
+      "TC-A12",
+      "TC-I05",
+      "TC-S03",
+      "TC-G01"
+    ]
   }
 }

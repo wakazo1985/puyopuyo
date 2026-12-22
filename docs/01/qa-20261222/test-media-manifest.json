@@ -1,0 +1,57 @@
+{
+  "scope": "original generated QA inputs; no third-party content or product material",
+  "files": {
+    "valid-64.png": {
+      "bytes": 209,
+      "sha256": "10ecd2dc0abea4003c981030de88f9893eb79b2fc5ad96424273971c38a07914"
+    },
+    "valid-bg.png": {
+      "bytes": 10571,
+      "sha256": "93da024a65a33fdfaef55899d1409d5963d413e72f96a7a9710f5887ac63916f"
+    },
+    "oversize-dimension.png": {
+      "bytes": 95,
+      "sha256": "b0ed44bbfc68f2fdb2592f209d53b0f8d6c03f11da8268137c7d17c1285e48c4"
+    },
+    "broken.png": {
+      "bytes": 17,
+      "sha256": "ff4437439025f5b1fa65b9528f2bb11fb8fc817b78f0bec2bb1da804f0f1d664"
+    },
+    "valid-200ms.wav": {
+      "bytes": 8864,
+      "sha256": "f0e4c386c97465a0e2a1bfd65ef977e33bce931ba63add90966f7c54a2386560"
+    },
+    "broken.wav": {
+      "bytes": 15,
+      "sha256": "91615797b823db2bb757ca663021b445c2d67fbcd87169e483db5077ae75edfc"
+    },
+    "mismatch.wav": {
+      "bytes": 226,
+      "sha256": "bf0d693fe7e6dcea1df092ef85e565856321fce11ebd316426532376fa31fc9c"
+    }
+  },
+  "generation": "generate_catalog.py",
+  "recipes": {
+    "maxAssetBytes": [
+      67108863,
+      67108864,
+      67108865
+    ],
+    "recordBytes": [
+      16777215,
+      16777216,
+      16777217
+    ],
+    "replayBytes": [
+      2097151,
+      2097152,
+      2097153
+    ],
+    "backupBytes": [
+      117440511,
+      117440512,
+      117440513
+    ],
+    "generate": "use actual decoded valid media/record bytes; for oversized rejected before decode, stream zeros to exact byte size; record measured file size; use old boundary_fixture_probe.py for prior 38 limits; no sparse size-only test for valid media"
+  }
+}

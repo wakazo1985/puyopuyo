@@ -1,0 +1,195 @@
+{
+  "scope": "01-E reference validation vectors, raw JSON text intentionally retains duplicates; actual database transactions untested",
+  "canonicalFixtureEncoding": "UTF-8 JSON sorted keys compact; candidate canonicalization for expected hash, not a signature",
+  "backupCases": [
+    {
+      "id": "valid-subset",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"dbSchema\":2,\"manifest\":[{\"key\":\"record\",\"version\":1,\"bytes\":37,\"sha256\":\"f409e832963ec3d1a133726f83a50612260461d5b065df10ded0188ae3ebd42c\"}],\"data\":{\"record\":{\"version\":1,\"epoch\":3,\"score\":12345}}}",
+      "expect": "accept after confirmation",
+      "reason": "allowed record category and valid hash/size; current epoch3, other keys untouched"
+    },
+    {
+      "id": "version-unknown",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":999,\"dbSchema\":2,\"manifest\":[{\"key\":\"record\",\"version\":1,\"bytes\":37,\"sha256\":\"f409e832963ec3d1a133726f83a50612260461d5b065df10ded0188ae3ebd42c\"},{\"key\":\"settings\",\"version\":2,\"bytes\":135,\"sha256\":\"e6450cdc0c18195471e663b353d523592d27204ef6bf8f35ca2c68ff89694031\"}],\"data\":{\"record\":{\"version\":1,\"epoch\":3,\"score\":12345},\"settings\":{\"version\":2,\"master\":80,\"bgm\":70,\"se\":80,\"voice\":75,\"mute\":false,\"mono\":false,\"subtitles\":true,\"textScale\":100,\"theme\":\"paper-garden\"}}}",
+      "expect": "reject; prior profile unchanged",
+      "reason": "unknown envelope version"
+    },
+    {
+      "id": "schema-unknown",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"dbSchema\":999,\"manifest\":[{\"key\":\"record\",\"version\":1,\"bytes\":37,\"sha256\":\"f409e832963ec3d1a133726f83a50612260461d5b065df10ded0188ae3ebd42c\"},{\"key\":\"settings\",\"version\":2,\"bytes\":135,\"sha256\":\"e6450cdc0c18195471e663b353d523592d27204ef6bf8f35ca2c68ff89694031\"}],\"data\":{\"record\":{\"version\":1,\"epoch\":3,\"score\":12345},\"settings\":{\"version\":2,\"master\":80,\"bgm\":70,\"se\":80,\"voice\":75,\"mute\":false,\"mono\":false,\"subtitles\":true,\"textScale\":100,\"theme\":\"paper-garden\"}}}",
+      "expect": "reject; prior profile unchanged",
+      "reason": "unknown logical schema"
+    },
+    {
+      "id": "bad-hash",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"dbSchema\":2,\"manifest\":[{\"key\":\"record\",\"version\":1,\"bytes\":37,\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\"},{\"key\":\"settings\",\"version\":2,\"bytes\":135,\"sha256\":\"e6450cdc0c18195471e663b353d523592d27204ef6bf8f35ca2c68ff89694031\"}],\"data\":{\"record\":{\"version\":1,\"epoch\":3,\"score\":12345},\"settings\":{\"version\":2,\"master\":80,\"bgm\":70,\"se\":80,\"voice\":75,\"mute\":false,\"mono\":false,\"subtitles\":true,\"textScale\":100,\"theme\":\"paper-garden\"}}}",
+      "expect": "reject; prior profile unchanged",
+      "reason": "hash mismatch"
+    },
+    {
+      "id": "bad-bytes",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"dbSchema\":2,\"manifest\":[{\"key\":\"record\",\"version\":1,\"bytes\":0,\"sha256\":\"f409e832963ec3d1a133726f83a50612260461d5b065df10ded0188ae3ebd42c\"},{\"key\":\"settings\",\"version\":2,\"bytes\":135,\"sha256\":\"e6450cdc0c18195471e663b353d523592d27204ef6bf8f35ca2c68ff89694031\"}],\"data\":{\"record\":{\"version\":1,\"epoch\":3,\"score\":12345},\"settings\":{\"version\":2,\"master\":80,\"bgm\":70,\"se\":80,\"voice\":75,\"mute\":false,\"mono\":false,\"subtitles\":true,\"textScale\":100,\"theme\":\"paper-garden\"}}}",
+      "expect": "reject; prior profile unchanged",
+      "reason": "length mismatch"
+    },
+    {
+      "id": "bad-data",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"dbSchema\":2,\"manifest\":[{\"key\":\"record\",\"version\":1,\"bytes\":37,\"sha256\":\"f409e832963ec3d1a133726f83a50612260461d5b065df10ded0188ae3ebd42c\"},{\"key\":\"settings\",\"version\":2,\"bytes\":135,\"sha256\":\"e6450cdc0c18195471e663b353d523592d27204ef6bf8f35ca2c68ff89694031\"}],\"data\":{\"record\":{\"version\":1,\"epoch\":3,\"score\":12346},\"settings\":{\"version\":2,\"master\":80,\"bgm\":70,\"se\":80,\"voice\":75,\"mute\":false,\"mono\":false,\"subtitles\":true,\"textScale\":100,\"theme\":\"paper-garden\"}}}",
+      "expect": "reject; prior profile unchanged",
+      "reason": "data modified"
+    },
+    {
+      "id": "duplicate-manifest",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"dbSchema\":2,\"manifest\":[{\"key\":\"record\",\"version\":1,\"bytes\":37,\"sha256\":\"f409e832963ec3d1a133726f83a50612260461d5b065df10ded0188ae3ebd42c\"},{\"key\":\"settings\",\"version\":2,\"bytes\":135,\"sha256\":\"e6450cdc0c18195471e663b353d523592d27204ef6bf8f35ca2c68ff89694031\"},{\"key\":\"record\",\"version\":1,\"bytes\":37,\"sha256\":\"f409e832963ec3d1a133726f83a50612260461d5b065df10ded0188ae3ebd42c\"}],\"data\":{\"record\":{\"version\":1,\"epoch\":3,\"score\":12345},\"settings\":{\"version\":2,\"master\":80,\"bgm\":70,\"se\":80,\"voice\":75,\"mute\":false,\"mono\":false,\"subtitles\":true,\"textScale\":100,\"theme\":\"paper-garden\"}}}",
+      "expect": "reject; prior profile unchanged",
+      "reason": "duplicate manifest key"
+    },
+    {
+      "id": "extra-unlisted",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"dbSchema\":2,\"manifest\":[{\"key\":\"record\",\"version\":1,\"bytes\":37,\"sha256\":\"f409e832963ec3d1a133726f83a50612260461d5b065df10ded0188ae3ebd42c\"},{\"key\":\"settings\",\"version\":2,\"bytes\":135,\"sha256\":\"e6450cdc0c18195471e663b353d523592d27204ef6bf8f35ca2c68ff89694031\"}],\"data\":{\"record\":{\"version\":1,\"epoch\":3,\"score\":12345},\"settings\":{\"version\":2,\"master\":80,\"bgm\":70,\"se\":80,\"voice\":75,\"mute\":false,\"mono\":false,\"subtitles\":true,\"textScale\":100,\"theme\":\"paper-garden\"},\"../private\":123}}",
+      "expect": "reject; prior profile unchanged",
+      "reason": "unlisted and traversal key"
+    },
+    {
+      "id": "inject-proto",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"dbSchema\":2,\"manifest\":[{\"key\":\"record\",\"version\":1,\"bytes\":37,\"sha256\":\"f409e832963ec3d1a133726f83a50612260461d5b065df10ded0188ae3ebd42c\"},{\"key\":\"settings\",\"version\":2,\"bytes\":135,\"sha256\":\"e6450cdc0c18195471e663b353d523592d27204ef6bf8f35ca2c68ff89694031\"}],\"data\":{\"record\":{\"version\":1,\"epoch\":3,\"score\":12345},\"settings\":{\"version\":2,\"master\":80,\"bgm\":70,\"se\":80,\"voice\":75,\"mute\":false,\"mono\":false,\"subtitles\":true,\"textScale\":100,\"theme\":\"paper-garden\"},\"__proto__\":{\"polluted\":true}}}",
+      "expect": "reject; prior profile unchanged",
+      "reason": "dangerous property"
+    },
+    {
+      "id": "unknown-key",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"dbSchema\":2,\"manifest\":[{\"key\":\"record\",\"version\":1,\"bytes\":37,\"sha256\":\"f409e832963ec3d1a133726f83a50612260461d5b065df10ded0188ae3ebd42c\"},{\"key\":\"settings\",\"version\":2,\"bytes\":135,\"sha256\":\"e6450cdc0c18195471e663b353d523592d27204ef6bf8f35ca2c68ff89694031\"}],\"data\":{\"record\":{\"version\":1,\"epoch\":3,\"score\":12345},\"settings\":{\"version\":2,\"master\":80,\"bgm\":70,\"se\":80,\"voice\":75,\"mute\":false,\"mono\":false,\"subtitles\":true,\"textScale\":100,\"theme\":\"paper-garden\"},\"favorite:rino\":true}}",
+      "expect": "reject; prior profile unchanged",
+      "reason": "not current permitted key"
+    },
+    {
+      "id": "missing-record",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"dbSchema\":2,\"manifest\":[{\"key\":\"record\",\"version\":1,\"bytes\":37,\"sha256\":\"f409e832963ec3d1a133726f83a50612260461d5b065df10ded0188ae3ebd42c\"},{\"key\":\"settings\",\"version\":2,\"bytes\":135,\"sha256\":\"e6450cdc0c18195471e663b353d523592d27204ef6bf8f35ca2c68ff89694031\"}],\"data\":{\"settings\":{\"version\":2,\"master\":80,\"bgm\":70,\"se\":80,\"voice\":75,\"mute\":false,\"mono\":false,\"subtitles\":true,\"textScale\":100,\"theme\":\"paper-garden\"}}}",
+      "expect": "reject; prior profile unchanged",
+      "reason": "manifest missing item"
+    },
+    {
+      "id": "duplicate-json-key",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"version\":2,\"dbSchema\":2,\"manifest\":[],\"data\":{}}",
+      "expect": "reject; prior unchanged",
+      "reason": "duplicate JSON keys must be caught before canonicalization"
+    },
+    {
+      "id": "truncated",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",",
+      "expect": "reject; prior unchanged",
+      "reason": "invalid JSON"
+    },
+    {
+      "id": "valid-asset-subset",
+      "inputJson": "{\"magic\":\"chainpuzzle-backup\",\"version\":1,\"dbSchema\":2,\"manifest\":[{\"key\":\"asset:puyo.color.1\",\"version\":1,\"bytes\":209,\"sha256\":\"10ecd2dc0abea4003c981030de88f9893eb79b2fc5ad96424273971c38a07914\"}],\"data\":{\"asset:puyo.color.1\":\"iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAmElEQVR4nO3QMREAIBDAsDeGF7RgHGRkoEP2XufsdX82OkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAO0BZt/h8MlxeyQAAAAASUVORK5CYII=\"}}",
+      "expect": "accept after decode and confirmation",
+      "reason": "strict base64 PNG, selected known asset ID, dimensions/format validated; nonselected records untouched"
+    }
+  ],
+  "strictBase64Cases": [
+    {
+      "id": "valid-media",
+      "input": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAmElEQVR4nO3QMREAIBDAsDeGF7RgHGRkoEP2XufsdX82OkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAO0BZt/h8MlxeyQAAAAASUVORK5CYII=",
+      "expectedBytes": 209,
+      "expectedSha256": "10ecd2dc0abea4003c981030de88f9893eb79b2fc5ad96424273971c38a07914",
+      "accept": true
+    },
+    {
+      "id": "illegal-char",
+      "input": "!VBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAmElEQVR4nO3QMREAIBDAsDeGF7RgHGRkoEP2XufsdX82OkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAO0BZt/h8MlxeyQAAAAASUVORK5CYII=",
+      "accept": false
+    },
+    {
+      "id": "truncated",
+      "input": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAmElEQVR4nO3QMREAIBDAsDeGF7RgHGRkoEP2XufsdX82OkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAO0BZt/h8MlxeyQAAAAASUVORK5CYII",
+      "accept": false
+    },
+    {
+      "id": "interior-padding",
+      "input": "iVBOR=0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAmElEQVR4nO3QMREAIBDAsDeGF7RgHGRkoEP2XufsdX82OkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAO0BZt/h8MlxeyQAAAAASUVORK5CYII=",
+      "accept": false
+    },
+    {
+      "id": "noncanonical-padding",
+      "input": "YR==",
+      "accept": false
+    },
+    {
+      "id": "canonical-byte",
+      "input": "YQ==",
+      "expectedBytes": 1,
+      "expectedSha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "accept": true,
+      "note": "base64 decoder only; media decode rejects"
+    }
+  ],
+  "schemaCases": [
+    {
+      "id": "old1",
+      "meta": {
+        "schema": 1,
+        "revision": 7,
+        "totalBytes": 209,
+        "slotBytes": {
+          "puyo.color.1": 209
+        }
+      },
+      "settings": {
+        "version": 1,
+        "master": 50,
+        "bgm": 40,
+        "se": 60
+      },
+      "record": {
+        "version": 1,
+        "epoch": 0,
+        "score": 12345
+      },
+      "asset": {
+        "key": "asset:puyo.color.1",
+        "blobFile": "valid-64.png",
+        "bytes": 209,
+        "sha256": "10ecd2dc0abea4003c981030de88f9893eb79b2fc5ad96424273971c38a07914"
+      },
+      "expected": {
+        "schema": 2,
+        "settingsVersion": 2,
+        "oldAssetSha256": "10ecd2dc0abea4003c981030de88f9893eb79b2fc5ad96424273971c38a07914",
+        "recordScore": 12345,
+        "master": 50,
+        "bgm": 40,
+        "se": 60,
+        "voiceDefault": 75
+      }
+    },
+    {
+      "id": "future",
+      "meta": {
+        "schema": 999,
+        "revision": 7
+      },
+      "expected": "read-only; no overwrite"
+    },
+    {
+      "id": "abort",
+      "meta": {
+        "schema": 1,
+        "revision": 7
+      },
+      "fault": "abort transaction after draft settings write",
+      "expected": "revision7 and old values/hash unchanged"
+    },
+    {
+      "id": "epoch-rollback",
+      "currentEpoch": 4,
+      "backupEpoch": 3,
+      "expected": "older epoch may not resurrect cleared records; explicit warning and category rules"
+    },
+    {
+      "id": "timeout",
+      "fault": "no commit notification 10001ms; stored version unknown",
+      "expected": "UNKNOWN state then DB re-read before retry; no duplicate update"
+    }
+  ]
+}
