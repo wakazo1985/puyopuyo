@@ -1,0 +1,509 @@
+{
+  "stage": "01-G",
+  "date": "2026-12-22 JST",
+  "base": {
+    "sha": "bff176e5baebc469d138859eb1bd2e2934dccf36",
+    "tree": "a0ab826a50f56efaa56a04e85434c7a77cb60ebe"
+  },
+  "verifiedRoadmapCommit": "860c1d02dff1611da6c4e598c6a2aebceceb94bb",
+  "verifiedTree": "e1cb53b8f6672abb7dd0c757b56df8312f6a6ab0",
+  "decision": "01-G資料合格・01資料16/16完了",
+  "preSaveAudit": {
+    "checks": {
+      "stepIds": true,
+      "stepOrder": true,
+      "names": true,
+      "everyStageDetailed": true,
+      "featureIds": true,
+      "scope": true,
+      "requirementWork": true,
+      "featureOwners": true,
+      "featuresExact": true,
+      "featureAssignments": true,
+      "fullExclusions": true,
+      "testIds": true,
+      "testOwners": true,
+      "oldOwnerPreserved": true,
+      "testFields": true,
+      "testOriginalAndOverrides": true,
+      "testFixtures": true,
+      "physicalOwner": true,
+      "assetIds": true,
+      "assetOwners": true,
+      "assetLinks": true,
+      "replaceIds": true,
+      "packetIds": true,
+      "sourceCode": true,
+      "sourceUnique": true,
+      "legacyCode": true,
+      "build": true,
+      "qaCode": true,
+      "media": true,
+      "productFileRefs": true,
+      "scopeNoProductTests": true,
+      "coverageNoLooseIds": true,
+      "links": true,
+      "previousEvidence": true
+    },
+    "pass": 34,
+    "total": 34,
+    "failed": []
+  },
+  "postSaveAudit": {
+    "savedAll": true,
+    "sameStages": true,
+    "sameFeatures": true,
+    "sameTests": true,
+    "sameAssets": true,
+    "oneFinalTest": true,
+    "oneFinalFeature": true,
+    "oneAssetOwner": true,
+    "allFeatureRefs": true,
+    "sourcesExact": true,
+    "retainedOldRoadmap": true,
+    "currentRoadmapHeaders": true,
+    "currentProductPassZero": true,
+    "noOutOfScopeChanges": true
+  },
+  "postPass": 14,
+  "postTotal": 14,
+  "saveVerification": {
+    "main": "860c1d02dff1611da6c4e598c6a2aebceceb94bb",
+    "commit": "860c1d02dff1611da6c4e598c6a2aebceceb94bb",
+    "tree": "e1cb53b8f6672abb7dd0c757b56df8312f6a6ab0",
+    "result": [
+      {
+        "path": "ROADMAP_02.md",
+        "sha": "609531212da30271d086489b4b822e0e6777fe10",
+        "exact": true
+      },
+      {
+        "path": "docs/01/roadmap-20261222/STAGES.json",
+        "sha": "7e00387a7b0f750b9a4fd127048bc29fbd58236e",
+        "exact": true
+      },
+      {
+        "path": "docs/01/roadmap-20261222/REQUIREMENTS.json",
+        "sha": "b657801a09fbf91271b80a22bbe499874d626529",
+        "exact": true
+      },
+      {
+        "path": "docs/01/roadmap-20261222/TEST_EXECUTION.json",
+        "sha": "a8462d1de5fb4d3ca0988f35e7ec075144e7fb7d",
+        "exact": true
+      },
+      {
+        "path": "docs/01/roadmap-20261222/ASSET_ASSIGNMENTS.json",
+        "sha": "dec17633ab63cb95d6f675fc1a02cba680c2e2dc",
+        "exact": true
+      },
+      {
+        "path": "docs/01/roadmap-20261222/CODE_AND_DEPENDENCIES.json",
+        "sha": "5325ba59e9340e99f5fd035f7ba5387d5c53630c",
+        "exact": true
+      },
+      {
+        "path": "docs/01/roadmap-20261222/ROADMAP_02_LEGACY.md",
+        "sha": "6286df69c81cbe337d625012c75dde8a08e93646",
+        "exact": true
+      },
+      {
+        "path": "docs/01/roadmap-20261222/PRE_SAVE_AUDIT.json",
+        "sha": "70348e84a2846e8fcfcd4e69bb680e662df7952f",
+        "exact": true
+      }
+    ],
+    "truncated": false,
+    "mismatch": [],
+    "oldChanged": [],
+    "outside": [],
+    "valid": true
+  },
+  "gates": [
+    {
+      "number": 1,
+      "criterion": "ルール・得点・連鎖・全採用モード・難易度・対戦・キャラ選択仕様の確定（A）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/SCOPE_CONFIRMATION_20261218.md",
+          "sha": "aa707a758ce7228146a723e1df29044c5e6dbcfa"
+        },
+        {
+          "path": "docs/01/APPROVED_SCOPE_RULE_TRACE_20261218.md",
+          "sha": "717bb338e31d8f1c0955d7ab773d51bd6643992d"
+        },
+        {
+          "path": "docs/01/FEATURE_MATRIX.md",
+          "sha": "74b6b972634125346159cbc2925278fe443804d4"
+        }
+      ],
+      "result": "93ID／89残存、承認済み範囲と対戦・6能力・合体・各モードの境界"
+    },
+    {
+      "number": 2,
+      "criterion": "公開コード実物・ライセンス・上流テスト・依存・採用方式の確定（B）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/FEATURE_CODE_APPLICATION_TRACE_20261218.json",
+          "sha": "31b238816d143cbf32006271dad7c58a7b53188b"
+        },
+        {
+          "path": "docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md",
+          "sha": "bd53a94d75b82d579af5b6eaaef0f268ee5cf40f"
+        },
+        {
+          "path": "docs/01/handoff-20261222/REFERENCE_AUDIT.json",
+          "sha": "800b1400fb7d722fa15bbae36704f07c73bf9a85"
+        },
+        {
+          "path": "docs/01/roadmap-20261222/CODE_AND_DEPENDENCIES.json",
+          "sha": "5325ba59e9340e99f5fd035f7ba5387d5c53630c"
+        }
+      ],
+      "result": "固定原本/113追加＋79旧参照・53依存権利、未解決直接依存0"
+    },
+    {
+      "number": 3,
+      "criterion": "連鎖段階別SEの差し替え・プレビュー・保存・再生・例外の確定（C）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/assets/CURRENT_ASSET_CATALOG_20261218.json",
+          "sha": "334cc3c42b737f7d72887b47315e59f5fc1148cc"
+        },
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+          "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+        },
+        {
+          "path": "docs/01/design-20261218/storage.json",
+          "sha": "b5d3cb365ff641123e181c2096d864c9ad9c9b86"
+        }
+      ],
+      "result": "19段SE・旧11通常SE・追加SE・置換/保存/フォールバック"
+    },
+    {
+      "number": 4,
+      "criterion": "色別画像の差し替え・全接続方向/変形・描画・プレビュー・保存・復元の確定（C）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/assets/CURRENT_ASSET_CATALOG_20261218.json",
+          "sha": "334cc3c42b737f7d72887b47315e59f5fc1148cc"
+        },
+        {
+          "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+          "sha": "31962365cdc38a632df7327980d1bd459c383066"
+        },
+        {
+          "path": "docs/01/qa-20261222/case-extension.json",
+          "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+        }
+      ],
+      "result": "色別5、80方向＋10核、D/E対応と置換/復元"
+    },
+    {
+      "number": 5,
+      "criterion": "タイトル演出・モード・キャラ選択と個性の反映・対戦・結果・全画面遷移・設定の確定（D）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/UI_FINAL_DESIGN_20261218.md",
+          "sha": "61b4c58c0bd4282218df5b02767e484c220cb980"
+        },
+        {
+          "path": "docs/01/design-20261218/state-flow.json",
+          "sha": "5cc301a665739b9a78b505f5cec23f25ca927844"
+        },
+        {
+          "path": "docs/01/DESIGN_CLOSURE_AUDIT_20261222.json",
+          "sha": "f36479161b9bebbaf1b835285a05d98d6700c333"
+        }
+      ],
+      "result": "承認B、6キャラ・30画面193状態720辺29経路・タイトル等"
+    },
+    {
+      "number": 6,
+      "criterion": "BGM差し替え・画面別再生・ループ・音量・再生条件の確定（C）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/assets/CURRENT_ASSET_CATALOG_20261218.json",
+          "sha": "334cc3c42b737f7d72887b47315e59f5fc1148cc"
+        },
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        }
+      ],
+      "result": "標準3＋キャラ別6曲、音量/ループ/許可・試聴と置換"
+    },
+    {
+      "number": 7,
+      "criterion": "PCキーボード・マウス・パッド・割当て・入力異常の確定（D）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/design-20261218/control.json",
+          "sha": "e01efd04e7690045cf05977d727aba2426b34ba6"
+        },
+        {
+          "path": "docs/01/CONTROL_SPEC.md",
+          "sha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7"
+        },
+        {
+          "path": "docs/01/DESIGN_CLOSURE_AUDIT_20261222.json",
+          "sha": "f36479161b9bebbaf1b835285a05d98d6700c333"
+        }
+      ],
+      "result": "旧10＋6追加、操作・切断・フォーカス・割当て"
+    },
+    {
+      "number": 8,
+      "criterion": "設定・素材・選択/CPU設定・記録の保存/復元/初期化/移行の確定（D）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/design-20261218/storage.json",
+          "sha": "b5d3cb365ff641123e181c2096d864c9ad9c9b86"
+        },
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        },
+        {
+          "path": "docs/01/qa-20261222/storage-fixtures.json",
+          "sha": "6ef1ff584a5f95226094822b982fae4258ae370d"
+        }
+      ],
+      "result": "10保存分類、92素材/旧38保持・移行/復旧/バックアップ"
+    },
+    {
+      "number": 9,
+      "criterion": "全標準素材・全画面背景・ステージ/キャラ別採用差分・キャラ別表情/反応・タイトル演出・接続素材・自作仕様又は権利確認済み代替の確定（C）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/assets/CURRENT_ASSET_CATALOG_20261218.json",
+          "sha": "334cc3c42b737f7d72887b47315e59f5fc1148cc"
+        },
+        {
+          "path": "docs/01/assets/ASSET_CLOSURE_AUDIT_20261218.json",
+          "sha": "275a220959c279b2c87d2488b15c09e1b754bb13"
+        },
+        {
+          "path": "docs/01/handoff-20261222/ASSET_RIGHTS_WORK_INDEX.json",
+          "sha": "fba4095f2ef1169584b33c7f733619d337c663f2"
+        },
+        {
+          "path": "docs/01/roadmap-20261222/ASSET_ASSIGNMENTS.json",
+          "sha": "dec17633ab63cb95d6f675fc1a02cba680c2e2dc"
+        }
+      ],
+      "result": "491仕様、7舞台21層・60反応・72声・権利原本104固定"
+    },
+    {
+      "number": 10,
+      "criterion": "全オプションの採否・必要性・承認が証拠付きで確定、無断切捨てなし（F）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/SCOPE_CONFIRMATION_20261218.md",
+          "sha": "aa707a758ce7228146a723e1df29044c5e6dbcfa"
+        },
+        {
+          "path": "docs/01/DECISIONS.md",
+          "sha": "5951d3906edc0078fe4a25696d1cae03ef5e422e"
+        },
+        {
+          "path": "docs/01/handoff-20261222/INDEPENDENT_COMPLETENESS_AUDIT.json",
+          "sha": "e457281dc24b1e8b1a3d89353ee520831ebd5e16"
+        }
+      ],
+      "result": "ユーザー承認・最新削除・無断除外なし、未決定0"
+    },
+    {
+      "number": 11,
+      "criterion": "独立機能棚卸しと機能・画面・素材・テスト・責任工程の網羅確認（F）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/handoff-20261222/INDEPENDENT_COMPLETENESS_AUDIT.json",
+          "sha": "e457281dc24b1e8b1a3d89353ee520831ebd5e16"
+        },
+        {
+          "path": "docs/01/HANDOFF_TRACE_CURRENT_20261222.json",
+          "sha": "63aacc4cce77201ec3f5336e8be50bc3f3dd112a"
+        },
+        {
+          "path": "docs/01/roadmap-20261222/REQUIREMENTS.json",
+          "sha": "b657801a09fbf91271b80a22bbe499874d626529"
+        }
+      ],
+      "result": "独立11資料31候補、対応漏れ0・93対応"
+    },
+    {
+      "number": 12,
+      "criterion": "全テスト用データ・期待結果・実行環境・合否基準準備（E）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/qa-20261222/case-extension.json",
+          "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+        },
+        {
+          "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+          "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        },
+        {
+          "path": "docs/01/QA_CLOSURE_AUDIT_20261222.json",
+          "sha": "36c58acbf08cb69683b0bd4d107c6477e6f27450"
+        },
+        {
+          "path": "docs/01/roadmap-20261222/TEST_EXECUTION.json",
+          "sha": "a8462d1de5fb4d3ca0988f35e7ec075144e7fb7d"
+        }
+      ],
+      "result": "資料検査36/36、54＋32検査、fixture原本と実行基準"
+    },
+    {
+      "number": 13,
+      "criterion": "無追加費用のWindows .exe配布方針・制限・権利表示・製品検査条件の確定（E）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/DEPLOY_PLAN.md",
+          "sha": "f8881313b59b5622274531803627331cf1c2fb48"
+        },
+        {
+          "path": "docs/02/WINDOWS_DESKTOP_TARGET.md",
+          "sha": "7e425691e3f00fcbc80e571802bec3e9f8ef52ca"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        }
+      ],
+      "result": "無料Windows .exe、オフライン/権利/製品検査条件"
+    },
+    {
+      "number": 14,
+      "criterion": "全出典・取得日・版・原本・ハッシュ・調査証拠保存（F）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/HANDOFF_CLOSURE_AUDIT_20261222.json",
+          "sha": "0b4b56d152a35c24c7e85cb0525b7a8e104da89b"
+        },
+        {
+          "path": "docs/01/handoff-20261222/REFERENCE_AUDIT.json",
+          "sha": "800b1400fb7d722fa15bbae36704f07c73bf9a85"
+        },
+        {
+          "path": "docs/01/roadmap-20261222/CODE_AND_DEPENDENCIES.json",
+          "sha": "5325ba59e9340e99f5fd035f7ba5387d5c53630c"
+        }
+      ],
+      "result": "原本718、旧79/追加113/依存151/素材104/QA13の保存・再取得証拠"
+    },
+    {
+      "number": 15,
+      "criterion": "引継ぎ・採否・機能台帳の必須未決定/未解決/未承認除外0（F）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "docs/01/HANDOFF_TO_02.md",
+          "sha": "b46c80237c1b940744918714c29e796fc286a7a7"
+        },
+        {
+          "path": "docs/01/HANDOFF_CLOSURE_AUDIT_20261222.json",
+          "sha": "0b4b56d152a35c24c7e85cb0525b7a8e104da89b"
+        },
+        {
+          "path": "docs/01/handoff-20261222/INDEPENDENT_COMPLETENESS_AUDIT.json",
+          "sha": "e457281dc24b1e8b1a3d89353ee520831ebd5e16"
+        }
+      ],
+      "result": "引継ぎ、採否、未決定/未承認除外/資料対応漏れ0。製品未試験は02"
+    },
+    {
+      "number": 16,
+      "criterion": "ROADMAP_02.mdの完成・全仕様との独立整合性検査・保存再取得（G）",
+      "pass": true,
+      "evidence": [
+        {
+          "path": "ROADMAP_02.md",
+          "sha": "609531212da30271d086489b4b822e0e6777fe10"
+        },
+        {
+          "path": "docs/01/roadmap-20261222/STAGES.json",
+          "sha": "7e00387a7b0f750b9a4fd127048bc29fbd58236e"
+        },
+        {
+          "path": "docs/01/roadmap-20261222/REQUIREMENTS.json",
+          "sha": "b657801a09fbf91271b80a22bbe499874d626529"
+        },
+        {
+          "path": "docs/01/roadmap-20261222/TEST_EXECUTION.json",
+          "sha": "a8462d1de5fb4d3ca0988f35e7ec075144e7fb7d"
+        },
+        {
+          "path": "docs/01/roadmap-20261222/ASSET_ASSIGNMENTS.json",
+          "sha": "dec17633ab63cb95d6f675fc1a02cba680c2e2dc"
+        },
+        {
+          "path": "docs/01/roadmap-20261222/CODE_AND_DEPENDENCIES.json",
+          "sha": "5325ba59e9340e99f5fd035f7ba5387d5c53630c"
+        },
+        {
+          "path": "docs/01/roadmap-20261222/PRE_SAVE_AUDIT.json",
+          "sha": "70348e84a2846e8fcfcd4e69bb680e662df7952f"
+        }
+      ],
+      "result": "旧13工程・93要件/86群/491ID/192コード参照の責任・独立照合・8資料全文再取得"
+    }
+  ],
+  "gatePass": 16,
+  "gateTotal": 16,
+  "counts": {
+    "stages": 13,
+    "features": 93,
+    "active": 89,
+    "excluded": 4,
+    "legacyCases": 54,
+    "newCases": 32,
+    "tests": 86,
+    "assets": 491,
+    "replacements": 92,
+    "packets": 15,
+    "sourceRefs": 113,
+    "uniqueSources": 99,
+    "legacySourceRefs": 79,
+    "buildRefs": 151,
+    "qaDesktopRefs": 13,
+    "mediaOriginals": 104,
+    "productPass": 0
+  },
+  "productTests": 0,
+  "productPass": 0,
+  "next": "02-A｜01引継ぎ・技術/素材基盤の固定（現行範囲で再着手・未開始）",
+  "notes": [
+    "02-A〜Mの製品未合格、旧L失敗/物理実機未実施を保持",
+    "旧5テストの最終責務を物理Lに移し旧担当部分検査維持",
+    "02と03のロードマップを混同せず03詳細制作は02後"
+  ]
+}
