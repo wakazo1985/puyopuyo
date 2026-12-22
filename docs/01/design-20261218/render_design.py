@@ -14,6 +14,9 @@ def font(n,bold=False,serif=False): return ImageFont.truetype(F_S if serif else 
 def wrap(d,t,f,maxw):
     out=[];cur=''
     for ch in t:
+        if ch=='\n':
+            if cur:out.append(cur);cur=''
+            continue
         if cur and d.textlength(cur+ch,font=f)>maxw:
             out.append(cur);cur=ch
         else:cur+=ch
@@ -43,19 +46,19 @@ def background(d,kind):
         leaf(d,x,28+(i%3)*12,48,24,'#D4C9AD')
         leaf(d,1260-i*174,610-(i%2)*15,42,22,'#91A77F')
 def board(d,x,y,w,h,label):
-    d.rounded_rectangle((x-2,y-2,x+w+2,y+h+2),radius=5,fill=COL['board'],outline=COL['line'],width=2)
+    d.rounded_rectangle((x-2,y-2,x+w+2,y+h+2),radius=5,fill=COL['board'],outline=COL['boardEdge'],width=2)
     rows=13 if '6×13' in label else 12
     cell=w/6; ch=h/rows
     for j in range(1,6):
         xx=round(x+j*cell);d.line((xx,y,xx,y+h),fill=COL['grid'])
     for j in range(1,rows):
         yy=round(y+j*ch);d.line((x,yy,x+w,yy),fill=COL['grid'])
-    colors=['#B75452','#78925A','#477E91','#C39D4C','#8F77A2']
+    colors=['#B75452','#78925A','#416F82','#C39D4C','#8F77A2']
     for j in range(6):
-        for i in range(2+(j%3)):
+        for i in range(0 if '空盤面' in label else 2+(j%3)):
             cc=(j*2+i)%5; bx=x+j*cell+cell*.12;by=y+(rows-1-i)*ch+ch*.12
             d.rounded_rectangle((round(bx),round(by),round(bx+cell*.76),round(by+ch*.76)), radius=max(2,round(cell*.23)),fill=colors[cc],outline='#FFF9EA',width=1)
-            d.text((bx+cell*.38,by+ch*.36),str(cc+1),font=font(max(14,round(cell*.35)),True),anchor='mm',fill='#171417')
+            d.text((bx+cell*.38,by+ch*.36),str(cc+1),font=font(max(14,round(cell*.35)),True),anchor='mm',fill=('#171417' if cc in (1,3,4) else '#FFFBF3'))
     if 'CPU' in label or 'P1' in label:
         d.text((x+w/2,y+8),label,font=font(16,True),fill='#FFFBF3',anchor='mt')
 def portrait(d,x,y,w,h,label):

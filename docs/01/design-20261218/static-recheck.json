@@ -1,0 +1,16 @@
+{
+  "states": 193,
+  "edges": 720,
+  "routes": 29,
+  "screens": 30,
+  "regions": 253,
+  "intentionalOverlayPairs": 16,
+  "contrast": 15,
+  "actions": 16,
+  "records": 10,
+  "assets": 92,
+  "features": 93,
+  "events": 18,
+  "errors": [],
+  "scope": "static research data only; no game/UI/Windows validation"
+}
