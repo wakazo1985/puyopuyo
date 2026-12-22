@@ -1,0 +1,194 @@
+{
+  "stage": "01-D",
+  "verifiedAt": "2026-12-22 JST",
+  "decision": "資料合格",
+  "scope": "静的資料・保存再取得。実際の製品機能・原画・音・実機・ガード・性能は未検証。",
+  "head": "384f00073b254c7911483557e0403194750a29b2",
+  "expected": "384f00073b254c7911483557e0403194750a29b2",
+  "tree": "a7018077f88a70641b85cb7aebca841e7d43e328",
+  "finalFiles": 24,
+  "mismatches": [],
+  "previousFiles": 1770,
+  "currentFiles": 1787,
+  "outsideChanges": [],
+  "deletions": [],
+  "previousChanged": [
+    "docs/01/CONTROL_SPEC.md",
+    "docs/01/DECISIONS.md",
+    "docs/01/SCREEN_FLOW.md",
+    "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+    "docs/01/STATUS.md",
+    "docs/01/UI_WIREFRAMES.md",
+    "docs/01/VISUAL_DESIGN_SCOPE.md"
+  ],
+  "statusExact": true,
+  "treesTruncated": false,
+  "base": "1d70f328f0e640295a6a9e10a017eb3cf3bb8f61",
+  "legacyGraph": {
+    "docsExact": 9,
+    "docsExpected": 9,
+    "docsMismatches": [],
+    "oldStates": 90,
+    "oldEdges": 251,
+    "missingStates": [],
+    "missingEdges": [],
+    "newStates": 193,
+    "newEdges": 720,
+    "stateFlowSHA": "5cc301a665739b9a78b505f5cec23f25ca927844"
+  },
+  "verifiedBlobEntries": [
+    {
+      "path": "docs/01/SCREEN_FLOW.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "523cf039880e426d6c9d7dfc0d9abd20607dc5a5"
+    },
+    {
+      "path": "docs/01/CONTROL_SPEC.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7"
+    },
+    {
+      "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+    },
+    {
+      "path": "docs/01/UI_WIREFRAMES.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "242da1119660740f77e2a06c3513b2194184a4d7"
+    },
+    {
+      "path": "docs/01/design-20261218/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "177fd29b3254ca24ee7c67b98abbcd15af9190e3"
+    },
+    {
+      "path": "docs/01/VISUAL_DESIGN_SCOPE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "254a0947304bb5f9619483ddca8a3c2acf8a830c"
+    },
+    {
+      "path": "docs/01/DECISIONS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05a58472942249603ba474b242636adcdd8b1083"
+    },
+    {
+      "path": "docs/01/STATUS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddd1771c5d37d54aa16fdc1f386f295ee2039cce"
+    },
+    {
+      "path": "docs/01/UI_FINAL_DESIGN_20261218.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61b4c58c0bd4282218df5b02767e484c220cb980"
+    },
+    {
+      "path": "docs/01/design-20261218/static-recheck.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3f560d2b9f4b022cef8d09a54668aafd46a6d15"
+    },
+    {
+      "path": "docs/01/design-20261218/verify_design.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44be9256c6287618ccc0ea584c05ccc361588447"
+    },
+    {
+      "path": "docs/01/design-20261218/render_design.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "953c5f5c7d55b48c2b6a7b5e2bf984f07a8a4a2f"
+    },
+    {
+      "path": "docs/01/design-20261218/storage.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5d3cb365ff641123e181c2096d864c9ad9c9b86"
+    },
+    {
+      "path": "docs/01/design-20261218/design-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d40f1ed8c4a8b80e846c29a9871501cca63c2e3"
+    },
+    {
+      "path": "docs/01/design-20261218/layouts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca48f645caf7a54353d3e3e2cf2992d54c6b4487"
+    },
+    {
+      "path": "docs/01/design-20261218/control.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e01efd04e7690045cf05977d727aba2426b34ba6"
+    },
+    {
+      "path": "docs/01/design-20261218/feature-trace.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1028b9e12dcdc3f3fa6260cfc730ad99b00ceef7"
+    },
+    {
+      "path": "docs/01/design-20261218/B-wireframes-5.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2344387a8178b05489860baa53b2726aff37824a"
+    },
+    {
+      "path": "docs/01/design-20261218/events.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed0c2edfa017156caaa3bba35b82cc48ee371104"
+    },
+    {
+      "path": "docs/01/design-20261218/B-wireframes-4.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32b6ac9df516b6d1a8d193201a3ca326aa84c5b9"
+    },
+    {
+      "path": "docs/01/design-20261218/state-flow.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cc301a665739b9a78b505f5cec23f25ca927844"
+    },
+    {
+      "path": "docs/01/design-20261218/B-wireframes-3.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d70cacc4e64d185efdee12a2fdfdc18c752f7e8b"
+    },
+    {
+      "path": "docs/01/design-20261218/B-wireframes-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cc88da967e651bea37e2c651dc7e46e0325c601"
+    },
+    {
+      "path": "docs/01/design-20261218/B-wireframes-2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2d7cf44192a78b9aff1c67346d37609eab21ef3"
+    }
+  ],
+  "checks": {
+    "files24": "GitHub tree SHA match",
+    "docs9": "exact content match",
+    "oldCodeAndRoadmap": "outside docs/01 unchanged",
+    "deletions": 0,
+    "staticRecheck": "errors=[]",
+    "next": "01-E",
+    "blocked": "02/03 until 01-A through G pass"
+  }
+}
