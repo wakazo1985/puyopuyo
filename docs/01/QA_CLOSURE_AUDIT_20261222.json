@@ -1,0 +1,254 @@
+{
+  "stage": "01-E",
+  "date": "2026-12-22 JST",
+  "decision": "資料合格",
+  "scope": "Reference input/expectation and static data checks. Product tests, upstream test execution, actual Windows11 physical/CPU/inspections not performed. No 02 or 03 progression.",
+  "head": "784b1fd8108827ff130f75d9264ea9b319176e2b",
+  "expected": "784b1fd8108827ff130f75d9264ea9b319176e2b",
+  "tree": "9b81b5daf5cdef38dec324cd1526774289236c5c",
+  "treeMatch": true,
+  "truncated": false,
+  "files": 34,
+  "mismatch": [],
+  "deleted": [],
+  "outside": [],
+  "allChanged": 34,
+  "originalLegacyFileFieldsExact": true,
+  "legacyPlans": 54,
+  "newGroups": 32,
+  "requirements": 93,
+  "excluded": 4,
+  "missingFixtures": [],
+  "referenceFiles": 113,
+  "referenceMismatches": [],
+  "upstream": 13,
+  "upstreamMismatch": [],
+  "docsExact": 8,
+  "docDiff": [],
+  "base": "0231c7831af8d1f295bb6e27daf33cb01534ef23",
+  "fixtureAudit": {
+    "pass": 36,
+    "total": 36,
+    "productTests": 0,
+    "reproductionFileEquality": "13/13",
+    "media": 7,
+    "boardInputs": 40,
+    "attack": 11,
+    "queue": 7,
+    "delivery": 3,
+    "fusion": 12,
+    "massClear": 7,
+    "ability": 6,
+    "tutorials": 14,
+    "backup": 14,
+    "strictBase64": 6,
+    "schemaScenarios": 5
+  },
+  "verifiedEntries": [
+    {
+      "path": "docs/01/qa-20261222/oversize-dimension.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dd2522de9e733b658f8a48f23e416a981dae798"
+    },
+    {
+      "path": "docs/01/qa-20261222/generate_catalog.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7ebf668b1f6e71df7296bfb5306b8cb0d8b4433"
+    },
+    {
+      "path": "docs/01/qa-20261222/generate_storage_fixtures.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e6186f11533a40aa87683c5c1c9fd615b17cb2e"
+    },
+    {
+      "path": "docs/01/qa-20261222/qa-audit-console.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f578169281fa181d8adb2cb966344c82c616178b"
+    },
+    {
+      "path": "docs/01/qa-20261222/generate_rule_fixtures.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6326bda8a8da45a64661c91fa83d59a16c2cb94"
+    },
+    {
+      "path": "docs/01/qa-20261222/verify_qa.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8372fc3c23fd29c68e8aac6b3e3bc91c64a4ba49"
+    },
+    {
+      "path": "docs/01/qa-20261222/case-extension.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+    },
+    {
+      "path": "docs/01/qa-20261222/test-media-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ac92bfff96f2c22c72e1603ffcc815697d0f1e6"
+    },
+    {
+      "path": "docs/01/qa-20261222/qa-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7433aa4e8cc6c420ca5a673fb2ce73745d245845"
+    },
+    {
+      "path": "docs/01/qa-20261222/broken.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6406496cc4cf65296e5abdfbc645bdb3d99e3b14"
+    },
+    {
+      "path": "docs/01/qa-20261222/reproduce.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9ab6f9ea857aa8d95a36470590d5f4bfdd974fc"
+    },
+    {
+      "path": "docs/01/qa-20261222/storage-fixtures.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ef1ff584a5f95226094822b982fae4258ae370d"
+    },
+    {
+      "path": "docs/01/qa-20261222/valid-64.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cbd320c4426836cde67f8f519a068f171a18784"
+    },
+    {
+      "path": "docs/01/qa-20261222/visual-fixtures.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d176135cfe9cb89fbd9a717fba12d0892d65bc01"
+    },
+    {
+      "path": "docs/01/qa-20261222/valid-200ms.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8537168aab4f5fffe2025cf7fb7320842e15c0b"
+    },
+    {
+      "path": "docs/01/qa-20261222/broken.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fe90b9d699ea96ae88ccfcea40ec11ba0d1e9be"
+    },
+    {
+      "path": "docs/01/qa-20261222/mismatch.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03f9e537a1be3100125aa3f8febdf8818b0c31cf"
+    },
+    {
+      "path": "docs/01/qa-20261222/valid-bg.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70a48abff678219fb559bc124b138d96cb8d5573"
+    },
+    {
+      "path": "docs/01/qa-20261222/rule-fixtures.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+    },
+    {
+      "path": "docs/01/TEST_CASES.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c73f862ad0520794b23b4da67602cf81c37e11b"
+    },
+    {
+      "path": "docs/01/DEPLOY_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8881313b59b5622274531803627331cf1c2fb48"
+    },
+    {
+      "path": "docs/01/COMPATIBILITY_MATRIX.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f486d5017454d489c1af2cbc4ab46054143880fd"
+    },
+    {
+      "path": "docs/01/QUALITY_CRITERIA.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+    },
+    {
+      "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+    },
+    {
+      "path": "docs/01/STATUS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8469ff897a019920bf8c67e8b2b19251e230023d"
+    },
+    {
+      "path": "docs/01/qa-20261222/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c52d2c8879c547126368374e12466e8fa021192c"
+    },
+    {
+      "path": "docs/01/qa-20261222/SOURCE_REFERENCE_INDEX.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fc22fe1a62eb5be7c13f3f96976153af217676a"
+    },
+    {
+      "path": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electronTest.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2105017a0d566ae66ca75476086bae68ae05993"
+    },
+    {
+      "path": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electron-window.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "735b62823a2ec725fbab9f49b1e4781888aebf7e"
+    },
+    {
+      "path": "docs/01/third_party/qa-desktop-20261222/electron/electron/spec/api-screen.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88a59f8eb0eaebc47b8a488c2f9f34b011fc8b5f"
+    },
+    {
+      "path": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electron-window-app.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2d8ebe758475516d3b4c3bde8e3c991b832cc55"
+    },
+    {
+      "path": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electron-app.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da709b60a196d5f1bf893c06c854641f5ae16446"
+    },
+    {
+      "path": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electron-tracing.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffb650645a7d52b36bd5d59c03f932c4619880f8"
+    },
+    {
+      "path": "docs/01/third_party/qa-desktop-20261222/microsoft/playwright/tests/electron/electron-app.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c725752e379c9834d4703a2755f95f17927ffbd6"
+    }
+  ],
+  "next": "01-F｜02制作・検証ロードマップへ落とし込む（詳細はROADMAP_01.mdの工程名）"
+}
