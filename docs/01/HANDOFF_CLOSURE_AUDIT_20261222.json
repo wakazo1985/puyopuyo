@@ -1,0 +1,169 @@
+{
+  "stage": "01-F",
+  "base": "ffc8453da824f1765e60b7f67c3a9a7af3375717",
+  "verifiedCommit": "d5febfdeaa3312fa0b443dfc05cd0be5301ed13b",
+  "verifiedTree": "7599a9f6832939b911a7d02faaa0b4bff9a9c51e",
+  "date": "2026-12-22 JST",
+  "checks": {
+    "requirements": true,
+    "legacy": true,
+    "scope": true,
+    "testGroups": true,
+    "refs": true,
+    "retained": true,
+    "excluded": true,
+    "sourceFiles": true,
+    "sourceRights": true,
+    "oldTech": true,
+    "assetOriginals": true,
+    "assetSpec": true,
+    "replacements": true,
+    "screens": true,
+    "independent": true,
+    "productPass": true,
+    "repoSave": true,
+    "allSourceAudit": true
+  },
+  "pass": 18,
+  "total": 18,
+  "saveVerification": {
+    "main": "d87009066a5cc99b4ffb20b33c8e0334122053e0",
+    "commit": "d87009066a5cc99b4ffb20b33c8e0334122053e0",
+    "tree": "d97283b6d2a108b3cf8d1bb4b6505d78331b913e",
+    "treeCount": 2448,
+    "truncated": false,
+    "expectedEntries": [],
+    "sourceDiff": [],
+    "outside": [],
+    "readResults": [
+      {
+        "path": "docs/01/HANDOFF_TRACE_CURRENT_20261222.json",
+        "sha": "ce445ff331e06ec7edb70e64cf4fbdcdb47e937a",
+        "match": true,
+        "length": 716367
+      },
+      {
+        "path": "docs/01/handoff-20261222/ASSET_RIGHTS_WORK_INDEX.json",
+        "sha": "fba4095f2ef1169584b33c7f733619d337c663f2",
+        "match": true,
+        "length": 474049
+      },
+      {
+        "path": "docs/01/handoff-20261222/INDEPENDENT_COMPLETENESS_AUDIT.json",
+        "sha": "e457281dc24b1e8b1a3d89353ee520831ebd5e16",
+        "match": true,
+        "length": 23095
+      },
+      {
+        "path": "docs/01/handoff-20261222/REFERENCE_AUDIT.json",
+        "sha": "800b1400fb7d722fa15bbae36704f07c73bf9a85",
+        "match": true,
+        "length": 9672
+      },
+      {
+        "path": "docs/01/handoff-20261222/verify_handoff.py",
+        "sha": "02e2339eec740009c72628f6dadadbbfa833cb99",
+        "match": true,
+        "length": 3702
+      },
+      {
+        "path": "docs/01/handoff-20261222/originals/web-platform-tests/wpt/LICENSE.md",
+        "sha": "39c46d03ac2988226f949ee7ab3c7347d5481bd8",
+        "match": true,
+        "length": 1499
+      },
+      {
+        "path": "docs/01/HANDOFF_TO_02.md",
+        "sha": "b46c80237c1b940744918714c29e796fc286a7a7",
+        "match": true,
+        "length": 6985
+      },
+      {
+        "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
+        "sha": "39a768da3ba1a573094e7bb49516589beead31f3",
+        "match": true,
+        "length": 19515
+      },
+      {
+        "path": "docs/01/EVIDENCE_LOG.md",
+        "sha": "55482d06d427278fcf1131e2405ab5bf5afe6eb8",
+        "match": true,
+        "length": 7844
+      },
+      {
+        "path": "docs/01/DECISIONS.md",
+        "sha": "5951d3906edc0078fe4a25696d1cae03ef5e422e",
+        "match": true,
+        "length": 9548
+      },
+      {
+        "path": "docs/01/STATUS.md",
+        "sha": "e00e277ff056c44520a474acae1fcc1d8f36ef6a",
+        "match": true,
+        "length": 11905
+      }
+    ],
+    "treeMatch": true,
+    "readMatch": true
+  },
+  "counts": {
+    "rows": 93,
+    "retained": 89,
+    "excluded": 4,
+    "legacy": 61,
+    "groups": 86,
+    "assetEntries": 491,
+    "replacementIds": 92,
+    "screens": 30,
+    "states": 193,
+    "edges": 720,
+    "productPass": 0
+  },
+  "productTests": 0,
+  "method": "re-fetched current committed JSON and full non-truncated GitHub tree; static JS verification reproduces checks; optional Python git-checkout script not executed here",
+  "next": "01-G｜02「制作・検証」詳細ロードマップの制作【必須】",
+  "repairedReferences": [
+    {
+      "id": "PLAN-060",
+      "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
+      "oldSha": "bbcd256090ed8e268b61d8b989fa4311ae3de7e5",
+      "newSha": "39a768da3ba1a573094e7bb49516589beead31f3"
+    },
+    {
+      "id": "PLAN-061",
+      "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
+      "oldSha": "bbcd256090ed8e268b61d8b989fa4311ae3de7e5",
+      "newSha": "39a768da3ba1a573094e7bb49516589beead31f3"
+    }
+  ],
+  "finalDataVerification": {
+    "readExact": true,
+    "treeTruncated": false,
+    "unintendedExistingChanges": [],
+    "entryMismatch": [],
+    "outside": [],
+    "sourceFiles": true
+  },
+  "decision": "01-F 資料合格 / 01-Gへ移行可。01全体完了ではない",
+  "independentCandidates": {
+    "total": 31,
+    "covered": 25,
+    "approvedExclusions": 4,
+    "comparisonOnly": 2,
+    "unmatched": 0
+  },
+  "originals": {
+    "legacyRefs": 79,
+    "additionalRefs": 113,
+    "archiveRefs": 718,
+    "buildRefs": 151,
+    "mediaOriginals": 104,
+    "qaDesktopOriginals": 13,
+    "additionalWptLicense": 1
+  },
+  "limitations": [
+    "Current product tests 0; all physical Windows tests pending",
+    "Static verifier executed on retrieved committed JSON and verified tree; optional Python script for Git clone not executed",
+    "B design approved; final artwork/audio not produced, initial values not balanced in real gameplay"
+  ]
+}
