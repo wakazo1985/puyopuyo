@@ -1,0 +1,242 @@
+{
+  "stage": "01-F",
+  "date": "2026-12-22 JST",
+  "base": "ffc8453da824f1765e60b7f67c3a9a7af3375717",
+  "method": "GitHub recursive tree SHA verification and actual original license fetch; static correspondence, not product tests",
+  "counts": {
+    "rows": 93,
+    "retained": 89,
+    "excluded": 4,
+    "legacy": 61,
+    "groups": 86,
+    "assetEntries": 491,
+    "replacementIds": 92,
+    "screens": 30,
+    "states": 193,
+    "edges": 720,
+    "productPass": 0
+  },
+  "sourceChecks": [
+    {
+      "group": "legacySource",
+      "count": 79,
+      "matched": 79,
+      "mismatches": []
+    },
+    {
+      "group": "legacyAsset",
+      "count": 48,
+      "matched": 48,
+      "mismatches": []
+    },
+    {
+      "group": "legacyLicense",
+      "count": 22,
+      "matched": 22,
+      "mismatches": []
+    },
+    {
+      "group": "legacyLedger",
+      "count": 21,
+      "matched": 21,
+      "mismatches": []
+    },
+    {
+      "group": "packets",
+      "count": 113,
+      "matched": 113,
+      "mismatches": []
+    },
+    {
+      "group": "build",
+      "count": 151,
+      "matched": 151,
+      "mismatches": []
+    },
+    {
+      "group": "newAsset",
+      "count": 104,
+      "matched": 104,
+      "mismatches": []
+    },
+    {
+      "group": "qaNew",
+      "count": 13,
+      "matched": 13,
+      "mismatches": []
+    },
+    {
+      "group": "archiveManifests",
+      "count": 718,
+      "matched": 718,
+      "mismatches": []
+    }
+  ],
+  "sourceManifests": [
+    {
+      "path": "docs/01/third_party/ability-fusion-rule-research/MANIFEST.json",
+      "sha": "1f6277bae54f1ad67002ed4a39ecff2dda253b0a"
+    },
+    {
+      "path": "docs/01/third_party/cpu-versus-rule-research/MANIFEST.json",
+      "sha": "08bd120d5effbb76a5e6841b0834c8eecec01e6f"
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/HOST_MANIFEST.json",
+      "sha": "c9be8bc5cfc840090726073581f8eeec5c6308eb"
+    },
+    {
+      "path": "docs/01/third_party/desktop-build-dependency-research/NPM_MANIFEST.json",
+      "sha": "2433dcff44ad0bccdb8b38a290479b7548adc032"
+    },
+    {
+      "path": "docs/01/third_party/local-play-storage-research/MANIFEST.json",
+      "sha": "bd1fb7ad0b03c5aa828ba70fab3ceb14baaa5f26"
+    },
+    {
+      "path": "docs/01/third_party/replay-backup-validation-research/MANIFEST.json",
+      "sha": "856fb6a475d60e79e5fec71c1bb12b44fab91eda"
+    },
+    {
+      "path": "docs/01/third_party/runtime-boundary-research/MANIFEST.json",
+      "sha": "4d2740316a22d54f9f662f8945d037966d026193"
+    },
+    {
+      "path": "docs/01/third_party/tutorial-challenge-audio-research/MANIFEST.json",
+      "sha": "d0eafca7c2ff678d8d6d83b79fb23f9c452537f4"
+    },
+    {
+      "path": "docs/01/third_party/visual-interaction-rule-research/MANIFEST.json",
+      "sha": "7b33e7a0f9c977ef47933eb1f974672e5513eb4b"
+    }
+  ],
+  "baseSpecDelta": [
+    {
+      "path": "docs/01/RULE_SPEC.md",
+      "sha": "ef00402d23dfb9ab747195c8c4158b888c3cd9ae",
+      "currentSha": "2463c7717956474be1d92c7a526ea63a0f5fbee7",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+      "sha": "77c773ce3470d6ea589cc70392f46e0a4501d9de",
+      "currentSha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/assets/ASSET_MANIFEST.json",
+      "sha": "5feff7c6c6dc3fb770a0cb1670676d8bf1ce5fa6",
+      "currentSha": "4a84ed3413bcc80e2ebdfe2809268513279be24c",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+      "sha": "33b5bb1dbd7102268e081c138ddbeb26e4bd1240",
+      "currentSha": "bde56cc380cbcf94cb85fa30824730609aedc429",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/SCREEN_FLOW.md",
+      "sha": "b541b93e7a6399322cc6d3ad1203cb7a840c45ef",
+      "currentSha": "523cf039880e426d6c9d7dfc0d9abd20607dc5a5",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+      "sha": "ea5aa88631372be4f81226b2eae66af95a620a62",
+      "currentSha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+      "sha": "103193b287f8f7ec0f7e9f1d910a96915a65ede9",
+      "currentSha": "31962365cdc38a632df7327980d1bd459c383066",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/CONTROL_SPEC.md",
+      "sha": "5fbad2088a0d63fabde4ad4c00a9f8524aa8e9b4",
+      "currentSha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/COMPATIBILITY_MATRIX.md",
+      "sha": "9ee8c8570faac811038ea0a683a42ff00c71b8cb",
+      "currentSha": "f486d5017454d489c1af2cbc4ab46054143880fd",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/UI_WIREFRAMES.md",
+      "sha": "55c8b16a4be4ee79ce63f6aa070ba8dd3f0e11bb",
+      "currentSha": "242da1119660740f77e2a06c3513b2194184a4d7",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/DEPLOY_PLAN.md",
+      "sha": "67c754b4176a8a2d26b508305fec54f85d1e03c0",
+      "currentSha": "f8881313b59b5622274531803627331cf1c2fb48",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/QUALITY_CRITERIA.md",
+      "sha": "4fcb5310a9f6ba8be5a417db94e81c99335f5c0e",
+      "currentSha": "c2c06decfe295cfb89398a5672ddde2f33987ca5",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/MODE_SCOPE.md",
+      "sha": "668ba98954dfbebdf582f607957b3b934608dc3d",
+      "currentSha": "d1a131a046d1daec8ce7f1ad0063e7fb87b6df7c",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/TECH_DEPENDENCIES.md",
+      "sha": "18d243bba62272594d31f1462543661f86d8e805",
+      "currentSha": "39e3ec8927b1b34ac8e9a8a4f064cc6b56113dbd",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/ASSET_REGISTER.md",
+      "sha": "bc5afbb04dd25777b6cfc60564f07b1453120982",
+      "currentSha": "19df53911af2e9b895efd84daa87d71088e632aa",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+      "sha": "806d3d582dc9e5171db0b51377a9b170619355be",
+      "currentSha": "a23131cf0cc0363a4362efd83c7a42fdee7576d0",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "ROADMAP_02.md",
+      "sha": "fd11d13c564090fe40509aacd9cd28a53bc2c45d",
+      "currentSha": "6286df69c81cbe337d625012c75dde8a08e93646",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/FEATURE_MATRIX.md",
+      "sha": "831824fcc0f626af6f48feb5e0e91164cec6ae42",
+      "currentSha": "74b6b972634125346159cbc2925278fe443804d4",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    }
+  ],
+  "independent": {
+    "independentSources": 11,
+    "candidates": 31,
+    "covered": 25,
+    "excluded": 4,
+    "comparisonOnly": 2,
+    "unmatched": 0
+  },
+  "issues": [],
+  "assetEntries": 491,
+  "sourceRights": {
+    "wptNew": {
+      "path": "docs/01/handoff-20261222/originals/web-platform-tests/wpt/LICENSE.md",
+      "sha": "39c46d03ac2988226f949ee7ab3c7347d5481bd8",
+      "upstream": "https://github.com/web-platform-tests/wpt/blob/22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8/LICENSE.md"
+    }
+  },
+  "productTest": 0,
+  "finalSaveVerification": "separate closure audit after commit re-fetch"
+}

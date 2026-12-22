@@ -1,3 +1,111 @@
+# 01-F 現行 要件・検査追跡（2026-12-22 JST）
+
+[機械可読93要件・86検査群の全文](HANDOFF_TRACE_CURRENT_20261222.json)。旧61ID/54群を保持し、残存89、全体除外4。部分除外は01-A最新承認記録を優先。以下の担当は既存02工程IDへの紐付けで、01-G詳細ロードマップは未作成。
+
+| 要件 | 採否 | 02担当 | 検査ID |
+|---|---|---|---|
+| RULE-001 盤面 | 02必須 | 02-B, 02-L | TC-R08, TC-R12, E-MODE-PROBLEM, E-CPU-LEGAL |
+| RULE-002 組ぷよ | 02必須 | 02-B, 02-K, 02-L | TC-R12, TC-R11, E-FUSION-RESOLVE, E-CPU-LEGAL |
+| RULE-003 操作状態 | 02必須 | 02-B, 02-C, 02-K, 02-L | TC-R07, TC-R14, TC-R10, TC-R13, E-CPU-LEGAL |
+| RULE-004 消去 | 02必須 | 02-B, 02-E, 02-K, 02-L | TC-R01, TC-R02, TC-R03, TC-R04, E-FUSION-RESERVE, E-FUSION-RESOLVE |
+| RULE-005 連鎖 | 02必須 | 02-B, 02-E, 02-K, 02-L | TC-R05, TC-R06, TC-R11, E-FUSION-RESERVE, E-FUSION-RESOLVE |
+| RULE-006 得点 | 02必須 | 02-B, 02-K, 02-E, 02-L | TC-R09, TC-R11, E-FUSION-RESERVE, E-FUSION-RESOLVE |
+| RULE-007 ゲーム状態 | 02必須 | 02-C, 02-D, 02-J, 02-I, 02-K, 02-L | TC-R10, TC-U01, TC-U02, TC-R14, E-VS-RESULT, E-VS-PAUSE |
+| RULE-008 難易度 | 採用 | 02-C, 02-B, 02-K, 02-D, 02-L | TC-R13, E-CPU-LEGAL, E-CPU-BUDGET, E-MODE-TRAIN |
+| RULE-009 モード | 採用 | 02-D, 02-J, 02-K, 02-B, 02-L | TC-M01, E-MODE-TRAIN, E-MODE-LIMIT |
+| RULE-010 対戦 | 部分採用 | 02-B, 02-C, 02-K, 02-E, 02-L | TC-M02, E-CPU-LEGAL, E-VS-ATTACK |
+| UI-011 タイトル | 02必須 | 02-D, 02-E, 02-J, 02-H, 02-L | TC-U01, TC-A05, TC-A06, TC-P03, E-UI-ROUTES, E-VIS-TITLE |
+| UI-012 ゲーム画面 | 02必須 | 02-E, 02-B, 02-C, 02-K, 02-D, 02-L | TC-U03, TC-I04, TC-R10, E-UI-ROUTES, E-VIS-SCREEN |
+| UI-013 ゲーム結果 | 02必須 | 02-D, 02-I, 02-K, 02-J, 02-L | TC-U02, TC-S02, E-VS-RESULT, E-UI-ROUTES |
+| UI-014 設定画面 | 02必須 | 02-D, 02-H, 02-I, 02-J, 02-L | TC-U01, TC-U04, E-UI-ROUTES |
+| UI-015 説明画面 | 02必須 | 02-D, 02-K, 02-J, 02-L | TC-C01, TC-P04, TC-G01, E-UI-ROUTES |
+| UI-016 エラー画面 | 02必須 | 02-D, 02-H, 02-I, 02-L | TC-U04, TC-S01, TC-S02, E-UI-ROUTES |
+| UI-017 アクセシビリティ | 02必須 | 02-D, 02-E, 02-J, 02-F, 02-G, 02-L | TC-U03, TC-U04, E-VIS-SCREEN |
+| UI-018 多言語 | 対象外 | 02-L 非採用確認のみ | TC-U05, E-EXCLUDE |
+| AUDIO-019 連鎖別SE | 02必須 | 02-F, 02-G, 02-L | TC-A01, TC-A02, TC-A08, TC-A04, E-AUDIO-CHAIN |
+| AUDIO-020 SE管理 | 02必須 | 02-F, 02-G, 02-L | TC-A10, TC-A09, E-AUDIO-CHAIN |
+| AUDIO-021 SE差し替え | 02必須 | 02-H, 02-I, 02-F, 02-G, 02-L | TC-A04, TC-A11, TC-S02, E-STORE-ASSET |
+| AUDIO-022 高連鎖時 | 02必須 | 02-F, 02-G, 02-L | TC-A08, E-AUDIO-CHAIN |
+| AUDIO-023 多重再生 | 02必須 | 02-F, 02-G, 02-L | TC-A09, E-AUDIO-CHAIN |
+| AUDIO-024 BGM | 02必須 | 02-G, 02-F, 02-L | TC-A05, E-AUDIO-VOICE |
+| AUDIO-025 BGM差し替え | 02必須 | 02-G, 02-F, 02-H, 02-I, 02-L | TC-A05, TC-A11, TC-S02, E-STORE-ASSET |
+| AUDIO-026 音量 | 02必須 | 02-G, 02-F, 02-H, 02-I, 02-L | TC-A07, TC-S02, E-AUDIO-VOICE |
+| AUDIO-027 自動再生制限 | 02必須 | 02-F, 02-G, 02-L | TC-A06, TC-G01, E-VIS-TITLE, E-AUDIO-VOICE |
+| AUDIO-028 ファイル検証 | 02必須 | 02-H, 02-I, 02-F, 02-G, 02-L | TC-A11, TC-S01, E-STORE-ASSET |
+| AUDIO-029 ボイス | 採用 | 02-F, 02-G, 02-L | TC-A12, E-AUDIO-VOICE |
+| IMG-030 色別ぷよ | 02必須 | 02-H, 02-E, 02-I, 02-L | TC-I01, TC-I02, TC-I03, TC-S02, E-VIS-PIECE |
+| IMG-031 状態別ぷよ | 02必須 | 02-E, 02-B, 02-K, 02-L | TC-I04, E-VIS-PIECE |
+| IMG-032 画像品質 | 02必須 | 02-E, 02-H, 02-J, 02-L | TC-I03, TC-I04, E-VIS-PIECE |
+| IMG-033 画像エラー | 02必須 | 02-H, 02-I, 02-E, 02-J, 02-L | TC-I03, E-VIS-PIECE, E-STORE-ASSET |
+| IMG-034 タイトル素材 | 02必須 | 02-D, 02-E, 02-H, 02-J, 02-L | TC-U01, TC-U03, TC-P03, E-VIS-TITLE |
+| IMG-035 演出素材 | 02必須 | 02-E, 02-D, 02-L | TC-I04, E-VIS-EVENT |
+| IMG-036 一括テーマ | 採用 | 02-H, 02-I, 02-E, 02-J, 02-L | TC-I05, E-VIS-STAGE |
+| IMG-037 ユーザー背景 | 採用 | 02-E, 02-H, 02-J, 02-I, 02-L | TC-I05, E-VIS-STAGE |
+| INPUT-038 PC操作 | 02必須 | 02-C, 02-D, 02-J, 02-L | TC-C01, TC-C03, TC-C05, E-INPUT-ALL |
+| INPUT-039 キー設定 | 02必須 | 02-C, 02-D, 02-J, 02-H, 02-I, 02-L | TC-C01, TC-C02, E-INPUT-ALL |
+| INPUT-040 連続入力 | 02必須 | 02-C, 02-B, 02-K, 02-L | TC-C03, E-INPUT-ALL |
+| INPUT-041 フォーカス | 02必須 | 02-D, 02-J, 02-L | TC-C05, E-VS-PAUSE, E-INPUT-ALL |
+| INPUT-042 スマホ操作 | 対象外 | 02-L 非採用確認のみ | TC-C04, E-EXCLUDE |
+| INPUT-043 ゲームパッド | 02必須 | 02-J, 02-D, 02-L | TC-G01, TC-A06, TC-S03, TC-P04, E-INPUT-ALL |
+| SET-044 設定保存 | 02必須 | 02-I, 02-H, 02-K, 02-L | TC-I02, TC-S02, TC-A04, TC-A07, TC-C01, TC-G01, TC-U04, E-STORE-SCHEMA |
+| SET-045 画像・音声保存 | 02必須 | 02-I, 02-H, 02-L | TC-I02, TC-S02, TC-S01, E-STORE-ASSET |
+| SET-046 破損時復旧 | 02必須 | 02-I, 02-H, 02-L | TC-S02, TC-S03, E-STORE-SCHEMA |
+| SET-047 設定輸出入 | 採用 | 02-I, 02-H, 02-L | TC-S03, E-STORE-BACKUP |
+| SET-048 個人データ | 02必須 | 02-I, 02-H, 02-A, 02-L, 02-M | TC-S04, E-STORE-BACKUP, E-WIN-SECURITY |
+| TEST-049 盤面テスト | 02必須 | 02-L, 02-B, 02-C, 02-K, 02-E | TC-R01, TC-R02, TC-R04, TC-R05, TC-R11, TC-R03, TC-R06, TC-R07, TC-R08, TC-R09, TC-R12, TC-R13, TC-R14, E-PLAN-TRACE, E-FUSION-RESOLVE |
+| TEST-050 表示テスト | 02必須 | 02-L, 02-D, 02-E, 02-H, 02-J | TC-U01, TC-U02, TC-U03, E-VIS-SCREEN, E-WIN-PERF, E-PLAN-TRACE |
+| TEST-051 音声テスト | 02必須 | 02-L, 02-F, 02-G | TC-A01, TC-A05, TC-A08, TC-A09, TC-A02, TC-A03, TC-A06, TC-A07, TC-A10, TC-A11, E-WIN-PERF, E-PLAN-TRACE |
+| TEST-052 差し替えテスト | 02必須 | 02-L, 02-H, 02-I, 02-E, 02-J | TC-A04, TC-I01, TC-I02, TC-A11, E-PLAN-TRACE, E-STORE-ASSET |
+| TEST-053 操作テスト | 02必須 | 02-L, 02-B, 02-C, 02-K, 02-D, 02-J | TC-C01, TC-C04, TC-G01, TC-C02, TC-C03, TC-C05, E-PLAN-TRACE, E-INPUT-ALL |
+| TEST-054 障害系テスト | 02必須 | 02-L, 02-H, 02-I, 02-A, 02-M | TC-S01, TC-S02, TC-S03, TC-U04, TC-P01, E-PLAN-TRACE, E-STORE-BACKUP |
+| TEST-055 回帰テスト | 02必須 | 02-L, 02-A, 02-M, 02-B, 02-C, 02-K, 02-H, 02-I, 02-D, 02-E, 02-F, 02-G | TC-P02, E-WIN-PERF, E-PLAN-TRACE |
+| SHIP-056 公開方式 | 02必須 | 02-A, 02-L, 02-M | TC-P01, E-WIN-PACK, E-WIN-SECURITY |
+| SHIP-057 権利 | 02必須 | 02-A, 02-L, 02-M | TC-P03, E-WIN-PACK, E-WIN-SECURITY |
+| SHIP-058 操作マニュアル | 02必須 | 02-D, 02-J, 02-A, 02-L, 02-M | TC-P04, E-WIN-PACK |
+| SHIP-059 無料運用 | 02必須 | 02-A, 02-L, 02-M | TC-P05, E-WIN-PACK |
+| PLAN-060 02詳細ロードマップ | 02必須 | 02-A, 02-L | TC-P06, E-PLAN-TRACE |
+| PLAN-061 01証拠と照合 | 02必須 | 02-A, 02-L | TC-P06, E-PLAN-TRACE |
+| A-F01 CPU対戦・対戦用進行 | 必須 | 02-B, 02-C, 02-K, 02-D, 02-J, 02-L | E-CPU-LEGAL, E-CPU-BUDGET, E-VS-ATTACK, E-VS-RESULT, E-VS-PAUSE, E-UI-ROUTES, E-WIN-PERF |
+| A-F02 モード選択・対戦準備 | 必須 | 02-D, 02-J, 02-K, 02-L | E-MODE-TRAIN, E-MODE-LIMIT, E-MODE-PROBLEM, E-MODE-DAILY, E-UI-ROUTES, E-INPUT-ALL |
+| A-F03 対戦妨害・攻撃管理 | 必須範囲 | 02-B, 02-K, 02-C, 02-L | E-CPU-LEGAL, E-VS-ATTACK |
+| A-F04 複数キャラ選択と情報 | 必須 | 02-D, 02-J, 02-E, 02-K, 02-L | E-UI-ROUTES, E-UI-SELECTION |
+| A-F05 キャラごとの固有表現 | 必須 | 02-D, 02-E, 02-F, 02-G, 02-K, 02-L | E-ABILITY-6, E-UI-SELECTION, E-VIS-EVENT, E-AUDIO-VOICE |
+| A-F06 タイトルの動的演出 | 必須 | 02-D, 02-E, 02-H, 02-J, 02-F, 02-G, 02-K, 02-L | E-VIS-TITLE, E-VIS-EVENT |
+| A-F07 ピース同色接続・動き | 必須 | 02-E, 02-D, 02-K, 02-L | E-VIS-PIECE, E-VIS-EVENT, E-AUDIO-CHAIN |
+| A-F08 全画面の背景・デザイン | 必須 | 02-E, 02-H, 02-J, 02-D, 02-K, 02-L | E-VIS-SCREEN, E-VIS-STAGE, E-WIN-PERF |
+| A-F09 全イベント演出・プレイヤー対CPU HUD | 必須 | 02-B, 02-C, 02-K, 02-D, 02-E, 02-F, 02-G, 02-J, 02-L | E-VS-RESULT, E-VS-PAUSE, E-VIS-SCREEN, E-VIS-TITLE, E-VIS-EVENT, E-AUDIO-CHAIN, E-WIN-PERF |
+| A-F10 対戦・キャラ設定とセーブ | 必須範囲 | 02-H, 02-I, 02-K, 02-L | E-VS-RESULT, E-MODE-STORY, E-REPLAY, E-UI-ROUTES, E-UI-SELECTION, E-STORE-ASSET, E-STORE-SCHEMA |
+| A-F11 ローカル2人対戦 | 対象外（ユーザー明示削除） | 02-L 非採用確認のみ | E-EXCLUDE |
+| A-F12 連鎖・初心者練習／対話型チュートリアル | 採用（ユーザー承認） | 02-D, 02-K, 02-B, 02-C, 02-L | E-MODE-TRAIN |
+| A-F13 時間制限・手数制限・スコア競争 | 採用（ユーザー承認） | 02-D, 02-K, 02-I, 02-L | E-MODE-LIMIT |
+| A-F14 キャラ別ストーリー・勝ち抜き・ラウンド戦 | 採用（ユーザー承認） | 02-B, 02-C, 02-K, 02-D, 02-J, 02-H, 02-I, 02-L | E-VS-RESULT, E-MODE-STORY |
+| A-F15 速度・色数・アシスト切替 | 採用（ユーザー承認） | 02-B, 02-C, 02-K, 02-E, 02-D, 02-L | E-MODE-TRAIN |
+| A-F16 動的難度調整・キャラ別CPU戦術 | 採用（ユーザー承認） | 02-B, 02-C, 02-K, 02-D, 02-L | E-CPU-LEGAL, E-CPU-BUDGET, E-ABILITY-6, E-MODE-STORY, E-WIN-PERF |
+| A-F17 キャラ固有の特殊能力 | 必須（ユーザー明示） | 02-B, 02-K, 02-C, 02-L | E-ABILITY-6, E-FUSION-RESERVE, E-VIS-EVENT, E-INPUT-ALL |
+| A-F18 ボイス、字幕、キャラ別音楽 | 採用（ユーザー承認） | 02-F, 02-G, 02-D, 02-E, 02-K, 02-L | E-MODE-STORY, E-VIS-EVENT, E-AUDIO-VOICE, E-STORE-ASSET |
+| A-F19 背景停止・演出軽減・情報アクセシビリティ | 既存必須拡張 | 02-D, 02-E, 02-J, 02-F, 02-G, 02-K, 02-L | E-UI-ROUTES, E-VIS-SCREEN, E-VIS-STAGE, E-VIS-TITLE, E-VIS-EVENT, E-AUDIO-VOICE, E-WIN-PERF |
+| A-F20 ステージ／背景選択、キャラ・外観テーマ差し替え | 採用（ユーザー承認） | 02-E, 02-H, 02-J, 02-I, 02-D, 02-K, 02-L | E-VIS-STAGE, E-STORE-ASSET |
+| A-F21 問題エディタ・自作問題共有コード | 採用（ユーザー承認） | 02-B, 02-E, 02-K, 02-C, 02-H, 02-I, 02-L | E-MODE-PROBLEM |
+| A-F22 日替わり課題・同一seed挑戦 | 採用（ユーザー承認） | 02-B, 02-K, 02-I, 02-L | E-MODE-DAILY |
+| A-F23 リプレイ・戦績／統計・記録比較 | 採用（ユーザー承認） | 02-I, 02-K, 02-H, 02-L | E-MODE-DAILY, E-REPLAY, E-STORE-SCHEMA, E-STORE-BACKUP |
+| A-F24 オンライン対戦・ルーム・オンラインランキング | 対象外（ユーザー明示） | 02-L 非採用確認のみ | E-EXCLUDE |
+| A-F25 協力・チーム・大会・特殊ルール | 採用（部分除外確定） | 02-B, 02-E, 02-K, 02-C, 02-L | E-ABILITY-6, E-FUSION-RESERVE, E-EXCLUDE |
+| A-F26 保存データ・素材・設定の輸出入/バックアップ | 採用（ユーザー承認） | 02-H, 02-I, 02-K, 02-L | E-STORE-ASSET, E-STORE-SCHEMA, E-STORE-BACKUP, E-WIN-SECURITY |
+| A-F27 サウンドのモノラル／個別音量・字幕細分化 | 採用（ユーザー承認） | 02-F, 02-G, 02-H, 02-I, 02-K, 02-L | E-AUDIO-VOICE, E-STORE-ASSET |
+| A-F28 キャラクターランダム/前回選択（お気に入り対象外） | 採用（部分除外確定） | 02-D, 02-J, 02-H, 02-I, 02-B, 02-K, 02-L | E-UI-SELECTION, E-EXCLUDE |
+| A-F29 多言語・実績・アンロック要素 | 採用（部分除外確定） | 02-I, 02-K, 02-H, 02-L | E-MODE-STORY, E-REPLAY, E-UI-SELECTION, E-EXCLUDE |
+| A-F30 失敗後の中途再開／即時再戦・同条件再挑戦 | 採用（部分除外確定） | 02-I, 02-K, 02-H, 02-B, 02-C, 02-L | E-VS-RESULT, E-VS-PAUSE, E-REPLAY, E-UI-ROUTES, E-STORE-SCHEMA, E-STORE-BACKUP, E-EXCLUDE |
+| A-F31 安全な設定復帰とディスプレイ・入力確認 | 既存必須拡張 | 02-H, 02-I, 02-D, 02-J, 02-A, 02-L, 02-M, 02-K | E-VS-PAUSE, E-INPUT-ALL, E-STORE-SCHEMA, E-WIN-PACK, E-WIN-SECURITY, E-WIN-PERF |
+| A-F32 論理セルの新規合体ルール | 必須（ユーザー明示） | 02-B, 02-E, 02-K, 02-L | E-FUSION-RESERVE, E-FUSION-RESOLVE, E-VIS-PIECE, E-VIS-EVENT, E-AUDIO-CHAIN, E-INPUT-ALL |
+
+- 全画面/UI/素材の具体ID・操作・保存・実行コード・固定SHA・旧追跡行はJSONの各row。各検査の期待・環境・fixtureはcaseIndex、旧6件は現行期待を優先。
+- 実検査合格0。旧実装・試験の結果は履歴として保持。
+
+
+---
+
+## 旧追跡履歴
+
 # 01-F/G 要求→仕様→画面→素材→制作→検証対応（2026-12-16）
 
 [全行の機械可読対応表](HANDOFF_TRACE_CURRENT_20261216.json)。全61行。仕様・画面・素材の該当なしは—、非採用は混入防止。全製品テスト未実施。01-Gのロードマップ独立監査は別証拠を正本とする。

@@ -1,3 +1,12 @@
+# 現行追加証拠｜01-F（2026-12-22 JST）
+- 基準 `ffc8453da824f1765e60b7f67c3a9a7af3375717`、[31候補・11情報源の独立照合](handoff-20261222/INDEPENDENT_COMPLETENESS_AUDIT.json)、[SHA照合台帳](handoff-20261222/REFERENCE_AUDIT.json)。
+- 独立調査のユーザー報告（戻り操作、混在入力、ポーズ中落下）はE-UI-ROUTES/E-INPUT-ALL/E-VS-PAUSEに対応。ゲーム比較は機能研究のみ、既存ゲームのアセット/具体画面は採用しない。
+- 元の原本保存を再取得したGit treeで参照: legacySource 79/79、legacyAsset 48/48、legacyLicense 22/22、legacyLedger 21/21、packets 113/113、build 151/151、newAsset 104/104、qaNew 13/13、archiveManifests 718/718。旧18仕様変更は現在SHAと旧SHA併記、旧D/E STATUS変更は履歴更新。
+- WPT固定コミットライセンス原本を補完（[原本](handoff-20261222/originals/web-platform-tests/wpt/LICENSE.md)）。BSD-3-Clause。113参照を配布権利・依存メタデータ・02適用先に接続。
+- 既存製品11ファイル、旧CI成功/失敗の再取得を独立台帳に記録。現行製品試験0。
+
+---
+
 # 工程01 実行証拠・確認ログ
 
 日時：2026-12-16（日本時間）。作業範囲：GitHub `wakazo1985/puyopuyo` の01調査。**02のゲーム制作・実機テスト・公開操作は行っていない。**

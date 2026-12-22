@@ -1,0 +1,820 @@
+{
+  "stage": "01-F",
+  "date": "2026-12-22 JST",
+  "base": "ffc8453da824f1765e60b7f67c3a9a7af3375717",
+  "scope": "independent feature extraction from actual games/implementation documentation/user-reported issues and accessibility design; no replication of commercial game content, no new scope",
+  "searchQueries": [
+    "落ち物パズル CPU 難易度 練習 モード フリーゲーム",
+    "falling block puzzle game open source modes tutorial gamepad pause",
+    "puzzle game controller remapping pause keyboard game Steam community accessibility"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://blockattack.net/thegame/",
+      "observation": "Block Attack: multiple play modes and VS, PC game",
+      "accessed": "2026-12-22",
+      "sourceType": "game description"
+    },
+    {
+      "id": "s2",
+      "url": "https://toripota.com/puztri/",
+      "observation": "パズトリ: CPU difficulty, attack, local results, appearance",
+      "accessed": "2026-12-22",
+      "sourceType": "game description"
+    },
+    {
+      "id": "s3",
+      "url": "https://freegame-mugen.jp/puzzle/game_8868.html",
+      "observation": "Collapse: solo/CPU, energy skills; not a source of art",
+      "accessed": "2026-12-22",
+      "sourceType": "game description"
+    },
+    {
+      "id": "s4",
+      "url": "https://mrstahlfelge.itch.io/lightblocks",
+      "observation": "Falling Lightblocks: mission/tutorial, gamepad and additional network/platform features",
+      "accessed": "2026-12-22",
+      "sourceType": "game description"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/mimshwright/mimstris",
+      "observation": "Mimstris: public README, deterministic play, pause/mute; no source adoption",
+      "accessed": "2026-12-22",
+      "sourceType": "published code project docs/release"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/mmatyas/openblok/releases",
+      "observation": "openblok release history: gamepad identification and support-file fixes",
+      "accessed": "2026-12-22",
+      "sourceType": "published code project docs/release"
+    },
+    {
+      "id": "s7",
+      "url": "https://gameaccessibilityguidelines.com/basic/",
+      "observation": "Game Accessibility Guidelines: readability, multimodal cues, audio and settings, difficulty, onboarding",
+      "accessed": "2026-12-22",
+      "sourceType": "design guidance"
+    },
+    {
+      "id": "s8",
+      "url": "https://developers.google.com/youtube/gaming/playables/certification/best_practices_design",
+      "observation": "Google Playables: onboarding, clear pause/end; guidance only, no platform adoption",
+      "accessed": "2026-12-22",
+      "sourceType": "design guidance"
+    },
+    {
+      "id": "s9",
+      "url": "https://steamcommunity.com/app/3917000/",
+      "observation": "Glitchfall community: remapping request and Japanese report of back-button navigation failure; anecdotal",
+      "accessed": "2026-12-22",
+      "sourceType": "user report / community, not general incidence"
+    },
+    {
+      "id": "s10",
+      "url": "https://steamcommunity.com/app/4079420/reviews/?browsefilter=toprated&l=italian",
+      "observation": "FROGBLOCK reviews: mixed controller/keyboard and unclear hints; anecdotal",
+      "accessed": "2026-12-22",
+      "sourceType": "user report / community, not general incidence"
+    },
+    {
+      "id": "s11",
+      "url": "https://steamcommunity.com/app/4812260/?curator_clanid=4777282",
+      "observation": "Tetra Block community: pause falling, keyboard navigation and rotation hints; anecdotal",
+      "accessed": "2026-12-22",
+      "sourceType": "user report / community, not general incidence"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate": "一人用の継続プレイ",
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "requirements": [
+        "RULE-009"
+      ],
+      "testGroups": [
+        "TC-M01"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "CPU対戦／終局",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "requirements": [
+        "A-F01",
+        "RULE-010"
+      ],
+      "testGroups": [
+        "E-VS-RESULT"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "CPU選択難易度",
+      "sources": [
+        "s2",
+        "s7"
+      ],
+      "requirements": [
+        "RULE-008",
+        "A-F16"
+      ],
+      "testGroups": [
+        "E-CPU-BUDGET"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "対戦妨害表示と処理",
+      "sources": [
+        "s2"
+      ],
+      "requirements": [
+        "A-F03",
+        "A-F09"
+      ],
+      "testGroups": [
+        "E-VS-ATTACK"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "エネルギー能力",
+      "sources": [
+        "s3"
+      ],
+      "requirements": [
+        "A-F17"
+      ],
+      "testGroups": [
+        "E-ABILITY-6"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "着地点・操作ヒント",
+      "sources": [
+        "s4",
+        "s10",
+        "s11"
+      ],
+      "requirements": [
+        "A-F15",
+        "A-F12",
+        "UI-015"
+      ],
+      "testGroups": [
+        "E-MODE-TRAIN"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "チュートリアルと初心者経路",
+      "sources": [
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "requirements": [
+        "A-F12",
+        "UI-015"
+      ],
+      "testGroups": [
+        "E-MODE-TRAIN"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "時間・スコア目標",
+      "sources": [
+        "s1"
+      ],
+      "requirements": [
+        "A-F13"
+      ],
+      "testGroups": [
+        "E-MODE-LIMIT"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "課題・ステージ進行",
+      "sources": [
+        "s1",
+        "s4"
+      ],
+      "requirements": [
+        "A-F14",
+        "A-F21"
+      ],
+      "testGroups": [
+        "E-MODE-STORY",
+        "E-MODE-PROBLEM"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "同条件／決定的な挑戦",
+      "sources": [
+        "s5"
+      ],
+      "requirements": [
+        "A-F22",
+        "A-F23",
+        "A-F30"
+      ],
+      "testGroups": [
+        "E-MODE-DAILY",
+        "E-REPLAY"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "一時停止と処理の凍結",
+      "sources": [
+        "s5",
+        "s8",
+        "s11"
+      ],
+      "requirements": [
+        "RULE-007",
+        "A-F30"
+      ],
+      "testGroups": [
+        "E-VS-PAUSE"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "音声ミュート",
+      "sources": [
+        "s5",
+        "s7"
+      ],
+      "requirements": [
+        "AUDIO-026",
+        "A-F27"
+      ],
+      "testGroups": [
+        "E-AUDIO-VOICE"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "個別音量と情報の代替",
+      "sources": [
+        "s7"
+      ],
+      "requirements": [
+        "A-F18",
+        "A-F19",
+        "A-F27"
+      ],
+      "testGroups": [
+        "E-AUDIO-VOICE",
+        "E-VIS-EVENT"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "色以外の情報と可読性",
+      "sources": [
+        "s7"
+      ],
+      "requirements": [
+        "UI-017",
+        "A-F19"
+      ],
+      "testGroups": [
+        "E-VIS-PIECE",
+        "E-VIS-SCREEN"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "文字サイズ・高対比",
+      "sources": [
+        "s7"
+      ],
+      "requirements": [
+        "UI-017",
+        "IMG-032"
+      ],
+      "testGroups": [
+        "E-VIS-SCREEN"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "入力再割当と保存",
+      "sources": [
+        "s7",
+        "s9"
+      ],
+      "requirements": [
+        "INPUT-039",
+        "SET-044"
+      ],
+      "testGroups": [
+        "E-INPUT-ALL",
+        "E-STORE-SCHEMA"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "ゲームパッド検出・復帰",
+      "sources": [
+        "s4",
+        "s6"
+      ],
+      "requirements": [
+        "INPUT-043",
+        "A-F31"
+      ],
+      "testGroups": [
+        "E-INPUT-ALL"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "戻る操作とフォーカス",
+      "sources": [
+        "s9",
+        "s11"
+      ],
+      "requirements": [
+        "INPUT-041",
+        "A-F02"
+      ],
+      "testGroups": [
+        "E-UI-ROUTES",
+        "E-INPUT-ALL"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "キーボードとパッド混在入力",
+      "sources": [
+        "s10"
+      ],
+      "requirements": [
+        "INPUT-038",
+        "INPUT-043"
+      ],
+      "testGroups": [
+        "E-INPUT-ALL"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "操作の明示と回転ヒント",
+      "sources": [
+        "s10",
+        "s11"
+      ],
+      "requirements": [
+        "RULE-003",
+        "UI-015"
+      ],
+      "testGroups": [
+        "E-MODE-TRAIN",
+        "E-INPUT-ALL"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "終了明示とリザルト",
+      "sources": [
+        "s8"
+      ],
+      "requirements": [
+        "UI-013",
+        "A-F09"
+      ],
+      "testGroups": [
+        "E-VS-RESULT"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "環境設定・起動支援",
+      "sources": [
+        "s6",
+        "s7"
+      ],
+      "requirements": [
+        "A-F31",
+        "SHIP-056"
+      ],
+      "testGroups": [
+        "E-WIN-PACK",
+        "E-STORE-SCHEMA"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "成績と外観設定",
+      "sources": [
+        "s2"
+      ],
+      "requirements": [
+        "A-F20",
+        "A-F23",
+        "A-F29"
+      ],
+      "testGroups": [
+        "E-STORE-ASSET",
+        "E-STORE-SCHEMA"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "設定保持",
+      "sources": [
+        "s7"
+      ],
+      "requirements": [
+        "SET-044",
+        "SET-046"
+      ],
+      "testGroups": [
+        "E-STORE-SCHEMA"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "開始案内と操作開始",
+      "sources": [
+        "s8"
+      ],
+      "requirements": [
+        "UI-011",
+        "A-F06"
+      ],
+      "testGroups": [
+        "E-VIS-TITLE",
+        "E-UI-ROUTES"
+      ],
+      "disposition": "covered by current scope"
+    },
+    {
+      "candidate": "ネット対戦・ランキング",
+      "sources": [
+        "s4"
+      ],
+      "requirements": [
+        "A-F24"
+      ],
+      "testGroups": [
+        "E-EXCLUDE"
+      ],
+      "disposition": "excluded"
+    },
+    {
+      "candidate": "タッチ入力",
+      "sources": [
+        "s4"
+      ],
+      "requirements": [
+        "INPUT-042"
+      ],
+      "testGroups": [
+        "E-EXCLUDE"
+      ],
+      "disposition": "excluded"
+    },
+    {
+      "candidate": "多言語",
+      "sources": [
+        "s4"
+      ],
+      "requirements": [
+        "UI-018"
+      ],
+      "testGroups": [
+        "E-EXCLUDE"
+      ],
+      "disposition": "excluded"
+    },
+    {
+      "candidate": "対人VS",
+      "sources": [
+        "s1"
+      ],
+      "requirements": [
+        "A-F11",
+        "A-F24"
+      ],
+      "testGroups": [
+        "E-EXCLUDE"
+      ],
+      "disposition": "excluded"
+    },
+    {
+      "candidate": "クラウド保存／他OSプラットフォーム",
+      "sources": [
+        "s4"
+      ],
+      "requirements": [
+        "SET-048",
+        "SHIP-056"
+      ],
+      "testGroups": [
+        "E-WIN-SECURITY"
+      ],
+      "disposition": "outside target: local Windows PC only; not a new feature proposal"
+    },
+    {
+      "candidate": "ハプティクス等パッド固有拡張",
+      "sources": [
+        "s6",
+        "s7"
+      ],
+      "requirements": [
+        "INPUT-043"
+      ],
+      "testGroups": [
+        "E-INPUT-ALL"
+      ],
+      "disposition": "comparison only: no new mandatory feature inferred"
+    }
+  ],
+  "unmatched": [],
+  "counts": {
+    "independentSources": 11,
+    "candidates": 31,
+    "covered": 25,
+    "excluded": 4,
+    "comparisonOnly": 2,
+    "unmatched": 0
+  },
+  "productBaseline": {
+    "files": [
+      {
+        "path": "src/app/core/session.mjs",
+        "sha": "5703cf2bfa6a81f74170d0f02dfd4fa47b8e50a8"
+      },
+      {
+        "path": "src/app/ui/screens.mjs",
+        "sha": "8849c8ae1b52d6bfe3c4c7577a62757027ec4c37"
+      },
+      {
+        "path": "src/app/ui/flow.mjs",
+        "sha": "0c148af8ffdecb24367d64c7c5dc0bee95425865"
+      },
+      {
+        "path": "src/app/storage/schema.mjs",
+        "sha": "7c15d544e09fd4b397c85f8cb523fa333ce73a1e"
+      },
+      {
+        "path": "src/app/input/gamepad.mjs",
+        "sha": "676d85affe16402ed356a40640713d4049e946c8"
+      },
+      {
+        "path": "src/app/render/board.mjs",
+        "sha": "aac0e59888b1e22ac9f824a528644bed111602de"
+      },
+      {
+        "path": "src/app/audio/manager.mjs",
+        "sha": "8811678c0047bc92c7d618de2d8d377d2677695c"
+      },
+      {
+        "path": "src/app/main.mjs",
+        "sha": "962e7cca610c5acc05529fbbb1dc4c6ead82044d"
+      },
+      {
+        "path": "desktop/main.mjs",
+        "sha": "ab66082cfa5de61ab4c7a706930486e246ca57c2"
+      },
+      {
+        "path": "scripts/build.mjs",
+        "sha": "38c788f7c1a4bbf251f13f972e43981ed7993dce"
+      },
+      {
+        "path": ".github/workflows/02-l-cross-engine.yml",
+        "sha": "f1aa527a2f251512a1a70d6939cfdc1be488e559"
+      }
+    ],
+    "observations": [
+      "Session.reset initializes one board/pair/rng/score; existing logic can be reused, two independent sessions and shared result required",
+      "screens sync uses one board canvas; 30 screens/CPU/characters/story/visual effects require implementation",
+      "schema defaultSettings v1 and high-score record; new 10 record classes and 92 replacement IDs migration required",
+      "desktop main sandbox/contextIsolation on, nodeIntegration off; preserve local packaged Windows target",
+      "old input/gamepad and renderer/audio/clock must be retained and regressed; no physical device proof"
+    ],
+    "previousRuns": [
+      {
+        "id": 49999138188,
+        "conclusion": "success",
+        "status": "completed",
+        "sha": "11126f38de13763e2952f259bddb6cf64fce1490",
+        "url": "https://github.com/wakazo1985/puyopuyo/actions/runs/49999138188"
+      },
+      {
+        "id": 50000413474,
+        "conclusion": "failure",
+        "status": "completed",
+        "sha": "e51d9e973c9e9d7f9550394835649fda665581ba",
+        "url": "https://github.com/wakazo1985/puyopuyo/actions/runs/50000413474"
+      }
+    ],
+    "currentProductTests": 0
+  },
+  "discrepancies": [
+    {
+      "item": "旧02-KのCPU/対戦/キャラ不採用扱い",
+      "resolution": "最新01-A採用範囲を優先、A-F01〜A-F32の93IDを02-Gateに引継ぎ。旧実装の単独Session・単盤面を継承し二者管理との差分制作。旧02-K合格無効。",
+      "work": [
+        "02-B",
+        "02-D",
+        "02-K",
+        "02-L"
+      ]
+    },
+    {
+      "item": "旧CのAスタイル候補/初期美術設定",
+      "resolution": "01-Dのユーザー確定B（紙とインクの絵本庭園）に置換。C数量/規格/原本維持、Bデザインspecを優先。",
+      "work": [
+        "02-D",
+        "02-E",
+        "02-H"
+      ]
+    },
+    {
+      "item": "01-C vs D direction mask",
+      "resolution": "Eの方向対応変換表を使用し全80マスクと10核に適用。既存論理IDを保持。",
+      "work": [
+        "02-E",
+        "02-L"
+      ]
+    },
+    {
+      "item": "旧検査期待値6件と過去18仕様/工程表のSHA",
+      "resolution": "旧全54件の定義保持。E current overrides 6件優先。歴史SHAと現在SHAを併記。現02旧ロードマップの差分は01-Gでのみ書き換える。",
+      "work": [
+        "02-A",
+        "02-L"
+      ]
+    },
+    {
+      "item": "WPTライセンス原本未同梱",
+      "resolution": "固定commit 22ab5a1c4d0ae93c95b10c251a0192f6c8930cc8 LICENSE.mdを取得しBSD-3-Clause原本を同梱、参照113内のWPT資料に紐付け。製品へのテストハーネス転載は非採用。",
+      "work": [
+        "02-A",
+        "02-L"
+      ]
+    },
+    {
+      "item": "旧Windows CI成功範囲と失敗範囲",
+      "resolution": "過去runの成功・失敗両方を保持。現行93要件は未試験、旧実装・CI・試験は変更しない。物理Win11/パッド/音響/性能未実施。",
+      "work": [
+        "02-L",
+        "02-M"
+      ]
+    },
+    {
+      "item": "固有素材・正式名称・数値",
+      "resolution": "B方向はユーザー決定、細部はA–E初期設計、名称は仮称のまま切り替え可能。未制作・バランス未試験を02へ渡す。",
+      "work": [
+        "02-D",
+        "02-E",
+        "02-K",
+        "02-M"
+      ]
+    }
+  ],
+  "oldSpecDelta": [
+    {
+      "path": "docs/01/RULE_SPEC.md",
+      "sha": "ef00402d23dfb9ab747195c8c4158b888c3cd9ae",
+      "currentSha": "2463c7717956474be1d92c7a526ea63a0f5fbee7",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+      "sha": "77c773ce3470d6ea589cc70392f46e0a4501d9de",
+      "currentSha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/assets/ASSET_MANIFEST.json",
+      "sha": "5feff7c6c6dc3fb770a0cb1670676d8bf1ce5fa6",
+      "currentSha": "4a84ed3413bcc80e2ebdfe2809268513279be24c",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+      "sha": "33b5bb1dbd7102268e081c138ddbeb26e4bd1240",
+      "currentSha": "bde56cc380cbcf94cb85fa30824730609aedc429",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/SCREEN_FLOW.md",
+      "sha": "b541b93e7a6399322cc6d3ad1203cb7a840c45ef",
+      "currentSha": "523cf039880e426d6c9d7dfc0d9abd20607dc5a5",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+      "sha": "ea5aa88631372be4f81226b2eae66af95a620a62",
+      "currentSha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+      "sha": "103193b287f8f7ec0f7e9f1d910a96915a65ede9",
+      "currentSha": "31962365cdc38a632df7327980d1bd459c383066",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/CONTROL_SPEC.md",
+      "sha": "5fbad2088a0d63fabde4ad4c00a9f8524aa8e9b4",
+      "currentSha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/COMPATIBILITY_MATRIX.md",
+      "sha": "9ee8c8570faac811038ea0a683a42ff00c71b8cb",
+      "currentSha": "f486d5017454d489c1af2cbc4ab46054143880fd",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/UI_WIREFRAMES.md",
+      "sha": "55c8b16a4be4ee79ce63f6aa070ba8dd3f0e11bb",
+      "currentSha": "242da1119660740f77e2a06c3513b2194184a4d7",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/DEPLOY_PLAN.md",
+      "sha": "67c754b4176a8a2d26b508305fec54f85d1e03c0",
+      "currentSha": "f8881313b59b5622274531803627331cf1c2fb48",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/QUALITY_CRITERIA.md",
+      "sha": "4fcb5310a9f6ba8be5a417db94e81c99335f5c0e",
+      "currentSha": "c2c06decfe295cfb89398a5672ddde2f33987ca5",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/MODE_SCOPE.md",
+      "sha": "668ba98954dfbebdf582f607957b3b934608dc3d",
+      "currentSha": "d1a131a046d1daec8ce7f1ad0063e7fb87b6df7c",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/TECH_DEPENDENCIES.md",
+      "sha": "18d243bba62272594d31f1462543661f86d8e805",
+      "currentSha": "39e3ec8927b1b34ac8e9a8a4f064cc6b56113dbd",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/ASSET_REGISTER.md",
+      "sha": "bc5afbb04dd25777b6cfc60564f07b1453120982",
+      "currentSha": "19df53911af2e9b895efd84daa87d71088e632aa",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+      "sha": "806d3d582dc9e5171db0b51377a9b170619355be",
+      "currentSha": "a23131cf0cc0363a4362efd83c7a42fdee7576d0",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "ROADMAP_02.md",
+      "sha": "fd11d13c564090fe40509aacd9cd28a53bc2c45d",
+      "currentSha": "6286df69c81cbe337d625012c75dde8a08e93646",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    },
+    {
+      "path": "docs/01/FEATURE_MATRIX.md",
+      "sha": "831824fcc0f626af6f48feb5e0e91164cec6ae42",
+      "currentSha": "74b6b972634125346159cbc2925278fe443804d4",
+      "disposition": "current 01-A/B/C/D/E refs supersede previous specification; preserve prior blob/ID in frozen historical evidence; ROADMAP_02 to reconcile 01-G"
+    }
+  ],
+  "approvedExclusions": {
+    "fullyExcluded": [
+      "UI-018",
+      "INPUT-042",
+      "A-F11",
+      "A-F24"
+    ],
+    "partial": "A-F25 no LAN/coop/team/tournament/3+; A-F28 no favorites; A-F29 no multilingual/unlock; A-F30 no resume after exiting live VS; actual 01-A exclusions govern",
+    "noNewDiscretionaryExclusions": true
+  },
+  "limitations": [
+    "Independent comparison is evidence coverage, not product acceptance.",
+    "User review anecdotes indicate possible failure classes, not prevalence.",
+    "No production art/voice created and no current product tests or physical Win11 runs. 01-G remains before 02."
+  ]
+}
