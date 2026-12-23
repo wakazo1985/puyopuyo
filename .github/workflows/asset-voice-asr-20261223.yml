@@ -17,7 +17,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install independent language-recognition tools
-        run: pip install 'faster-whisper==1.2.1' 'pykakasi==2.3.0'
+        run: |
+          pip install 'faster-whisper==1.2.1' 'pykakasi==2.3.0'
+          ffmpeg -version || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
       - name: Screen all 72 actual WAVs
         run: python docs/02/asset-collection-20261223/audio/verify_voice_asr.py
       - name: Preserve per-line results

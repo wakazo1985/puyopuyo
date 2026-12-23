@@ -4,7 +4,8 @@ A mismatch is a review candidate, not proof of a synthesis/pronunciation fault.
 No generated reference sentence is passed to the decoder.
 """
 from pathlib import Path
-import json,unicodedata,hashlib,re,importlib.metadata,os,sys
+import json,unicodedata,hashlib,re,importlib.metadata,os,sys,subprocess
+import numpy as np
 from huggingface_hub import HfApi,snapshot_download
 from faster_whisper import WhisperModel
 from pykakasi import kakasi
@@ -30,7 +31,8 @@ out=[]
 for m in rows:
     _,c,p=m['id'].split('.',2)
     f=P/'voices'/c/(p+'.wav')
-    seg,_=model.transcribe(str(f),language='ja',task='transcribe',beam_size=5,condition_on_previous_text=False,vad_filter=False,temperature=0.0)
+    samples=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',str(f),'-ar','16000','-ac','1','-f','f32le','pipe:1']),dtype=np.float32).copy()
+    seg,_=model.transcribe(samples,language='ja',task='transcribe',beam_size=5,condition_on_previous_text=False,vad_filter=False,temperature=0.0)
     seg=list(seg)
     heard=''.join(s.text for s in seg).strip()
     a,b=reading(m['text']),reading(heard)
