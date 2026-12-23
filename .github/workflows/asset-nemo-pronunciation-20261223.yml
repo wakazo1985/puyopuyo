@@ -1,0 +1,63 @@
+name: Isolated Nemo pronunciation candidate comparison
+on:
+  push:
+    branches: ['asset-work/nemo-pronunciation-20261223']
+    paths: ['.github/workflows/asset-nemo-pronunciation-20261223.yml']
+permissions:
+  contents: write
+jobs:
+  produce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Obtain fixed official CPU engine and verify SHA256
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/nemo"
+          cd "$RUNNER_TEMP/nemo"
+          curl -fL --retry 2 --connect-timeout 20 'https://github.com/VOICEVOX/voicevox_nemo_engine/releases/download/0.26.0/voicevox_engine-linux-cpu-x64-0.26.0.7z.001' -o 'voicevox_engine-linux-cpu-x64-0.26.0.7z.001'
+          echo '768b7270ee1ef5069ebf8ed61568f63d5715b4831dd4b2b591415263f32de222  voicevox_engine-linux-cpu-x64-0.26.0.7z.001' | sha256sum -c -
+          7z x -y 'voicevox_engine-linux-cpu-x64-0.26.0.7z.001' -oengine
+          find engine -type f -name run -print
+      - name: Synthesize eight explicit-reading candidates
+        shell: bash
+        run: |
+          set -euxo pipefail
+          engine=$(find "$RUNNER_TEMP/nemo/engine" -type f -name run -print -quit)
+          test -n "$engine"
+          chmod +x "$engine"
+          (
+            cd "$(dirname "$engine")"
+            ./run --host 127.0.0.1 --port 50021 > "$RUNNER_TEMP/nemo.log" 2>&1
+          ) &
+          pid=$!
+          trap 'kill "$pid" || true; tail -n 50 "$RUNNER_TEMP/nemo.log" || true' EXIT
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:50021/version; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:50021/version
+          python 'docs/02/asset-collection-20261223/audio/generate_pronunciation_candidates.py'
+          kill "$pid" || true
+          trap - EXIT
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify candidates with independent medium recognizer
+        run: |
+          pip install 'faster-whisper==1.2.1' 'pykakasi==2.3.0'
+          ffmpeg -version || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python 'docs/02/asset-collection-20261223/audio/verify_pronunciation_candidates.py'
+      - name: Save candidates and comparison
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'docs/02/asset-collection-20261223/audio/pronunciation-candidates' 'docs/02/asset-collection-20261223/audio/pronunciation-candidate-manifest.json' 'docs/02/asset-collection-20261223/audio/pronunciation-candidate-ASR.json'
+          git commit -m 'Save eight same-style explicit-reading comparison WAVs and ASR results'
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:"${GITHUB_REF_NAME}"
