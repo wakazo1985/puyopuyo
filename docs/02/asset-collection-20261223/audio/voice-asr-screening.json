@@ -1,0 +1,1451 @@
+{
+  "model": "Systran/faster-whisper-small",
+  "revision": "536b0662742c02347bc0e980a01041f333bce120",
+  "faster_whisper_version": "1.2.1",
+  "input_count": 72,
+  "asr_match": 49,
+  "manual_review": 23,
+  "scope": "ASR screening only; not subjective listening, pronunciation/accent or physical device acceptance. Short expressive clips can cause ASR mistakes. No expected text provided to ASR.",
+  "rows": [
+    {
+      "id": "voice.rino.idle",
+      "expected": "荷物は準備万端！",
+      "recognized": "みもつは準備バンター",
+      "expected_reading": "にもつはじゅんびばんたん",
+      "recognized_reading": "みもつはじゅんびばんたー",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 2,
+      "sha256": "daf42862855481a6d35c6a49404a3acee7025e42e9b65de60aa238f5652d700b",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.6604695861989801,
+          "no_speech_prob": 0.07100982218980789
+        }
+      ]
+    },
+    {
+      "id": "voice.rino.select",
+      "expected": "届けに行こう！",
+      "recognized": "届けに行こう",
+      "expected_reading": "とどけにいこう",
+      "recognized_reading": "とどけにいこう",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "9d5d1de66021cda974a010b88251c7e4f386a85c5d951ff6aa715d8477141447",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.37648773193359375,
+          "no_speech_prob": 0.19251777231693268
+        }
+      ]
+    },
+    {
+      "id": "voice.rino.start",
+      "expected": "出発！",
+      "recognized": "出発",
+      "expected_reading": "しゅっぱつ",
+      "recognized_reading": "しゅっぱつ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "64dd664966e3421a601450d2ff60ce0adb08c4282d770b2dcb6dd250a1daf20b",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.5852211475372314,
+          "no_speech_prob": 0.055669985711574554
+        }
+      ]
+    },
+    {
+      "id": "voice.rino.chain.low",
+      "expected": "ひとつ！",
+      "recognized": "ひとつ",
+      "expected_reading": "ひとつ",
+      "recognized_reading": "ひとつ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "c666775ff2711bc8389895242dae00a0abc6026b54e2844db93f1d86dbafc070",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "avg_logprob": -0.7550478974978129,
+          "no_speech_prob": 0.22033432126045227
+        }
+      ]
+    },
+    {
+      "id": "voice.rino.chain.mid",
+      "expected": "加速するよ！",
+      "recognized": "加速するよ",
+      "expected_reading": "かそくするよ",
+      "recognized_reading": "かそくするよ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "4b0088eab667bce89ee6a7e5ddc6fe71725d395e72a9da0e4520da2268363e79",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.4738480363573347,
+          "no_speech_prob": 0.15971636772155762
+        }
+      ]
+    },
+    {
+      "id": "voice.rino.chain.high",
+      "expected": "遠くまで届け！",
+      "recognized": "遠くまで届け",
+      "expected_reading": "とおくまでとどけ",
+      "recognized_reading": "とおくまでとどけ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "fd8fea7b34af4f6593749a868aa739cf7f198ba2646918016931102ea2f5f34a",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.29199793603685165,
+          "no_speech_prob": 0.08997096121311188
+        }
+      ]
+    },
+    {
+      "id": "voice.rino.hit",
+      "expected": "おっと！",
+      "recognized": "音",
+      "expected_reading": "おっと",
+      "recognized_reading": "おと",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "d9da76bc2e5beb32eebf1c3b539de7d524552306c37b384f1b6694779e54a02c",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.7780941724777222,
+          "no_speech_prob": 0.30268290638923645
+        }
+      ]
+    },
+    {
+      "id": "voice.rino.danger",
+      "expected": "風向きが悪い！",
+      "recognized": "風向きが悪い",
+      "expected_reading": "かざむきがわるい",
+      "recognized_reading": "かざむきがわるい",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "6cc9a6e055b7987c681ee04b39559b61951d35c49370f27ca7537c47e0b44a47",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.34135857224464417,
+          "no_speech_prob": 0.016991600394248962
+        }
+      ]
+    },
+    {
+      "id": "voice.rino.win",
+      "expected": "無事に到着！",
+      "recognized": "無事に到着",
+      "expected_reading": "ぶじにとうちゃく",
+      "recognized_reading": "ぶじにとうちゃく",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "7693fac670f2251aea66974eddcf27b04eb71b72c2e594f1c588e4c43029712c",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.39320025965571404,
+          "no_speech_prob": 0.25182825326919556
+        }
+      ]
+    },
+    {
+      "id": "voice.rino.lose",
+      "expected": "次は近道だ！",
+      "recognized": "次は地下道だ",
+      "expected_reading": "つぎはちかみちだ",
+      "recognized_reading": "つぎはちかどうだ",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 2,
+      "sha256": "105539522ebab7bb90d0e53ce46d50d5796fff8b7f8cb1cc8b1b1f065aff9912",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.0,
+          "avg_logprob": -0.38552766376071507,
+          "no_speech_prob": 0.03415191173553467
+        }
+      ]
+    },
+    {
+      "id": "voice.rino.ability",
+      "expected": "追い風便！",
+      "recognized": "おいかせびん",
+      "expected_reading": "おいかぜびん",
+      "recognized_reading": "おいかせびん",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "0d6299897765fb435a103f71676958a9501bd88cc713abfdf896c95ae90e1c35",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.4532094821333885,
+          "no_speech_prob": 0.23354998230934143
+        }
+      ]
+    },
+    {
+      "id": "voice.rino.fusion",
+      "expected": "ひとまとめに！",
+      "recognized": "ひとまとめに",
+      "expected_reading": "ひとまとめに",
+      "recognized_reading": "ひとまとめに",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "b4be94c95838e3122190cdde92098b973c0b26b9dc96b12101250d354eac29b3",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.4092397954728868,
+          "no_speech_prob": 0.15771819651126862
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.idle",
+      "expected": "現在位置、確認。",
+      "recognized": "現在一、確認",
+      "expected_reading": "げんざいいちかくにん",
+      "recognized_reading": "げんざいいちかくにん",
+      "exact_normalized": false,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "9e23efc8f8a61fc01a3031db5f58fb54de7e2c555bc4d14bad77f0add62974e7",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.32,
+          "avg_logprob": -0.7171393483877182,
+          "no_speech_prob": 0.049132224172353745
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.select",
+      "expected": "地図を開きます。",
+      "recognized": "地図を開きます",
+      "expected_reading": "ちずをひらきます",
+      "recognized_reading": "ちずをひらきます",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "ea0e5c2d61289a6dd70147d39f038ba9ec694d86abfe3ca3636c5db7919e733e",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.0,
+          "avg_logprob": -0.33226823806762695,
+          "no_speech_prob": 0.1119052842259407
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.start",
+      "expected": "計測開始。",
+      "recognized": "計測開始",
+      "expected_reading": "けいそくかいし",
+      "recognized_reading": "けいそくかいし",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "394e9c640e4cdb8e4237d9d1c07a58d7f53ab606baa9cd05740f039300b3e56c",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.5838429757526943,
+          "no_speech_prob": 0.06240769848227501
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.chain.low",
+      "expected": "座標一致。",
+      "recognized": "座標一致",
+      "expected_reading": "ざひょういっち",
+      "recognized_reading": "ざひょういっち",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "0e7a85049dea69c433bc259cb5f97fc469b2928850e8f84b289634f264d2d454",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.4314235316382514,
+          "no_speech_prob": 0.21687346696853638
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.chain.mid",
+      "expected": "経路が続きます。",
+      "recognized": "経路が続きます",
+      "expected_reading": "けいろがつづきます",
+      "recognized_reading": "けいろがつづきます",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "bf430386539fb2b740adac77c749bcd2eb6d2647026d1a6a1f2a89e0ee57a6a5",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.48774311277601456,
+          "no_speech_prob": 0.04186325520277023
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.chain.high",
+      "expected": "全域を見通せます。",
+      "recognized": "全域を見通せます",
+      "expected_reading": "ぜんいきをみとおせます",
+      "recognized_reading": "ぜんいきをみとおせます",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "6728147d90582a31ded9a8f1956c98f165f0efe24e418af2e19a4e41306a4fae",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.47993009740656073,
+          "no_speech_prob": 0.1409473866224289
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.hit",
+      "expected": "誤差発生。",
+      "recognized": "誤差発生",
+      "expected_reading": "ごさはっせい",
+      "recognized_reading": "ごさはっせい",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "65b016dc2013675beda0996f02af38f1bad26c7bc5a13902f6fcbf6db3eb9ba7",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.6653524488210678,
+          "no_speech_prob": 0.28452181816101074
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.danger",
+      "expected": "再計算が必要です。",
+      "recognized": "再計算が必要です",
+      "expected_reading": "さいけいさんがひつようです",
+      "recognized_reading": "さいけいさんがひつようです",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "5083096a18bfdc8cd7afcfd5439e2120032bb05a4ac4354223122ef4c17ab2a1",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.35528905391693116,
+          "no_speech_prob": 0.04927556589245796
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.win",
+      "expected": "航路を確定。",
+      "recognized": "コーロを書くて",
+      "expected_reading": "こうろをかくてい",
+      "recognized_reading": "こーろをかくて",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 2,
+      "sha256": "a0c1fc6089c4443113d08d8b9788b1ffba199af0b28da824f46a7c47c4d0dd01",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.8017629683017731,
+          "no_speech_prob": 0.2147873342037201
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.lose",
+      "expected": "資料を見直します。",
+      "recognized": "資料を見直します",
+      "expected_reading": "しりょうをみなおします",
+      "recognized_reading": "しりょうをみなおします",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "9dada5f0de802cf79651bd08fe5cdcd3b04a2c7804c4b1debd4dd080c2a53b36",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.37511536810133195,
+          "no_speech_prob": 0.15232807397842407
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.ability",
+      "expected": "先の経路を表示。",
+      "recognized": "先の経路を表示",
+      "expected_reading": "さきのけいろをひょうじ",
+      "recognized_reading": "さきのけいろをひょうじ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "00942269f2a06fc0f618087604c85a7dc7310f230f4ccc5b0309926ae43f8b0e",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.3650261968374252,
+          "no_speech_prob": 0.2877383828163147
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.fusion",
+      "expected": "座標を統合。",
+      "recognized": "座標統合",
+      "expected_reading": "ざひょうをとうごう",
+      "recognized_reading": "ざひょうとうごう",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "04ca2d83dd292bc3c81ecb5f95397c2f71a9613a91c42d38216e09fc070566b0",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.5303051322698593,
+          "no_speech_prob": 0.24260881543159485
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.idle",
+      "expected": "点検は済んだぞ。",
+      "recognized": "点検はすんだぞ",
+      "expected_reading": "てんけんはすんだぞ",
+      "recognized_reading": "てんけんはすんだぞ",
+      "exact_normalized": false,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "c3c234f477daa94ada2c17d7aaebb66bf6c381428dd07c7a52c8d2934f906c17",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.7800000000000002,
+          "avg_logprob": -0.46013928651809693,
+          "no_speech_prob": 0.0616287961602211
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.select",
+      "expected": "任せてくれ。",
+      "recognized": "任せてくれ",
+      "expected_reading": "まかせてくれ",
+      "recognized_reading": "まかせてくれ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "477fd53631cc6cc7fe821699def6ca0151f06ca697a282f812193dec219053be",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.43386845929282053,
+          "no_speech_prob": 0.04390738904476166
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.start",
+      "expected": "作業開始！",
+      "recognized": "作業開始",
+      "expected_reading": "さぎょうかいし",
+      "recognized_reading": "さぎょうかいし",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "1c9b21fa50f728a1d2855b692f62c5b9012dc0941a5b1e5e251e79458ae58c69",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.49264272054036456,
+          "no_speech_prob": 0.08750533312559128
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.chain.low",
+      "expected": "締め直しだ。",
+      "recognized": "締め直しだ",
+      "expected_reading": "しめなおしだ",
+      "recognized_reading": "しめなおしだ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "4fe9afb08dea2d9a318254988f4d0fa8f0647925fd3a707e734bd477f31728b2",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.43095699946085614,
+          "no_speech_prob": 0.02731417305767536
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.chain.mid",
+      "expected": "しっかり噛んだぞ。",
+      "recognized": "しっかり噛んだぞ",
+      "expected_reading": "しっかりかんだぞ",
+      "recognized_reading": "しっかりかんだぞ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "0acae5c09abcaae8b972493c0e386a9a5a87be99d078c3abe679e910689a37d7",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.8000000000000003,
+          "avg_logprob": -0.4200117696415294,
+          "no_speech_prob": 0.026261309161782265
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.chain.high",
+      "expected": "いい仕上がりだ！",
+      "recognized": "いい仕上がりだ",
+      "expected_reading": "いいしあがりだ",
+      "recognized_reading": "いいしあがりだ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "8193fc9c309ce3671f2d768c724eb37267335f19890bea2cacd434d565320510",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.88,
+          "avg_logprob": -0.3282787263393402,
+          "no_speech_prob": 0.07798075675964355
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.hit",
+      "expected": "傷が入った！",
+      "recognized": "傷が入った",
+      "expected_reading": "きずがいっった",
+      "recognized_reading": "きずがいっった",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "bb6519051ab89450cd53cf061967a7afce558e38816b434453cd2d3e8c7a10bb",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.4251680374145508,
+          "no_speech_prob": 0.030376732349395752
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.danger",
+      "expected": "補修が要るな。",
+      "recognized": "補修がいるな",
+      "expected_reading": "ほしゅうがいるな",
+      "recognized_reading": "ほしゅうがいるな",
+      "exact_normalized": false,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "2d268f75b08fe102a14c345567614d9ac592e227863a6a3cc0afd7cae9facfd4",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.37251379787921907,
+          "no_speech_prob": 0.1071922555565834
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.win",
+      "expected": "修理完了！",
+      "recognized": "修理完了",
+      "expected_reading": "しゅうりかんりょう",
+      "recognized_reading": "しゅうりかんりょう",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "059992bb54d0753d2235394ecf5cd35a6e382986d7dd7717557aaa2772e5278c",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.9,
+          "avg_logprob": -0.4224500911576407,
+          "no_speech_prob": 0.08333650231361389
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.lose",
+      "expected": "部品を見直そう。",
+      "recognized": "部品を見直そう",
+      "expected_reading": "ぶひんをみなおそう",
+      "recognized_reading": "ぶひんをみなおそう",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "da20d898bf109a225fd8396e94a4ef2362efa0788054df1632ad87979d6d133c",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.04,
+          "avg_logprob": -0.32960965898301864,
+          "no_speech_prob": 0.07440611720085144
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.ability",
+      "expected": "受け止めるぞ！",
+      "recognized": "受け止めるぞ",
+      "expected_reading": "うけやめるぞ",
+      "recognized_reading": "うけやめるぞ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "6315a8fb763a474ea09375be4dcd847d92b8c960bcc70d114d9af15358b98618",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.86,
+          "avg_logprob": -0.24210712644788954,
+          "no_speech_prob": 0.023970091715455055
+        }
+      ]
+    },
+    {
+      "id": "voice.pom.fusion",
+      "expected": "一体に組むぞ！",
+      "recognized": "一体に組むぞ",
+      "expected_reading": "いったいにくむぞ",
+      "recognized_reading": "いったいにくむぞ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "5e1f30bae6e10e5c0a6f1ef955e85c4486da4fb4fdcb826eb011cfb609d3628e",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.3867158359951443,
+          "no_speech_prob": 0.04574742540717125
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.idle",
+      "expected": "音を合わせよう。",
+      "recognized": "音を合わせよう",
+      "expected_reading": "おとをあわせよう",
+      "recognized_reading": "おとをあわせよう",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "f7b27366a7f9d9df917abbc8906b0f099e3d8355c1b017fbcf4a1ce092b417c7",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.33208783467610675,
+          "no_speech_prob": 0.07311640679836273
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.select",
+      "expected": "面白い響き！",
+      "recognized": "面白い響き",
+      "expected_reading": "おもしろいひびき",
+      "recognized_reading": "おもしろいひびき",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "d1435b01df94c2dbbcdaf34d38495d00c3fde707697f6aaa44ebb2789acd3ee5",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.5243688159518771,
+          "no_speech_prob": 0.22730135917663574
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.start",
+      "expected": "いち、に！",
+      "recognized": "1 2",
+      "expected_reading": "いちに",
+      "recognized_reading": "12",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 3,
+      "sha256": "821c2a86ef5a204f5a7ecec05e3915f16bc949613c36e83d3fcad29a0639c44a",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.0,
+          "avg_logprob": -0.6666873455047607,
+          "no_speech_prob": 0.2744728922843933
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.chain.low",
+      "expected": "いい音！",
+      "recognized": "いいよと",
+      "expected_reading": "いいおと",
+      "recognized_reading": "いいよと",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "909bcbb39badc809127985a35d15fdfc4298fcca2f98a91cec8f158e839b4b36",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.5150992174943289,
+          "no_speech_prob": 0.13448360562324524
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.chain.mid",
+      "expected": "和音になった！",
+      "recognized": "ウォンになった",
+      "expected_reading": "わおんになった",
+      "recognized_reading": "うぉんになった",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 2,
+      "sha256": "37ae96992c025387cd811e0da711335599456f0b11eade42af2b7848af205d82",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.4995224740770128,
+          "no_speech_prob": 0.16600735485553741
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.chain.high",
+      "expected": "すごい響きだ！",
+      "recognized": "すごいひりきだ",
+      "expected_reading": "すごいひびきだ",
+      "recognized_reading": "すごいひりきだ",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "afe16b2ae8b3a33d1494f491f47cbfbdeb5e3ec75a6a860ae61969ac288c239a",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.7836667075753212,
+          "no_speech_prob": 0.08143410086631775
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.hit",
+      "expected": "調子がずれた！",
+      "recognized": "調子がずれた",
+      "expected_reading": "ちょうしがずれた",
+      "recognized_reading": "ちょうしがずれた",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "c7ef66209942f1d0ceb51250e8ee9df8be9f24f1a8128d149658a65edeb1acb8",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.2,
+          "avg_logprob": -0.6385478153824806,
+          "no_speech_prob": 0.22124339640140533
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.danger",
+      "expected": "拍を取り直そう。",
+      "recognized": "白を取り直そう",
+      "expected_reading": "はくをとりなおそう",
+      "recognized_reading": "しろをとりなおそう",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 2,
+      "sha256": "b5f89c880949e5a9e86b4daaeabaadaebd47da41809ef7dff0f54c9d8d545f58",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.0,
+          "avg_logprob": -0.45199934641520184,
+          "no_speech_prob": 0.12283486872911453
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.win",
+      "expected": "ぴったり合った！",
+      "recognized": "ぴったりあった",
+      "expected_reading": "ぴったりあった",
+      "recognized_reading": "ぴったりあった",
+      "exact_normalized": false,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "b6d149c2b69b0bec0daba41f9100a615e8334265353ad95537f82a5c52620e4f",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.4720112482706706,
+          "no_speech_prob": 0.014424138702452183
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.lose",
+      "expected": "練習してみよう。",
+      "recognized": "練習してみよう",
+      "expected_reading": "れんしゅうしてみよう",
+      "recognized_reading": "れんしゅうしてみよう",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "d5c387e4b364197c9e7a6e544e171f8902fa811d2af19d7050773f920224ae5b",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.31499432772397995,
+          "no_speech_prob": 0.154157355427742
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.ability",
+      "expected": "もう一拍！",
+      "recognized": "ぼういっぱく",
+      "expected_reading": "もういっぱく",
+      "recognized_reading": "ぼういっぱく",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "9e2a15596ffc45a82fe1b548e5946a314a8e649f53e798fa1cc9925d963e1003",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.7260172102186415,
+          "no_speech_prob": 0.21181441843509674
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.fusion",
+      "expected": "響きを重ねる！",
+      "recognized": "響きを重ねる",
+      "expected_reading": "ひびきをかさねる",
+      "recognized_reading": "ひびきをかさねる",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "bfaf378fc42f4b8b42f1210b71800e8f5d7a9d2287628b05a17359806fba4dcb",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.0,
+          "avg_logprob": -0.2819958418607712,
+          "no_speech_prob": 0.090401791036129
+        }
+      ]
+    },
+    {
+      "id": "voice.val.idle",
+      "expected": "暗い所はないか？",
+      "recognized": "暗いところもないか",
+      "expected_reading": "くらいところはないか",
+      "recognized_reading": "くらいところもないか",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "318d7a06936d2064bb8997ed61b3ac6ba0559aa5b044a3a09144507a8d804f02",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.0,
+          "avg_logprob": -0.2952552080154419,
+          "no_speech_prob": 0.05836974084377289
+        }
+      ]
+    },
+    {
+      "id": "voice.val.select",
+      "expected": "照らしてやろう。",
+      "recognized": "照らしてやろう",
+      "expected_reading": "てらしてやろう",
+      "recognized_reading": "てらしてやろう",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "30230b09f692d00c79aa64dde2dedf34d742b943d0f5aa6e914a4af1cc1c4c29",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.37009379267692566,
+          "no_speech_prob": 0.08803095668554306
+        }
+      ]
+    },
+    {
+      "id": "voice.val.start",
+      "expected": "点灯！",
+      "recognized": "テント",
+      "expected_reading": "てんとう",
+      "recognized_reading": "てんと",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "d3658c5f97f099a4f5beea02e72222784c7d4f4c11f2821d8f6a6f9ec40fbf6a",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.6656394004821777,
+          "no_speech_prob": 0.24564100801944733
+        }
+      ]
+    },
+    {
+      "id": "voice.val.chain.low",
+      "expected": "火がついた！",
+      "recognized": "火がついた",
+      "expected_reading": "ひがついた",
+      "recognized_reading": "ひがついた",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "c7f005a40e3314aef63f8e1f0ed77661542d67715294ad71db2a888bef429d9c",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.5976121595927647,
+          "no_speech_prob": 0.1939086616039276
+        }
+      ]
+    },
+    {
+      "id": "voice.val.chain.mid",
+      "expected": "もっと明るく！",
+      "recognized": "もっと明るく",
+      "expected_reading": "もっとあかるく",
+      "recognized_reading": "もっとあかるく",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "304fc163d4d5a08a1ad0d478fac190d6bfc8a2a96e4110a1134585e0236cbd18",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.2863102965056896,
+          "no_speech_prob": 0.03848554939031601
+        }
+      ]
+    },
+    {
+      "id": "voice.val.chain.high",
+      "expected": "街じゅうを照らせ！",
+      "recognized": "待ち順を照らせ",
+      "expected_reading": "まちじゅうをてらせ",
+      "recognized_reading": "まちじゅんをてらせ",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "1549ab153ffb9cf91de910482daaa9abc407b98a5657d7c306296257b12f39ab",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.42395757003263995,
+          "no_speech_prob": 0.16866615414619446
+        }
+      ]
+    },
+    {
+      "id": "voice.val.hit",
+      "expected": "影が伸びたな。",
+      "recognized": "影が伸びたな",
+      "expected_reading": "かげがのびたな",
+      "recognized_reading": "かげがのびたな",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "0f2a20295e93ebcfb671b406bce7bc7f23b83345f8004a3bd6e0264ff79e7cf6",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.7800000000000002,
+          "avg_logprob": -0.4244145959615707,
+          "no_speech_prob": 0.09488891065120697
+        }
+      ]
+    },
+    {
+      "id": "voice.val.danger",
+      "expected": "まだ灯りはある。",
+      "recognized": "まだともりはある",
+      "expected_reading": "まだあかりはある",
+      "recognized_reading": "まだともりはある",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 2,
+      "sha256": "50f9b31f67984861c90e4ed19b4b61054d30b98e3e690943b2c3f3c2f105b9d2",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.4334709644317627,
+          "no_speech_prob": 0.08504048734903336
+        }
+      ]
+    },
+    {
+      "id": "voice.val.win",
+      "expected": "光を見たか！",
+      "recognized": "光を見たか",
+      "expected_reading": "ひかりをみたか",
+      "recognized_reading": "ひかりをみたか",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "f6fad561e05a6e8acd0db9c5da396c7b3f3b163356393d7d1e082117ba8a3fe2",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.8000000000000003,
+          "avg_logprob": -0.4230290986597538,
+          "no_speech_prob": 0.07330748438835144
+        }
+      ]
+    },
+    {
+      "id": "voice.val.lose",
+      "expected": "もう一度灯そう。",
+      "recognized": "もう一度ともそう",
+      "expected_reading": "もういちどともそう",
+      "recognized_reading": "もういちどともそう",
+      "exact_normalized": false,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "40750008e7c4b06c7ce476975aa3bbb083096cf5b4a547a1c6dc15581bd1e83f",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.4590013292100694,
+          "no_speech_prob": 0.10767099261283875
+        }
+      ]
+    },
+    {
+      "id": "voice.val.ability",
+      "expected": "結晶を補充！",
+      "recognized": "結晶補充",
+      "expected_reading": "けっしょうをほじゅう",
+      "recognized_reading": "けっしょうほじゅう",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "c18511938a226cc21cd130ef3adb98e4ba2526581e62fbd1dd2979c9bacfbd39",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.84,
+          "avg_logprob": -0.4137120723724365,
+          "no_speech_prob": 0.099239781498909
+        }
+      ]
+    },
+    {
+      "id": "voice.val.fusion",
+      "expected": "光を集める！",
+      "recognized": "光は詰める",
+      "expected_reading": "ひかりをあつめる",
+      "recognized_reading": "ひかりはつめる",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 2,
+      "sha256": "7c95c843219055c14dadd7d3d4064383796f3dd4ce98f14ae6b8e49ab6e5db23",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.5403424898783366,
+          "no_speech_prob": 0.023054378107190132
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.idle",
+      "expected": "芽は元気かな。",
+      "recognized": "ねえは元気かな",
+      "expected_reading": "めはげんきかな",
+      "recognized_reading": "ねえはげんきかな",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 2,
+      "sha256": "111325dfa6104863cfb4f2cfbef8741080a3767699a6f7dff47db9672b97bc63",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.7800000000000002,
+          "avg_logprob": -0.6093052758110894,
+          "no_speech_prob": 0.05801207199692726
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.select",
+      "expected": "一緒に育てよう。",
+      "recognized": "一緒に育てよ",
+      "expected_reading": "いっしょにそだてよう",
+      "recognized_reading": "いっしょにそだてよ",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "c55c7c6d8ffe00d8333f3413c55d1254072716de0272e91b779cf92e5c2885ce",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.26,
+          "avg_logprob": -0.3257682106711648,
+          "no_speech_prob": 0.08323215693235397
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.start",
+      "expected": "種をまこう。",
+      "recognized": "ダネオマコ",
+      "expected_reading": "たねをまこう",
+      "recognized_reading": "だねおまこ",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 3,
+      "sha256": "1a954f8e553a04e35522918cdbd1cca5026ee5a15e6927a616b1d1d38616c238",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.5673535135057237,
+          "no_speech_prob": 0.17548522353172302
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.chain.low",
+      "expected": "芽が出たよ。",
+      "recognized": "寝が出たよ",
+      "expected_reading": "めがでたよ",
+      "recognized_reading": "ねがでたよ",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "8d5b6912f3af7ba105e0a36c0c0c9829e9bfb89667bc5402b8419c440ef60aae",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.56,
+          "avg_logprob": -0.5704680548773872,
+          "no_speech_prob": 0.028872165828943253
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.chain.mid",
+      "expected": "枝が伸びた！",
+      "recognized": "枝が伸びた",
+      "expected_reading": "えだがのびた",
+      "recognized_reading": "えだがのびた",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "8f113d5dbb4271c77307f456d142ead020f04c61e4d213567cc457601ed3a568",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.2577092438936234,
+          "no_speech_prob": 0.018648188561201096
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.chain.high",
+      "expected": "花が咲いたよ！",
+      "recognized": "花が咲いたよ",
+      "expected_reading": "はながさいたよ",
+      "recognized_reading": "はながさいたよ",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "be1b08af8c6db7127e67787923b3e95a151eee31b6d8735b9a48afd23e971a44",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.3543447123633491,
+          "no_speech_prob": 0.09640013426542282
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.hit",
+      "expected": "葉が揺れた！",
+      "recognized": "歯が揺れた",
+      "expected_reading": "はがゆれた",
+      "recognized_reading": "はがゆれた",
+      "exact_normalized": false,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "dcd6d18a2ed278cd2b31b151ca64ef59346462b1cc4adc40be52979e9429d29d",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.88,
+          "avg_logprob": -0.5802417861090766,
+          "no_speech_prob": 0.059961624443531036
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.danger",
+      "expected": "土を整えよう。",
+      "recognized": "土を整えよう",
+      "expected_reading": "つちをととのえよう",
+      "recognized_reading": "つちをととのえよう",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "2604de51bd68da1b4f9d73128196a2871800c3cbd96f7931f89051e352e98b88",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.28,
+          "avg_logprob": -0.49458710849285126,
+          "no_speech_prob": 0.1621326059103012
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.win",
+      "expected": "元気に咲いたね。",
+      "recognized": "元気に咲いたね",
+      "expected_reading": "げんきにさいたね",
+      "recognized_reading": "げんきにさいたね",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "c3c0327f0e1d7bd9d4d8c540820250cac97f6085eec2c85d734711be7d5847f2",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.3048165857791901,
+          "no_speech_prob": 0.13846752047538757
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.lose",
+      "expected": "また種をまこう。",
+      "recognized": "またたねおまこう",
+      "expected_reading": "またたねをまこう",
+      "recognized_reading": "またたねおまこう",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "62112fc924a0bc6020f8a8b120829aa4019ae4517f11f63fd4f6795dc4106cc4",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.2,
+          "avg_logprob": -0.560476197136773,
+          "no_speech_prob": 0.0634099617600441
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.ability",
+      "expected": "土をきれいに！",
+      "recognized": "土を綺麗に",
+      "expected_reading": "つちをきれいに",
+      "recognized_reading": "つちをきれいに",
+      "exact_normalized": false,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "cd927a4b41ac4d7520a0c25da554004cbc98926bced24854dc2e39f7159c43fe",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.3526329159736633,
+          "no_speech_prob": 0.0351199209690094
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.fusion",
+      "expected": "根を寄せよう！",
+      "recognized": "寝を寄せよう",
+      "expected_reading": "ねをよせよう",
+      "recognized_reading": "ねをよせよう",
+      "exact_normalized": false,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "94deb600fce7705f98416136ce44f1eca8ecd0956b1c7afb5fb78e06922a7c6a",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.5098730206489563,
+          "no_speech_prob": 0.047188226133584976
+        }
+      ]
+    }
+  ]
+}
