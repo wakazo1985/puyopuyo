@@ -1,0 +1,219 @@
+{
+  "common": {
+    "far": {
+      "file": "common.png",
+      "crop": [
+        0,
+        0,
+        724,
+        724
+      ]
+    },
+    "mid": {
+      "file": "common-overlays.png",
+      "crop": [
+        190,
+        0,
+        1070,
+        540
+      ],
+      "anchor": "South"
+    },
+    "front": {
+      "file": "common-overlays.png",
+      "crop": [
+        190,
+        545,
+        1070,
+        541
+      ],
+      "anchor": "South"
+    }
+  },
+  "rino": {
+    "far": {
+      "file": "rino.png",
+      "crop": [
+        0,
+        0,
+        724,
+        722
+      ]
+    },
+    "mid": {
+      "file": "rino-overlays.png",
+      "crop": [
+        0,
+        0,
+        1672,
+        475
+      ],
+      "anchor": "South"
+    },
+    "front": {
+      "file": "rino-overlays.png",
+      "crop": [
+        0,
+        475,
+        1672,
+        466
+      ],
+      "anchor": "South"
+    }
+  },
+  "sera": {
+    "far": {
+      "file": "sera.png",
+      "crop": [
+        0,
+        0,
+        965,
+        542
+      ]
+    },
+    "mid": {
+      "file": "sera.png",
+      "crop": [
+        0,
+        543,
+        965,
+        543
+      ],
+      "anchor": "South"
+    },
+    "front": {
+      "file": "sera.png",
+      "crop": [
+        0,
+        1086,
+        965,
+        543
+      ],
+      "anchor": "South"
+    }
+  },
+  "pom": {
+    "far": {
+      "file": "pom.png",
+      "crop": [
+        0,
+        0,
+        724,
+        434
+      ]
+    },
+    "mid": {
+      "file": "pom.png",
+      "crop": [
+        0,
+        434,
+        724,
+        434
+      ],
+      "anchor": "South"
+    },
+    "front": {
+      "file": "pom.png",
+      "crop": [
+        0,
+        1738,
+        724,
+        434
+      ],
+      "anchor": "South"
+    }
+  },
+  "miha": {
+    "far": {
+      "file": "miha.png",
+      "crop": [
+        0,
+        0,
+        724,
+        596
+      ]
+    },
+    "mid": {
+      "file": "miha-overlays.png",
+      "crop": [
+        0,
+        0,
+        1672,
+        580
+      ],
+      "anchor": "Center"
+    },
+    "front": {
+      "file": "miha-overlays.png",
+      "crop": [
+        0,
+        590,
+        1672,
+        351
+      ],
+      "anchor": "South"
+    }
+  },
+  "val": {
+    "far": {
+      "file": "val.png",
+      "crop": [
+        0,
+        0,
+        724,
+        722
+      ]
+    },
+    "mid": {
+      "file": "val-overlays.png",
+      "crop": [
+        0,
+        0,
+        1672,
+        470
+      ],
+      "anchor": "South"
+    },
+    "front": {
+      "file": "val.png",
+      "crop": [
+        0,
+        1448,
+        724,
+        407
+      ],
+      "anchor": "North"
+    }
+  },
+  "neu": {
+    "far": {
+      "file": "neu.png",
+      "crop": [
+        0,
+        0,
+        965,
+        542
+      ]
+    },
+    "mid": {
+      "file": "neu.png",
+      "crop": [
+        0,
+        544,
+        965,
+        538
+      ],
+      "anchor": "South"
+    },
+    "front": {
+      "file": "neu.png",
+      "crop": [
+        0,
+        1086,
+        965,
+        543
+      ],
+      "anchor": "South"
+    }
+  }
+}
