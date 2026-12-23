@@ -1,5 +1,7 @@
 # オリジナル落ち物連鎖パズル｜工程02「制作・検証」詳細ロードマップ【2026-12-22 現行確定版】
 
+**2026-12-23 ユーザー指定差分（現行優先）：** [クイック開始削除・現行状態遷移/画面/QA/責任](docs/01/title-revision-20261223/README.md)。タイトルは「ぶよぶよ」、ゲーム開始・設定・遊び方・終了の4項目。クイック開始専用ボタン・直接開始・専用状態は対象外、通常開始・前回キャラ・再戦は維持。旧01完了の証拠は変更しない。工程ID・順序・検査群・機能ID・品質条件不変。
+
 **01-Gの成果物。02の実装完了宣言ではない。** 基準コミット `bff176e5baebc469d138859eb1bd2e2934dccf36`。01-A〜Fの資料合格と今回01-Gの独立監査・GitHub保存再取得、01完了16条件の全合格を条件に、02-Aから順に着手。旧02の一人用範囲の合格判定は現範囲に引き継がず、ソース/検査/失敗ログは履歴保持する。03は02-M合格後の別工程として実行する。今回03詳細ロードマップは制作しない。
 
 ## 目的・製品範囲
@@ -11,10 +13,10 @@ Windows 11 x64 デスクトップ.exe、キーボード・マウス・物理ゲ�
 | A 仕様/承認/ルール | [承認済みルール](docs/01/APPROVED_SCOPE_RULE_TRACE_20261218.md)・[93要件責任表](docs/01/roadmap-20261222/REQUIREMENTS.json) |
 | B 公開コード原本/固定版 | [固定依存](docs/01/BUILD_DEPENDENCY_CLOSURE_20261218.md)・[15部品/旧79＋追加113参照/依存/権利/適用先](docs/01/roadmap-20261222/CODE_AND_DEPENDENCIES.json) |
 | C 素材 | [491素材/画面仕様・権利](docs/01/handoff-20261222/ASSET_RIGHTS_WORK_INDEX.json)・[全素材の制作担当・104原本・92差し替え](docs/01/roadmap-20261222/ASSET_ASSIGNMENTS.json) |
-| D UI/操作/保存 | [Bデザイン正本](docs/01/UI_FINAL_DESIGN_20261218.md)・[全状態遷移](docs/01/design-20261218/state-flow.json)・[16操作](docs/01/design-20261218/control.json)・[10保存分類](docs/01/design-20261218/storage.json) |
-| E 検査と品質 | [品質数値](docs/01/QUALITY_CRITERIA.md)・[検査仕様](docs/01/qa-20261222/README.md)・[全86検査の入力/操作/期待/環境/担当/証拠](docs/01/roadmap-20261222/TEST_EXECUTION.json) |
+| D UI/操作/保存 | [Bデザイン正本](docs/01/UI_FINAL_DESIGN_20261218.md)・[全状態遷移](docs/01/title-revision-20261223/state-flow.json)・[16操作](docs/01/design-20261218/control.json)・[10保存分類](docs/01/design-20261218/storage.json) |
+| E 検査と品質 | [品質数値](docs/01/QUALITY_CRITERIA.md)・[検査仕様](docs/01/qa-20261222/README.md)・[全86検査の入力/操作/期待/環境/担当/証拠](docs/01/title-revision-20261223/TEST_EXECUTION.json) |
 | F 全結合 | [F引継ぎ](docs/01/HANDOFF_TO_02.md)・[93行原本](docs/01/HANDOFF_TRACE_CURRENT_20261222.json) |
-| G 工程・最終責任 | [13工程 実作業の全文](docs/01/roadmap-20261222/STAGES.json)・本書 |
+| G 工程・最終責任 | [13工程 実作業の全文](docs/01/title-revision-20261223/STAGES.json)・本書 |
 | 旧02履歴 | [改訂前02全文](docs/01/roadmap-20261222/ROADMAP_02_LEGACY.md)・[過去STATUS](docs/02/STATUS.md) |
 
 **使用順**：各工程開始時、直前の合格/保存/再取得・現行STATUSを確認。本書の該当作業、STAGESの同じID、REQUIREMENTSの制作/最終検収責任、CODE_AND_DEPENDENCIESのsource/固定版/権利/依存、ASSET_ASSIGNMENTSの該当ID、TEST_EXECUTIONの入力・期待・証拠パスを読み、該当部分を実装・検査する。この資料は本書の一部であり省略不可。最終合格は各テストに1担当のみ。制作担当と製品検収担当の違いを明記する。直接・部分検査は当工程で実施し、後段の実モード/実機を先行実装/合格扱いしない。部分検査は対象部品・実行入力・実際の期待に限り、作業時点で存在しない機能の成功ログは作らない。全統合86群はLで横断再検査（M固有6群はM）。後続で先行部品を修正した場合は該当工程条件と旧TC-R01〜14、影響先を同作業内で再検査し、失敗のまま工程進行しない。
@@ -105,7 +107,7 @@ Windows 11 x64 デスクトップ.exe、キーボード・マウス・物理ゲ�
 
 ### 02-D｜タイトル・プレイ・結果・設定画面の導線
 
-- **目的**：30画面・193状態720遷移のUI本体と選択・情報・ナビゲーションを設計通り実装する。
+- **目的**：30画面・192状態709遷移のUI本体と選択・情報・ナビゲーションを設計通り実装する。
 - **前提・依存**：02-C合格・保存再取得。後工程を先行実装しない。
 - **主制作責任**：UI-011、UI-013、UI-014、UI-015、UI-016、IMG-034、INPUT-041、A-F02、A-F04、A-F28。関連要件 RULE-007、RULE-008、RULE-009、UI-011、UI-012、UI-013、UI-014、UI-015、UI-016、UI-017、IMG-034、IMG-035、INPUT-038、INPUT-039、INPUT-041、INPUT-043、TEST-050、TEST-053、TEST-055、SHIP-058、A-F01、A-F02、A-F04、A-F05、A-F06、A-F07、A-F08、A-F09、A-F12、A-F13、A-F14、A-F15、A-F16、A-F18、A-F19、A-F20、A-F28、A-F31。最終検収担当の要件 なし（後段で製品統合・最終検収）。
 - **採用原本・版・直接依存**：旧選定原本 7参照（旧K/Mの選択は廃止記録のみ）。
@@ -114,16 +116,16 @@ Windows 11 x64 デスクトップ.exe、キーボード・マウス・物理ゲ�
   - TUTOR（既存FLOW/Sessionの操作・終了イベントを14課題の固定目標、完了ラッチ、世代照合、取消、再試行へ接続。時計は論理tick。）／固定上流：nilbuild/driver.js@7c442ae7e2722585de297ffe97b6e3e99e951b45 MIT。直接依存・通知の原本・SHA・上流試験はCODE_AND_DEPENDENCIESのTUTOR行。 
 - **使用素材**：38制作仕様ID（legacyUi 8、screenSpec 30）。実ID、権利、既存素材/代替、後続利用はASSET_ASSIGNMENTSのowner=02-Dと指定要件のassetsを参照。
 - **具体的な実作業**：
-  - B「紙とインクの絵本庭園」のD30画面配置と全状態定義を採用。起動/タイトル/メニュー/モード/セットアップ/キャラ/舞台/READY/単独/CPU/練習/教程/課題/物語/エディタ/日替わり/リプレイ/記録/実績/ポーズ/終了/設定/エラー/クレジット/バックアップ/復帰等。レイアウト253矩形、文言/選択・取消・フォーカスを定義済み遷移で実装。
+  - B「紙とインクの絵本庭園」のD30画面配置と全状態定義を採用。起動/タイトル/メニュー/モード/セットアップ/キャラ/舞台/READY/単独/CPU/練習/教程/課題/物語/エディタ/日替わり/リプレイ/記録/実績/ポーズ/終了/設定/エラー/クレジット/バックアップ/復帰等。レイアウト252矩形、文言/選択・取消・フォーカスを定義済み遷移で実装。
   - 6キャラを3×2格子、能力・個性・CPU特性・難度・舞台選択・双方表示、ランダム/前回選択（お気に入りなし）・段階情報/対話UI/チュートリアル図/勝敗・再戦・章間UI。実動作のmode/record接続はK、状態入力として構造/ルートを部品検査。
   - タイトル演出の開始・skip・軽減/退出/再入場、静止代替の制御とフォーカス、Visual-only AnimatorとE素材を接続できるIFを固定。未完成素材や未実装モードを成功状態として見せない。
 - **既存変更/利用予定ファイル**：`src/index.html`、`src/app/ui/flow.mjs`、`src/app/ui/screens.mjs`、`src/app/ui/navigation.mjs`、`src/app/ui/dialog.mjs`、`src/app/ui/help.mjs`、`src/app/style.css`、`tests/unit/ui-flow.test.mjs`、`tests/unit/dialog.test.mjs`、`tests/browser/navigation.py`、`tests/browser/route_closure.py`。
 - **新規予定成果・ファイル**：`src/app/ui/character-select.mjs`、`src/app/ui/mode-select.mjs`、`src/app/ui/mode-screens.mjs`、`tests/unit/current-flow.test.mjs`。新規予定は未作成。既存責務に適合する場合は既存モジュールに統合し、理由・実パスを記録。
 - **実行検査・期待・環境**：最終テスト 0群（なし（当工程範囲の必須部分検査を最終担当に引継ぎ））。先行部分検査 47群（TC-A05、TC-A06、TC-S01、TC-S02、TC-C01、TC-C02、TC-C04、TC-U01、TC-U02、TC-P02、TC-M01、TC-U03、TC-U04、TC-I04、TC-C05、TC-G01、TC-S03、TC-P03、TC-P04、E-CPU-LEGAL、E-CPU-BUDGET、E-VS-ATTACK、E-VS-RESULT、E-VS-PAUSE、E-ABILITY-6、E-MODE-TRAIN、E-MODE-LIMIT、E-MODE-STORY、E-MODE-PROBLEM、E-MODE-DAILY、E-UI-ROUTES、E-UI-SELECTION、E-VIS-SCREEN、E-VIS-STAGE、E-VIS-PIECE、E-VIS-TITLE、E-VIS-EVENT、E-AUDIO-VOICE、E-AUDIO-CHAIN、E-INPUT-ALL、E-STORE-ASSET、E-STORE-SCHEMA、E-WIN-PACK、E-WIN-SECURITY、E-WIN-PERF、E-EXCLUDE、E-PLAN-TRACE）。TEST_EXECUTION中のcase IDで入力/手順/期待/fixture SHA/環境を取得する。
 - **合格条件**：
-  - 193状態/720辺の実装定義、旧90/251完全保持、D対象画面の描画/文言/フォーカス/取消/戻り・無効理由・入力二重発火0、旧画面遷移正常。
+  - 192状態/709辺の実装定義、旧90状態・251辺のうちユーザー削除に伴う旧TITLE.start→READY以外250辺保持、D対象画面の描画/文言/フォーカス/取消/戻り・無効理由・入力二重発火0、旧画面遷移正常。
   - Dの部品・構造検査合格、実モード選択→対戦→勝敗/再戦の製品試験はK/Lで必須。
-- **失敗・修正・再検査**：状態/発火元/guard/焦点情報を取得、最初の誤遷移・二重発火・表示差を修正し旧90/251と新193/720静的・部分実動作を再検査。
+- **失敗・修正・再検査**：状態/発火元/guard/焦点情報を取得、最初の誤遷移・二重発火・表示差を修正し旧90状態の対象範囲250辺と新192/709静的・部分実動作を再検査。
 - **証拠保存**：`reports/02/02-D/`・ケース毎証拠・変更コミット・生ログ・再試験・旧回帰。GitHub保存と再取得一致。
 - **次への条件**：当工程の必須実装・適用可能部分検査・割当最終試験・数値閾値・未解決0と保存確認の上でのみ 02-E。
 
@@ -308,12 +310,12 @@ Windows 11 x64 デスクトップ.exe、キーボード・マウス・物理ゲ�
 - **使用素材**：0制作仕様ID（新規独立素材制作なし）。実ID、権利、既存素材/代替、後続利用はASSET_ASSIGNMENTSのowner=02-Lと指定要件のassetsを参照。
 - **具体的な実作業**：
   - 固定Electron/Packager構成で実Windows x64 exe＋同梱DLL/権利、Linux内部検査とWindows Server 2025実exe、物理Win11 x64（既存対象4実PC及び低性能基準、USB/Bluetoothパッド、実音・DPI）を別々に記録。現環境未確保ならBLOCKED、模擬/CIで物理PASSを付けない。
-  - 全86群の製品適用ケース、93IDと全93の旧61保持、30画面×144条件、193状態720辺29経路、36組、7舞台、60反応72声・80マスク10核、16入力、10保存分類・92素材/故障/再起動・全イベント/全モード。E 6更新期待値、旧不合格・過去CIログを保持し再検査。M固有の配布確認はM。
+  - 全86群の製品適用ケース、93IDと全93の旧61保持、30画面×144条件、192状態709辺29経路、36組、7舞台、60反応72声・80マスク10核、16入力、10保存分類・92素材/故障/再起動・全イベント/全モード。E 6更新期待値、旧不合格・過去CIログを保持し再検査。M固有の配布確認はM。
   - CPU強の両盤・最大素材/音・100差替え：2分warmup/5分×3、通常55fps以上/p95≤25ms、低性能30fps/≤50ms、512MiBピーク/256MiB復元/32MiB増分。100実有効入力・物理視覚応答、19×5物理音 p95≤80/max≤150、6曲/旧曲2周聴感。CPU難度3ペア×300試合・強対弱得点率≥55%/単調傾向、検査内CPU同士のみ。
   - cold p95≤3秒/warm≤1.5秒各10回、game≤32MiB/init≤3MiB、アプリランタイム容量別、権限/CSP/allowlist/contextIsolation/sandbox/Node無効/外部送信0、署名・Smart App Control・実机起動の制約はBLOCKED、セキュリティ弱体化禁止。
 - **既存変更/利用予定ファイル**：`desktop/main.mjs`、`desktop/content.mjs`、`desktop/package.json`、`scripts/package-desktop.mjs`、`scripts/build.mjs`、`.github/workflows/02-l-cross-engine.yml`、`tests/desktop/windows-smoke.mjs`、`tests/desktop/windows-acceptance.mjs`、`tests/desktop/windows-realtime.mjs`、`tests/desktop/export-probes.py`。
 - **新規予定成果・ファイル**：`docs/02/test-results/`、`docs/02/regression/`、`docs/02/performance/`、`reports/02/qa/`、`docs/02/physical-environments.json`。新規予定は未作成。既存責務に適合する場合は既存モジュールに統合し、理由・実パスを記録。
-- **実行検査・期待・環境**：最終テスト 23群（TC-P02 回帰試験、TC-M02 対戦候補の採否・勝敗（条件付）、TC-A12 ボイス機能（採用時のみ）、TC-I05 一括テーマ・ユーザー背景（採用時のみ）、TC-G01 PCゲームパッド（必須）、TC-S03 保存データ旧版・輸出入（採用時）、E-CPU-BUDGET CPU上限・決定再現・難度差、E-VS-PAUSE CPU停止・時刻/切断回復、E-UI-ROUTES 193状態720辺・全29シナリオ、E-UI-SELECTION キャラ双方36組・固有情報、E-VIS-SCREEN 全30画面・表示/配色/焦点、E-VIS-STAGE 7舞台21層・全背景・Bテーマ、E-VIS-TITLE タイトル導入・ロゴ・待機、E-VIS-EVENT 18演出・60固有反応、E-AUDIO-VOICE 声72・キャラBGM6・字幕/モノラル、E-AUDIO-CHAIN 連鎖1〜39・新規SEと同期、E-INPUT-ALL 16アクション・捕捉/切断/再接続、E-STORE-ASSET 92ID個別・一括置換・欠損、E-STORE-SCHEMA 10記録分類・移行/中断/復帰、E-STORE-BACKUP バックアップ輸出入・破損/パス・容量、E-WIN-PACK Windows exe/オフライン/配布監査、E-WIN-SECURITY Electron境界/ローカルデータ/セキュリティ、E-WIN-PERF 双方盤面/CPU/音素材の性能回帰）。先行部分検査 6群（TC-P01、TC-P03、TC-P04、TC-P05、TC-P06、E-PLAN-TRACE）。TEST_EXECUTION中のcase IDで入力/手順/期待/fixture SHA/環境を取得する。
+- **実行検査・期待・環境**：最終テスト 23群（TC-P02 回帰試験、TC-M02 対戦候補の採否・勝敗（条件付）、TC-A12 ボイス機能（採用時のみ）、TC-I05 一括テーマ・ユーザー背景（採用時のみ）、TC-G01 PCゲームパッド（必須）、TC-S03 保存データ旧版・輸出入（採用時）、E-CPU-BUDGET CPU上限・決定再現・難度差、E-VS-PAUSE CPU停止・時刻/切断回復、E-UI-ROUTES 192状態709辺・全29シナリオ、E-UI-SELECTION キャラ双方36組・固有情報、E-VIS-SCREEN 全30画面・表示/配色/焦点、E-VIS-STAGE 7舞台21層・全背景・Bテーマ、E-VIS-TITLE タイトル導入・ロゴ・待機、E-VIS-EVENT 18演出・60固有反応、E-AUDIO-VOICE 声72・キャラBGM6・字幕/モノラル、E-AUDIO-CHAIN 連鎖1〜39・新規SEと同期、E-INPUT-ALL 16アクション・捕捉/切断/再接続、E-STORE-ASSET 92ID個別・一括置換・欠損、E-STORE-SCHEMA 10記録分類・移行/中断/復帰、E-STORE-BACKUP バックアップ輸出入・破損/パス・容量、E-WIN-PACK Windows exe/オフライン/配布監査、E-WIN-SECURITY Electron境界/ローカルデータ/セキュリティ、E-WIN-PERF 双方盤面/CPU/音素材の性能回帰）。先行部分検査 6群（TC-P01、TC-P03、TC-P04、TC-P05、TC-P06、E-PLAN-TRACE）。TEST_EXECUTION中のcase IDで入力/手順/期待/fixture SHA/環境を取得する。
 - **合格条件**：
   - 86群のLまでの最終ケース合格・全横断適用検査、未実施/BLOCKED/重大通常必須不具合0（M固有6群/引継ぎを除く）、物理実機/実音/入力/低性能含む既存閾値全合格。旧不合格を隠さず修正前後ログ。
   - CI/物理端末を別分類、最初の不一致の原因と修正・関連全回帰・最終exe再取得SHA、負荷数値と環境/時間/生ログ。
@@ -415,7 +417,7 @@ Windows 11 x64 デスクトップ.exe、キーボード・マウス・物理ゲ�
 | E-MODE-PROBLEM 問題エディタ・ローカルコード | 02-K | — | node+Windows CI |
 | E-MODE-DAILY 日替わり・任意seed・記録分離 | 02-K | — | node+Windows CI |
 | E-REPLAY リプレイ・戦績/実績 | 02-K | — | node+Windows CI |
-| E-UI-ROUTES 193状態720辺・全29シナリオ | 02-L | — | Windows CI+Win11 physical |
+| E-UI-ROUTES 192状態709辺・全29シナリオ | 02-L | — | Windows CI+Win11 physical |
 | E-UI-SELECTION キャラ双方36組・固有情報 | 02-L | — | Windows CI+Win11 physical |
 | E-VIS-SCREEN 全30画面・表示/配色/焦点 | 02-L | — | Windows CI mock sizes + Win11 physical DPI representative |
 | E-VIS-STAGE 7舞台21層・全背景・Bテーマ | 02-L | — | Windows CI+Win11 physical |
@@ -434,7 +436,7 @@ Windows 11 x64 デスクトップ.exe、キーボード・マウス・物理ゲ�
 | E-EXCLUDE ユーザー除外・混入防止 | 02-K | — | scope |
 | E-PLAN-TRACE 01-F/Gへの資料・テスト継承 | 02-M | — | scope |
 
-TCの旧外部ブラウザ/Mac/スマホ条件はWindowsデスクトップ確定範囲に読み替える。Eの物理Win11・全数・実機条件を縮小しない。期待・操作・入力・fixtureは[TEST_EXECUTION.json](docs/01/roadmap-20261222/TEST_EXECUTION.json)の各IDに全文記載（旧期待は保存、6件だけ現行期待を優先）。品質基準は[01-E QUALITY_CRITERIA](docs/01/QUALITY_CRITERIA.md)の全既存数値と現行追加値。
+TCの旧外部ブラウザ/Mac/スマホ条件はWindowsデスクトップ確定範囲に読み替える。Eの物理Win11・全数・実機条件を縮小しない。期待・操作・入力・fixtureは[TEST_EXECUTION.json](docs/01/title-revision-20261223/TEST_EXECUTION.json)の各IDに全文記載（旧期待は保存、6件だけ現行期待を優先）。品質基準は[01-E QUALITY_CRITERIA](docs/01/QUALITY_CRITERIA.md)の全既存数値と現行追加値。
 
 ## 全93要求の責任（実制作と最終検収を分ける）
 

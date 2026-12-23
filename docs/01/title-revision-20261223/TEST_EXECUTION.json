@@ -1,0 +1,5057 @@
+{
+  "counts": {
+    "stages": 13,
+    "features": 93,
+    "active": 89,
+    "excluded": 4,
+    "legacyCases": 54,
+    "newCases": 32,
+    "tests": 86,
+    "assets": 491,
+    "replacements": 92,
+    "packets": 15,
+    "sourceRefs": 113,
+    "uniqueSources": 99,
+    "legacySourceRefs": 79,
+    "buildRefs": 151,
+    "qaDesktopRefs": 13,
+    "mediaOriginals": 104,
+    "productPass": 0
+  },
+  "tests": [
+    {
+      "id": "TC-R01",
+      "name": "3個は消去されない",
+      "owner": "02-B",
+      "legacyOwner": "02-B",
+      "partialOwners": [],
+      "requirements": [
+        "RULE-004",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "同色Aを(0,11),(1,11),(2,11)に置いて解決判定",
+      "operation": "R01 rows; resolve",
+      "expected": "消去0・連鎖0",
+      "acceptance": "0消去、0連鎖、3個、0点",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R01/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R02",
+      "name": "4個は消える",
+      "owner": "02-B",
+      "legacyOwner": "02-B",
+      "partialOwners": [],
+      "requirements": [
+        "RULE-004",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "同色Aを(0,11)～(3,11)に4個置いて解決判定",
+      "operation": "R02 rows; resolve",
+      "expected": "消去A×4・1連鎖",
+      "acceptance": "4消去、1連鎖、40点、残0",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R02/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R03",
+      "name": "斜めは連結されない",
+      "owner": "02-B",
+      "legacyOwner": "02-B",
+      "partialOwners": [],
+      "requirements": [
+        "RULE-004",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "同色Aを(0,11),(1,10),(2,9),(3,8)、空きセルまたは支持ブロックを設定し連結検出だけ実行",
+      "operation": "R03 connectivity-only（重力前）",
+      "expected": "Aの連結グループ数4個未満、Aの消去0",
+      "acceptance": "斜め4個残、消去0、0点",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R03/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R04",
+      "name": "2組同時消去",
+      "owner": "02-B",
+      "legacyOwner": "02-B",
+      "partialOwners": [],
+      "requirements": [
+        "RULE-004",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "最下段(0..3)=A、(4..5)=B、直上(4..5)=B を置き連結検出",
+      "operation": "R04とEDGE-02の同色別群",
+      "expected": "同一消去フェーズでA4+B4を消去、連鎖数1",
+      "acceptance": "A4+B4同時240点、同色2群80点、段階各1",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R04/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R05",
+      "name": "2連鎖成立",
+      "owner": "02-B",
+      "legacyOwner": "02-B",
+      "partialOwners": [],
+      "requirements": [
+        "RULE-005",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        },
+        {
+          "path": "docs/01/test_data/high-chain-reference-20261216.json",
+          "sha": "17964d51f02b1e86b695eeca1da0ec61c0678f35"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "盤面 y=11: x0..3=A；y=10: x0..2=B, x3=A；y=9: x3=B。列内の隙間なし。1回消去→落下→再評価",
+      "operation": "R05盤面＋19連鎖7盤面",
+      "expected": "1段目A5消去→B4が下段で繋がり2段目B4消去、2連鎖",
+      "acceptance": "A5=100→B4=320、計420、19段各175080・残0",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R05/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R06",
+      "name": "全消し",
+      "owner": "02-B",
+      "legacyOwner": "02-B",
+      "partialOwners": [],
+      "requirements": [
+        "RULE-005",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        },
+        {
+          "path": "docs/01/test_data/geometry-settlement-recheck-20261216.json",
+          "sha": "e1a640a351fd3eafa49d4ca88e0bbf776aee012b"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "最後の盤面上のぷよを消す",
+      "operation": "R06、EDGE-04、隠し段・破棄のみ",
+      "expected": "隠し段を含む盤面が空で全消しイベント1回、別加点0",
+      "acceptance": "消去後残0時のみ全消し1、別加点0",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R06/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R07",
+      "name": "固定・壁際回転",
+      "owner": "02-B",
+      "legacyOwner": "02-B",
+      "partialOwners": [],
+      "requirements": [
+        "RULE-003",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/rotation-contact-input-edge-final-20261216.json",
+          "sha": "8a3f36a664bd99bec16435a24535f5c1d99e0b38"
+        },
+        {
+          "path": "docs/01/RULE_SPEC.md",
+          "sha": "2463c7717956474be1d92c7a526ea63a0f5fbee7"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "組ぷよを左右壁と床際に移動させ左右回転",
+      "operation": "壁床・上端・回転時間境界",
+      "expected": "盤外・重なりなし、補正動作は採用ルールに一致",
+      "acceptance": "軸y>=-1、子y>=-2、壁床補正・同方向1～15tick・初回即反転なし",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R07/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R08",
+      "name": "ゲームオーバー",
+      "owner": "02-B",
+      "legacyOwner": "02-B",
+      "partialOwners": [],
+      "requirements": [
+        "RULE-001",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/geometry-settlement-recheck-20261216.json",
+          "sha": "e1a640a351fd3eafa49d4ca88e0bbf776aee012b"
+        },
+        {
+          "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+          "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "出現領域を閉塞した盤面で次の組を出現",
+      "operation": "出現2マス占有、他列占有、seed=1自然敗北",
+      "expected": "次の組を出せずゲームオーバー、結果へ遷移",
+      "acceptance": "閉塞時追加乱数0、結果1回、他列のみでは続行、14129点・57出力",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R08/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R09",
+      "name": "得点期待値",
+      "owner": "02-B",
+      "legacyOwner": "02-B",
+      "partialOwners": [],
+      "requirements": [
+        "RULE-006",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        },
+        {
+          "path": "docs/01/test_data/maximum-score-event-vector-20261216.json",
+          "sha": "15d2e2a16b98e0eafe5d9b168625040abbd517da"
+        },
+        {
+          "path": "docs/01/test_data/upper-row-drop-bonus-research-20261216.json",
+          "sha": "8cd3afe35343b102e3a654da1a785fe8734ef5ac"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "消去4・5、多色同時、2連鎖の盤面",
+      "operation": "14盤面＋上界イベント・飽和・床際",
+      "expected": "RULE_SPEC.md の決定済み得点式に一致",
+      "acceptance": "係数一致、算術上界185500（到達盤面扱いなし）、最大安全整数飽和、床反復加点0",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R09/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R10",
+      "name": "時間とポーズ",
+      "owner": "02-C",
+      "legacyOwner": "02-C",
+      "partialOwners": [
+        "02-B"
+      ],
+      "requirements": [
+        "RULE-003",
+        "RULE-007",
+        "UI-012"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+          "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+        },
+        {
+          "path": "docs/01/RULE_SPEC.md",
+          "sha": "2463c7717956474be1d92c7a526ea63a0f5fbee7"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "プレイ中ポーズ→時間経過→再開",
+      "operation": "READY/FALLING/ERASE/GRAVITY停止、250/251ms、非表示",
+      "expected": "落下・タイマー・入力が停止し復帰後に不正な時間ジャンプなし",
+      "acceptance": "60tick固定、停止/復帰の位相と盤面一致、251ms自動停止、保持ポーズ再発なし",
+      "environment": "node+browser",
+      "currentEnvironment": "node+browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R10/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R11",
+      "name": "3連鎖（正解盤面あり）",
+      "owner": "02-B",
+      "legacyOwner": "02-B",
+      "partialOwners": [],
+      "requirements": [
+        "RULE-002",
+        "RULE-005",
+        "RULE-006",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        },
+        {
+          "path": "docs/01/test_data/external-rule-oracle-execution-20261216.json",
+          "sha": "f7d5de8df39aea81fa8df7040d57068eaf6f3f69"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "`test_data/TC-R11.json` のA5→B5→C4消去を検証",
+      "operation": "R11、5連鎖7件、外部盤面4件",
+      "expected": "3連鎖・合計14個消去・得点1240点",
+      "acceptance": "3連鎖1240点、5連鎖4840点各残0、外部段階一致",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R11/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A01",
+      "name": "1連鎖SE",
+      "owner": "02-F",
+      "legacyOwner": "02-F",
+      "partialOwners": [],
+      "requirements": [
+        "AUDIO-019",
+        "TEST-051"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        },
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        },
+        {
+          "path": "docs/01/ASSET_PRODUCTION_REFERENCE_20261216.json",
+          "sha": "4d2dc5f89ae30ac916e3bdd3972d3bb0c55f0968"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "1段階消去と画像演出",
+      "operation": "R02 ERASE\n追加現行仕様：全19段階の対応素材・イベント時刻・発音数を固定盤面で取得、19段各5回の実出力をQ基準で測定。",
+      "expected": "chain.1の割当て音1回、他の段階を鳴らさない",
+      "acceptance": "chain.1の1要求のみ、同期基準Q\n追加現行仕様：19段すべて個別音1要求、同期p95≤80ms/max≤150ms、論理時間不変。",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A01/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A02",
+      "name": "2連鎖SE",
+      "owner": "02-F",
+      "legacyOwner": "02-F",
+      "partialOwners": [],
+      "requirements": [
+        "AUDIO-019",
+        "TEST-051"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        },
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "TC-R05盤面で2連鎖",
+      "operation": "R05 ERASE×2",
+      "expected": "chain.1とchain.2が該当演出に同期",
+      "acceptance": "chain.1→chain.2、各1要求、点数420",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A02/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A03",
+      "name": "連鎖音未割当て",
+      "owner": "02-F",
+      "legacyOwner": "02-F",
+      "partialOwners": [],
+      "requirements": [
+        "TEST-051"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "未登録のchain.Nを発生",
+      "operation": "chain.7未登録/カスタム破損/標準欠損/共通欠損/無音/範囲外",
+      "expected": "01で確定するフォールバックが機能、例外で停止しない",
+      "acceptance": "標準→共通→無音、無音は再生しない、0以下不正は診断",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A03/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A04",
+      "name": "連鎖音差し替え",
+      "owner": "02-I",
+      "legacyOwner": "02-I",
+      "partialOwners": [
+        "02-F",
+        "02-G",
+        "02-H",
+        "02-E"
+      ],
+      "requirements": [
+        "AUDIO-019",
+        "AUDIO-021",
+        "SET-044",
+        "TEST-052"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        },
+        {
+          "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+          "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+        },
+        {
+          "path": "docs/01/test_data/fixture_probe.py",
+          "sha": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14"
+        },
+        {
+          "path": "docs/01/test_data/ui-control-storage-design-20261216.json",
+          "sha": "c2fb5fae3b0e95e0ef513caf43a5a7d6557b275f"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "chain.2にユーザー音源を選択・プレビュー・適用",
+      "operation": "chain.2をtone.wav、プレビュー・取消・適用・再読込",
+      "expected": "chain.1不変、chain.2のみ変更、保存・復元できる",
+      "acceptance": "他37枠不変、確定後同Blob復元、個別標準復元",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A04/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A05",
+      "name": "BGM画面遷移",
+      "owner": "02-J",
+      "legacyOwner": "02-J",
+      "partialOwners": [
+        "02-D",
+        "02-E",
+        "02-H",
+        "02-G",
+        "02-F",
+        "02-I"
+      ],
+      "requirements": [
+        "UI-011",
+        "AUDIO-024",
+        "AUDIO-025",
+        "TEST-051"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/SCREEN_FLOW.md",
+          "sha": "523cf039880e426d6c9d7dfc0d9abd20607dc5a5"
+        },
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        },
+        {
+          "path": "docs/01/ASSET_PRODUCTION_REFERENCE_20261216.md",
+          "sha": "14d245c976cd704e9e99516e607a4ac003b23e1a"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "タイトル→ゲーム→ポーズ→結果→タイトル",
+      "operation": "TITLE→READY→PLAY→PAUSE→再開→RESULT→TITLE、各標準曲2周\n追加現行仕様：既存画面遷移・標準2曲各2周に加えFFmpeg固定参照版、32出力予定、実際の採用版・復号・峰値・ループを記録。",
+      "expected": "BGM状態・切替・ループ・音量が仕様一致、重複再生なし",
+      "acceptance": "同時BGM<=1、停止位置復帰、ループ境界無異常、結果/タイトル独立設定\n追加現行仕様：既存基準維持。32 WAV出力先、全復号成功、各BGM2周、音質・停止・独立割当て確認。",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A05/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A06",
+      "name": "自動再生拒否",
+      "owner": "02-J",
+      "legacyOwner": "02-J",
+      "partialOwners": [
+        "02-D",
+        "02-E",
+        "02-H",
+        "02-F",
+        "02-G"
+      ],
+      "requirements": [
+        "UI-011",
+        "AUDIO-027",
+        "INPUT-043",
+        "TEST-051"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/SCREEN_FLOW.md",
+          "sha": "523cf039880e426d6c9d7dfc0d9abd20607dc5a5"
+        },
+        {
+          "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+          "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+        },
+        {
+          "path": "docs/01/WPT_GAMEPAD_TEST_REFERENCE_20261216.json",
+          "sha": "89a7fcc220c50e207f03c0484cba6d5a8925d952"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "ユーザー操作前に音声再生不可な状態",
+      "operation": "音声許可前起動・拒否・ユーザー操作・再拒否\n追加現行仕様：初回無音→パッド押下で許可試行→成功または拒否→拒否時クリック/キーで再試行。REQUEST timeout、非表示→明示再開、古い非同期要求、mute、試聴拒否も確認。",
+      "expected": "画面操作不能にならず、操作後に許可された音声が鳴る",
+      "acceptance": "操作前無音、手動解除で現画面BGMのみ、プレイ継続\n追加現行仕様：許可を推測せず実再生/Promise/状態で確認。拒否でもゲーム継続、古い音0、現在BGMのみ、意図的mute維持。",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A06/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A07",
+      "name": "音量設定",
+      "owner": "02-I",
+      "legacyOwner": "02-I",
+      "partialOwners": [
+        "02-G",
+        "02-F",
+        "02-H"
+      ],
+      "requirements": [
+        "AUDIO-026",
+        "SET-044",
+        "TEST-051"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "マスター/SE/BGMを順に0と元に戻す",
+      "operation": "Master/BGM/SE 0/100、mute/保存/再読込",
+      "expected": "それぞれの系統だけに意図した変化、ミュート保存",
+      "acceptance": "係数どおり、SEとBGM独立、4SE+BGM理論<=0.95、実ピーク<=1",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A07/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-I01",
+      "name": "色別画像差し替え",
+      "owner": "02-I",
+      "legacyOwner": "02-I",
+      "partialOwners": [
+        "02-H",
+        "02-E"
+      ],
+      "requirements": [
+        "IMG-030",
+        "TEST-052"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        },
+        {
+          "path": "docs/01/test_data/fixture_probe.py",
+          "sha": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14"
+        },
+        {
+          "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+          "sha": "31962365cdc38a632df7327980d1bd459c383066"
+        },
+        {
+          "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+          "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "色1だけ透過画像に変更・適用",
+      "operation": "色1へvalid.png、取消/適用、固定/落下/NEXT",
+      "expected": "盤面・NEXT・落下中は色1のみ変更、論理判定不変",
+      "acceptance": "画像1だけ変更、色2～5と論理結果不変",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-I01/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-I02",
+      "name": "画像設定永続化",
+      "owner": "02-I",
+      "legacyOwner": "02-I",
+      "partialOwners": [
+        "02-H",
+        "02-E"
+      ],
+      "requirements": [
+        "IMG-030",
+        "SET-044",
+        "SET-045",
+        "TEST-052"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        },
+        {
+          "path": "docs/01/test_data/fixture_probe.py",
+          "sha": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14"
+        },
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        },
+        {
+          "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+          "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+        },
+        {
+          "path": "docs/01/test_data/boundary_fixture_probe.py",
+          "sha": "253fb5a8a6079f8fd335fcadc4deee9826634ff8"
+        },
+        {
+          "path": "docs/01/test_data/boundary-fixture-results-20261216.json",
+          "sha": "dc56184ef20be99b27d1d09456e3b70e3bb37bab"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "カスタム画像適用→ページ再読み込み",
+      "operation": "画像5色と音声33枠を個別/一括設定、再読込・再起動・個別初期化",
+      "expected": "同じ画像が復元される。初期化で標準へ戻る",
+      "acceptance": "38枠のID/Blobハッシュ/設定一致、対象だけ標準復元",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-I02/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-I03",
+      "name": "不正画像入力",
+      "owner": "02-I",
+      "legacyOwner": "02-I",
+      "partialOwners": [
+        "02-H",
+        "02-E"
+      ],
+      "requirements": [
+        "IMG-030",
+        "IMG-032",
+        "IMG-033"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/fixture_probe.py",
+          "sha": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14"
+        },
+        {
+          "path": "docs/01/test_data/fixture-probe-results-20261216.json",
+          "sha": "2a1c6f4682e64d1756d55bbc8459f5aa4f6fcd4f"
+        },
+        {
+          "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+          "sha": "31962365cdc38a632df7327980d1bd459c383066"
+        },
+        {
+          "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+          "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+        },
+        {
+          "path": "docs/01/test_data/boundary_fixture_probe.py",
+          "sha": "253fb5a8a6079f8fd335fcadc4deee9826634ff8"
+        },
+        {
+          "path": "docs/01/test_data/boundary-fixture-results-20261216.json",
+          "sha": "dc56184ef20be99b27d1d09456e3b70e3bb37bab"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "壊れたPNG／巨大画像／非対応形式を選択",
+      "operation": "valid、transparent、max-dimension、too-wide、broken、APNG、2MiB+1、欠損標準。2MiBちょうど/+1byte、2フレームAPNG、半透明PNG",
+      "expected": "適用拒否・エラー表示、正常な既存画像を維持",
+      "acceptance": "有効画像のみ適用、旧素材維持、標準欠損時基本図形",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-I03/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-S01",
+      "name": "音源破損・容量不足",
+      "owner": "02-I",
+      "legacyOwner": "02-I",
+      "partialOwners": [
+        "02-D",
+        "02-H",
+        "02-F",
+        "02-G"
+      ],
+      "requirements": [
+        "UI-016",
+        "AUDIO-028",
+        "SET-045",
+        "TEST-054"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/fixture_probe.py",
+          "sha": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14"
+        },
+        {
+          "path": "docs/01/test_data/fixture-probe-results-20261216.json",
+          "sha": "2a1c6f4682e64d1756d55bbc8459f5aa4f6fcd4f"
+        },
+        {
+          "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+          "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+        },
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        },
+        {
+          "path": "docs/01/test_data/boundary_fixture_probe.py",
+          "sha": "253fb5a8a6079f8fd335fcadc4deee9826634ff8"
+        },
+        {
+          "path": "docs/01/test_data/boundary-fixture-results-20261216.json",
+          "sha": "dc56184ef20be99b27d1d09456e3b70e3bb37bab"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "破損MP3と容量超過の音源を適用",
+      "operation": "破損/容量超過、64MiB境界、quota abort。BGM3×16MiB+SE8×2MiBで64MiB、別枠+1以上で拒否、旧枠分を引く置換を検査",
+      "expected": "既存音は維持、エラー理由がユーザーに表示される",
+      "acceptance": "旧設定/Blob維持、明示警告、成功前適用なし",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-S01/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-S02",
+      "name": "ストレージ無効・破損",
+      "owner": "02-J",
+      "legacyOwner": "02-J",
+      "partialOwners": [
+        "02-D",
+        "02-I",
+        "02-H",
+        "02-F",
+        "02-G",
+        "02-E"
+      ],
+      "requirements": [
+        "UI-013",
+        "UI-016",
+        "AUDIO-021",
+        "AUDIO-025",
+        "AUDIO-026",
+        "IMG-030",
+        "SET-044",
+        "SET-045",
+        "SET-046",
+        "TEST-054"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        },
+        {
+          "path": "docs/01/test_data/ui-control-storage-design-20261216.json",
+          "sha": "c2fb5fae3b0e95e0ef513caf43a5a7d6557b275f"
+        },
+        {
+          "path": "docs/01/test_data/fixture_probe.py",
+          "sha": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14"
+        },
+        {
+          "path": "docs/01/test_data/boundary_fixture_probe.py",
+          "sha": "253fb5a8a6079f8fd335fcadc4deee9826634ff8"
+        },
+        {
+          "path": "docs/01/test_data/boundary-fixture-results-20261216.json",
+          "sha": "dc56184ef20be99b27d1d09456e3b70e3bb37bab"
+        },
+        {
+          "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+          "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+        },
+        {
+          "path": "docs/01/test_data/ui-pc-supplement-20261216.json",
+          "sha": "c6efe4008278cfc973047bb4b6fbfc27541fc458"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "保存拒否／容量不足／スキーマ旧版を模擬",
+      "operation": "IDB拒否/破損、再起動、全設定/素材/記録初期化、2タブ競合\n追加現行仕様：保存6分類とパッドを各成功/abort/quota/revision競合/10秒状態不明→completeまたはabort/再読込で検査。変更前後のDB、候補表示・焦点復帰、2タブを採取。",
+      "expected": "プレイ続行可能、初期素材で復旧、正確なエラー通知",
+      "acceptance": "有効データ維持、標準代替、commit後反映、revision競合拒否、epoch/最高点max一致\n追加現行仕様：確定前成功表示0、旧値維持、状態不明中再試行禁止、確定復元、epoch/最高点・revision一致。",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-S02/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-C01",
+      "name": "キー割当て",
+      "owner": "02-J",
+      "legacyOwner": "02-J",
+      "partialOwners": [
+        "02-D",
+        "02-C",
+        "02-H",
+        "02-I",
+        "02-B"
+      ],
+      "requirements": [
+        "UI-015",
+        "INPUT-038",
+        "INPUT-039",
+        "SET-044",
+        "TEST-053"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/CONTROL_SPEC.md",
+          "sha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7"
+        },
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        },
+        {
+          "path": "docs/01/test_data/ui-control-storage-design-20261216.json",
+          "sha": "c2fb5fae3b0e95e0ef513caf43a5a7d6557b275f"
+        },
+        {
+          "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+          "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "右回転キーを別キーに変更→保存→再起動",
+      "operation": "KeyX→KeyV、保存/再読込、説明、初期化\n追加現行仕様：キー捕捉→候補→適用成功/失敗/取消→再起動、パッドprofileとは独立初期化。",
+      "expected": "新キーだけ動作し、操作説明も変更、初期化可能",
+      "acceptance": "新キーのみ動作、説明同期、初期10割当て復元\n追加現行仕様：確定前に実キー/説明変更なし、保存後のみ同期、初期化対象以外不変。",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-C01/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-C02",
+      "name": "重複キー",
+      "owner": "02-I",
+      "legacyOwner": "02-I",
+      "partialOwners": [
+        "02-C",
+        "02-D",
+        "02-H",
+        "02-B"
+      ],
+      "requirements": [
+        "INPUT-039",
+        "TEST-053"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/CONTROL_SPEC.md",
+          "sha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7"
+        },
+        {
+          "path": "docs/01/test_data/ui-control-storage-design-20261216.json",
+          "sha": "c2fb5fae3b0e95e0ef513caf43a5a7d6557b275f"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "左右など異なる操作に同一キーを割当",
+      "operation": "同一context重複、Tab/F5/IME/修飾、別context同コード",
+      "expected": "指定したエラーまたは入替確認、操作不能を作らない",
+      "acceptance": "拒否時旧割当て、別context許容、欠落/余分なキー禁止",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-C02/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-C03",
+      "name": "キー長押しと同時",
+      "owner": "02-C",
+      "legacyOwner": "02-C",
+      "partialOwners": [
+        "02-B"
+      ],
+      "requirements": [
+        "INPUT-038",
+        "INPUT-040",
+        "TEST-053"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/CONTROL_SPEC.md",
+          "sha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7"
+        },
+        {
+          "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+          "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "左/右同時・回転+落下・押しっぱなしポーズ",
+      "operation": "左右同時、0/10/13/16tick、回転・ソフト、保持ポーズ",
+      "expected": "不正方向暴走なし、フォーカス復帰後に勝手に移動なし",
+      "acceptance": "RULE_SPECの時刻/順序/相殺一致、OS repeatの重複なし",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-C03/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-C04",
+      "name": "スマホ専用機能の非採用確認",
+      "owner": "02-J",
+      "legacyOwner": "02-J",
+      "partialOwners": [
+        "02-B",
+        "02-C",
+        "02-D"
+      ],
+      "requirements": [
+        "INPUT-042",
+        "TEST-053"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/CONTROL_SPEC.md",
+          "sha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7"
+        },
+        {
+          "path": "docs/01/COMPATIBILITY_MATRIX.md",
+          "sha": "f486d5017454d489c1af2cbc4ab46054143880fd"
+        }
+      ],
+      "prerequisite": "PC版の製品候補とソース/設定",
+      "input": "PC版のUI・設定・依存",
+      "operation": "仮想タッチパッド・touchMode/touchAlign・タッチゲーム操作専用依存の混入を検査",
+      "expected": "スマホ・タブレット専用操作を実装しない",
+      "acceptance": "現行製品への混入0、PC操作はTC-C01～C03/C05等で実検証",
+      "environment": "scope",
+      "currentEnvironment": "scope",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-C04/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-U01",
+      "name": "タイトルと設定導線",
+      "owner": "02-J",
+      "legacyOwner": "02-J",
+      "partialOwners": [
+        "02-C",
+        "02-D",
+        "02-I",
+        "02-E",
+        "02-H"
+      ],
+      "requirements": [
+        "RULE-007",
+        "UI-011",
+        "UI-014",
+        "IMG-034",
+        "TEST-050"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/SCREEN_FLOW.md",
+          "sha": "523cf039880e426d6c9d7dfc0d9abd20607dc5a5"
+        },
+        {
+          "path": "docs/01/UI_WIREFRAMES.md",
+          "sha": "242da1119660740f77e2a06c3513b2194184a4d7"
+        },
+        {
+          "path": "docs/01/test_data/ui-control-storage-design-20261216.json",
+          "sha": "c2fb5fae3b0e95e0ef513caf43a5a7d6557b275f"
+        },
+        {
+          "path": "docs/01/test_data/ui-pc-supplement-20261216.json",
+          "sha": "c6efe4008278cfc973047bb4b6fbfc27541fc458"
+        },
+        {
+          "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+          "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "初回起動→遊び方→戻る→設定→戻る→プレイ",
+      "operation": "BOOT→全メニュー/戻る/START、設定5分類・ヘルプ/クレジット\n追加現行仕様：90状態251経路の設計グラフを現行正本として実画面の遷移条件を照合。音声許可独立状態は別途TC-A06。",
+      "expected": "全導線が遷移し、戻り先とフォーカスが正常",
+      "acceptance": "61参照状態・条件付き導線、焦点/戻り先/操作可、無限読込なし\n追加現行仕様：全適用可能経路の到達、戻り/焦点/取消/エラー導線欠落0。設計グラフの静的到達だけで合格不可。",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-U01/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-U02",
+      "name": "結果と再挑戦",
+      "owner": "02-I",
+      "legacyOwner": "02-I",
+      "partialOwners": [
+        "02-C",
+        "02-D",
+        "02-E",
+        "02-H"
+      ],
+      "requirements": [
+        "RULE-007",
+        "UI-013",
+        "TEST-050"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/SCREEN_FLOW.md",
+          "sha": "523cf039880e426d6c9d7dfc0d9abd20607dc5a5"
+        },
+        {
+          "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+          "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+        },
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "ゲームオーバー→結果→リトライ/タイトル",
+      "operation": "敗北→結果→再挑戦、PAUSE→確認取消/タイトル/シード失敗",
+      "expected": "リトライは新規ゲーム状態、前回入力・タイマー残りなし",
+      "acceptance": "旧セッション保持条件、新規初期化、記録1回、前入力なし",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-U02/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-P01",
+      "name": "Windowsデスクトップ配布物",
+      "owner": "02-M",
+      "legacyOwner": "02-M",
+      "partialOwners": [
+        "02-L",
+        "02-H",
+        "02-I"
+      ],
+      "requirements": [
+        "TEST-054",
+        "SHIP-056"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/DEPLOY_PLAN.md",
+          "sha": "f8881313b59b5622274531803627331cf1c2fb48"
+        },
+        {
+          "path": "docs/01/COMPATIBILITY_MATRIX.md",
+          "sha": "f486d5017454d489c1af2cbc4ab46054143880fd"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        },
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "02検査済みWindows x64 exeと同梱ファイル",
+      "operation": "ローカルexe起動、同梱資産、破損・再試行、再起動、版更新、03配布再取得SHA一致・クリーン起動",
+      "expected": "SHA一致、相対パス、必要ファイル404=0、画像・音読込、外部ブラウザなしでオフライン起動",
+      "acceptance": "全相対URL、必要ファイル404=0、未許諾同梱なし、exe実動作、正式配布は03のみ",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-P01/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-P02",
+      "name": "回帰試験",
+      "owner": "02-L",
+      "legacyOwner": "02-L",
+      "partialOwners": [
+        "02-B",
+        "02-C",
+        "02-K",
+        "02-H",
+        "02-I",
+        "02-D",
+        "02-E",
+        "02-F",
+        "02-G"
+      ],
+      "requirements": [
+        "TEST-055"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+          "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+        },
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "画像/音/入力UI変更後にTC-R01～R10を再実行",
+      "operation": "変更後対象機能+R01～R14・全関連テストを再実行",
+      "expected": "元のルール・得点・移動に回帰不具合がない",
+      "acceptance": "既存期待値一致、失敗0、未実施=未合格",
+      "environment": "node+browser",
+      "currentEnvironment": "node+browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-P02/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R12",
+      "name": "盤面境界・NEXT・乱数",
+      "owner": "02-B",
+      "legacyOwner": "02-B",
+      "partialOwners": [],
+      "requirements": [
+        "RULE-001",
+        "RULE-002",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/three-color-opening-seeded-replay-20261216.json",
+          "sha": "b94b70e97fd74a37cb738482289e0dcd1ef48949"
+        },
+        {
+          "path": "docs/01/test_data/opening-draw-lifecycle-20261216.json",
+          "sha": "6df122c4176ca82eb1c38053c4d4159bcd8afe12"
+        },
+        {
+          "path": "docs/01/RULE_SPEC.md",
+          "sha": "2463c7717956474be1d92c7a526ea63a0f5fbee7"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "固定シードで組10組を生成し右端・左端・上部隠し段から出現させる",
+      "operation": "seed1、初手分布65536、隠し段",
+      "expected": "同じシードで生成順一致。範囲外配置なし。NEXT更新と出現位置が01確定仕様に一致",
+      "acceptance": "BE DD DB ED BD CB CD CB DD BD、初期5～68、次+2、死亡+0、13段/子破棄",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R12/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R13",
+      "name": "速度・固定猶予",
+      "owner": "02-C",
+      "legacyOwner": "02-C",
+      "partialOwners": [
+        "02-B"
+      ],
+      "requirements": [
+        "RULE-003",
+        "RULE-008",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+          "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+        },
+        {
+          "path": "docs/01/test_data/gravity-clock-recheck-20261216.json",
+          "sha": "cd51c8ae2f733acc30a341fc7b2c32ffec95db5a"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "固定36 tick/マス・ソフト3 tick/マスで60Hzと低FPS相当時間進行を比較",
+      "operation": "20/30/60/120/144Hz、通常72tick、ソフト9tick",
+      "expected": "壁時計相当の落下量一致。通常72 tickで2マス、ソフト9 tickで3マス、接地30 tickまたは再接地8回で固定",
+      "acceptance": "2/3マス、接地30または再接地8、論理60Hz一致",
+      "environment": "node+browser",
+      "currentEnvironment": "node+browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R13/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-R14",
+      "name": "移動・回転・固定中の入力",
+      "owner": "02-C",
+      "legacyOwner": "02-C",
+      "partialOwners": [
+        "02-B"
+      ],
+      "requirements": [
+        "RULE-003",
+        "RULE-007",
+        "TEST-049"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/rotation-contact-input-edge-final-20261216.json",
+          "sha": "8a3f36a664bd99bec16435a24535f5c1d99e0b38"
+        },
+        {
+          "path": "docs/01/test_data/simultaneous-action-reference-20261216.json",
+          "sha": "37acf28983cf3cd5740d0814a7a8bbdbee3bee61"
+        },
+        {
+          "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+          "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "回転・ソフトドロップ・接地ロック・無効入力を同一組で連続実行",
+      "operation": "同tick操作・クイックターン・固定境界",
+      "expected": "ロック前後に盤外・二重占有が起きず、確定ルールどおりに固定",
+      "acceptance": "左右相殺、回転相殺、ポーズ優先、固定1回、回帰全一致",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-R14/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-M01",
+      "name": "候補モードの採否と切替（条件付）",
+      "owner": "02-K",
+      "legacyOwner": "02-K",
+      "partialOwners": [
+        "02-D",
+        "02-J",
+        "02-B"
+      ],
+      "requirements": [
+        "RULE-009"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/MODE_SCOPE.md",
+          "sha": "d1a131a046d1daec8ce7f1ad0063e7fb87b6df7c"
+        },
+        {
+          "path": "docs/01/RULE_SPEC.md",
+          "sha": "2463c7717956474be1d92c7a526ea63a0f5fbee7"
+        },
+        {
+          "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+          "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+        }
+      ],
+      "prerequisite": "固定シード/入力・時計を注入できるテスト用アダプタ、初期状態、音声/描画から独立",
+      "input": "MODE_SCOPEのとことん・時間制限・練習を個別判定し、採用したモードの開始→終了を実施",
+      "operation": "全残存モードの選択/開始/終了/取消",
+      "expected": "不採用理由を保存。採用時のみモード固有タイマー・結果・再開が正常",
+      "acceptance": "旧とことん・CPU・練習・教程・課題・章・日替わり・問題作成・リプレイの条件と遷移、記録区分一致。E-MODE-*全合格",
+      "environment": "node+browser",
+      "currentEnvironment": "node+browser",
+      "override": {
+        "oldOperation": "一人用開始→終了、固定速度/5色/初手、未採用モード確認",
+        "oldAcceptance": "とことんのみ、固定速度と結果一致",
+        "currentExpectation": "旧とことん・CPU・練習・教程・課題・章・日替わり・問題作成・リプレイの条件と遷移、記録区分一致。E-MODE-*全合格"
+      },
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-M01/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-M02",
+      "name": "対戦候補の採否・勝敗（条件付）",
+      "owner": "02-L",
+      "legacyOwner": "02-K",
+      "partialOwners": [
+        "02-K",
+        "02-B",
+        "02-C",
+        "02-E"
+      ],
+      "requirements": [
+        "RULE-010"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/MODE_SCOPE.md",
+          "sha": "d1a131a046d1daec8ce7f1ad0063e7fb87b6df7c"
+        },
+        {
+          "path": "docs/01/DEPLOY_PLAN.md",
+          "sha": "f8881313b59b5622274531803627331cf1c2fb48"
+        }
+      ],
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "input": "ローカル・AI・オンラインの採否。採用したときのみ勝敗・おじゃまを試験",
+      "operation": "プレイヤー対CPUだけの通常/M2、双方キュー/勝敗/再戦",
+      "expected": "未採用はゲームUIへ入れない。採用なら相殺・勝敗・同期の確定仕様と一致",
+      "acceptance": "人対人/オンライン等不存在、CPU二盤面・処理順・能力/合体・勝敗期待値一致。E-CPU/E-VS/E-ABILITY/E-FUSION全合格",
+      "environment": "scope",
+      "currentEnvironment": "current linked E groups including Win11 physical; old target internal browser evidence retained",
+      "override": {
+        "oldOperation": "UI・依存・ネットワーク点検",
+        "oldAcceptance": "ローカル/AI/オンライン対戦・おじゃま無し",
+        "currentExpectation": "人対人/オンライン等不存在、CPU二盤面・処理順・能力/合体・勝敗期待値一致。E-CPU/E-VS/E-ABILITY/E-FUSION全合格"
+      },
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-M02/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-U03",
+      "name": "小画面・視認性・演出軽減",
+      "owner": "02-J",
+      "legacyOwner": "02-J",
+      "partialOwners": [
+        "02-E",
+        "02-B",
+        "02-C",
+        "02-D",
+        "02-F",
+        "02-G",
+        "02-H"
+      ],
+      "requirements": [
+        "UI-012",
+        "UI-017",
+        "IMG-034",
+        "TEST-050"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/layout-threshold-results-20261216.json",
+          "sha": "3e65f4855d900eb643236a551c87a6a7d4e99e26"
+        },
+        {
+          "path": "docs/01/COMPATIBILITY_MATRIX.md",
+          "sha": "f486d5017454d489c1af2cbc4ab46054143880fd"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        },
+        {
+          "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+          "sha": "31962365cdc38a632df7327980d1bd459c383066"
+        },
+        {
+          "path": "docs/01/test_data/layout_threshold_probe.py",
+          "sha": "30bd953739e38d1eddc3648846289c4e8045b1a0"
+        },
+        {
+          "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+          "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+        },
+        {
+          "path": "docs/01/test_data/ui-pc-supplement-20261216.json",
+          "sha": "c6efe4008278cfc973047bb4b6fbfc27541fc458"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "採用最小幅のPCウィンドウ、リサイズ、ズーム、色識別、動き軽減を操作",
+      "operation": "PCウィンドウ9サイズ×3文字倍率、200%ブラウザ拡大、リサイズ/無音/軽減、性能測定\n追加現行仕様：既存9サイズ×3倍率に補足算定7サイズ、PCブラウザ200%拡大・DPR1/2/3、実画面の全テキスト/操作/盤面を測定。",
+      "expected": "盤面・設定ボタン欠けなし。音なし・動き軽減でも必要情報を認識できる",
+      "acceptance": "盤面120px以上/48px、重なり0、設定320pxリフロー、低寸法安全停止、色識別、Q基準\n追加現行仕様：120～240px盤面・48pxボタン、8px間隔、低寸法安全停止、文字切れ/重なり0、4.5:1/3:1、無音/軽減でも情報保持。",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-U03/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-U04",
+      "name": "設定・エラー導線とフォーカス復旧",
+      "owner": "02-J",
+      "legacyOwner": "02-J",
+      "partialOwners": [
+        "02-D",
+        "02-H",
+        "02-I",
+        "02-E",
+        "02-F",
+        "02-G"
+      ],
+      "requirements": [
+        "UI-014",
+        "UI-016",
+        "UI-017",
+        "SET-044",
+        "TEST-054"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/SCREEN_FLOW.md",
+          "sha": "523cf039880e426d6c9d7dfc0d9abd20607dc5a5"
+        },
+        {
+          "path": "docs/01/test_data/ui-control-storage-design-20261216.json",
+          "sha": "c2fb5fae3b0e95e0ef513caf43a5a7d6557b275f"
+        },
+        {
+          "path": "docs/01/test_data/fixture_probe.py",
+          "sha": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14"
+        },
+        {
+          "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+          "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+        },
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        },
+        {
+          "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+          "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "不正画像/音/ストレージ拒否のエラーダイアログから戻る",
+      "operation": "不正ファイル/保存拒否、確認取消、38枠の編集/復元\n追加現行仕様：保存6分類・パッドの失敗/遅延/取消、素材個別/一括、権限拒否、無効化状態を操作。",
+      "expected": "旧素材を維持し、ボタン/画面遷移とフォーカス復帰が正常",
+      "acceptance": "旧設定維持、理由明示、焦点復帰、全経路到達\n追加現行仕様：旧データ維持、理由・復帰・焦点正常、操作不能/重複適用0。",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-U04/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-U05",
+      "name": "日本語以外のUI（採用時のみ）",
+      "owner": "02-K",
+      "legacyOwner": "02-K",
+      "partialOwners": [],
+      "requirements": [
+        "UI-018"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        },
+        {
+          "path": "docs/01/SCREEN_FLOW.md",
+          "sha": "523cf039880e426d6c9d7dfc0d9abd20607dc5a5"
+        }
+      ],
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "input": "言語切替の採否を決め、採用時はタイトル/設定/エラーの全画面を切替",
+      "operation": "タイトル/設定/エラーの言語UI確認",
+      "expected": "採用した言語で欠け・未翻訳なし。未採用なら言語選択UIなし",
+      "acceptance": "日本語のみ、言語切替なし",
+      "environment": "scope",
+      "currentEnvironment": "scope",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-U05/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A08",
+      "name": "高連鎖SEの段階割当て",
+      "owner": "02-F",
+      "legacyOwner": "02-F",
+      "partialOwners": [],
+      "requirements": [
+        "AUDIO-019",
+        "AUDIO-022",
+        "TEST-051"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        },
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/test_data/high-chain-reference-20261216.json",
+          "sha": "17964d51f02b1e86b695eeca1da0ec61c0678f35"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "連鎖1～01で定めた最大段と、上限超え+未割当段を強制発火",
+      "operation": "19段盤面＋各ID、20/0/不正型、各割当てmode",
+      "expected": "存在する段は段ごとに別音源ID。上限超・未設定は指定した代替処理で停止しない",
+      "acceptance": "19独立ID、段階1回、古いコールバック無効、共通/無音規則一致",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A08/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A09",
+      "name": "多重再生・優先順位",
+      "owner": "02-H",
+      "legacyOwner": "02-H",
+      "partialOwners": [
+        "02-F",
+        "02-G"
+      ],
+      "requirements": [
+        "AUDIO-020",
+        "AUDIO-023",
+        "TEST-051"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "SE10件同時、BGM中の連鎖、音声試聴を連打、画面移動",
+      "operation": "SE10要求同時、試聴連打、連鎖+BGM、画面切替",
+      "expected": "多重発音数・停止優先・音量が確定仕様どおり。クリッピング・無限重複なし",
+      "acceptance": "SE<=4、BGM<=1、試聴<=1、優先順位・停止・実ピーク/遅延基準",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A09/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A10",
+      "name": "一般SE全イベント",
+      "owner": "02-F",
+      "legacyOwner": "02-F",
+      "partialOwners": [],
+      "requirements": [
+        "AUDIO-020",
+        "TEST-051"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "着地・消去・全消し・メニュー決定/取消・開始/終了/警告を順に発火",
+      "operation": "11通常イベントを1回ずつ、失敗回転/同状態再入も入力",
+      "expected": "SE IDと再生回数がイベント表に一致、連鎖SEと不意に重複しない",
+      "acceptance": "11 ID一致、通常連鎖と共通消去二重なし、失敗回転は無音",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A10/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A11",
+      "name": "音声形式・破損・容量・試聴",
+      "owner": "02-I",
+      "legacyOwner": "02-I",
+      "partialOwners": [
+        "02-H",
+        "02-F",
+        "02-G",
+        "02-E"
+      ],
+      "requirements": [
+        "AUDIO-021",
+        "AUDIO-025",
+        "AUDIO-028",
+        "TEST-051",
+        "TEST-052"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/test_data/fixture_probe.py",
+          "sha": "2c6c08895ffb87c4d9ea6526eaad7e2cddfaea14"
+        },
+        {
+          "path": "docs/01/test_data/fixture-probe-results-20261216.json",
+          "sha": "2a1c6f4682e64d1756d55bbc8459f5aa4f6fcd4f"
+        },
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        },
+        {
+          "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+          "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+        },
+        {
+          "path": "docs/01/test_data/boundary_fixture_probe.py",
+          "sha": "253fb5a8a6079f8fd335fcadc4deee9826634ff8"
+        },
+        {
+          "path": "docs/01/test_data/boundary-fixture-results-20261216.json",
+          "sha": "dc56184ef20be99b27d1d09456e3b70e3bb37bab"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "MP3/OGG/WAV各1件＋破損/無音/容量超過を選択しプレビュー・取消",
+      "operation": "生成tone.wav/mp3/ogg、silent、broken、6秒、2MiB+1、180秒超/16MiB+1。5秒/180秒のちょうどと+1sample、2MiB/16MiBちょうどと+1byte、3chを追加",
+      "expected": "対応形式は正常デコード・適用可能。拒否条件は既存素材維持と原因表示",
+      "acceptance": "有効形式のみ適用、無音/破損/超過拒否、旧設定維持、WAV標準フォールバック",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A11/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-A12",
+      "name": "ボイス機能（採用時のみ）",
+      "owner": "02-L",
+      "legacyOwner": "02-K",
+      "partialOwners": [
+        "02-K",
+        "02-F",
+        "02-G"
+      ],
+      "requirements": [
+        "AUDIO-029"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/AUDIO_AND_CHAIN_SPEC.md",
+          "sha": "9d7a52fc9ccb47c54cb7fee5116922f1091da42c"
+        }
+      ],
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "input": "読み上げ・掛け声の採否と、採用した場合の言語/差替/消音を確認",
+      "operation": "採用72ボイス・6キャラ、個別音量/字幕・同時1声",
+      "expected": "未採用ならボイス設定なし。採用時はイベント同期・音量・差替が仕様一致",
+      "acceptance": "イベントとキャラ対応、声枠と欠損代替、字幕/無音、保存。E-AUDIO-VOICE全合格",
+      "environment": "scope",
+      "currentEnvironment": "current linked E groups including Win11 physical; old target internal browser evidence retained",
+      "override": {
+        "oldOperation": "音声設定と依存・イベント表を検査",
+        "oldAcceptance": "ボイス専用機能なし。音源の個別変更は維持",
+        "currentExpectation": "イベントとキャラ対応、声枠と欠損代替、字幕/無音、保存。E-AUDIO-VOICE全合格"
+      },
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-A12/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-I04",
+      "name": "色別画像と状態別の反映",
+      "owner": "02-J",
+      "legacyOwner": "02-J",
+      "partialOwners": [
+        "02-E",
+        "02-B",
+        "02-C",
+        "02-D",
+        "02-H"
+      ],
+      "requirements": [
+        "UI-012",
+        "IMG-031",
+        "IMG-032",
+        "IMG-035"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        },
+        {
+          "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+          "sha": "31962365cdc38a632df7327980d1bd459c383066"
+        },
+        {
+          "path": "docs/01/RULE_SPEC.md",
+          "sha": "2463c7717956474be1d92c7a526ea63a0f5fbee7"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "色1の画像変更→落下・NEXT・固定・連結・消去・ゴースト・結果を確認",
+      "operation": "色1変更→全状態・影/NEXT・消去/連鎖、軽減切替",
+      "expected": "色1だけ新素材に変わり、色2以降と消去得点ロジックが不変",
+      "acceptance": "色IDと画像独立、消去12tick/重力6tick、倍率/透過/contain一致",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-I04/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-I05",
+      "name": "一括テーマ・ユーザー背景（採用時のみ）",
+      "owner": "02-L",
+      "legacyOwner": "02-K",
+      "partialOwners": [
+        "02-K",
+        "02-H",
+        "02-I",
+        "02-E",
+        "02-J"
+      ],
+      "requirements": [
+        "IMG-036",
+        "IMG-037"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/IMAGE_AND_SKIN_SPEC.md",
+          "sha": "31962365cdc38a632df7327980d1bd459c383066"
+        },
+        {
+          "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+          "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+        }
+      ],
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "input": "一括テーマと背景差し替えの採否。採用時は変更→戻すを行う",
+      "operation": "Bテーマ/7舞台/ユーザー背景/個別差替",
+      "expected": "不採用機能はUIなし。採用した場合、他の個別画像設定を破壊しない",
+      "acceptance": "対象だけ適用・再起動復元・取消・初期化。E-VIS-STAGE/E-STORE-ASSET全合格",
+      "environment": "scope",
+      "currentEnvironment": "current linked E groups including Win11 physical; old target internal browser evidence retained",
+      "override": {
+        "oldOperation": "テーマ/背景設定・実装ファイルを確認",
+        "oldAcceptance": "テーマ/背景差し替えUIなし、38枠の明示一括割当てあり",
+        "currentExpectation": "対象だけ適用・再起動復元・取消・初期化。E-VIS-STAGE/E-STORE-ASSET全合格"
+      },
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-I05/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-C05",
+      "name": "フォーカス喪失・入力暴走",
+      "owner": "02-H",
+      "legacyOwner": "02-H",
+      "partialOwners": [
+        "02-C",
+        "02-D",
+        "02-B"
+      ],
+      "requirements": [
+        "INPUT-038",
+        "INPUT-041",
+        "TEST-053"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/CONTROL_SPEC.md",
+          "sha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7"
+        },
+        {
+          "path": "docs/01/test_data/integrated-clock-regression-20261216.json",
+          "sha": "72295b4f79486516ddb6f70f5f819b846e650adc"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "キーを押したまま別タブに移動し戻る。設定のテキスト入力中にも押す",
+      "operation": "保持中blur/visibility、フォーム入力、戻り、同tick短押下",
+      "expected": "復帰後に押下状態リセット。ゲームが勝手に落下・回転しない",
+      "acceptance": "保持/未処理破棄、明示再開、新規入力のみ、ブラウザ操作阻害なし",
+      "environment": "browser+physical",
+      "currentEnvironment": "browser+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-C05/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-G01",
+      "name": "PCゲームパッド（必須）",
+      "owner": "02-L",
+      "legacyOwner": "02-J",
+      "partialOwners": [
+        "02-J",
+        "02-D",
+        "02-K",
+        "02-F",
+        "02-G",
+        "02-I",
+        "02-H",
+        "02-B",
+        "02-C"
+      ],
+      "requirements": [
+        "UI-015",
+        "AUDIO-027",
+        "INPUT-043",
+        "SET-044",
+        "TEST-053"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/CONTROL_SPEC.md",
+          "sha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7"
+        },
+        {
+          "path": "docs/01/COMPATIBILITY_MATRIX.md",
+          "sha": "f486d5017454d489c1af2cbc4ab46054143880fd"
+        },
+        {
+          "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+          "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+        },
+        {
+          "path": "docs/01/WPT_GAMEPAD_TEST_REFERENCE_20261216.json",
+          "sha": "89a7fcc220c50e207f03c0484cba6d5a8925d952"
+        },
+        {
+          "path": "docs/01/test_data/ui-pc-design-recheck-20261216.json",
+          "sha": "21fa0a6d307ae9de9c3485a989e055d8d32a93f7"
+        },
+        {
+          "path": "docs/01/GAMEPAD_HYSTERESIS_COLLECTION_20261216.json",
+          "sha": "9a33d9ab857aec476a1fce921fdb95fbab3926bc"
+        }
+      ],
+      "prerequisite": "確定CONTROL_SPEC、対象PCブラウザ、対応コントローラー実機、独立テスト用保存プロファイル",
+      "input": "実機の十字キー/スティック/ボタン、接続・再割当て・保存再読込・長押し・キーボード併用・切断/再接続・複数台・権限拒否",
+      "operation": "Win11物理パッド・既存10＋新6・デバイス分離",
+      "expected": "全ゲーム/メニュー操作、設定復元、切断時安全停止・保持解除、復帰は明示操作",
+      "acceptance": "旧条件を全て維持、新6割当・M2能力/予約・横メニュー・中立/再接続も合格。E-INPUT-*全合格",
+      "environment": "browser+physical",
+      "currentEnvironment": "Win11 physical + node mocks",
+      "override": {
+        "oldOperation": "機器名/OS/ブラウザ/USBまたはBluetooth/mappingを記録し各操作、再割当て、切断復帰と異常ケースを試験\n追加現行仕様：Windows11 x64実PC環境で標準機実接続。Xbox系・PS系・一般PC機の対応USB/Bluetoothを現物ごと記録、非標準・不足配列/NaN・拒否は模擬も追加。10操作の全初期割当、上下左右・回転・ソフト・ポーズ、2枠OR、同時相殺、0.1 deadzone後0.5押下/0.4保持/0.399解除、連打/保持、捕捉・重複/空/範囲外拒否、保存・再起動・個別初期化、同型2台選択・index変動、保持中切断→解除→再選択→中立→明示再開、フォーカス/画面変更、権限拒否・非標準手動設定、音声許可成立/拒否を確認。各機器の実ボタン・軸値と入力時刻、mapping、profile、期待/実結果を保存。",
+        "oldAcceptance": "全操作成功、誤入力・保持残留・意図しない自動再開0、既存入力応答基準維持、未認識時キーボード継続。模擬のみで合格不可\n追加現行仕様：全10操作成功、誤動作・保持残留・自動再開0。標準と非標準を混同せず、旧設定維持、実機応答Q基準。模擬だけで合格不可。APIの実装差は記録し解消、実機不足はBLOCKED。",
+        "currentExpectation": "旧条件を全て維持、新6割当・M2能力/予約・横メニュー・中立/再接続も合格。E-INPUT-*全合格"
+      },
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-G01/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-S03",
+      "name": "保存データ旧版・輸出入（採用時）",
+      "owner": "02-L",
+      "legacyOwner": "02-J",
+      "partialOwners": [
+        "02-J",
+        "02-D",
+        "02-I",
+        "02-H"
+      ],
+      "requirements": [
+        "INPUT-043",
+        "SET-046",
+        "SET-047",
+        "TEST-054"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        },
+        {
+          "path": "docs/01/test_data/ui-control-storage-design-20261216.json",
+          "sha": "c2fb5fae3b0e95e0ef513caf43a5a7d6557b275f"
+        },
+        {
+          "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+          "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+        },
+        {
+          "path": "docs/01/GAMEPAD_PROFILE_COLLECTION_20261216.json",
+          "sha": "2213e90644794ab91013d4c69f2203fef2555435"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "旧スキーマと壊れたデータを入力し、輸出入は採否に従う",
+      "operation": "旧schema1→2・全92候補/新版・許可key backup",
+      "expected": "安全にマイグレーション/初期化。採用した輸出入は素材と設定を復元",
+      "acceptance": "原子的移行、認識不能版は上書きなし、素材/設定/記録の選択復元・失敗時旧状態保持。E-STORE-*全合格",
+      "environment": "browser",
+      "currentEnvironment": "current linked E groups including Win11 physical; old target internal browser evidence retained",
+      "override": {
+        "oldOperation": "v0既知、v1、未知版、破損/移行abort、blocked/versionchange\n追加現行仕様：既存移行にgamepad欠落v1、壊れたprofile、未知version、同型profile、選択index非永続化を追加。",
+        "oldAcceptance": "既知のみ原子的移行、未知版書込み禁止、明示復旧、輸出入UIなし\n追加現行仕様：旧設定保持、未知版を上書きしない、接続indexや保持状態永続化0。",
+        "currentExpectation": "原子的移行、認識不能版は上書きなし、素材/設定/記録の選択復元・失敗時旧状態保持。E-STORE-*全合格"
+      },
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-S03/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-S04",
+      "name": "外部送信・プライバシー",
+      "owner": "02-I",
+      "legacyOwner": "02-I",
+      "partialOwners": [
+        "02-H"
+      ],
+      "requirements": [
+        "SET-048"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        },
+        {
+          "path": "docs/01/DEPLOY_PLAN.md",
+          "sha": "f8881313b59b5622274531803627331cf1c2fb48"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "カスタム画像/音源を読み込ませ、ネットワークリクエストを監視",
+      "operation": "カスタム38枠読み込み、network監視、外部APIなし",
+      "expected": "ユーザーが許可しない外部送信がなく、権限拒否時にゲーム続行",
+      "acceptance": "ユーザーBlob/ファイル名/設定の外部送信0、許可拒否でプレイ可",
+      "environment": "browser",
+      "currentEnvironment": "browser",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-S04/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-P03",
+      "name": "第三者権利とクレジット",
+      "owner": "02-M",
+      "legacyOwner": "02-M",
+      "partialOwners": [
+        "02-D",
+        "02-E",
+        "02-J",
+        "02-H",
+        "02-L"
+      ],
+      "requirements": [
+        "UI-011",
+        "IMG-034",
+        "SHIP-057"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/TECH_DEPENDENCIES.md",
+          "sha": "39e3ec8927b1b34ac8e9a8a4f064cc6b56113dbd"
+        },
+        {
+          "path": "docs/01/ASSET_REGISTER.md",
+          "sha": "19df53911af2e9b895efd84daa87d71088e632aa"
+        },
+        {
+          "path": "docs/01/assets/PROVENANCE.md",
+          "sha": "32f5b60093b5ddc7d437f4f3d6a41e95b6a13503"
+        },
+        {
+          "path": "docs/01/assets/ASSET_MANIFEST.json",
+          "sha": "4a84ed3413bcc80e2ebdfe2809268513279be24c"
+        }
+      ],
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "input": "採用するコード・素材の出典/license/再配布条件を台帳と実ファイルで照合",
+      "operation": "固定版/LICENSE/素材SHA/公開ファイル/クレジット照合",
+      "expected": "出典・ライセンス・クレジットの必須項目が欠けず、未許諾素材が混ざらない",
+      "acceptance": "採用権利・出典明示、非採用原本と公式素材混入0",
+      "environment": "scope",
+      "currentEnvironment": "scope",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-P03/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-P04",
+      "name": "操作説明・設定手順の検査",
+      "owner": "02-M",
+      "legacyOwner": "02-M",
+      "partialOwners": [
+        "02-D",
+        "02-K",
+        "02-J",
+        "02-L"
+      ],
+      "requirements": [
+        "UI-015",
+        "INPUT-043",
+        "SHIP-058"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/SCREEN_FLOW.md",
+          "sha": "523cf039880e426d6c9d7dfc0d9abd20607dc5a5"
+        },
+        {
+          "path": "docs/01/CONTROL_SPEC.md",
+          "sha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7"
+        },
+        {
+          "path": "docs/01/SETTINGS_AND_STORAGE_SPEC.md",
+          "sha": "6be181aec9f9bc282ca793c50d65d6e3dfae31c8"
+        },
+        {
+          "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+          "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+        },
+        {
+          "path": "docs/01/UI_WIREFRAMES.md",
+          "sha": "242da1119660740f77e2a06c3513b2194184a4d7"
+        },
+        {
+          "path": "docs/01/TEST_AND_RELEASE_TEMPLATES.md",
+          "sha": "a23131cf0cc0363a4362efd83c7a42fdee7576d0"
+        },
+        {
+          "path": "docs/01/UI_PC_SUPPLEMENT_20261216.md",
+          "sha": "6a0a708f83be65534f4d9291629b10d82d3b1940"
+        }
+      ],
+      "prerequisite": "対象OS/ブラウザ、初期化した独立テストプロファイル・標準素材・操作可能な対象画面",
+      "input": "初回起動から操作、画像/連鎖SE/BGM差し替え、保存/初期化まで説明書どおり実施",
+      "operation": "説明書だけで開始/操作/画像・連鎖SE・BGM変更/復元/設定初期化\n追加現行仕様：実説明書だけで10操作・機器選択・再接続・音声許可・設定保存/失敗復旧・全38枠操作。",
+      "expected": "説明手順だけで迷わず到達でき、各画面の表示キーと手順が一致",
+      "acceptance": "各端末で全手順成功、説明と実割当て一致\n追加現行仕様：説明と実割当/動作一致、全必須操作へ到達。",
+      "environment": "physical",
+      "currentEnvironment": "physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-P04/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-P05",
+      "name": "追加費用・サーバ依存の点検",
+      "owner": "02-M",
+      "legacyOwner": "02-M",
+      "partialOwners": [
+        "02-L"
+      ],
+      "requirements": [
+        "SHIP-059"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/DEPLOY_PLAN.md",
+          "sha": "f8881313b59b5622274531803627331cf1c2fb48"
+        },
+        {
+          "path": "docs/01/TECH_DEPENDENCIES.md",
+          "sha": "39e3ec8927b1b34ac8e9a8a4f064cc6b56113dbd"
+        }
+      ],
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "input": "依存一覧・公開設定・外部APIを調べ、有料サービスとサーバ必須機能を抽出",
+      "operation": "配布設定・公開repo・Electron同梱依存・契約/外部APIの点検",
+      "expected": "追加契約/請求を発生させず、未採用のサーバ機能が実装や公開条件に含まれない",
+      "acceptance": "追加課金0、外部サーバ必須なし、公開設定03以前未変更",
+      "environment": "scope",
+      "currentEnvironment": "scope",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-P05/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "TC-P06",
+      "name": "01→02ロードマップ照合監査",
+      "owner": "02-M",
+      "legacyOwner": "02-M",
+      "partialOwners": [
+        "02-L"
+      ],
+      "requirements": [
+        "PLAN-060",
+        "PLAN-061"
+      ],
+      "source": {
+        "path": "docs/01/test_data/EXECUTION_CASE_CATALOG.json",
+        "sha": "59084c7d7b9977609d3fece2f4f78d659b52aed7"
+      },
+      "fixtureRefs": [
+        {
+          "path": "ROADMAP_02.md",
+          "version": "current 01-G generated roadmap; verify committed blob at execution",
+          "oldSha": "6286df69c81cbe337d625012c75dde8a08e93646"
+        },
+        {
+          "path": "docs/01/FEATURE_MATRIX.md",
+          "sha": "74b6b972634125346159cbc2925278fe443804d4"
+        },
+        {
+          "path": "docs/01/REQUIREMENT_TEST_TRACE.md",
+          "sha": "39a768da3ba1a573094e7bb49516589beead31f3"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        }
+      ],
+      "prerequisite": "確定仕様・対象ファイル・最新採否台帳",
+      "input": "機能台帳61件、全採用素材、01テストID、02-A～Mを突合する",
+      "operation": "61機能→02作業→54テスト→素材・版・証拠→03引継ぎ",
+      "expected": "すべての必須機能に作業・テスト・合格条件・不合格時修正/再検査があり、未決定必須項目0",
+      "acceptance": "必須未決定0、整合率100%、循環依存0、独立監査合格（01-F/Gで実施）",
+      "environment": "scope",
+      "currentEnvironment": "scope",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "OS/browser/version",
+        "input/fixture hashes",
+        "operation",
+        "expected",
+        "actual",
+        "pass/fail",
+        "log/screenshot",
+        "fix/retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/TC-P06/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-CPU-LEGAL",
+      "name": "CPU合法手・BFS・公平性",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-B",
+        "02-C",
+        "02-D",
+        "02-E",
+        "02-J"
+      ],
+      "requirements": [
+        "RULE-001",
+        "RULE-002",
+        "RULE-003",
+        "RULE-008",
+        "RULE-010",
+        "A-F01",
+        "A-F03",
+        "A-F16"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        },
+        {
+          "path": "docs/01/CPU_VERSUS_SOURCE_RESEARCH_20261218.md",
+          "sha": "0680ad181cf9dcb1ab00bf4f3b6db45142b53ed2"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "rule-fixtures.cpu×各難度×10seed。盤面空/段差/2・3連鎖/危険列/出現不可、再探索直前盤変更。",
+      "operation": "実60tickの入力経路を1入力ずつ固定・再生、合法姿勢/衝突/固定・入力DAS/edgeを独立盤面で照合。禁止手を注入して拒否。",
+      "expected": "合法LOCKまたは自然落下。勝敗・出現判定・乱数消費は人と同一、盤外/直接配置/未来NEXT参照0。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI",
+      "currentEnvironment": "node+Windows CI",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-CPU-LEGAL/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-CPU-BUDGET",
+      "name": "CPU上限・決定再現・難度差",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-C",
+        "02-B",
+        "02-K",
+        "02-D",
+        "02-J"
+      ],
+      "requirements": [
+        "RULE-008",
+        "A-F01",
+        "A-F16"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        },
+        {
+          "path": "docs/01/CPU_VERSUS_SOURCE_RESEARCH_20261218.md",
+          "sha": "0680ad181cf9dcb1ab00bf4f3b6db45142b53ed2"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "7盤面×3難度×10seed×2回、6戦術、別途seed1..30×10試合（左右5回ずつ）×難度ペア3種。",
+      "operation": "展開数/tick、decision tick、elapsed/CPU、各seedの出力ログ比較。強/弱のCPU同士は測定用ハーネスのみ、製品は人対CPU。",
+      "expected": "弱24/512/64、中12/1024/128、強6/2048/256の反応/総展開/各tick上限。未完は合法ベスト又は自然落下。固定seed入力ログ完全一致。難度ごとの合法手率100%、平均勝率/攻撃/生存/連鎖/到達を測定。",
+      "acceptance": "各上限違反0、フレーム/入力旧Q基準。難度差本検査：同じ開始seed1..30で強対弱を左右5回ずつ、300試合、強得点（勝1/分0.5）≥0.55、弱<中<強の平均攻撃/生存または勝率少なくとも一方に単調傾向。比較のための初期設計閾値・調整再検査必須、性能未測定。",
+      "environment": "node+physical",
+      "currentEnvironment": "node+physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-CPU-BUDGET/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-VS-ATTACK",
+      "name": "送信・相殺・受信FIFO",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-B",
+        "02-C",
+        "02-E",
+        "02-D",
+        "02-J"
+      ],
+      "requirements": [
+        "RULE-010",
+        "A-F01",
+        "A-F03"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        },
+        {
+          "path": "docs/01/APPROVED_SCOPE_RULE_TRACE_20261218.md",
+          "sha": "717bb338e31d8f1c0955d7ab773d51bd6643992d"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "attack 11、queue 7、delivery 3、同tick両確定、古いFIFO/登録tick・満列・12/13単位ボーダー。",
+      "operation": "N,K計算→効果→旧FIFO相殺→双方送信相殺→登録→tick+1安全配送。返送と受信を跨ぐ; 交換順も比較。",
+      "expected": "各fixtureの確定値・pending/列順に一致。register tickに新受信配送0、上書き0、spill保持、妨害得点/ゲージ加算0。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-VS-ATTACK/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-VS-RESULT",
+      "name": "両盤・同時勝敗/再戦",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-C",
+        "02-D",
+        "02-J",
+        "02-I",
+        "02-B",
+        "02-E",
+        "02-F",
+        "02-G",
+        "02-H"
+      ],
+      "requirements": [
+        "RULE-007",
+        "UI-013",
+        "A-F01",
+        "A-F09",
+        "A-F10",
+        "A-F14",
+        "A-F30"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        },
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "seed1：左右単独敗北/同時敗北/両生存、単戦、2先[勝,分,敗,勝]、同seed/新seed、CPU途中終了。",
+      "operation": "同tick双方更新→共通勝敗→結果一回→再戦・条件変更・ポーズ・終了/再起動。",
+      "expected": "同tick双方敗北=引分、引分勝数0増、2勝で終了、試合結果1件、再戦新session・同seed初期同一、CPU途中復元なし。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI",
+      "currentEnvironment": "node+Windows CI",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-VS-RESULT/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-VS-PAUSE",
+      "name": "CPU停止・時刻/切断回復",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-C",
+        "02-D",
+        "02-J",
+        "02-I",
+        "02-K",
+        "02-B",
+        "02-E",
+        "02-F",
+        "02-G",
+        "02-H"
+      ],
+      "requirements": [
+        "RULE-007",
+        "INPUT-041",
+        "A-F01",
+        "A-F09",
+        "A-F30",
+        "A-F31"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        },
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "READY/落下/解決/配送/結果各状態でpause,blur,disconnect、解像度不足、再接続保持状態。",
+      "operation": "双方論理tick/PRNG/猶予/キューを測定、1000ms停止→中立→明示再開。途中の重複イベントとCPU stale searchを注入。",
+      "expected": "双方tick差0・停止中変化0、同時解決順維持、無断再開なし、stale callback無効。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Win11 physical",
+      "currentEnvironment": "node+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-VS-PAUSE/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-ABILITY-6",
+      "name": "6種類固有能力",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-D",
+        "02-E",
+        "02-F",
+        "02-G",
+        "02-B",
+        "02-C"
+      ],
+      "requirements": [
+        "A-F05",
+        "A-F16",
+        "A-F17",
+        "A-F25"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        },
+        {
+          "path": "docs/01/APPROVED_SCOPE_RULE_TRACE_20261218.md",
+          "sha": "717bb338e31d8f1c0955d7ab773d51bd6643992d"
+        },
+        {
+          "path": "docs/01/ABILITY_FUSION_RULE_RESEARCH_20261217.md",
+          "sha": "8c7af2efb7ba529eb4ceb1c521e127f43c6fc06c"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "ability6 vector×両者、ゲージ0,99,100,101(破損), 同tick二重/長押し、pause、再戦、自然報酬5連続。",
+      "operation": "各効果の成功/不成立/境界/期限/重複/他キャラ不可・対象範囲を独立期待値と比較。通常ルールの入力無効。",
+      "expected": "自然ターンごと+20上限100、成功消費100、無効無消費、1ターン1回、各能力の値/順序一致、CPU同一資源。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI",
+      "currentEnvironment": "node+Windows CI",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-ABILITY-6/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-FUSION-RESERVE",
+      "name": "合体選択・予約・取消/再検証",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-B",
+        "02-E",
+        "02-C"
+      ],
+      "requirements": [
+        "RULE-004",
+        "RULE-005",
+        "RULE-006",
+        "A-F17",
+        "A-F25",
+        "A-F32"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "fusion12 vector、予約後群変化/消失/色違い/隠し段/斜め/トークン0,1,2。",
+      "operation": "FALLING選択→予約/取消→自然消去/重力安定→座標・色再取得。入力候補変更と重複、3自然ターンで補充。",
+      "expected": "合法のみ1消費、核1セル・質量保存・座標最下最左・物理減、無効無消費。自動再合体/分離なし。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI",
+      "currentEnvironment": "node+Windows CI",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-FUSION-RESERVE/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-FUSION-RESOLVE",
+      "name": "合体後消去・重力・衝突/得点",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-B",
+        "02-E",
+        "02-C"
+      ],
+      "requirements": [
+        "RULE-002",
+        "RULE-004",
+        "RULE-005",
+        "RULE-006",
+        "TEST-049",
+        "A-F32"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        },
+        {
+          "path": "docs/01/test_data/final-board-fixtures-20261216.json",
+          "sha": "8d5b87123dbb674f02a57b5039947f2e46f61346"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "massClear7 vector、核2/3単体・同色/異色・回転壁蹴り/落下・同時消去、自然→合体→再消去、20〜39段のイベント参照型入力。",
+      "operation": "既存78セル/回転を核1セルとして反復、消去総質量を旧スコア関数・攻撃式へ渡す。旧通常の14盤面と最大19連鎖全再検査。",
+      "expected": "物理≥2かつ質量≥4のみ消去、通常ルール完全一致、合体加点0、自然報酬二重0、20〜39は512係数/SE19・真段数。39は上界で到達実証ではない。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node",
+      "currentEnvironment": "node",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-FUSION-RESOLVE/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-MODE-TRAIN",
+      "name": "練習・全モード条件/教程",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-C",
+        "02-B",
+        "02-D",
+        "02-J",
+        "02-E"
+      ],
+      "requirements": [
+        "RULE-008",
+        "RULE-009",
+        "A-F02",
+        "A-F12",
+        "A-F15"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        },
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "14教程rule-fixtures.tutorials、4/5色×速度18/36/60×ghost/hint、全条件の開始/解除。",
+      "operation": "各教程の具体初期盤と有限NEXT・入力列、正解/誤操作/再挑戦、M2課題の可否、自由リセット。",
+      "expected": "教程14目標一致、4色初手3色集合4通り、通常5色・速度据え置き、assistの有無で記録分離。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI",
+      "currentEnvironment": "node+Windows CI",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-MODE-TRAIN/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-MODE-LIMIT",
+      "name": "時間・手数・スコア境界",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-D",
+        "02-J",
+        "02-B",
+        "02-I"
+      ],
+      "requirements": [
+        "RULE-009",
+        "A-F02",
+        "A-F13"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "5400/10800 tick、10/20 LOCK、1000/5000/10000点の各 -1,=,+1、pause,ゲームオーバー。",
+      "operation": "READY後計時、最後の解決と未固定組、時間0/手数到達/スコア達成、同tick敗北・集計比較。",
+      "expected": "期限終了→新入力/出現なし、LOCK済み解決集計、未固定組破棄/既ソフト点保持、敗北先優先、記録別。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI",
+      "currentEnvironment": "node+Windows CI",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-MODE-LIMIT/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-MODE-STORY",
+      "name": "6キャラ×5章・会話/支援",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-H",
+        "02-I",
+        "02-B",
+        "02-C",
+        "02-D",
+        "02-J",
+        "02-F",
+        "02-G",
+        "02-E"
+      ],
+      "requirements": [
+        "A-F10",
+        "A-F14",
+        "A-F16",
+        "A-F18",
+        "A-F29"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        },
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "30章60会話（visual-fixtures chapters、各前後会話ブロック）、6キャラ、敗敗勝/引分/勝、支援ON/OFF、章間再起動。",
+      "operation": "CPU相手固定順、舞台B名称/ID、章前後・話者・字幕、次章セーブ/復元。支援時2敗後だけ弱へ一段降格、試合中変更なし。",
+      "expected": "5章×6順守、自分以外、引分/敗戦進行なし、章間のみ復帰、全章実績1回、会話・話者/舞台ID一致。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI",
+      "currentEnvironment": "node+Windows CI",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-MODE-STORY/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-MODE-PROBLEM",
+      "name": "問題エディタ・ローカルコード",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-B",
+        "02-D",
+        "02-J",
+        "02-E",
+        "02-C",
+        "02-H",
+        "02-I"
+      ],
+      "requirements": [
+        "RULE-001",
+        "A-F02",
+        "A-F21"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        },
+        {
+          "path": "docs/01/design-20261218/storage.json",
+          "sha": "b5d3cb365ff641123e181c2096d864c9ad9c9b86"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "教程4/5/7/8/14の既知合法データ、78セル、負例79/77・隠し段範囲・未知色/核4/版/不正解/超長入力。",
+      "operation": "局面編集、合法NEXT/目標/入力列、試行成功→出力→再入力→結果、破損コード拒否。通常/新規分離。",
+      "expected": "型/サイズ/ルール/合法解/整合値一致、外部通信・任意コード実行0、無効時元問題保持。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI",
+      "currentEnvironment": "node+Windows CI",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-MODE-PROBLEM/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-MODE-DAILY",
+      "name": "日替わり・任意seed・記録分離",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-D",
+        "02-J",
+        "02-B",
+        "02-I",
+        "02-H"
+      ],
+      "requirements": [
+        "A-F02",
+        "A-F22",
+        "A-F23"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "2026-12-22/23×rule1/2、seed1/4294967295、0/-1/4294967296、時計日付変更・再起動。",
+      "operation": "ローカル日付×16+版番号、同日の2回・別日の同条件、異条件統計/結果。",
+      "expected": "同ラベル+版同seed、別日別記録、無効seed拒否、時刻/ネットに依存しない任意seed再現。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI",
+      "currentEnvironment": "node+Windows CI",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-MODE-DAILY/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-REPLAY",
+      "name": "リプレイ・戦績/実績",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-H",
+        "02-I",
+        "02-B",
+        "02-C"
+      ],
+      "requirements": [
+        "A-F10",
+        "A-F23",
+        "A-F29",
+        "A-F30"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        },
+        {
+          "path": "docs/01/design-20261218/storage.json",
+          "sha": "b5d3cb365ff641123e181c2096d864c9ad9c9b86"
+        },
+        {
+          "path": "docs/01/REPLAY_BACKUP_VALIDATION_SOURCE_RESEARCH_20261218.md",
+          "sha": "e687010d4b2c5945666a5484426d2c331b795c4e"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "全モードの論理tick RLE、CPU/能力/合体入力、1試合結果、破損/未知版/改変整合値、7実績条件。",
+      "operation": "記録→再起動→速度変更/ポーズ再生、元tick状態hash・得点・結果、繰返し再生・履歴削除/epoch。",
+      "expected": "元盤面/PRNG/tick/hash完全一致、CPU再探索無し、記録再加算0、同ID重複0、各実績一回。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI",
+      "currentEnvironment": "node+Windows CI",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-REPLAY/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-UI-ROUTES",
+      "name": "192状態709辺・全29シナリオ＋クイック開始の不存在",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-D",
+        "02-E",
+        "02-J",
+        "02-H",
+        "02-B",
+        "02-C",
+        "02-K",
+        "02-I",
+        "02-F",
+        "02-G"
+      ],
+      "requirements": [
+        "UI-011",
+        "UI-012",
+        "UI-013",
+        "UI-014",
+        "UI-015",
+        "UI-016",
+        "A-F01",
+        "A-F02",
+        "A-F04",
+        "A-F10",
+        "A-F19",
+        "A-F30"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        },
+        {
+          "path": "docs/01/title-revision-20261223/state-flow.json",
+          "sha": "62ba33f3b1081a95487591085c931187923917e0"
+        },
+        {
+          "path": "docs/01/title-revision-20261223/README.md",
+          "sha": "bbd8f9e8e87e0a330183e8d3bd9e20d6e6248a91"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "D現行state-flow各stateUI/709辺・29 routeResults、起点違い/disabled条件・全メニュー、入力3体系。タイトル4項目、旧クイック開始イベント/状態の負例。",
+      "operation": "有効guardで実遷移、無効guardで変移しないこと、戻る/取消/再入場/エラー、button二重処理・焦点。 タイトルのゲーム開始を実行してMAIN→MODE_SELECT、quickStart/closeQuick/QUICK_REVIEWとTITLE→READY直接開始を試みて不成立、前回キャラ選択と結果再戦を検証。",
+      "expected": "経路欠落0、戻れない状態0（終了終端除く）、状態/選択一致、未有効操作0。固定fixtureの発生条件・遷移ログを記録。 タイトル4項目、クイック開始のボタン・イベント・専用状態・直接開始0、通常開始・前回キャラ・再戦は正常。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Windows CI+Win11 physical",
+      "currentEnvironment": "Windows CI+Win11 physical",
+      "override": "2026-12-23 ユーザー指定クイック開始削除。旧経路を通常開始と不存在検査へ変更、他条件は維持。",
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-UI-ROUTES/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-UI-SELECTION",
+      "name": "キャラ双方36組・固有情報",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-D",
+        "02-J",
+        "02-E",
+        "02-K",
+        "02-F",
+        "02-G",
+        "02-H",
+        "02-I",
+        "02-B"
+      ],
+      "requirements": [
+        "A-F04",
+        "A-F05",
+        "A-F10",
+        "A-F28",
+        "A-F29"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "6×6 all pairs including same character、前回/ランダム独立seed、キャンセル/未知/破損ID、6人初期可。",
+      "operation": "keyboard/pad/mouse各経路→選択/取消→CPU難度→開始→結果→再戦→保存再起動。",
+      "expected": "各肖像・能力・名前・CPU ID/戦術・舞台/結果一致、前回のみ保持、favoriteやunlock無し、random再現、cancel変更なし。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Windows CI+Win11 physical",
+      "currentEnvironment": "Windows CI+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-UI-SELECTION/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-VIS-SCREEN",
+      "name": "全30画面・表示/配色/焦点",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-E",
+        "02-B",
+        "02-C",
+        "02-K",
+        "02-D",
+        "02-J",
+        "02-F",
+        "02-G",
+        "02-H"
+      ],
+      "requirements": [
+        "UI-012",
+        "UI-017",
+        "TEST-050",
+        "A-F08",
+        "A-F09",
+        "A-F19"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "30画面×144 viewport fixture（6解像度×4OS倍率×3文字倍率×2zoom）/15配色、正常/軽減/欠損/無音。",
+      "operation": "実ビューport計測・screenshot、全領域矩形/HUD/文字/色、モーダル背景非操作、縮尺不足安全停止・復帰。",
+      "expected": "旧Q：各盤面幅≥120dip/セル20、48×48ボタン・8間隔、意図しない重なり0、文字4.5:1/UI3:1、200%欠落0。安全停止をプレイ合格に数えない。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Windows CI mock sizes + Win11 physical DPI representative",
+      "currentEnvironment": "Windows CI mock sizes + Win11 physical DPI representative",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-VIS-SCREEN/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-VIS-STAGE",
+      "name": "7舞台21層・全背景・Bテーマ",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-H",
+        "02-I",
+        "02-E",
+        "02-J",
+        "02-D",
+        "02-K",
+        "02-F",
+        "02-G"
+      ],
+      "requirements": [
+        "IMG-036",
+        "IMG-037",
+        "A-F08",
+        "A-F19",
+        "A-F20"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        },
+        {
+          "path": "docs/01/qa-20261222/test-media-manifest.json",
+          "sha": "4ac92bfff96f2c22c72e1603ffcc815697d0f1e6"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "7舞台×3層、30 screen背景、ユーザー背景/テーマ・各欠損/静止/元に戻す。",
+      "operation": "選択→preview→適用→再始動→復元、Bのみ標準、遠景/中景/前景/HUD安全域、missing fallback、各章B名称。",
+      "expected": "層順・素材ID・Bの色/背景テーマ一致、盤面や操作/字幕を遮らない、失敗は代替・旧保存維持。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Windows CI+Win11 physical",
+      "currentEnvironment": "Windows CI+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-VIS-STAGE/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-VIS-PIECE",
+      "name": "5色×16マスク・10核",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-H",
+        "02-E",
+        "02-I",
+        "02-B",
+        "02-J",
+        "02-D"
+      ],
+      "requirements": [
+        "IMG-030",
+        "IMG-031",
+        "IMG-032",
+        "IMG-033",
+        "A-F07",
+        "A-F32"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        },
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "visual masks80/cores10（中心2,6・各方向）＋壁/斜め/隠し/異色/消去後/ちぎり/活動組・NEXT、差替/軽減。",
+      "operation": "論理mask D→C方向集合で変換、PNG画像比較・枠/色/記号、90msつぶれ/120ms復帰、各状態tick/hash比較。",
+      "expected": "80/80正方向asset、10/10質量マーカー/1占有、隣接更新/非連結正、演出で論理時間/乱数/得点差0。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI",
+      "currentEnvironment": "node+Windows CI",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-VIS-PIECE/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-VIS-TITLE",
+      "name": "タイトル導入・ロゴ・待機",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-D",
+        "02-E",
+        "02-J",
+        "02-H",
+        "02-F",
+        "02-G",
+        "02-K",
+        "02-B",
+        "02-C"
+      ],
+      "requirements": [
+        "UI-011",
+        "AUDIO-027",
+        "IMG-034",
+        "A-F06",
+        "A-F09",
+        "A-F19"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "0,.25,.4,.8,.9,1.5,2s,8s、skip/連打/復帰/焦点/無音/軽減/欠損。",
+      "operation": "初回タイムスタンプ/スクショ、導入中決定→skipのみ→明示次操作、離脱後戻り、別seedとtick比較。",
+      "expected": "2秒導入・8秒待機、入力初回可、二重開始0、背景/ロゴ/キャラ層、軽減静止、論理乱数不変。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Windows CI+Win11 physical",
+      "currentEnvironment": "Windows CI+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-VIS-TITLE/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-VIS-EVENT",
+      "name": "18演出・60固有反応",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-E",
+        "02-D",
+        "02-F",
+        "02-G",
+        "02-K",
+        "02-H",
+        "02-J",
+        "02-B",
+        "02-C"
+      ],
+      "requirements": [
+        "IMG-035",
+        "A-F05",
+        "A-F06",
+        "A-F07",
+        "A-F09",
+        "A-F17",
+        "A-F18",
+        "A-F19",
+        "A-F32"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "18イベント、60キャラ反応×player/CPU、正常/無音/軽減/欠損/複数同tick/離脱、generation変更。",
+      "operation": "各event trigger→時間/層/表情/字幕と素材ID、複数イベント・pause・再入場・音残留・不成立を比較。",
+      "expected": "発生sequence1回、旧session残留0、対象キャラ・反応一致、能力/合体の不可理由/予告/数値可読、論理不変。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Windows CI+Win11 physical",
+      "currentEnvironment": "Windows CI+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-VIS-EVENT/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-AUDIO-VOICE",
+      "name": "声72・キャラBGM6・字幕/モノラル",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-G",
+        "02-F",
+        "02-H",
+        "02-I",
+        "02-D",
+        "02-E",
+        "02-K",
+        "02-J"
+      ],
+      "requirements": [
+        "AUDIO-024",
+        "AUDIO-026",
+        "AUDIO-027",
+        "AUDIO-029",
+        "A-F05",
+        "A-F18",
+        "A-F19",
+        "A-F27"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        },
+        {
+          "path": "docs/01/qa-20261222/test-media-manifest.json",
+          "sha": "4ac92bfff96f2c22c72e1603ffcc815697d0f1e6"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "voice72×音量0/50/100、BGM6×2周、字幕標準/大・mono、標準/欠損/差替。",
+      "operation": "イベント一致・音声出力採取・波形/耳・字幕・mute・切替、voice1枠/前景4/BGM1、試聴・画面離脱。",
+      "expected": "全ボイスID/話者/字幕、音声1/4/1上限、独立ゲイン・mute0・モノラル両ch一致、2周クリック/隙間なし、欠損有意味字幕。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Windows CI+Win11 physical",
+      "currentEnvironment": "Windows CI+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-AUDIO-VOICE/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-AUDIO-CHAIN",
+      "name": "連鎖1〜39・新規SEと同期",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-F",
+        "02-G",
+        "02-E",
+        "02-D",
+        "02-K",
+        "02-B",
+        "02-C",
+        "02-J"
+      ],
+      "requirements": [
+        "AUDIO-019",
+        "AUDIO-020",
+        "AUDIO-022",
+        "AUDIO-023",
+        "A-F07",
+        "A-F09",
+        "A-F32"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "1〜19×5回物理95、20〜39は合成event注入×5（実到達主張なし）、12追加SE・旧11通常SE・BGM3。",
+      "operation": "消去tick/最初描画/実音開始・audioID・音量・優先枠、差替・無音・UI復帰。",
+      "expected": "p95≤80ms/max≤150ms、段1回、20+SE19/真段数、時刻不変、音4/BGM1、0余計な発音、全部の旧テスト保持。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI+Win11 physical",
+      "currentEnvironment": "node+Windows CI+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-AUDIO-CHAIN/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-INPUT-ALL",
+      "name": "16アクション・捕捉/切断/再接続",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-C",
+        "02-D",
+        "02-J",
+        "02-H",
+        "02-I",
+        "02-B",
+        "02-K",
+        "02-E"
+      ],
+      "requirements": [
+        "INPUT-038",
+        "INPUT-039",
+        "INPUT-040",
+        "INPUT-041",
+        "INPUT-043",
+        "TEST-053",
+        "A-F02",
+        "A-F17",
+        "A-F31",
+        "A-F32"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/design-20261218/control.json",
+          "sha": "e01efd04e7690045cf05977d727aba2426b34ba6"
+        },
+        {
+          "path": "docs/01/CONTROL_SPEC.md",
+          "sha": "9d18f3417331b203fd4146cc1f11c5b29974d5a7"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "旧10＋追加6、keyboard/default/custom/pad標準/非標準 USB/BT、DAS10/ARR3、0.499/0.5/0.4/0.399、複数台/NaN欠損、focus。",
+      "operation": "ゲーム/menu/capture/file分離、100回新規応答、長押し/同時/解除/回転・中立、旧割当衝突補完・M2開始拒否、デバイス選択/再起動。",
+      "expected": "16/16有効操作、既存入力閾値維持、誤入力/自動再開/重複0、非標準は手動案内、物理機器不足BLOCKED。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Win11 physical+node mocks",
+      "currentEnvironment": "Win11 physical+node mocks",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-INPUT-ALL/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-STORE-ASSET",
+      "name": "92ID個別・一括置換・欠損",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-H",
+        "02-I",
+        "02-F",
+        "02-G",
+        "02-E",
+        "02-J",
+        "02-K",
+        "02-D"
+      ],
+      "requirements": [
+        "AUDIO-021",
+        "AUDIO-025",
+        "AUDIO-028",
+        "IMG-033",
+        "SET-045",
+        "TEST-052",
+        "A-F10",
+        "A-F18",
+        "A-F20",
+        "A-F26",
+        "A-F27"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        },
+        {
+          "path": "docs/01/qa-20261222/test-media-manifest.json",
+          "sha": "4ac92bfff96f2c22c72e1603ffcc815697d0f1e6"
+        },
+        {
+          "path": "docs/01/design-20261218/storage.json",
+          "sha": "b5d3cb365ff641123e181c2096d864c9ad9c9b86"
+        },
+        {
+          "path": "docs/01/ASSET_REPLACEMENT_SPEC.md",
+          "sha": "bde56cc380cbcf94cb85fa30824730609aedc429"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "92assetCases（38旧+54候補）×valid/cancel/apply/restart/reset/invalid、media files、全64MiB下限/境界/超過、実復号。",
+      "operation": "許可ID/MIME/decoded dims-duration/bytes、preview→取消/適用→commit→restart→個別初期化、旧Blob SHA比較; 全92実物準備後検査。",
+      "expected": "旧38すべて+新54仕様枠、個別キャンセル/異常は旧hash維持、上限/未知拒否、対象外無変更、p95≤2s/最大BGM5s/64MiB≤10s。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Windows CI+Win11 physical",
+      "currentEnvironment": "Windows CI+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-STORE-ASSET/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-STORE-SCHEMA",
+      "name": "10記録分類・移行/中断/復帰",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-I",
+        "02-H",
+        "02-K",
+        "02-B",
+        "02-C",
+        "02-D",
+        "02-J"
+      ],
+      "requirements": [
+        "SET-044",
+        "SET-046",
+        "A-F10",
+        "A-F23",
+        "A-F26",
+        "A-F30",
+        "A-F31"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/design-20261218/storage.json",
+          "sha": "b5d3cb365ff641123e181c2096d864c9ad9c9b86"
+        },
+        {
+          "path": "docs/01/test_data/storage-restart-results.json",
+          "sha": "46d9574901b53951f31f0f76e865eea00b5e8efc"
+        },
+        {
+          "path": "docs/01/qa-20261222/test-media-manifest.json",
+          "sha": "4ac92bfff96f2c22c72e1603ffcc815697d0f1e6"
+        },
+        {
+          "path": "docs/01/qa-20261222/storage-fixtures.json",
+          "sha": "6ef1ff584a5f95226094822b982fae4258ae370d"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "meta/settings/record/stats/history/replay/story/resume/problem/asset、schema0/1/2/未知/壊れ、abort/blocked/versionchange/epoch競合; 単独・練習・課題。",
+      "operation": "旧実DB fixture→再起動→原子移行、旧38+スコア比較、新キー設定の対象別初期化、保存不明10秒→DB再取得、再開論理hash。",
+      "expected": "旧正常値/Blob不変、未知版read-only、成功1commit、異常旧設定維持、CPU途中復元無し、入力中立で明示復帰。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Windows CI+Win11 physical",
+      "currentEnvironment": "Windows CI+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-STORE-SCHEMA/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-STORE-BACKUP",
+      "name": "バックアップ輸出入・破損/パス・容量",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-I",
+        "02-H",
+        "02-K",
+        "02-B",
+        "02-C"
+      ],
+      "requirements": [
+        "SET-047",
+        "SET-048",
+        "TEST-054",
+        "A-F23",
+        "A-F26",
+        "A-F30"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/design-20261218/storage.json",
+          "sha": "b5d3cb365ff641123e181c2096d864c9ad9c9b86"
+        },
+        {
+          "path": "docs/01/REPLAY_BACKUP_VALIDATION_SOURCE_RESEARCH_20261218.md",
+          "sha": "e687010d4b2c5945666a5484426d2c331b795c4e"
+        },
+        {
+          "path": "docs/01/qa-20261222/test-media-manifest.json",
+          "sha": "4ac92bfff96f2c22c72e1603ffcc815697d0f1e6"
+        },
+        {
+          "path": "docs/01/qa-20261222/storage-fixtures.json",
+          "sha": "6ef1ff584a5f95226094822b982fae4258ae370d"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "manifest version1/schema2、許可key・strict base64、bytes/hash、任意パス/危険プロパティ/重複/不整合/未知版/112MiB±1、16MiB/2MiB境界。",
+      "operation": "独立profileで全/分類別export→validate→確認→1transaction→restart、hash不一致/abort/容量超→拒否、epoch/旧状態比較。",
+      "expected": "適用許可カテゴリのみ変化、未知/悪性/破損拒否、パス越境/外部送信/自動消去/部分更新0、旧状態保持。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "node+Windows CI+Win11 physical",
+      "currentEnvironment": "node+Windows CI+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-STORE-BACKUP/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-WIN-PACK",
+      "name": "Windows exe/オフライン/配布監査",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-D",
+        "02-J",
+        "02-H",
+        "02-I",
+        "02-K"
+      ],
+      "requirements": [
+        "SHIP-056",
+        "SHIP-057",
+        "SHIP-058",
+        "SHIP-059",
+        "A-F31"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/02/WINDOWS_DESKTOP_TARGET.md",
+          "sha": "7e425691e3f00fcbc80e571802bec3e9f8ef52ca"
+        },
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "Windows x64 package全ファイルSHA、fresh profile、切断ネット、破損1 asset、パス+日本語/空白、再起動、標準素材/音、README/権利一覧。",
+      "operation": "CIで実exe、Win11実PCでcold10/warm10・外部ブラウザ無し起動、ネット監視、再起動・設定/操作、正式配布は03。",
+      "expected": "ゲーム内容≤32MiB・初期読込≤3MiB、cold p95≤3s/warm≤1.5s、404/外部通信0、権利欠落0、署名有無正確、追加課金0。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Windows Server 2025+Win11 physical",
+      "currentEnvironment": "Windows Server 2025+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-WIN-PACK/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-WIN-SECURITY",
+      "name": "Electron境界/ローカルデータ/セキュリティ",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-I",
+        "02-H",
+        "02-K",
+        "02-D",
+        "02-J"
+      ],
+      "requirements": [
+        "SET-048",
+        "SHIP-056",
+        "SHIP-057",
+        "A-F26",
+        "A-F31"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/02/WINDOWS_DESKTOP_TARGET.md",
+          "sha": "7e425691e3f00fcbc80e571802bec3e9f8ef52ca"
+        },
+        {
+          "path": "docs/01/DEPLOY_PLAN.md",
+          "sha": "f8881313b59b5622274531803627331cf1c2fb48"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "custom scheme allowlist、encoding traversal ../ %2e%2e、absolute path、unknown host、外部navigation/window.open/permissions、invalid range、CSP、renderer node access。",
+      "operation": "実exe capture protocol/status/header、拒否の副作用、window preferences/spec、データ独立profile、外部API・source map/test artifact混入点検。",
+      "expected": "禁止要求拒否・ファイル/ネット/権限漏えい0、contextIsolation true/sandbox true/nodeIntegration false、webSecurity維持、CSP、必要asset読込成功。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Windows CI+Win11 physical",
+      "currentEnvironment": "Windows CI+Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-WIN-SECURITY/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-WIN-PERF",
+      "name": "双方盤面/CPU/音素材の性能回帰",
+      "owner": "02-L",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-D",
+        "02-E",
+        "02-H",
+        "02-J",
+        "02-F",
+        "02-G",
+        "02-B",
+        "02-C",
+        "02-K",
+        "02-I"
+      ],
+      "requirements": [
+        "TEST-050",
+        "TEST-051",
+        "TEST-055",
+        "A-F01",
+        "A-F08",
+        "A-F09",
+        "A-F16",
+        "A-F19",
+        "A-F31"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/QUALITY_CRITERIA.md",
+          "sha": "c2c06decfe295cfb89398a5672ddde2f33987ca5"
+        },
+        {
+          "path": "docs/01/qa-20261222/rule-fixtures.json",
+          "sha": "7ae802c7f083bd59d01cd57174187d771dab44b3"
+        },
+        {
+          "path": "docs/01/title-revision-20261223/visual-fixtures.json",
+          "sha": "05ec74e479d0bad81e9e00b166885bcd6f61a469"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "旧60Hz通常・4thread4GiB低性能、両盤CPU強、最大連鎖・72声/差替/最大64MiB・100回変更。画面6解像度、DPI4種。",
+      "operation": "2min warmup、5min×3、fps/frametime/入力100回、process memory whole appとrenderer増分、音同期・試聴・保存、release再現。",
+      "expected": "旧Q全値維持：通常fps≥55/p95≤25ms、低性能≥30/≤50ms、入力soft以外p95≤50/max≤100ms・物理≤100ms(低性能≤150)、mem増分peak≤512MiB/restore≤256MiB/100操作増分≤32MiB、音同期等。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "Win11 physical",
+      "currentEnvironment": "Win11 physical",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-WIN-PERF/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-EXCLUDE",
+      "name": "ユーザー除外・混入防止",
+      "owner": "02-K",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-B",
+        "02-E",
+        "02-C",
+        "02-D",
+        "02-J",
+        "02-H",
+        "02-I"
+      ],
+      "requirements": [
+        "UI-018",
+        "INPUT-042",
+        "A-F11",
+        "A-F24",
+        "A-F25",
+        "A-F28",
+        "A-F29",
+        "A-F30"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/APPROVED_SCOPE_RULE_TRACE_20261218.md",
+          "sha": "717bb338e31d8f1c0955d7ab773d51bd6643992d"
+        },
+        {
+          "path": "docs/01/design-20261218/feature-trace.json",
+          "sha": "1028b9e12dcdc3f3fa6260cfc730ad99b00ceef7"
+        },
+        {
+          "path": "docs/01/title-revision-20261223/README.md",
+          "sha": "bbd8f9e8e87e0a330183e8d3bd9e20d6e6248a91"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "オンライン/LAN・人対人/ローカル2人・大会/対戦表・お気に入り・協力/チーム/3人以上・多言語・解放・CPU途中復元・スマホ専用。 タイトルのクイック開始（専用UI、状態、直接開始）も対象外。",
+      "operation": "採否文書、UI/routes/保存キー/配布依存/素材/通信・記録確認のみ。非採用機能の肯定実行なし。",
+      "expected": "対象外の実装・UI・永続key・素材・ネット依存混入0。CPU/ランダム/前回/実績/章間/単独再開は別ケースで維持。 タイトルクイック開始・専用導線の混入0、通常開始と再戦は維持。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "scope",
+      "currentEnvironment": "scope",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-EXCLUDE/index.json",
+      "status": "NOT_RUN current"
+    },
+    {
+      "id": "E-PLAN-TRACE",
+      "name": "01-F/Gへの資料・テスト継承",
+      "owner": "02-M",
+      "legacyOwner": null,
+      "partialOwners": [
+        "02-L",
+        "02-B",
+        "02-C",
+        "02-K",
+        "02-E",
+        "02-D",
+        "02-H",
+        "02-J",
+        "02-F",
+        "02-G",
+        "02-I"
+      ],
+      "requirements": [
+        "TEST-049",
+        "TEST-050",
+        "TEST-051",
+        "TEST-052",
+        "TEST-053",
+        "TEST-054",
+        "TEST-055",
+        "PLAN-060",
+        "PLAN-061"
+      ],
+      "source": {
+        "path": "docs/01/qa-20261222/case-extension.json",
+        "sha": "eb458b9fba36179242de5617403058b0b82f1bc4"
+      },
+      "fixtureRefs": [
+        {
+          "path": "docs/01/design-20261218/feature-trace.json",
+          "sha": "1028b9e12dcdc3f3fa6260cfc730ad99b00ceef7"
+        },
+        {
+          "path": "docs/01/FEATURE_CODE_APPLICATION_TRACE_20261218.json",
+          "sha": "31b238816d143cbf32006271dad7c58a7b53188b"
+        }
+      ],
+      "prerequisite": "01-A current rule + 01-D state/presentation; immutable baseline; clean test profile; seed/tick or explicit UI event injection; product adapter only in 02",
+      "input": "93要求・旧54ID・現在case・fixture・素材ID・固定版コード・環境・閾値・成果物を追跡。",
+      "operation": "全ID/参照/対象外混入/旧基準の保持・02制作計画へ引継ぎ。実行結果は別。",
+      "expected": "要求対応100%、欠落0、02/03停止を維持し01-F/Gで改訂PLAN。",
+      "acceptance": "All listed outputs and invariants equal expected; zero missing/mismatch, no product pass inferred from reference data.",
+      "environment": "scope",
+      "currentEnvironment": "scope",
+      "override": null,
+      "envRule": "old external browser/Mac/mobile target superseded by Windows desktop specification; internal Chromium only, physical required when E/quality demands",
+      "evidenceFields": [
+        "commit",
+        "build SHA",
+        "fixture SHA",
+        "OS/runtime/version/device",
+        "caseId/vectorId",
+        "input tick/seed",
+        "expected",
+        "actual",
+        "pass/fail/blocked",
+        "raw log/screenshot/video/trace",
+        "retest/regression"
+      ],
+      "evidencePath": "reports/02/qa/E-PLAN-TRACE/index.json",
+      "status": "NOT_RUN current"
+    }
+  ]
+}
