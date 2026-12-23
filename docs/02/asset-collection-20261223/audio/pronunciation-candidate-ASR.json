@@ -1,0 +1,171 @@
+{
+  "model": "Systran/faster-whisper-medium",
+  "revision": "08e178d48790749d25932bbc082711ddcfdfbc4f",
+  "faster_whisper_version": "1.2.1",
+  "input_count": 8,
+  "asr_match": 1,
+  "manual_review": 7,
+  "scope": "ASR screening only; not subjective listening, pronunciation/accent or physical device acceptance. Short expressive clips can cause ASR mistakes. No expected text provided to ASR.",
+  "rows": [
+    {
+      "id": "voice.rino.ability",
+      "expected": "追い風便！",
+      "recognized": "おいかせ瓶",
+      "expected_reading": "おいかぜびん",
+      "recognized_reading": "おいかせかめ",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 3,
+      "sha256": "1776120aba300154aacfbec39e108c0af175ff519edd8e6a8190bd2d8d6d80e3",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.4136434661017524,
+          "no_speech_prob": 0.2339010238647461
+        }
+      ]
+    },
+    {
+      "id": "voice.sera.fusion",
+      "expected": "座標を統合。",
+      "recognized": "座標を投稿",
+      "expected_reading": "ざひょうをとうごう",
+      "recognized_reading": "ざひょうをとうこう",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "91d35dfef16780c90d7d4eab649665e6472b84038d1b55c97e2733d4a34e4c98",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.41192794740200045,
+          "no_speech_prob": 0.07458359003067017
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.chain.mid",
+      "expected": "和音になった！",
+      "recognized": "ウォンになった",
+      "expected_reading": "わおんになった",
+      "recognized_reading": "うぉんになった",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 2,
+      "sha256": "01c751759741e842466cfe4a762ff5b72e6b3cee57eef09e21315b4368e5811d",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.4810217751397027,
+          "no_speech_prob": 0.11319417506456375
+        }
+      ]
+    },
+    {
+      "id": "voice.miha.danger",
+      "expected": "拍を取り直そう。",
+      "recognized": "白を取り直そう",
+      "expected_reading": "はくをとりなおそう",
+      "recognized_reading": "しろをとりなおそう",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 2,
+      "sha256": "d39f18a00df584172a4c429d5c5f3cf28f832e017e2fb6ace899d479a6d256eb",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.3763798077901204,
+          "no_speech_prob": 0.02375413477420807
+        }
+      ]
+    },
+    {
+      "id": "voice.val.ability",
+      "expected": "結晶を補充！",
+      "recognized": "結晶補充",
+      "expected_reading": "けっしょうをほじゅう",
+      "recognized_reading": "けっしょうほじゅう",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "e0eb22111ebcc73d5ec73685bb74cb5416d9708b5bc1937210af09b7da51dd75",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.3003994971513748,
+          "no_speech_prob": 0.3271768093109131
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.start",
+      "expected": "種をまこう。",
+      "recognized": "ダネオマコ",
+      "expected_reading": "たねをまこう",
+      "recognized_reading": "だねおまこ",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 3,
+      "sha256": "1dedda56df5608e5b9ac8a4c4de88f0d1e3fd4aba8f5cd8dea50fdfc560fac26",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.454305542839898,
+          "no_speech_prob": 0.11485172808170319
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.chain.low",
+      "expected": "芽が出たよ。",
+      "recognized": "寝が出たよ",
+      "expected_reading": "めがでたよ",
+      "recognized_reading": "ねがでたよ",
+      "exact_normalized": false,
+      "reading_match": false,
+      "reading_edit_distance": 1,
+      "sha256": "f55947af0c15a5e30f7ac2a04abc2a6c47eba3d9699c908ea2be0be72ff747f5",
+      "result": "manual_review",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.37750715679592556,
+          "no_speech_prob": 0.23871561884880066
+        }
+      ]
+    },
+    {
+      "id": "voice.neu.lose",
+      "expected": "また種をまこう。",
+      "recognized": "また種をまこう",
+      "expected_reading": "またたねをまこう",
+      "recognized_reading": "またたねをまこう",
+      "exact_normalized": true,
+      "reading_match": true,
+      "reading_edit_distance": 0,
+      "sha256": "7551f4ef114e6ad165a6b02bfadf2ac34f305018cc3963857a4a9ad6a4673eda",
+      "result": "asr_match",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.96,
+          "avg_logprob": -0.46208641678094864,
+          "no_speech_prob": 0.04810671508312225
+        }
+      ]
+    }
+  ]
+}
