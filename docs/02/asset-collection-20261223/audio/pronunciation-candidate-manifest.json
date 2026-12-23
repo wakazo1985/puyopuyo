@@ -1,0 +1,813 @@
+{
+  "engine": "0.26.0",
+  "count": 8,
+  "scope": "Explicit reading, same style ID, original untouched; ASR and human listening separate.",
+  "rows": [
+    {
+      "id": "voice.rino.ability",
+      "text": "追い風便！",
+      "explicit_reading": "おいかぜびん！",
+      "styleId": 10005,
+      "original_engine_kana": "オイカゼ'ビン",
+      "candidate_engine_kana": "オイカゼ'ビン",
+      "speedScale": 0.9,
+      "original_sha256": "0d6299897765fb435a103f71676958a9501bd88cc713abfdf896c95ae90e1c35",
+      "candidate_sha256": "1776120aba300154aacfbec39e108c0af175ff519edd8e6a8190bd2d8d6d80e3",
+      "candidate_frames": 25088,
+      "file": "pronunciation-candidates/rino/ability.wav",
+      "candidate_query": {
+        "accent_phrases": [
+          {
+            "moras": [
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.09675847738981247,
+                "pitch": 5.54367208480835
+              },
+              {
+                "text": "イ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "i",
+                "vowel_length": 0.08302118629217148,
+                "pitch": 5.631542682647705
+              },
+              {
+                "text": "カ",
+                "consonant": "k",
+                "consonant_length": 0.08112592250108719,
+                "vowel": "a",
+                "vowel_length": 0.04909735172986984,
+                "pitch": 5.697939872741699
+              },
+              {
+                "text": "ゼ",
+                "consonant": "z",
+                "consonant_length": 0.08402051776647568,
+                "vowel": "e",
+                "vowel_length": 0.07168962806463242,
+                "pitch": 5.651962757110596
+              },
+              {
+                "text": "ビ",
+                "consonant": "b",
+                "consonant_length": 0.0771888867020607,
+                "vowel": "i",
+                "vowel_length": 0.09121938794851303,
+                "pitch": 5.404269695281982
+              },
+              {
+                "text": "ン",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "N",
+                "vowel_length": 0.11219609528779984,
+                "pitch": 5.162998676300049
+              }
+            ],
+            "accent": 4,
+            "pause_mora": null,
+            "is_interrogative": false
+          }
+        ],
+        "speedScale": 0.9,
+        "pitchScale": 0.0,
+        "intonationScale": 1.0,
+        "volumeScale": 1.0,
+        "prePhonemeLength": 0.1,
+        "postPhonemeLength": 0.1,
+        "pauseLength": null,
+        "pauseLengthScale": 1.0,
+        "outputSamplingRate": 24000,
+        "outputStereo": false,
+        "kana": "オイカゼ'ビン"
+      }
+    },
+    {
+      "id": "voice.sera.fusion",
+      "text": "座標を統合。",
+      "explicit_reading": "ざひょうをとうごう。",
+      "styleId": 10007,
+      "original_engine_kana": "ザヒョオオ'/トオゴオ'",
+      "candidate_engine_kana": "ザ'/ヒョ'ウオ/トオゴオ'",
+      "speedScale": 0.9,
+      "original_sha256": "04ca2d83dd292bc3c81ecb5f95397c2f71a9613a91c42d38216e09fc070566b0",
+      "candidate_sha256": "91d35dfef16780c90d7d4eab649665e6472b84038d1b55c97e2733d4a34e4c98",
+      "candidate_frames": 36352,
+      "file": "pronunciation-candidates/sera/fusion.wav",
+      "candidate_query": {
+        "accent_phrases": [
+          {
+            "moras": [
+              {
+                "text": "ザ",
+                "consonant": "z",
+                "consonant_length": 0.08456385880708694,
+                "vowel": "a",
+                "vowel_length": 0.07610756903886795,
+                "pitch": 5.570748329162598
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          },
+          {
+            "moras": [
+              {
+                "text": "ヒョ",
+                "consonant": "hy",
+                "consonant_length": 0.169226735830307,
+                "vowel": "o",
+                "vowel_length": 0.08982820063829422,
+                "pitch": 5.739541530609131
+              },
+              {
+                "text": "ウ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "u",
+                "vowel_length": 0.04397421330213547,
+                "pitch": 5.685625076293945
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.15734612941741943,
+                "pitch": 5.432126998901367
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          },
+          {
+            "moras": [
+              {
+                "text": "ト",
+                "consonant": "t",
+                "consonant_length": 0.0794287845492363,
+                "vowel": "o",
+                "vowel_length": 0.09691958874464035,
+                "pitch": 5.403068542480469
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.08429665118455887,
+                "pitch": 5.409926414489746
+              },
+              {
+                "text": "ゴ",
+                "consonant": "g",
+                "consonant_length": 0.05279121547937393,
+                "vowel": "o",
+                "vowel_length": 0.09502395242452621,
+                "pitch": 5.385751247406006
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.14683005213737488,
+                "pitch": 5.427144527435303
+              }
+            ],
+            "accent": 4,
+            "pause_mora": null,
+            "is_interrogative": false
+          }
+        ],
+        "speedScale": 0.9,
+        "pitchScale": 0.0,
+        "intonationScale": 1.0,
+        "volumeScale": 1.0,
+        "prePhonemeLength": 0.1,
+        "postPhonemeLength": 0.1,
+        "pauseLength": null,
+        "pauseLengthScale": 1.0,
+        "outputSamplingRate": 24000,
+        "outputStereo": false,
+        "kana": "ザ'/ヒョ'ウオ/トオゴオ'"
+      }
+    },
+    {
+      "id": "voice.miha.chain.mid",
+      "text": "和音になった！",
+      "explicit_reading": "わおんになった！",
+      "styleId": 10004,
+      "original_engine_kana": "ワ'オンニ/ナ'ッタ",
+      "candidate_engine_kana": "ワ'オンニ/ナ'ッタ",
+      "speedScale": 0.9,
+      "original_sha256": "37ae96992c025387cd811e0da711335599456f0b11eade42af2b7848af205d82",
+      "candidate_sha256": "01c751759741e842466cfe4a762ff5b72e6b3cee57eef09e21315b4368e5811d",
+      "candidate_frames": 28672,
+      "file": "pronunciation-candidates/miha/chain.mid.wav",
+      "candidate_query": {
+        "accent_phrases": [
+          {
+            "moras": [
+              {
+                "text": "ワ",
+                "consonant": "w",
+                "consonant_length": 0.07370095700025558,
+                "vowel": "a",
+                "vowel_length": 0.04547811299562454,
+                "pitch": 5.864724159240723
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.10995656996965408,
+                "pitch": 5.927896976470947
+              },
+              {
+                "text": "ン",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "N",
+                "vowel_length": 0.08164160698652267,
+                "pitch": 5.749434471130371
+              },
+              {
+                "text": "ニ",
+                "consonant": "n",
+                "consonant_length": 0.05726020783185959,
+                "vowel": "i",
+                "vowel_length": 0.05591272562742233,
+                "pitch": 5.467527389526367
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          },
+          {
+            "moras": [
+              {
+                "text": "ナ",
+                "consonant": "n",
+                "consonant_length": 0.05187966674566269,
+                "vowel": "a",
+                "vowel_length": 0.12185323983430862,
+                "pitch": 5.335186958312988
+              },
+              {
+                "text": "ッ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "cl",
+                "vowel_length": 0.09884748607873917,
+                "pitch": 0.0
+              },
+              {
+                "text": "タ",
+                "consonant": "t",
+                "consonant_length": 0.04901643842458725,
+                "vowel": "a",
+                "vowel_length": 0.13676992058753967,
+                "pitch": 5.214295387268066
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          }
+        ],
+        "speedScale": 0.9,
+        "pitchScale": 0.0,
+        "intonationScale": 1.0,
+        "volumeScale": 1.0,
+        "prePhonemeLength": 0.1,
+        "postPhonemeLength": 0.1,
+        "pauseLength": null,
+        "pauseLengthScale": 1.0,
+        "outputSamplingRate": 24000,
+        "outputStereo": false,
+        "kana": "ワ'オンニ/ナ'ッタ"
+      }
+    },
+    {
+      "id": "voice.miha.danger",
+      "text": "拍を取り直そう。",
+      "explicit_reading": "はくをとりなおそう。",
+      "styleId": 10004,
+      "original_engine_kana": "ハ'クオ/トリナオ'ソオ",
+      "candidate_engine_kana": "ハクオ'/トリナオ'ソオ",
+      "speedScale": 0.9,
+      "original_sha256": "b5f89c880949e5a9e86b4daaeabaadaebd47da41809ef7dff0f54c9d8d545f58",
+      "candidate_sha256": "d39f18a00df584172a4c429d5c5f3cf28f832e017e2fb6ace899d479a6d256eb",
+      "candidate_frames": 38656,
+      "file": "pronunciation-candidates/miha/danger.wav",
+      "candidate_query": {
+        "accent_phrases": [
+          {
+            "moras": [
+              {
+                "text": "ハ",
+                "consonant": "h",
+                "consonant_length": 0.09167952090501785,
+                "vowel": "a",
+                "vowel_length": 0.09344903379678726,
+                "pitch": 5.560141563415527
+              },
+              {
+                "text": "ク",
+                "consonant": "k",
+                "consonant_length": 0.06242824345827103,
+                "vowel": "u",
+                "vowel_length": 0.04720555990934372,
+                "pitch": 5.768649578094482
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.1538768708705902,
+                "pitch": 5.733254432678223
+              }
+            ],
+            "accent": 3,
+            "pause_mora": null,
+            "is_interrogative": false
+          },
+          {
+            "moras": [
+              {
+                "text": "ト",
+                "consonant": "t",
+                "consonant_length": 0.053397037088871,
+                "vowel": "o",
+                "vowel_length": 0.03452445566654205,
+                "pitch": 5.582333087921143
+              },
+              {
+                "text": "リ",
+                "consonant": "r",
+                "consonant_length": 0.06743735820055008,
+                "vowel": "i",
+                "vowel_length": 0.07386786490678787,
+                "pitch": 5.639644622802734
+              },
+              {
+                "text": "ナ",
+                "consonant": "n",
+                "consonant_length": 0.050473324954509735,
+                "vowel": "a",
+                "vowel_length": 0.05759543925523758,
+                "pitch": 5.730888366699219
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.08922071009874344,
+                "pitch": 5.738086700439453
+              },
+              {
+                "text": "ソ",
+                "consonant": "s",
+                "consonant_length": 0.1458042860031128,
+                "vowel": "o",
+                "vowel_length": 0.10591050237417221,
+                "pitch": 5.3405351638793945
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.11118953675031662,
+                "pitch": 5.2198591232299805
+              }
+            ],
+            "accent": 4,
+            "pause_mora": null,
+            "is_interrogative": false
+          }
+        ],
+        "speedScale": 0.9,
+        "pitchScale": 0.0,
+        "intonationScale": 1.0,
+        "volumeScale": 1.0,
+        "prePhonemeLength": 0.1,
+        "postPhonemeLength": 0.1,
+        "pauseLength": null,
+        "pauseLengthScale": 1.0,
+        "outputSamplingRate": 24000,
+        "outputStereo": false,
+        "kana": "ハクオ'/トリナオ'ソオ"
+      }
+    },
+    {
+      "id": "voice.val.ability",
+      "text": "結晶を補充！",
+      "explicit_reading": "けっしょうをほじゅう！",
+      "styleId": 10000,
+      "original_engine_kana": "ケッショオオ'/ホジュウ'",
+      "candidate_engine_kana": "ケッショオオ'/ホ'/ジュ'ウ",
+      "speedScale": 0.9,
+      "original_sha256": "c18511938a226cc21cd130ef3adb98e4ba2526581e62fbd1dd2979c9bacfbd39",
+      "candidate_sha256": "e0eb22111ebcc73d5ec73685bb74cb5416d9708b5bc1937210af09b7da51dd75",
+      "candidate_frames": 29696,
+      "file": "pronunciation-candidates/val/ability.wav",
+      "candidate_query": {
+        "accent_phrases": [
+          {
+            "moras": [
+              {
+                "text": "ケ",
+                "consonant": "k",
+                "consonant_length": 0.061249539256095886,
+                "vowel": "e",
+                "vowel_length": 0.07684025913476944,
+                "pitch": 4.668564319610596
+              },
+              {
+                "text": "ッ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "cl",
+                "vowel_length": 0.022191427648067474,
+                "pitch": 0.0
+              },
+              {
+                "text": "ショ",
+                "consonant": "sh",
+                "consonant_length": 0.1583922803401947,
+                "vowel": "o",
+                "vowel_length": 0.09509904682636261,
+                "pitch": 5.0904693603515625
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.039244234561920166,
+                "pitch": 5.049411296844482
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.05998770892620087,
+                "pitch": 4.961318492889404
+              }
+            ],
+            "accent": 5,
+            "pause_mora": null,
+            "is_interrogative": false
+          },
+          {
+            "moras": [
+              {
+                "text": "ホ",
+                "consonant": "h",
+                "consonant_length": 0.07928119599819183,
+                "vowel": "o",
+                "vowel_length": 0.059696175158023834,
+                "pitch": 4.828561305999756
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          },
+          {
+            "moras": [
+              {
+                "text": "ジュ",
+                "consonant": "j",
+                "consonant_length": 0.12600696086883545,
+                "vowel": "u",
+                "vowel_length": 0.08552954345941544,
+                "pitch": 4.696925640106201
+              },
+              {
+                "text": "ウ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "u",
+                "vowel_length": 0.07870825380086899,
+                "pitch": 4.50428581237793
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          }
+        ],
+        "speedScale": 0.9,
+        "pitchScale": 0.0,
+        "intonationScale": 1.0,
+        "volumeScale": 1.0,
+        "prePhonemeLength": 0.1,
+        "postPhonemeLength": 0.1,
+        "pauseLength": null,
+        "pauseLengthScale": 1.0,
+        "outputSamplingRate": 24000,
+        "outputStereo": false,
+        "kana": "ケッショオオ'/ホ'/ジュ'ウ"
+      }
+    },
+    {
+      "id": "voice.neu.start",
+      "text": "種をまこう。",
+      "explicit_reading": "たねをまこう。",
+      "styleId": 10002,
+      "original_engine_kana": "タ'ネオ/マ'コオ",
+      "candidate_engine_kana": "タ'ネオ/マ'コオ",
+      "speedScale": 0.9,
+      "original_sha256": "1a954f8e553a04e35522918cdbd1cca5026ee5a15e6927a616b1d1d38616c238",
+      "candidate_sha256": "1dedda56df5608e5b9ac8a4c4de88f0d1e3fd4aba8f5cd8dea50fdfc560fac26",
+      "candidate_frames": 25600,
+      "file": "pronunciation-candidates/neu/start.wav",
+      "candidate_query": {
+        "accent_phrases": [
+          {
+            "moras": [
+              {
+                "text": "タ",
+                "consonant": "t",
+                "consonant_length": 0.056997500360012054,
+                "vowel": "a",
+                "vowel_length": 0.09145503491163254,
+                "pitch": 5.034280300140381
+              },
+              {
+                "text": "ネ",
+                "consonant": "n",
+                "consonant_length": 0.05803775042295456,
+                "vowel": "e",
+                "vowel_length": 0.050462640821933746,
+                "pitch": 5.1467671394348145
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.10634475201368332,
+                "pitch": 4.872628688812256
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          },
+          {
+            "moras": [
+              {
+                "text": "マ",
+                "consonant": "m",
+                "consonant_length": 0.06928891688585281,
+                "vowel": "a",
+                "vowel_length": 0.07661177963018417,
+                "pitch": 4.733925819396973
+              },
+              {
+                "text": "コ",
+                "consonant": "k",
+                "consonant_length": 0.059441931545734406,
+                "vowel": "o",
+                "vowel_length": 0.0862487182021141,
+                "pitch": 4.632068634033203
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.1117837056517601,
+                "pitch": 4.53335428237915
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          }
+        ],
+        "speedScale": 0.9,
+        "pitchScale": 0.0,
+        "intonationScale": 1.0,
+        "volumeScale": 1.0,
+        "prePhonemeLength": 0.1,
+        "postPhonemeLength": 0.1,
+        "pauseLength": null,
+        "pauseLengthScale": 1.0,
+        "outputSamplingRate": 24000,
+        "outputStereo": false,
+        "kana": "タ'ネオ/マ'コオ"
+      }
+    },
+    {
+      "id": "voice.neu.chain.low",
+      "text": "芽が出たよ。",
+      "explicit_reading": "めがでたよ。",
+      "styleId": 10002,
+      "original_engine_kana": "メ'ガ/デタ'ヨ",
+      "candidate_engine_kana": "メ'ガ/デ'タヨ",
+      "speedScale": 0.9,
+      "original_sha256": "8d5b6912f3af7ba105e0a36c0c0c9829e9bfb89667bc5402b8419c440ef60aae",
+      "candidate_sha256": "f55947af0c15a5e30f7ac2a04abc2a6c47eba3d9699c908ea2be0be72ff747f5",
+      "candidate_frames": 24064,
+      "file": "pronunciation-candidates/neu/chain.low.wav",
+      "candidate_query": {
+        "accent_phrases": [
+          {
+            "moras": [
+              {
+                "text": "メ",
+                "consonant": "m",
+                "consonant_length": 0.05074743926525116,
+                "vowel": "e",
+                "vowel_length": 0.09197667986154556,
+                "pitch": 4.990695476531982
+              },
+              {
+                "text": "ガ",
+                "consonant": "g",
+                "consonant_length": 0.053625449538230896,
+                "vowel": "a",
+                "vowel_length": 0.0783982053399086,
+                "pitch": 5.072848796844482
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          },
+          {
+            "moras": [
+              {
+                "text": "デ",
+                "consonant": "d",
+                "consonant_length": 0.03631586581468582,
+                "vowel": "e",
+                "vowel_length": 0.08423639088869095,
+                "pitch": 4.800538539886475
+              },
+              {
+                "text": "タ",
+                "consonant": "t",
+                "consonant_length": 0.04336097836494446,
+                "vowel": "a",
+                "vowel_length": 0.06183423846960068,
+                "pitch": 4.69101095199585
+              },
+              {
+                "text": "ヨ",
+                "consonant": "y",
+                "consonant_length": 0.06068078428506851,
+                "vowel": "o",
+                "vowel_length": 0.14366039633750916,
+                "pitch": 4.573105335235596
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          }
+        ],
+        "speedScale": 0.9,
+        "pitchScale": 0.0,
+        "intonationScale": 1.0,
+        "volumeScale": 1.0,
+        "prePhonemeLength": 0.1,
+        "postPhonemeLength": 0.1,
+        "pauseLength": null,
+        "pauseLengthScale": 1.0,
+        "outputSamplingRate": 24000,
+        "outputStereo": false,
+        "kana": "メ'ガ/デ'タヨ"
+      }
+    },
+    {
+      "id": "voice.neu.lose",
+      "text": "また種をまこう。",
+      "explicit_reading": "またたねをまこう。",
+      "styleId": 10002,
+      "original_engine_kana": "マタ'/タ'ネオ/マ'コオ",
+      "candidate_engine_kana": "マタ'/タ'ネオ/マ'コオ",
+      "speedScale": 0.9,
+      "original_sha256": "62112fc924a0bc6020f8a8b120829aa4019ae4517f11f63fd4f6795dc4106cc4",
+      "candidate_sha256": "7551f4ef114e6ad165a6b02bfadf2ac34f305018cc3963857a4a9ad6a4673eda",
+      "candidate_frames": 31744,
+      "file": "pronunciation-candidates/neu/lose.wav",
+      "candidate_query": {
+        "accent_phrases": [
+          {
+            "moras": [
+              {
+                "text": "マ",
+                "consonant": "m",
+                "consonant_length": 0.06162365525960922,
+                "vowel": "a",
+                "vowel_length": 0.11556931585073471,
+                "pitch": 4.733168125152588
+              },
+              {
+                "text": "タ",
+                "consonant": "t",
+                "consonant_length": 0.02675849199295044,
+                "vowel": "a",
+                "vowel_length": 0.10862425714731216,
+                "pitch": 4.9308013916015625
+              }
+            ],
+            "accent": 2,
+            "pause_mora": null,
+            "is_interrogative": false
+          },
+          {
+            "moras": [
+              {
+                "text": "タ",
+                "consonant": "t",
+                "consonant_length": 0.03807219862937927,
+                "vowel": "a",
+                "vowel_length": 0.06680140644311905,
+                "pitch": 5.0785932540893555
+              },
+              {
+                "text": "ネ",
+                "consonant": "n",
+                "consonant_length": 0.04987312853336334,
+                "vowel": "e",
+                "vowel_length": 0.03883356600999832,
+                "pitch": 5.094475269317627
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.0995008572936058,
+                "pitch": 4.805668354034424
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          },
+          {
+            "moras": [
+              {
+                "text": "マ",
+                "consonant": "m",
+                "consonant_length": 0.0691838338971138,
+                "vowel": "a",
+                "vowel_length": 0.07661177963018417,
+                "pitch": 4.704696178436279
+              },
+              {
+                "text": "コ",
+                "consonant": "k",
+                "consonant_length": 0.059441931545734406,
+                "vowel": "o",
+                "vowel_length": 0.0862487182021141,
+                "pitch": 4.648560523986816
+              },
+              {
+                "text": "オ",
+                "consonant": null,
+                "consonant_length": null,
+                "vowel": "o",
+                "vowel_length": 0.1117837056517601,
+                "pitch": 4.542335033416748
+              }
+            ],
+            "accent": 1,
+            "pause_mora": null,
+            "is_interrogative": false
+          }
+        ],
+        "speedScale": 0.9,
+        "pitchScale": 0.0,
+        "intonationScale": 1.0,
+        "volumeScale": 1.0,
+        "prePhonemeLength": 0.1,
+        "postPhonemeLength": 0.1,
+        "pauseLength": null,
+        "pauseLengthScale": 1.0,
+        "outputSamplingRate": 24000,
+        "outputStereo": false,
+        "kana": "マタ'/タ'ネオ/マ'コオ"
+      }
+    }
+  ]
+}
