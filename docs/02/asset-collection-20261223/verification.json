@@ -1,0 +1,20 @@
+{
+  "character_pngs": 72,
+  "background_pngs": 8,
+  "piece_sources": 20,
+  "mask_pngs": 80,
+  "mask_edge_pass": 80,
+  "ui_pngs": 13,
+  "effect_files": 18,
+  "character_edge_contacts": [
+    "char.pom.chain",
+    "char.pom.hit",
+    "char.pom.danger",
+    "char.pom.lose",
+    "char.pom.ability",
+    "char.pom.fusion"
+  ],
+  "voice_wavs": 0,
+  "voice_required": 72,
+  "scope": "File/hash/decode and mask edge tests only; no approval or game integration"
+}

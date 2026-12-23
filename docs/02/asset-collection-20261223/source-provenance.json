@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-23 JST",
+  "source": "OpenAI ImageGen: original candidate artwork; no third-party game assets imported",
+  "referenceFiles": [
+    {
+      "path": "docs/02/visual-preview-comedy-20261222/character.png",
+      "sha": "835c9eca10111dbf95565cf4a94f3636288df02d"
+    },
+    {
+      "path": "docs/02/visual-preview-comedy-20261222/play.png",
+      "sha": "92e251740a44978b3e465f5c5a9120dd659f6f4c"
+    },
+    {
+      "path": "docs/02/visual-preview-comedy-20261222/title-buyobuyo-four-menu.png",
+      "sha": "4d8b1e719d81f716347712c5e0e6c07d5ea9bd1d"
+    }
+  ],
+  "productionBrief": "既存の6人のデザイン・コミカルな太線・切り紙・紙質を維持。各12画像:基本/肖像/待機/選択/開始/連鎖/被弾/危険/勝利/敗北/能力/合体。7ステージとタイトルの背景は人物・盤面・UIを含めない。5色の花・葉・星・ひし形・渦を維持。各色の単体・合体2/3・接続バー。ぶよぶよ独立ロゴ、ボタン4・盤面2・NEXT/得点/攻撃/能力/カード/設定を独立素材化。",
+  "note": "生成指示の要約（全文ログではない）。原画・切出座標・SHAを保存する。"
+}

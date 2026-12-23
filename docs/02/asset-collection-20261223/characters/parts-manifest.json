@@ -1,0 +1,938 @@
+[
+  {
+    "id": "char.rino.base",
+    "file": "characters/parts/rino/base.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      0,
+      0,
+      362,
+      362
+    ],
+    "sha256": "1e812c8e021d0fd2f4eb2af7f2b74cae2877ddf9edc6939daa2286fba17246c3",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.rino.portrait",
+    "file": "characters/parts/rino/portrait.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      362,
+      0,
+      362,
+      362
+    ],
+    "sha256": "f2b08ea0d6cabf4d0eece4e91abbcbe66a29805ac2ff47ae191ac9c3bf05b11d",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.rino.idle",
+    "file": "characters/parts/rino/idle.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      724,
+      0,
+      362,
+      362
+    ],
+    "sha256": "19d690e9a73fa458f0c9df48528169e40a2ebcb2b20bcbc77336dbd34a2b33c0",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.rino.select",
+    "file": "characters/parts/rino/select.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      0,
+      362,
+      362,
+      362
+    ],
+    "sha256": "0575a894c4fd9ccfdc6a28ad3517cff9b4d6e9b0ce7caf1d6db0eb809c46f68e",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.rino.start",
+    "file": "characters/parts/rino/start.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      362,
+      362,
+      362,
+      362
+    ],
+    "sha256": "40c93ea93a87d3ad87b8f4ea2179dfef69ce11d92d729064b0073825332c050e",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.rino.chain",
+    "file": "characters/parts/rino/chain.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      724,
+      362,
+      362,
+      362
+    ],
+    "sha256": "242bb620c4105deae2e1d1b1613353173096629e72b8aa5efd7939303624c1a5",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.rino.hit",
+    "file": "characters/parts/rino/hit.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      0,
+      724,
+      362,
+      362
+    ],
+    "sha256": "e5f626a260c392b899e66a7f5168399ebb3c3a639803f8dc6cb6b156cb7fe9b6",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.rino.danger",
+    "file": "characters/parts/rino/danger.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      362,
+      724,
+      362,
+      362
+    ],
+    "sha256": "1741a1e60fee94e8d4e172ab56791de5fc840068d6a21b240bd55cfdfba84155",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.rino.win",
+    "file": "characters/parts/rino/win.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      724,
+      724,
+      362,
+      362
+    ],
+    "sha256": "668e20818b5b5d181f87456c86dc1aae1dc5b72016512bf7967eecf2aae22fef",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.rino.lose",
+    "file": "characters/parts/rino/lose.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      0,
+      1086,
+      362,
+      362
+    ],
+    "sha256": "ead7f978e980767321c6259320edf6c4cf57d56a9f8c05cb34c6491aa4c4d75d",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.rino.ability",
+    "file": "characters/parts/rino/ability.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      362,
+      1086,
+      362,
+      362
+    ],
+    "sha256": "1b5e39d0c09c005806b0a2aeb04e7a506bcfc45a53d11a5bf6b252270b60c2a7",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.rino.fusion",
+    "file": "characters/parts/rino/fusion.png",
+    "source": "characters/sheets/rino.png",
+    "crop": [
+      724,
+      1086,
+      362,
+      362
+    ],
+    "sha256": "1d646fd3c664daf19efd45c50f8cf80970b84be1afaee461fdb32ec6a3fe0082",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.base",
+    "file": "characters/parts/sera/base.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      0,
+      0,
+      362,
+      362
+    ],
+    "sha256": "585d84fe02a604a404ae6d4c192d604ff2a7e9e286cc43f9e863e1f0154e0852",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.portrait",
+    "file": "characters/parts/sera/portrait.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      362,
+      0,
+      362,
+      362
+    ],
+    "sha256": "89d9b2173e327e214a25e38e1c26f07f29ccfc44088ca44a66a677174c10d99c",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.idle",
+    "file": "characters/parts/sera/idle.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      724,
+      0,
+      362,
+      362
+    ],
+    "sha256": "ffbf55ca89be751fd7827dd334d8a668875fa7882664a945f49eefe79286158d",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.select",
+    "file": "characters/parts/sera/select.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      0,
+      362,
+      362,
+      362
+    ],
+    "sha256": "656ef3d40a9efa723ccbd122ffcb40b922cc11838be7285829f0cf0fee3b1b3f",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.start",
+    "file": "characters/parts/sera/start.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      362,
+      362,
+      362,
+      362
+    ],
+    "sha256": "166e588eb89dcdd15d4c3f798120a8d127f6c6dbb40cd8653bbf04619e65750c",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.chain",
+    "file": "characters/parts/sera/chain.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      724,
+      362,
+      362,
+      362
+    ],
+    "sha256": "e37606bf6ff61abaa7ecb2ec9b4912971641b6b072b55db6350843b1bf108058",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.hit",
+    "file": "characters/parts/sera/hit.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      0,
+      724,
+      362,
+      362
+    ],
+    "sha256": "0ce42459f7a1512262ba934d71e908e426b5b818af98ae5c909b97418f54d2b7",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.danger",
+    "file": "characters/parts/sera/danger.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      362,
+      724,
+      362,
+      362
+    ],
+    "sha256": "78e88219a10ae016d284755e584e28cc96d41dd097153334dbe3aa653e1c5052",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.win",
+    "file": "characters/parts/sera/win.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      724,
+      724,
+      362,
+      362
+    ],
+    "sha256": "931177daa2b9fd108c78016f972e2d8e36f3204bbf112839d74ff36ff4f82280",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.lose",
+    "file": "characters/parts/sera/lose.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      0,
+      1086,
+      362,
+      362
+    ],
+    "sha256": "94c48a452a36b84f5e39e894e4c4e0264a2eb0103a76bcb1765f4bcdd0334fa9",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.ability",
+    "file": "characters/parts/sera/ability.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      362,
+      1086,
+      362,
+      362
+    ],
+    "sha256": "3bbfd824af49e68700645ecad4992393466cb160706cbf340610d45ad8668063",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.sera.fusion",
+    "file": "characters/parts/sera/fusion.png",
+    "source": "characters/sheets/sera.png",
+    "crop": [
+      724,
+      1086,
+      362,
+      362
+    ],
+    "sha256": "94071d78335e0ca5743565ba494ebee081a051f9f9690de95b7279a2020cce0b",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.base",
+    "file": "characters/parts/pom/base.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      0,
+      0,
+      263,
+      433
+    ],
+    "sha256": "c0bc37084908beea7b0934d3ec4005c9942b69b46bdbcd52c003c0ed22ac686e",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.portrait",
+    "file": "characters/parts/pom/portrait.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      263,
+      0,
+      277,
+      433
+    ],
+    "sha256": "fe708b39e73fc2c11f89c7366039dfdd674be6cf07464f652a37ff5b709eaec6",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.idle",
+    "file": "characters/parts/pom/idle.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      540,
+      0,
+      261,
+      433
+    ],
+    "sha256": "44c8d080b635669872cce917df49518945243529ad8bb5df634b4c89eb356984",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.select",
+    "file": "characters/parts/pom/select.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      801,
+      0,
+      285,
+      433
+    ],
+    "sha256": "05eb6e9cbe15d9ac4a57bcf0c4c085533b77700f920afbe78047a8ce888e2596",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.start",
+    "file": "characters/parts/pom/start.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      0,
+      433,
+      257,
+      460
+    ],
+    "sha256": "7363cdd44a6cdb92870835f7781aaa4472dd85d08e4d2f61bfd9d416e76f86ec",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.chain",
+    "file": "characters/parts/pom/chain.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      257,
+      433,
+      287,
+      460
+    ],
+    "sha256": "ec6f568e70c5db83c2c183443a7af0ae67d81b9f79d559341a6c73591dd8ec22",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.hit",
+    "file": "characters/parts/pom/hit.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      544,
+      433,
+      273,
+      460
+    ],
+    "sha256": "84b7f5762b06f9f337186ae1bb7bbcd3569e4b53df9555fd44ad405b6d59a351",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.danger",
+    "file": "characters/parts/pom/danger.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      817,
+      433,
+      269,
+      460
+    ],
+    "sha256": "95d641f411d006d458a3284b9f1531a3f8c15b1bd8c447befe80d2a33469d8f5",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.win",
+    "file": "characters/parts/pom/win.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      0,
+      893,
+      267,
+      555
+    ],
+    "sha256": "e4dbe7ba855316af3612e9f0bac6b969590e91c04f128099f1b38d8990b556c7",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.lose",
+    "file": "characters/parts/pom/lose.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      267,
+      893,
+      255,
+      555
+    ],
+    "sha256": "d2cf4449a923c06719e598d957eac666270edadec5a664afd52017ae2604890e",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.ability",
+    "file": "characters/parts/pom/ability.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      522,
+      893,
+      278,
+      555
+    ],
+    "sha256": "da6eb697f039b8309acb801d26b826c2cf1ef875f2ea8b2565805efff1508b00",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.pom.fusion",
+    "file": "characters/parts/pom/fusion.png",
+    "source": "characters/sheets/pom.png",
+    "crop": [
+      800,
+      893,
+      286,
+      555
+    ],
+    "sha256": "910e6faee26bebcae7867080da7e12443d5c886ddfcb9ee89a14cba932ed579c",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.base",
+    "file": "characters/parts/miha/base.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      0,
+      0,
+      362,
+      362
+    ],
+    "sha256": "31fdff960d29fbf8d36cf5d2931defee292e733571812a0b4c2cd2710a662e79",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.portrait",
+    "file": "characters/parts/miha/portrait.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      362,
+      0,
+      362,
+      362
+    ],
+    "sha256": "ce80e49710bc06abf745f7b1959d1d7f2acb8859f7688b36362601cb4982de6f",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.idle",
+    "file": "characters/parts/miha/idle.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      724,
+      0,
+      362,
+      362
+    ],
+    "sha256": "7be3dcfd9962855690c4191f964d3bb136c9e513fb45ce741c1f13fc88a5668f",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.select",
+    "file": "characters/parts/miha/select.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      0,
+      362,
+      362,
+      362
+    ],
+    "sha256": "378b0e6b4a6711f2f299d61b19692fac520c449e128d6b7083ff7412ba9e86f7",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.start",
+    "file": "characters/parts/miha/start.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      362,
+      362,
+      362,
+      362
+    ],
+    "sha256": "e14a77edf2c999e7e03477e854f9056243bc9c1452bc356078cf533fcddb8f61",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.chain",
+    "file": "characters/parts/miha/chain.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      724,
+      362,
+      362,
+      362
+    ],
+    "sha256": "d666a0e569ab5f173e414568dcebad445f6fcac65a439f557923db31b6a53a74",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.hit",
+    "file": "characters/parts/miha/hit.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      0,
+      724,
+      362,
+      362
+    ],
+    "sha256": "e49938427217b5bab8ca9af2d021e6aa950d99cde26ab95fb4fafa40e7a9a3fa",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.danger",
+    "file": "characters/parts/miha/danger.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      362,
+      724,
+      362,
+      362
+    ],
+    "sha256": "e67d72d8b6a7a92424f35dbf1bd610c8cc33d212f887af2a813048f37586f32c",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.win",
+    "file": "characters/parts/miha/win.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      724,
+      724,
+      362,
+      362
+    ],
+    "sha256": "8d18d0878cc91e5bd981e325956aae66458e604bc046da5afcc37d27a1129982",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.lose",
+    "file": "characters/parts/miha/lose.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      0,
+      1086,
+      362,
+      362
+    ],
+    "sha256": "968e1dc1704ac733fdb8740e700f478c3e4dc5ead5c3c09cdf0862dbe4d30cc3",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.ability",
+    "file": "characters/parts/miha/ability.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      362,
+      1086,
+      362,
+      362
+    ],
+    "sha256": "cebac1db6c16079ca33b6664ab08cd106039bbb109390d482c9f82a1bf404621",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.miha.fusion",
+    "file": "characters/parts/miha/fusion.png",
+    "source": "characters/sheets/miha.png",
+    "crop": [
+      724,
+      1086,
+      362,
+      362
+    ],
+    "sha256": "548c6af2230352f09cc65dbe262c75fef96c3e758c2e428bd28c937beafe8496",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.base",
+    "file": "characters/parts/val/base.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      0,
+      0,
+      301,
+      347
+    ],
+    "sha256": "006ea0043cfd5bcabb72e2382ae938c1b6dbcb95144a0a315c40b430384ea11d",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.portrait",
+    "file": "characters/parts/val/portrait.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      301,
+      0,
+      379,
+      347
+    ],
+    "sha256": "9e38354fb9b0e7c3a60b8242a66efe6428e3ff26f0ee9648937a561427c6489a",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.idle",
+    "file": "characters/parts/val/idle.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      680,
+      0,
+      406,
+      347
+    ],
+    "sha256": "4860289c8529598748ac17afbf0fc7505d192714cae32446f672d4328dc785bd",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.select",
+    "file": "characters/parts/val/select.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      0,
+      347,
+      318,
+      366
+    ],
+    "sha256": "034e2fcb624bed8e085a336a7c2ef075da9a9200a919b1af77997ae1b0d39b9c",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.start",
+    "file": "characters/parts/val/start.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      318,
+      347,
+      388,
+      366
+    ],
+    "sha256": "c5d275bb05dc4a54e3dbffcbf0fe0cb8219527ac0b4e7363aae6c796ddee818d",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.chain",
+    "file": "characters/parts/val/chain.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      706,
+      347,
+      380,
+      366
+    ],
+    "sha256": "b0993e23d857a25942173853edc99ac9ee36e74d477808a6b79ed9efa9987ff5",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.hit",
+    "file": "characters/parts/val/hit.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      0,
+      713,
+      324,
+      363
+    ],
+    "sha256": "f087697a3d61462c38bc0ba24475993ef9d070a6e259adc7ecdba0abb803620e",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.danger",
+    "file": "characters/parts/val/danger.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      324,
+      713,
+      355,
+      363
+    ],
+    "sha256": "ae82b0613b582e8d9317f6b4e7197334b843f6e5421a2ef054d91175c259b581",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.win",
+    "file": "characters/parts/val/win.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      679,
+      713,
+      407,
+      363
+    ],
+    "sha256": "d6a393a81d216d09b6062e79b2058266ed8e3454db0b376d2da1433ca54ca992",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.lose",
+    "file": "characters/parts/val/lose.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      0,
+      1076,
+      301,
+      372
+    ],
+    "sha256": "5a600139febe8295d3c8f2e8856605d1720cec59b73dffa21bc7f72f6f21a918",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.ability",
+    "file": "characters/parts/val/ability.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      301,
+      1076,
+      387,
+      372
+    ],
+    "sha256": "b31fe2574add7e22f9a3f186daebe87eb29727e2d7d5a5bfc7c7af9276d16238",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.val.fusion",
+    "file": "characters/parts/val/fusion.png",
+    "source": "characters/sheets/val.png",
+    "crop": [
+      688,
+      1076,
+      398,
+      372
+    ],
+    "sha256": "7c35841b06202b619119b37ee3575d349081fac166815f6c6327be9a1ecd361c",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.base",
+    "file": "characters/parts/neu/base.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      0,
+      0,
+      301,
+      350
+    ],
+    "sha256": "905a2727fab49604a233e10776640a2d31937c657705315b948be38fe34a1ec6",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.portrait",
+    "file": "characters/parts/neu/portrait.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      301,
+      0,
+      403,
+      350
+    ],
+    "sha256": "1f5442a5fe477d1d77170d3895160176de15298347239e59f012e019473db27a",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.idle",
+    "file": "characters/parts/neu/idle.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      704,
+      0,
+      382,
+      350
+    ],
+    "sha256": "da078caeed5398fb7b2e368838a6715444f62321010426b1cac8df415154a2a8",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.select",
+    "file": "characters/parts/neu/select.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      0,
+      350,
+      334,
+      364
+    ],
+    "sha256": "2eeb649170c93207995091348a96869cefa61bf9597a2e6a387561c7fe6b5222",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.start",
+    "file": "characters/parts/neu/start.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      334,
+      350,
+      383,
+      364
+    ],
+    "sha256": "47683a86a2a3b8d3bea900f975860cbfd2bc441bacd3cafcebfc8936c1d3528b",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.chain",
+    "file": "characters/parts/neu/chain.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      717,
+      350,
+      369,
+      364
+    ],
+    "sha256": "0f9f805485cc02ec692af20a18945d2afcc33cab3b4be02bd074d42fa03cbb5d",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.hit",
+    "file": "characters/parts/neu/hit.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      0,
+      714,
+      326,
+      358
+    ],
+    "sha256": "a0da430825a2e5ecce5cf94e7fed42a523d7fb8a6b3a7e96fbff4c2a48a82d6b",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.danger",
+    "file": "characters/parts/neu/danger.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      326,
+      714,
+      372,
+      358
+    ],
+    "sha256": "71cbf0813df11bd55f5ee977621e749cc396b40a59d677ab6f91506d330d046d",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.win",
+    "file": "characters/parts/neu/win.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      698,
+      714,
+      388,
+      358
+    ],
+    "sha256": "4f7849b6547f0a82ed0ffbb72cd8a2554f5a427e9a2f5ef73581b078f829cb43",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.lose",
+    "file": "characters/parts/neu/lose.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      0,
+      1072,
+      340,
+      376
+    ],
+    "sha256": "ed85c962f4c1273f717952afcaf042779b4035c4af35bfdf460f20f9216e610b",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.ability",
+    "file": "characters/parts/neu/ability.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      340,
+      1072,
+      374,
+      376
+    ],
+    "sha256": "5167385ab40abd0eb62a1db4dd87c7609b93037d17ecad26a8af964c1f257345",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  },
+  {
+    "id": "char.neu.fusion",
+    "file": "characters/parts/neu/fusion.png",
+    "source": "characters/sheets/neu.png",
+    "crop": [
+      714,
+      1072,
+      372,
+      376
+    ],
+    "sha256": "82f82bd395e48abca0db7c3f1777d2744a71de59c6f283ed7ed4582d4298fc51",
+    "status": "candidate; visual/boundary/resolution acceptance pending"
+  }
+]

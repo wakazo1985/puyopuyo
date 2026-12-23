@@ -1,0 +1,1170 @@
+[
+  {
+    "id": "bg.stage.common",
+    "file": "backgrounds/parts/common.png",
+    "source": "backgrounds/sheets/a.png",
+    "crop": [
+      0,
+      0,
+      836,
+      470
+    ],
+    "sha256": "1bd1d1f44b7b8adbb247623f0e141372718de6f90ed2c29a6ee9ad24c6de65a6",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "bg.stage.rino",
+    "file": "backgrounds/parts/rino.png",
+    "source": "backgrounds/sheets/a.png",
+    "crop": [
+      836,
+      0,
+      836,
+      470
+    ],
+    "sha256": "a62921b3d3f0bffc870130fa9f4e21da1d94529bfad2afc289196483ca542f12",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "bg.stage.sera",
+    "file": "backgrounds/parts/sera.png",
+    "source": "backgrounds/sheets/a.png",
+    "crop": [
+      0,
+      470,
+      836,
+      471
+    ],
+    "sha256": "5ac3db23fdc092916e20b8501e3a4ee03f387632ce808b11f9aaf1c2ab87d1a6",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "bg.stage.pom",
+    "file": "backgrounds/parts/pom.png",
+    "source": "backgrounds/sheets/a.png",
+    "crop": [
+      836,
+      470,
+      836,
+      471
+    ],
+    "sha256": "7c8d071add854e17a4873b0b80fd0d48c131fc109e098d108a660562b37812e9",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "bg.stage.miha",
+    "file": "backgrounds/parts/miha.png",
+    "source": "backgrounds/sheets/b.png",
+    "crop": [
+      0,
+      0,
+      836,
+      470
+    ],
+    "sha256": "c2ce420c01eedd7345f88914947df18d39a85a11e1101f4d6c9ac988cf53776e",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "bg.stage.val",
+    "file": "backgrounds/parts/val.png",
+    "source": "backgrounds/sheets/b.png",
+    "crop": [
+      836,
+      0,
+      836,
+      470
+    ],
+    "sha256": "7662f6616ba20ed70efae460b6ae71e22b069d62c123980d2f522b933bbbe308",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "bg.stage.neu",
+    "file": "backgrounds/parts/neu.png",
+    "source": "backgrounds/sheets/b.png",
+    "crop": [
+      0,
+      470,
+      836,
+      471
+    ],
+    "sha256": "cf17c740e99f9d9b290eb3fe157e4042171ff937e5df047b6f7d2b164045cd35",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "bg.screen.title",
+    "file": "backgrounds/parts/title.png",
+    "source": "backgrounds/sheets/b.png",
+    "crop": [
+      836,
+      470,
+      836,
+      471
+    ],
+    "sha256": "b55ad95b80167d43772df2eda7890f54406ba77e11e9d8d3891eccc3d26c0c6c",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1",
+    "file": "pieces/parts/puyo.color.1.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      0,
+      0,
+      256,
+      364
+    ],
+    "sha256": "945af1040b84d9a4bc92f5b9e11dd0744c9bc9c3d8710c6f4d63a396990c4334",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2",
+    "file": "pieces/parts/puyo.color.2.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      256,
+      0,
+      245,
+      364
+    ],
+    "sha256": "5ad7ceac9d5fbaab4bfea24c770fb80811e865e6d0e9181171fdf1a2c70c9d30",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3",
+    "file": "pieces/parts/puyo.color.3.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      501,
+      0,
+      247,
+      364
+    ],
+    "sha256": "37f1b8d860cb628bebee4ec475a2286dc481d406252453366d1968010f092a38",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4",
+    "file": "pieces/parts/puyo.color.4.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      748,
+      0,
+      247,
+      364
+    ],
+    "sha256": "9f4f9c91cba58de5e178ac5d345bfd79b983e650824f8cb753ec95502e9b7ea9",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5",
+    "file": "pieces/parts/puyo.color.5.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      995,
+      0,
+      259,
+      364
+    ],
+    "sha256": "48fa9d2d874c6c928454477cc5cd0dc113341bc75a6d735b944bacac61019841",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.core.2",
+    "file": "pieces/parts/puyo.color.1.core.2.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      0,
+      364,
+      251,
+      295
+    ],
+    "sha256": "b896b862067c39c3810033c1a8d79b4c61171a6d27dc0d7b834ca2aa8a640133",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.core.2",
+    "file": "pieces/parts/puyo.color.2.core.2.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      251,
+      364,
+      247,
+      295
+    ],
+    "sha256": "d14a8373936feabf43d072465df0aec04dcaa7c5b5712e4d3d250b761652719f",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.core.2",
+    "file": "pieces/parts/puyo.color.3.core.2.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      498,
+      364,
+      246,
+      295
+    ],
+    "sha256": "fbbbf2cdab66dabf0b3342fcfe0dc99c232dac1827ceaa6b64e12c9a13c37baa",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.core.2",
+    "file": "pieces/parts/puyo.color.4.core.2.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      744,
+      364,
+      248,
+      295
+    ],
+    "sha256": "1d3e25dffc5f8ce4a339bcc71fb760f6883facb0fee57ff5ca6ff26a2cdadb5b",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.core.2",
+    "file": "pieces/parts/puyo.color.5.core.2.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      992,
+      364,
+      262,
+      295
+    ],
+    "sha256": "ad19fe0a28b20ebe4f3f25cd10c0e7cb662f9be74db63fde83002ef382f267b2",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.core.3",
+    "file": "pieces/parts/puyo.color.1.core.3.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      0,
+      659,
+      253,
+      311
+    ],
+    "sha256": "4cff989bf11f4377a408495dadf039f6e0511ee031f4dfcfba32cdafa41acc75",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.core.3",
+    "file": "pieces/parts/puyo.color.2.core.3.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      253,
+      659,
+      246,
+      311
+    ],
+    "sha256": "b5cb38503f191e0d5feb67a72805f8d77b3ccf8d505ef88a08de416284770fdb",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.core.3",
+    "file": "pieces/parts/puyo.color.3.core.3.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      499,
+      659,
+      248,
+      311
+    ],
+    "sha256": "f1b60c156efedd76cb9d4fca312c16fabede8193d976af72b8c86d0c37a9c703",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.core.3",
+    "file": "pieces/parts/puyo.color.4.core.3.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      747,
+      659,
+      247,
+      311
+    ],
+    "sha256": "538e577e2e57c96b140c1266e60d5d35c89e442e926bc9cb7a189cd7a60252a0",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.core.3",
+    "file": "pieces/parts/puyo.color.5.core.3.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      994,
+      659,
+      260,
+      311
+    ],
+    "sha256": "9b608f1fb96272b37652efdc4dcd1b555cdf46ac33f1e06904f25991e339667c",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.connector",
+    "file": "pieces/parts/puyo.color.1.connector.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      0,
+      970,
+      255,
+      284
+    ],
+    "sha256": "d566346e3880fa1a1f299d69e712cea08b4b65a97a15a4825a8730cd42c0fee8",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.connector",
+    "file": "pieces/parts/puyo.color.2.connector.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      255,
+      970,
+      247,
+      284
+    ],
+    "sha256": "99f54de7539042970d63bb7a33089ae8cadabce3c1a1553f6a3c622d8bb56716",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.connector",
+    "file": "pieces/parts/puyo.color.3.connector.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      502,
+      970,
+      249,
+      284
+    ],
+    "sha256": "c944f53d5d2d32132ec0f85d34fb08aa96258d845b934f873f5de7bb8450f5a0",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.connector",
+    "file": "pieces/parts/puyo.color.4.connector.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      751,
+      970,
+      246,
+      284
+    ],
+    "sha256": "937036532dd485720ac33263ea9fc0ea345d78fb24f203ce2d494e45df8952cc",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.connector",
+    "file": "pieces/parts/puyo.color.5.connector.png",
+    "source": "pieces/sheet.png",
+    "crop": [
+      997,
+      970,
+      257,
+      284
+    ],
+    "sha256": "e82b7fd1c4bb28bf482605885c3720bcdba144c3ec66461e7388389cdbf7eff4",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.0",
+    "file": "pieces/masks/puyo.color.1.mask.0.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "00ecc348f1d4e8b9ed14697da852ae9a4127147ef7dc951b29ce48970520411d",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.1",
+    "file": "pieces/masks/puyo.color.1.mask.1.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "ae107fe44f31e1b27a94515417fad2d1ce30b98e83fcf82011661d039d8bba0f",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.2",
+    "file": "pieces/masks/puyo.color.1.mask.2.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "c2935f9f841787edc751fe1456a449a370cade758c39e82eb79b57f610c4f96a",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.3",
+    "file": "pieces/masks/puyo.color.1.mask.3.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "0c95224d550758f8a715c290afe3cd6f05c6bf7d74bd3a5862d29a38ae43e517",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.4",
+    "file": "pieces/masks/puyo.color.1.mask.4.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "ecca7dee8026a0a23049802dfc489e9c80f97c982f017a36e481f5db11b6baff",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.5",
+    "file": "pieces/masks/puyo.color.1.mask.5.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "bc8a8be247998f79ffc1c211e4157d04a981147a66bc0153dd83bc065adf1b7b",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.6",
+    "file": "pieces/masks/puyo.color.1.mask.6.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "feab6e1811d81c46188efe2283600662a574a6e69bee1bc09e4a8f8c5e043be7",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.7",
+    "file": "pieces/masks/puyo.color.1.mask.7.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "2d6af72befb956a355c610bc05d4633f6379e5721fcbf395755afc73f731bb50",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.8",
+    "file": "pieces/masks/puyo.color.1.mask.8.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "5ea8de2d24959d3dc347675b3df1283b60f407e984ccca91648395ee1a6dacd7",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.9",
+    "file": "pieces/masks/puyo.color.1.mask.9.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "cb472cd3a9dadcf6f9e181d445a009033f7a16175b3252dab077d9420c05b4c3",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.10",
+    "file": "pieces/masks/puyo.color.1.mask.10.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "7a7bd8f549ab22a051182f8ceb54536f042cb529f98b652649693baa3953ff4b",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.11",
+    "file": "pieces/masks/puyo.color.1.mask.11.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "52311db1bf3851a0878b3b5730236364683d776030bc3af0bf8b1eec60341518",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.12",
+    "file": "pieces/masks/puyo.color.1.mask.12.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "a289c3396b73a512a11c82649e10265779e73d50c1a199678dd8feaf2085eb4e",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.13",
+    "file": "pieces/masks/puyo.color.1.mask.13.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "d2d5b6daf442c75461c3ffeb21ce70c234b4790767e060c744b782f1daeac4f8",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.14",
+    "file": "pieces/masks/puyo.color.1.mask.14.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "a1362ea8e0caf265c6a1542b15d681cd19dc41c9f3f02992f4d855cf72f798e2",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.1.mask.15",
+    "file": "pieces/masks/puyo.color.1.mask.15.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "044dbb878e1b9bd898844ac51cd0b14239750bc7ed3a1b1c880709f97bd46368",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.0",
+    "file": "pieces/masks/puyo.color.2.mask.0.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "3e908e2b22a0802e8916541abb720aac35096897a7afc45fb846697e3d5668bd",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.1",
+    "file": "pieces/masks/puyo.color.2.mask.1.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "19fb9359dee576b9a80346fef44f714c81146f3b7d49090e86ba48ac9290c25f",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.2",
+    "file": "pieces/masks/puyo.color.2.mask.2.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "959d3028111690f66ebf0923b205685fc55acb7ab2a999a6296859ee58bd1eda",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.3",
+    "file": "pieces/masks/puyo.color.2.mask.3.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "87e4bd9d878f46d74772d835bcedc2058549d1c30647742bc71bfd56a583b7d4",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.4",
+    "file": "pieces/masks/puyo.color.2.mask.4.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "53f4b16ac578961dbc492b43fecd7a61132f629b2cbc77a311ffa9956fa7b05e",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.5",
+    "file": "pieces/masks/puyo.color.2.mask.5.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "4f0ab443c93677a346b56c6f1cd1ff3886b8f04f5978947c94992eea316f36b1",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.6",
+    "file": "pieces/masks/puyo.color.2.mask.6.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "e59ad791dd03009e8359748a85178b9a6f592098551f115a5ec79bbd6d554ef0",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.7",
+    "file": "pieces/masks/puyo.color.2.mask.7.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "97902db73425d695e95d6de9c0775df5f32df48d7185e3b9830ec6d37af3c370",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.8",
+    "file": "pieces/masks/puyo.color.2.mask.8.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "73ec760b71a7b2eb5d85fc64128f4c7c69b2c3bf4de2972c9fb286ca04aee3a3",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.9",
+    "file": "pieces/masks/puyo.color.2.mask.9.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "1d63560d53c7d1557db1464947d4d3921a3fa677c0777e8e4a4d2e50cd2c9235",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.10",
+    "file": "pieces/masks/puyo.color.2.mask.10.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "327ec6c5d6845a1a944f67785c0422c79795a669a45f119ac82ca0b1a51f0f13",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.11",
+    "file": "pieces/masks/puyo.color.2.mask.11.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "9de2b0560af117181f5d8f328f3730056f6a061820cd691754a06577e957f212",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.12",
+    "file": "pieces/masks/puyo.color.2.mask.12.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "f2a2208426d26b6ca883cc4415cbc67d298e58c8ec3a7426ff8ba5eb7dd34f73",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.13",
+    "file": "pieces/masks/puyo.color.2.mask.13.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "65fb69eb281104bf5b24df9c5789209bce31c669bf95ca8535093cee56b12ba9",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.14",
+    "file": "pieces/masks/puyo.color.2.mask.14.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "94232d0f3adadcf81e2c1cce6c5c1824367292d3dc9e9712d2fc0f148d2bb2b5",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.2.mask.15",
+    "file": "pieces/masks/puyo.color.2.mask.15.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "b663ab82688b90ab8883e30ec6682cb56edf6159d4a8c244aa56b51bd80cc9b7",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.0",
+    "file": "pieces/masks/puyo.color.3.mask.0.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "9d0d81c87b2a9a227dd6ff73c035225a09079750a887c4ff368220cfe3f0e76e",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.1",
+    "file": "pieces/masks/puyo.color.3.mask.1.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "a56552256d4294e6dfb50161e021dae5d9422af9d5ac6d15b5db00b15dd5f281",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.2",
+    "file": "pieces/masks/puyo.color.3.mask.2.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "f1d95aa956f087ab113e18afd1600912d9ff327add6f3749975008541049f8d0",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.3",
+    "file": "pieces/masks/puyo.color.3.mask.3.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "ecb02ad1b39931d481826ca0e523954e4078399498f44c912b9fe4f1880771dc",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.4",
+    "file": "pieces/masks/puyo.color.3.mask.4.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "8506f33ea056423bebee36bcb51afce0ae03085ceb5ce3ae6303c88b69472f55",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.5",
+    "file": "pieces/masks/puyo.color.3.mask.5.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "a8078b2d05f5be96bfec74d66f83c3bb1ba59dbdf4f8a81114c708fbf32ef679",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.6",
+    "file": "pieces/masks/puyo.color.3.mask.6.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "b86fac90b0c216ee5a7b3a0bf9eab51b93737721856f4139083e85f8d9d3575b",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.7",
+    "file": "pieces/masks/puyo.color.3.mask.7.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "235bacafce24e7713a4f29ea2d91395240604703b59502596b0d07e49628a254",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.8",
+    "file": "pieces/masks/puyo.color.3.mask.8.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "44461f2010a3a6d198aab6297268aabf42d8201c5dafb53935ee65e83e5d976d",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.9",
+    "file": "pieces/masks/puyo.color.3.mask.9.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "49ffe28ea061a8e7304cae5c5ed86e603316acea579cf08b59954ea1892704b8",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.10",
+    "file": "pieces/masks/puyo.color.3.mask.10.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "52e5ce804fb2165e348750267b14574b194ce0b93b77380f1a4db69f889b2e7e",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.11",
+    "file": "pieces/masks/puyo.color.3.mask.11.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "da3ad6b439832bfed96c96e666bfb3e775979ca68340ae64d586dddef182ed6e",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.12",
+    "file": "pieces/masks/puyo.color.3.mask.12.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "05d653544ea454203512df1e6dad208e2fa953286d0877f524a480c992e26db0",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.13",
+    "file": "pieces/masks/puyo.color.3.mask.13.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "b498228da2f14121f0095ca1794127e94632bd282c90260d0990f2016d7abd9d",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.14",
+    "file": "pieces/masks/puyo.color.3.mask.14.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "1580b0b7f0232caecce90af22efb78414caca824c4a99bbc7acb6e1969ba4362",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.3.mask.15",
+    "file": "pieces/masks/puyo.color.3.mask.15.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "0adfe3024d1e5e4c650e596c6843d3479ef50fcbed0b2f1f48749476e04c1868",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.0",
+    "file": "pieces/masks/puyo.color.4.mask.0.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "d5ddaf32e81f528c5b4f2514eac24a7906de2abdebb4b2b3ffb20d2dfae52f39",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.1",
+    "file": "pieces/masks/puyo.color.4.mask.1.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "00c6c5bc022336b3a70486f7f55781eb446192ca3d517ab378aee9fef95cb24a",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.2",
+    "file": "pieces/masks/puyo.color.4.mask.2.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "2303e95874569b1e980042b01fc3aca6b7e1d0e9ec8dd4e69b8a11da7b2eea67",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.3",
+    "file": "pieces/masks/puyo.color.4.mask.3.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "bab4da561145aeb91a7355972d9aa7cfcbe61dda218c56d54799484687b5cfc9",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.4",
+    "file": "pieces/masks/puyo.color.4.mask.4.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "c34e138b2a0ea302444c179a5cc5bdcd16e7ce932ec27e87c980862d1e84bac3",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.5",
+    "file": "pieces/masks/puyo.color.4.mask.5.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "0adda0dc28a1b699e1d58d29c85d05af9f6efeb1a0129320a0435935f93a3f4e",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.6",
+    "file": "pieces/masks/puyo.color.4.mask.6.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "ec302684a3ac40650a55fb7e8a10e83e29dcf6246fca0988d00d5ff6587f8049",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.7",
+    "file": "pieces/masks/puyo.color.4.mask.7.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "93e74487ef44a2bedfbefdcdbcf639ce8d184fcd594fe86cd17c3a98950aad39",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.8",
+    "file": "pieces/masks/puyo.color.4.mask.8.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "232f8391873a838341bc6c323c9d2cd1ea6eea4b1cb2d747db59776aa36dbcec",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.9",
+    "file": "pieces/masks/puyo.color.4.mask.9.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "82dc110df8ea2682dff3c2e9301391b591e81f911a8cd0b9ca61f04e5dc934e4",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.10",
+    "file": "pieces/masks/puyo.color.4.mask.10.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "348c3aa69ed68a64903f1c0191f18d7abe6cee4e7637137bdd0ee0a24b76573c",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.11",
+    "file": "pieces/masks/puyo.color.4.mask.11.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "b50cce039759eea1fa0a3efd9ca6df8207c0c360d549907ee59321f785b33d96",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.12",
+    "file": "pieces/masks/puyo.color.4.mask.12.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "45efa43cb48ee6a614bfd820d2fd797481afd68a1277bfe9b129f3aa6564536a",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.13",
+    "file": "pieces/masks/puyo.color.4.mask.13.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "0a196457b64da631f65e1578174ef64eaf97c06463bceef572ee20b1c44f8b5d",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.14",
+    "file": "pieces/masks/puyo.color.4.mask.14.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "52b39a3f36b2336253dd46c253843405da214451b6c53db6573838bd777f160f",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.4.mask.15",
+    "file": "pieces/masks/puyo.color.4.mask.15.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "fbeda9dc2baf7816c7c035bf787fd3ffb56bda1f8f982f7c10aa0453a749378f",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.0",
+    "file": "pieces/masks/puyo.color.5.mask.0.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "6c03b646d7468104ca2bb1d5901c88b2e5e10296a6e52d0ba98805227b39eace",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.1",
+    "file": "pieces/masks/puyo.color.5.mask.1.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "135cd182e23da46ca709f4c5cd0ea7cd6899a1287829c0454e7e757e46e091fc",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.2",
+    "file": "pieces/masks/puyo.color.5.mask.2.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "e6b8f1ce8a6af13b23b05c8e351858db413c31e21c33eb3d1544805c9659c5a6",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.3",
+    "file": "pieces/masks/puyo.color.5.mask.3.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "93e23a30642cdcd6e13403fc51382d2aaf127e46ccfdcd288135e81ac95ac6a0",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.4",
+    "file": "pieces/masks/puyo.color.5.mask.4.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "aa93dffb03eb4c912caa4269def3d9047f5f7d0ba761f2b2b1109914497b4187",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.5",
+    "file": "pieces/masks/puyo.color.5.mask.5.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "d12c9468d989cffddb02e149aca076e9d7e77b6bdde134ee38e4a9cfdc7608e0",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.6",
+    "file": "pieces/masks/puyo.color.5.mask.6.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "ed409a7fe6e651bc18bb94ef459cbeb22fc9ae7e97371e8c78cfebd4097a812c",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.7",
+    "file": "pieces/masks/puyo.color.5.mask.7.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "d0dfeb314d40a8d85593f6ef85b784925d0fb9f229aa45c4193ba0d3ae270f2e",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.8",
+    "file": "pieces/masks/puyo.color.5.mask.8.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "8a8d3f6edfb2cdc72e580140397f807f89742326f6c0d3177693965524b9112b",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.9",
+    "file": "pieces/masks/puyo.color.5.mask.9.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "267441a13c33316f329aa7ff37c4b092e2ea1f776f93a5433ecf610c3dcea639",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.10",
+    "file": "pieces/masks/puyo.color.5.mask.10.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "2b9df255acbcaf6e6c0b3fef7b498d20fa40092a3eb7cd9531ec69efcb510b59",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.11",
+    "file": "pieces/masks/puyo.color.5.mask.11.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "af5c869d0d3bdf35069bf9d58aa67cb0c2b6be4580d0550b936d8750b253670b",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.12",
+    "file": "pieces/masks/puyo.color.5.mask.12.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "4e37ac75e8690f4729ccde95386565115710f18e20946efcb8d57b0f2c37e15c",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.13",
+    "file": "pieces/masks/puyo.color.5.mask.13.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "272b5e9f87baaa21231290060c1eb21b0ba14d85c54f6c41de9fcd48413fe216",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.14",
+    "file": "pieces/masks/puyo.color.5.mask.14.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "307223e46c83d0484177b2e048114f8e3dadf4bc9bd9b5101a2d2470dc623cfa",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "puyo.color.5.mask.15",
+    "file": "pieces/masks/puyo.color.5.mask.15.png",
+    "source": "pieces/sheet.png",
+    "crop": null,
+    "sha256": "2874c2eaccf3797763c74ab36ed3f7321479f5e40b697363e71f8a328f744f39",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.button.selected",
+    "file": "ui/parts/button.selected.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      0,
+      0,
+      384,
+      260
+    ],
+    "sha256": "b08246da06aeda9940c1b0d3083caf834e8551df1b4056ba3ca7f46fcf1fff2b",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.button.green",
+    "file": "ui/parts/button.green.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      384,
+      0,
+      342,
+      260
+    ],
+    "sha256": "40a7b320eae741d70a1172f12baf30963136376933a0048f5c2a9f38f93bd810",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.button.purple",
+    "file": "ui/parts/button.purple.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      726,
+      0,
+      354,
+      260
+    ],
+    "sha256": "669f6d8862a031428fc59242602a22dfce96667d9962247080f0c6be9e0672d1",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.button.pink",
+    "file": "ui/parts/button.pink.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      1080,
+      0,
+      368,
+      260
+    ],
+    "sha256": "50165fa9c1b89a9e7748457a6ab243f4e63c2833d3e3932c4c8b1f3daf72ea5a",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.board.player",
+    "file": "ui/parts/board.player.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      0,
+      260,
+      365,
+      468
+    ],
+    "sha256": "9ffe290561b6ee680867b1723101b0a56b779383ffed7031bfacaa8571e9d226",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.board.cpu",
+    "file": "ui/parts/board.cpu.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      365,
+      260,
+      363,
+      468
+    ],
+    "sha256": "63aec70dac20ea902646fa1709a2b7ae19da2417f1dd0a87d1219a2d2047c4b5",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.next.panel",
+    "file": "ui/parts/next.panel.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      728,
+      260,
+      317,
+      445
+    ],
+    "sha256": "45bcc290debe29de51936cdf7edc4281abb871e9155d149a0b3f59e0b81e7b7e",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.score.panel",
+    "file": "ui/parts/score.panel.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      1045,
+      260,
+      403,
+      468
+    ],
+    "sha256": "c77f6562fe15e6b1435c7548bed59c292c5f92f8c17d6462b090bd900697cc41",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.attack.panel",
+    "file": "ui/parts/attack.panel.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      0,
+      728,
+      369,
+      358
+    ],
+    "sha256": "8a17560d6656e5d90b8bf53ed3db14c69ba79ee0430d195e85e111bb296c7268",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.ability.icon",
+    "file": "ui/parts/ability.icon.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      369,
+      728,
+      356,
+      358
+    ],
+    "sha256": "4fa7bf400f6a726572c6068311c01a84d7f194d0647fe42bf836585a64fc8cb9",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.character.card",
+    "file": "ui/parts/character.card.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      725,
+      705,
+      357,
+      381
+    ],
+    "sha256": "fff9832ccde781f2febc4ce7c37986c0d0e580d463cd41732d3ac439536cb6e7",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.settings.icon",
+    "file": "ui/parts/settings.icon.png",
+    "source": "ui/sheet.png",
+    "crop": [
+      1082,
+      728,
+      366,
+      358
+    ],
+    "sha256": "e78f1af87b2cbf03470662108446291ab303ec1fd06bba9588a1d275ad6f42ae",
+    "status": "candidate; game integration not tested"
+  },
+  {
+    "id": "ui.title.logo",
+    "file": "ui/logo.png",
+    "source": "ui/logo.png",
+    "crop": null,
+    "sha256": "0b6d16d3d309a799543690cbc6ba583517694aa636f78aa2b2aea557437d7d85",
+    "status": "candidate; game integration not tested"
+  }
+]

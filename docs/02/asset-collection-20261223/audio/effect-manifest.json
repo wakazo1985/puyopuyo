@@ -1,0 +1,416 @@
+[
+  {
+    "id": "se.attack",
+    "file": "effects/se.attack.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/highUp.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "cbc1c3c7ccf5d7903818144a4c3f5b2ed2385095792f29d8d7c76360ba4fa559",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "0.548571"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.receive",
+    "file": "effects/se.receive.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/highDown.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "cdbea353b2e435b4f869c7b045af81079c5d5eb81cfbbc805013ccc3a7a0f36a",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "0.522449"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.cancel",
+    "file": "effects/se.cancel.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/impact-sounds/Audio/impactGlass_light_000.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "d750cf88097d0c3e69920e6e14496e1444e1a9da01aa4cca8f5ec8cb44c57b4f",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "0.209592"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.garbage",
+    "file": "effects/se.garbage.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/impact-sounds/Audio/impactSoft_medium_000.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "7d3ba0bb5e60a11b5d3e558c141303dcf494256675fbf753c0d252d2cf0481e3",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "0.118005"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.ability.ready",
+    "file": "effects/se.ability.ready.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/twoTone1.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "8732f14d6398407a8f1df77b986c2099cfd88f6583e1272cb60497cb2fe8da1d",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "0.723810"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.ability.invalid",
+    "file": "effects/se.ability.invalid.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/zapThreeToneDown.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "272e60bc62a1685f990fa50d163c3cb7f85073c1c3f89e3c3409e7ec938703c5",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "1.332245"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.fusion.reserve",
+    "file": "effects/se.fusion.reserve.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/phaseJump1.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "c60069ed7108678dd6a1306404d168a93cc2575cda37b06add9dd6c4d46352a3",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "0.470204"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.fusion.commit",
+    "file": "effects/se.fusion.commit.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/impact-sounds/Audio/impactGlass_medium_000.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "9252d50bfb85edb17d6073c4a7806e10cdb9de56d3dbfc93a4b9727146d2df6d",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "0.543356"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.fusion.invalid",
+    "file": "effects/se.fusion.invalid.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/impact-sounds/Audio/impactWood_light_000.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "eb45e35b4bed784d3f120de4afec4b0d6ac09d9e143cce8cfcb7d739e1b1f3c3",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "0.265601"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.draw",
+    "file": "effects/se.draw.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/impact-sounds/Audio/impactBell_heavy_000.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1.480181"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.tutorial.goal",
+    "file": "effects/se.tutorial.goal.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/zapThreeToneUp.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "52da0ff5e219179df4521b38276abde0ed6ba27e0cf030b0d1209b8857406eff",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "1.201633"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.round",
+    "file": "effects/se.round.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/impact-sounds/Audio/impactMetal_light_000.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "33b5e6e37c6e9d54e07bf5a89b12c76e879f40c1ea83cdd82714df1d6f9fec6d",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "0.351474"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.ability.rino",
+    "file": "effects/se.ability.rino.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/powerUp1.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "8c361b624b560c0bc30ea3063b71212bc30caebf425c9df2481c13b25561485c",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "1.201633"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.ability.sera",
+    "file": "effects/se.ability.sera.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/powerUp2.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "83786b43d828a399e14ac20604b63a60ca05385977f5477d00304c2adc696204",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "0.470204"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.ability.pom",
+    "file": "effects/se.ability.pom.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/powerUp3.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "59e7591f7a068882767bc1fd61edabf479b78787466d3a70bc49dfa0533777d2",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "1.149388"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.ability.miha",
+    "file": "effects/se.ability.miha.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/powerUp4.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "df6992456056af760815460b66d2ca1c3a07c200cca26325db5820b90104d177",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "0.548571"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.ability.val",
+    "file": "effects/se.ability.val.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/powerUp5.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "528e7245a1b61c6fd94bcb8df1d747e6e9b76dce58a36e44be992cf9e09884f8",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "0.444082"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  },
+  {
+    "id": "se.ability.neu",
+    "file": "effects/se.ability.neu.ogg",
+    "originalRepositoryPath": "assets/research-20261218/kenney/digital-audio/Audio/powerUp6.ogg",
+    "rights": "Kenney CC0",
+    "sha256": "d1007bc67852cc767fad077a6b7ee016c0eb3d52a2032f1496726d7ab590e22d",
+    "decode": "pass",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vorbis",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "0.444082"
+      }
+    },
+    "status": "existing CC0 original -> dedicated event asset; listening/game mix not verified"
+  }
+]
