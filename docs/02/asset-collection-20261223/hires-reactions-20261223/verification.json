@@ -1,0 +1,532 @@
+{
+  "required": 60,
+  "native_source_count": 6,
+  "technical_pass": 6,
+  "rejected": 0,
+  "missing": 54,
+  "scope": "Native source resolution, PNG decode, alpha, boundary and output size. Visual identity/pose approval and actual game rendering remain separate.",
+  "rows": [
+    {
+      "id": "char.rino.idle",
+      "source": "source/rino/idle.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.rino.select",
+      "source": "source/rino/select.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.rino.start",
+      "source": "source/rino/start.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.rino.chain",
+      "source": "source/rino/chain.png",
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.48927260517540044,
+        "opaque_ratio": 0.47993597521424264,
+        "visible_bbox": [
+          162,
+          18,
+          1107,
+          1192
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "37b4da1b46e66d632a1b728075e148f35e112a5b2c7d1d9c9e20cc508c5a9eeb",
+      "status": "TECHNICAL_PASS",
+      "export": "export/rino/chain.png",
+      "export_sha256": "7e2de06159997093ff23b691a02e77265cad92d8a34386fdf0789653e3fc426c",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.4897899627685547,
+        "opaque_ratio": 0.4801511764526367,
+        "visible_bbox": [
+          132,
+          15,
+          904,
+          973
+        ],
+        "edge_contact": false
+      }
+    },
+    {
+      "id": "char.rino.hit",
+      "source": "source/rino/hit.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.rino.danger",
+      "source": "source/rino/danger.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.rino.win",
+      "source": "source/rino/win.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.rino.lose",
+      "source": "source/rino/lose.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.rino.ability",
+      "source": "source/rino/ability.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.rino.fusion",
+      "source": "source/rino/fusion.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.sera.idle",
+      "source": "source/sera/idle.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.sera.select",
+      "source": "source/sera/select.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.sera.start",
+      "source": "source/sera/start.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.sera.chain",
+      "source": "source/sera/chain.png",
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.3860882814546879,
+        "opaque_ratio": 0.5953618277969827,
+        "visible_bbox": [
+          49,
+          40,
+          1111,
+          1215
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "374e022b4e8fd5d3cc242703cd829b592f01671cce3296eb1bf4e95b7bb2742c",
+      "status": "TECHNICAL_PASS",
+      "export": "export/sera/chain.png",
+      "export_sha256": "7e62e6d436e86c40363f7ab48cc98e26c5b3b2c6b5084be0e6da68add7e4f5bf",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.3863954544067383,
+        "opaque_ratio": 0.5952053070068359,
+        "visible_bbox": [
+          40,
+          32,
+          907,
+          992
+        ],
+        "edge_contact": false
+      }
+    },
+    {
+      "id": "char.sera.hit",
+      "source": "source/sera/hit.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.sera.danger",
+      "source": "source/sera/danger.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.sera.win",
+      "source": "source/sera/win.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.sera.lose",
+      "source": "source/sera/lose.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.sera.ability",
+      "source": "source/sera/ability.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.sera.fusion",
+      "source": "source/sera/fusion.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.pom.idle",
+      "source": "source/pom/idle.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.pom.select",
+      "source": "source/pom/select.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.pom.start",
+      "source": "source/pom/start.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.pom.chain",
+      "source": "source/pom/chain.png",
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.296134983682201,
+        "opaque_ratio": 0.6762086999432756,
+        "visible_bbox": [
+          40,
+          20,
+          1187,
+          1230
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "f7e2ab9a87b3ccbc266649af99700fe0ce51812e9b5b04c3eab4abd9ae9525f4",
+      "status": "TECHNICAL_PASS",
+      "export": "export/pom/chain.png",
+      "export_sha256": "178d460790d9dc9fe05e9f7d4222481206cec0441092731f333fc40cc1a48977",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.2968873977661133,
+        "opaque_ratio": 0.6761922836303711,
+        "visible_bbox": [
+          33,
+          16,
+          969,
+          1004
+        ],
+        "edge_contact": false
+      }
+    },
+    {
+      "id": "char.pom.hit",
+      "source": "source/pom/hit.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.pom.danger",
+      "source": "source/pom/danger.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.pom.win",
+      "source": "source/pom/win.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.pom.lose",
+      "source": "source/pom/lose.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.pom.ability",
+      "source": "source/pom/ability.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.pom.fusion",
+      "source": "source/pom/fusion.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.miha.idle",
+      "source": "source/miha/idle.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.miha.select",
+      "source": "source/miha/select.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.miha.start",
+      "source": "source/miha/start.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.miha.chain",
+      "source": "source/miha/chain.png",
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.45788087370812125,
+        "opaque_ratio": 0.5200741995629933,
+        "visible_bbox": [
+          88,
+          33,
+          1141,
+          1232
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "10645ec8ede24205668d4a08d3ea5b2b36d0cd6cea2925df7f5cc18085af2a35",
+      "status": "TECHNICAL_PASS",
+      "export": "export/miha/chain.png",
+      "export_sha256": "c0c325d7bf2f896e8386f7b56ddd91acf2fb2d61c8f59eb46f68aaeaa1f6c13c",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.45806884765625,
+        "opaque_ratio": 0.5202579498291016,
+        "visible_bbox": [
+          72,
+          27,
+          932,
+          1006
+        ],
+        "edge_contact": false
+      }
+    },
+    {
+      "id": "char.miha.hit",
+      "source": "source/miha/hit.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.miha.danger",
+      "source": "source/miha/danger.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.miha.win",
+      "source": "source/miha/win.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.miha.lose",
+      "source": "source/miha/lose.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.miha.ability",
+      "source": "source/miha/ability.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.miha.fusion",
+      "source": "source/miha/fusion.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.val.idle",
+      "source": "source/val/idle.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.val.select",
+      "source": "source/val/select.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.val.start",
+      "source": "source/val/start.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.val.chain",
+      "source": "source/val/chain.png",
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.3538367813109692,
+        "opaque_ratio": 0.62571636790977,
+        "visible_bbox": [
+          80,
+          39,
+          1174,
+          1206
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "5c5c77efb584d531d7912cf6860fedd758f3671551c3acbe0ac9e5d910448453",
+      "status": "TECHNICAL_PASS",
+      "export": "export/val/chain.png",
+      "export_sha256": "47ead2ace71bceb36590abbf416ffb00633ea344dd194f34ed2eb0e4d7c30774",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.35424041748046875,
+        "opaque_ratio": 0.625788688659668,
+        "visible_bbox": [
+          66,
+          32,
+          958,
+          985
+        ],
+        "edge_contact": false
+      }
+    },
+    {
+      "id": "char.val.hit",
+      "source": "source/val/hit.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.val.danger",
+      "source": "source/val/danger.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.val.win",
+      "source": "source/val/win.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.val.lose",
+      "source": "source/val/lose.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.val.ability",
+      "source": "source/val/ability.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.val.fusion",
+      "source": "source/val/fusion.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.neu.idle",
+      "source": "source/neu/idle.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.neu.select",
+      "source": "source/neu/select.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.neu.start",
+      "source": "source/neu/start.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.neu.chain",
+      "source": "source/neu/chain.png",
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.41047595064215564,
+        "opaque_ratio": 0.5607898425198853,
+        "visible_bbox": [
+          104,
+          52,
+          1146,
+          1201
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "3caa4a3e07864d0705dd96a17447278dccbfb960826a430022c69559cf1618f9",
+      "status": "TECHNICAL_PASS",
+      "export": "export/neu/chain.png",
+      "export_sha256": "cd012a81ea2da3add31ac1e6456e62e1a7dde4949c7dfca00d6b2a4d29ca48cf",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.41104698181152344,
+        "opaque_ratio": 0.5609073638916016,
+        "visible_bbox": [
+          85,
+          42,
+          936,
+          981
+        ],
+        "edge_contact": false
+      }
+    },
+    {
+      "id": "char.neu.hit",
+      "source": "source/neu/hit.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.neu.danger",
+      "source": "source/neu/danger.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.neu.win",
+      "source": "source/neu/win.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.neu.lose",
+      "source": "source/neu/lose.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.neu.ability",
+      "source": "source/neu/ability.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "char.neu.fusion",
+      "source": "source/neu/fusion.png",
+      "status": "MISSING"
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "required": 21,
+  "source_count": 7,
+  "technical_pass": 7,
+  "native_1920x1080_pass": 0,
+  "rejected": 0,
+  "missing": 14,
+  "composited": 0,
+  "scope": "Independent new full-frame source and raster export; native resolution is not conflated with output dimensions. Layer placement and final visual approval separately reviewed.",
+  "rows": [
+    {
+      "id": "stage.common.far",
+      "source": "source/common/far.png",
+      "source_sha256": "09b684212655bf1b6ec120a64c6ec545623360ad2bbd3452f9d442137ecfa563",
+      "native": {
+        "native_dimensions": [
+          1672,
+          941
+        ],
+        "aspect": 1.7768331562167907,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "status": "TECHNICAL_PASS",
+      "output": "export/layers/common/far.png",
+      "output_sha256": "72b0247aa7d5c42cbdc4ff3ab9cdec14fe0a02af118d1d55a118a007b8f30736",
+      "output_info": {
+        "native_dimensions": [
+          1920,
+          1080
+        ],
+        "aspect": 1.7777777777777777,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "native_1920x1080": false
+    },
+    {
+      "id": "stage.common.mid",
+      "source": "source/common/mid.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.common.front",
+      "source": "source/common/front.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.rino.far",
+      "source": "source/rino/far.png",
+      "source_sha256": "a0802274d90a5936bcfdf7b2dcb0a21d2d41332d1639e404282d8440337731de",
+      "native": {
+        "native_dimensions": [
+          1672,
+          941
+        ],
+        "aspect": 1.7768331562167907,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "status": "TECHNICAL_PASS",
+      "output": "export/layers/rino/far.png",
+      "output_sha256": "3df051d9f970b7fe3cbadedf694e3fca695c054d5a311df0184fa94aec9ada60",
+      "output_info": {
+        "native_dimensions": [
+          1920,
+          1080
+        ],
+        "aspect": 1.7777777777777777,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "native_1920x1080": false
+    },
+    {
+      "id": "stage.rino.mid",
+      "source": "source/rino/mid.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.rino.front",
+      "source": "source/rino/front.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.sera.far",
+      "source": "source/sera/far.png",
+      "source_sha256": "27263f84bfee9a54f24c69fdfe293895df4013070c1240c26a5b3c0e46b4ddc0",
+      "native": {
+        "native_dimensions": [
+          1672,
+          941
+        ],
+        "aspect": 1.7768331562167907,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "status": "TECHNICAL_PASS",
+      "output": "export/layers/sera/far.png",
+      "output_sha256": "6e67887c378261436b96770e54e9931539730906c0819585918922cb710c0248",
+      "output_info": {
+        "native_dimensions": [
+          1920,
+          1080
+        ],
+        "aspect": 1.7777777777777777,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "native_1920x1080": false
+    },
+    {
+      "id": "stage.sera.mid",
+      "source": "source/sera/mid.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.sera.front",
+      "source": "source/sera/front.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.pom.far",
+      "source": "source/pom/far.png",
+      "source_sha256": "4eb10bcb4c45f3f7d90387e7cfe2edd1d619ad1f714e4f86fc7d2aa61b2c6090",
+      "native": {
+        "native_dimensions": [
+          1672,
+          941
+        ],
+        "aspect": 1.7768331562167907,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "status": "TECHNICAL_PASS",
+      "output": "export/layers/pom/far.png",
+      "output_sha256": "44ff3320723578546d96aa9509443f12861a378f9986b5348036f27c93f26a70",
+      "output_info": {
+        "native_dimensions": [
+          1920,
+          1080
+        ],
+        "aspect": 1.7777777777777777,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "native_1920x1080": false
+    },
+    {
+      "id": "stage.pom.mid",
+      "source": "source/pom/mid.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.pom.front",
+      "source": "source/pom/front.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.miha.far",
+      "source": "source/miha/far.png",
+      "source_sha256": "241ac2b53a2c85f9e5ebe34bd41f31457ada334c96998859a6af9bb876cac3e7",
+      "native": {
+        "native_dimensions": [
+          1672,
+          941
+        ],
+        "aspect": 1.7768331562167907,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "status": "TECHNICAL_PASS",
+      "output": "export/layers/miha/far.png",
+      "output_sha256": "80b3ad647cf2a9c2c34cfa6004529b08ab7a61566181613d313da79d47f2cd80",
+      "output_info": {
+        "native_dimensions": [
+          1920,
+          1080
+        ],
+        "aspect": 1.7777777777777777,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "native_1920x1080": false
+    },
+    {
+      "id": "stage.miha.mid",
+      "source": "source/miha/mid.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.miha.front",
+      "source": "source/miha/front.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.val.far",
+      "source": "source/val/far.png",
+      "source_sha256": "76fd9f6cb0875c4a1b92c754e36cfd3e88e3d53fbed339f92bde69cedc8b8529",
+      "native": {
+        "native_dimensions": [
+          1672,
+          941
+        ],
+        "aspect": 1.7768331562167907,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "status": "TECHNICAL_PASS",
+      "output": "export/layers/val/far.png",
+      "output_sha256": "426fc00462d72a76ce5f84758973b4b1d6f895d8f8ff9cd55a05bed8a1cc7b6f",
+      "output_info": {
+        "native_dimensions": [
+          1920,
+          1080
+        ],
+        "aspect": 1.7777777777777777,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "native_1920x1080": false
+    },
+    {
+      "id": "stage.val.mid",
+      "source": "source/val/mid.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.val.front",
+      "source": "source/val/front.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.neu.far",
+      "source": "source/neu/far.png",
+      "source_sha256": "22c00f46fd52f57bba220914940ef9de1fb2c6f41df14874e59fe09dc6dccdbc",
+      "native": {
+        "native_dimensions": [
+          1672,
+          941
+        ],
+        "aspect": 1.7768331562167907,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "status": "TECHNICAL_PASS",
+      "output": "export/layers/neu/far.png",
+      "output_sha256": "ee90e2417a878534a6532d62a8b2407ad518d625c21e3efca052a46b31535250",
+      "output_info": {
+        "native_dimensions": [
+          1920,
+          1080
+        ],
+        "aspect": 1.7777777777777777,
+        "transparent_ratio": 0.0,
+        "opaque_ratio": 1.0
+      },
+      "native_1920x1080": false
+    },
+    {
+      "id": "stage.neu.mid",
+      "source": "source/neu/mid.png",
+      "status": "MISSING"
+    },
+    {
+      "id": "stage.neu.front",
+      "source": "source/neu/front.png",
+      "status": "MISSING"
+    }
+  ],
+  "composites": []
+}
