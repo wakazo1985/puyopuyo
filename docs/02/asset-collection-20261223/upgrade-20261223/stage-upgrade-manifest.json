@@ -1,0 +1,648 @@
+[
+  {
+    "id": "stage.common.far",
+    "file": "export/backgrounds/layers/common/far.png",
+    "source": "source/stages/common.png",
+    "sourceSha256": "6d983d2303639a2097b13b21dcff189e9334724b8bb11b813df064be0da0ef0c",
+    "crop": [
+      0,
+      0,
+      724,
+      724
+    ],
+    "anchor": "Center",
+    "sourceSize": [
+      724,
+      724
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "e28ae8b886308b32d1378cec5879c01178692186f0f52ea0c41415f6cf37e7bc",
+    "transparentRatio": 0.0,
+    "opaqueRatio": 1.0,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.common.mid",
+    "file": "export/backgrounds/layers/common/mid.png",
+    "source": "source/stages/common-overlays.png",
+    "sourceSha256": "34559b988f9f171c45d7b390f9eb7aae625098f301624881adfd25700f2b72eb",
+    "crop": [
+      190,
+      0,
+      1070,
+      540
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      1070,
+      540
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "37c6e90bb74ad4d0b67b67e1c9d8e5af208029f7aada4505c5d05cba72a6c1c9",
+    "transparentRatio": 0.6646807484567901,
+    "opaqueRatio": 0.3015065586419753,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.common.front",
+    "file": "export/backgrounds/layers/common/front.png",
+    "source": "source/stages/common-overlays.png",
+    "sourceSha256": "34559b988f9f171c45d7b390f9eb7aae625098f301624881adfd25700f2b72eb",
+    "crop": [
+      190,
+      545,
+      1070,
+      541
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      1070,
+      541
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "d70f5c78ec6ec193f87956052465853e02d330877a692763b1ac79c292dc6ee7",
+    "transparentRatio": 0.7277879050925926,
+    "opaqueRatio": 0.23759548611111111,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "bg.stage.common",
+    "file": "export/backgrounds/composites/common.png",
+    "method": "composite far+mid+front",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "35c7d21ddb61ab4934ed5929e9188494579a3ba8af2024ec808afa23fd36646d",
+    "layerFiles": [
+      "export/backgrounds/layers/common/far.png",
+      "export/backgrounds/layers/common/mid.png",
+      "export/backgrounds/layers/common/front.png"
+    ]
+  },
+  {
+    "id": "stage.rino.far",
+    "file": "export/backgrounds/layers/rino/far.png",
+    "source": "source/stages/rino.png",
+    "sourceSha256": "2405e92423118d6413c49770ad9962e741b44811791b7aa6869a4c48efb77be1",
+    "crop": [
+      0,
+      0,
+      724,
+      722
+    ],
+    "anchor": "Center",
+    "sourceSize": [
+      724,
+      722
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "455446354437085d2e82b0d53e90cec0a9fda7d368b19f8a3490ba8a3cc3f5f1",
+    "transparentRatio": 0.0,
+    "opaqueRatio": 1.0,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.rino.mid",
+    "file": "export/backgrounds/layers/rino/mid.png",
+    "source": "source/stages/rino-overlays.png",
+    "sourceSha256": "ca7591838f5b008a8dc1a8f9c5234e9d569c8bd5064235c750d92a6070c01103",
+    "crop": [
+      0,
+      0,
+      1672,
+      475
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      1672,
+      475
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "6d3293a14ce6eba018bf505bd5610c5f0e4ab6ac8a0921bc2ccfe6c03ac68ef6",
+    "transparentRatio": 0.8697125771604939,
+    "opaqueRatio": 0.11417679398148148,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.rino.front",
+    "file": "export/backgrounds/layers/rino/front.png",
+    "source": "source/stages/rino-overlays.png",
+    "sourceSha256": "ca7591838f5b008a8dc1a8f9c5234e9d569c8bd5064235c750d92a6070c01103",
+    "crop": [
+      0,
+      475,
+      1672,
+      466
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      1672,
+      466
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "f16ee0a2c90eb8cd1e4015fa609d091cc8dfa17312266a1fa63102ce7cc95861",
+    "transparentRatio": 0.8840301890432098,
+    "opaqueRatio": 0.10128086419753086,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "bg.stage.rino",
+    "file": "export/backgrounds/composites/rino.png",
+    "method": "composite far+mid+front",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "c5f422e53ec5669b10751d94d41834ba4632bafe7751f425b61be148c1b7040c",
+    "layerFiles": [
+      "export/backgrounds/layers/rino/far.png",
+      "export/backgrounds/layers/rino/mid.png",
+      "export/backgrounds/layers/rino/front.png"
+    ]
+  },
+  {
+    "id": "stage.sera.far",
+    "file": "export/backgrounds/layers/sera/far.png",
+    "source": "source/stages/sera.png",
+    "sourceSha256": "a59bf66e70b96003395f7a8480156fb9354c644c5a2ebb738c4ebea88e9a19a8",
+    "crop": [
+      0,
+      0,
+      965,
+      542
+    ],
+    "anchor": "Center",
+    "sourceSize": [
+      965,
+      542
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "8b4dadc2849066cd934575ae1777e881ab854ab0b8bafd8f0626729e1a6def1e",
+    "transparentRatio": 0.0,
+    "opaqueRatio": 1.0,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.sera.mid",
+    "file": "export/backgrounds/layers/sera/mid.png",
+    "source": "source/stages/sera.png",
+    "sourceSha256": "a59bf66e70b96003395f7a8480156fb9354c644c5a2ebb738c4ebea88e9a19a8",
+    "crop": [
+      0,
+      543,
+      965,
+      543
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      965,
+      543
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "9cbae34c572d0539098cb8a5716f29cb0b5790c8c4eccf43d65c13a57b22c495",
+    "transparentRatio": 0.41085358796296295,
+    "opaqueRatio": 0.5127917631172839,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.sera.front",
+    "file": "export/backgrounds/layers/sera/front.png",
+    "source": "source/stages/sera.png",
+    "sourceSha256": "a59bf66e70b96003395f7a8480156fb9354c644c5a2ebb738c4ebea88e9a19a8",
+    "crop": [
+      0,
+      1086,
+      965,
+      543
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      965,
+      543
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "f05ed86f8b548cc6ee6a1bbfaf1dbc0bc28e9fbf5b7bcf32eeedc50b43b67916",
+    "transparentRatio": 0.8053713348765432,
+    "opaqueRatio": 0.09498553240740741,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "bg.stage.sera",
+    "file": "export/backgrounds/composites/sera.png",
+    "method": "composite far+mid+front",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "2a140ef7b9a20c8ef622a66aff0d9548d08b5e4cf01f5a38618ee53ce3434a10",
+    "layerFiles": [
+      "export/backgrounds/layers/sera/far.png",
+      "export/backgrounds/layers/sera/mid.png",
+      "export/backgrounds/layers/sera/front.png"
+    ]
+  },
+  {
+    "id": "stage.pom.far",
+    "file": "export/backgrounds/layers/pom/far.png",
+    "source": "source/stages/pom.png",
+    "sourceSha256": "6d3f5dc0e3b7792a277cfb6e386c42d1a9e34c13d652dfd62dbf750893fd0d0a",
+    "crop": [
+      0,
+      0,
+      724,
+      434
+    ],
+    "anchor": "Center",
+    "sourceSize": [
+      724,
+      434
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "2aaa9ff3c73098c542c630e3d3d7e657df3161d951e53faa38d0a33e8054ec33",
+    "transparentRatio": 0.0,
+    "opaqueRatio": 1.0,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.pom.mid",
+    "file": "export/backgrounds/layers/pom/mid.png",
+    "source": "source/stages/pom.png",
+    "sourceSha256": "6d3f5dc0e3b7792a277cfb6e386c42d1a9e34c13d652dfd62dbf750893fd0d0a",
+    "crop": [
+      0,
+      434,
+      724,
+      434
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      724,
+      434
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "ede2fa1e15a4510eb92594e18d7159448c77fc71d0cb7e3c0b2e6c7b98a34db5",
+    "transparentRatio": 0.7132089120370371,
+    "opaqueRatio": 0.23907841435185184,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.pom.front",
+    "file": "export/backgrounds/layers/pom/front.png",
+    "source": "source/stages/pom.png",
+    "sourceSha256": "6d3f5dc0e3b7792a277cfb6e386c42d1a9e34c13d652dfd62dbf750893fd0d0a",
+    "crop": [
+      0,
+      1738,
+      724,
+      434
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      724,
+      434
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "bc48f89604e8fe1590318672fd644f99b6fbc44bfb7c3063c0e3946012432803",
+    "transparentRatio": 0.9340851658950617,
+    "opaqueRatio": 0.0569555362654321,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "bg.stage.pom",
+    "file": "export/backgrounds/composites/pom.png",
+    "method": "composite far+mid+front",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "c6a0629b2485dd93bc8d2f79304003cb7efa78383ae565c059fdbe599698a315",
+    "layerFiles": [
+      "export/backgrounds/layers/pom/far.png",
+      "export/backgrounds/layers/pom/mid.png",
+      "export/backgrounds/layers/pom/front.png"
+    ]
+  },
+  {
+    "id": "stage.miha.far",
+    "file": "export/backgrounds/layers/miha/far.png",
+    "source": "source/stages/miha.png",
+    "sourceSha256": "fc72862f4eab1b4c6c1215d0f4eb5617c9ab38a2d0eff7cd8a5e974b689cfcb0",
+    "crop": [
+      0,
+      0,
+      724,
+      596
+    ],
+    "anchor": "Center",
+    "sourceSize": [
+      724,
+      596
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "96ddc8a11de0ef31a88e3aa493d85bc8bb9dcee4a0c9245bc9ba7a19d6cf7cde",
+    "transparentRatio": 0.0,
+    "opaqueRatio": 1.0,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.miha.mid",
+    "file": "export/backgrounds/layers/miha/mid.png",
+    "source": "source/stages/miha-overlays.png",
+    "sourceSha256": "0cd979b097046d05f20796776472e06353a6a2bd761067711d41c5f1e740bb2a",
+    "crop": [
+      0,
+      0,
+      1672,
+      580
+    ],
+    "anchor": "Center",
+    "sourceSize": [
+      1672,
+      580
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "8bfb7b1a3fc1fe51693fd146e48359ae4e81dd81b822d33ab646ffa03486fbd1",
+    "transparentRatio": 0.7398239776234568,
+    "opaqueRatio": 0.22992091049382715,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.miha.front",
+    "file": "export/backgrounds/layers/miha/front.png",
+    "source": "source/stages/miha-overlays.png",
+    "sourceSha256": "0cd979b097046d05f20796776472e06353a6a2bd761067711d41c5f1e740bb2a",
+    "crop": [
+      0,
+      590,
+      1672,
+      351
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      1672,
+      351
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "aa77210b090afe653079ce6e73c978ef11a96fb0fdd41dd3eee54ce08650f192",
+    "transparentRatio": 0.8665706983024691,
+    "opaqueRatio": 0.12461998456790123,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "bg.stage.miha",
+    "file": "export/backgrounds/composites/miha.png",
+    "method": "composite far+mid+front",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "e17743b35ca2adbbe964787094d4e72e460ab3b9b2386ae134433dbee91bc03d",
+    "layerFiles": [
+      "export/backgrounds/layers/miha/far.png",
+      "export/backgrounds/layers/miha/mid.png",
+      "export/backgrounds/layers/miha/front.png"
+    ]
+  },
+  {
+    "id": "stage.val.far",
+    "file": "export/backgrounds/layers/val/far.png",
+    "source": "source/stages/val.png",
+    "sourceSha256": "2385cff7d699a7ff99acfa1da7765e4e1ff1a323d858ee1b2dfb3226faffc82b",
+    "crop": [
+      0,
+      0,
+      724,
+      722
+    ],
+    "anchor": "Center",
+    "sourceSize": [
+      724,
+      722
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "c37287aedd86f7591c28c9118a26ad7882c90ce930ab4653a37f0fd6ebe2494b",
+    "transparentRatio": 0.0,
+    "opaqueRatio": 1.0,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.val.mid",
+    "file": "export/backgrounds/layers/val/mid.png",
+    "source": "source/stages/val-overlays.png",
+    "sourceSha256": "99cc94cef2994b19ea5e071069d797f46091e50ed5565cb50a7ab64faaf07c45",
+    "crop": [
+      0,
+      0,
+      1672,
+      470
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      1672,
+      470
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "346b05baacc71a59e1ccb5be8070e4db214bda73e9d8ae87df1e8222424fd303",
+    "transparentRatio": 0.7818098958333334,
+    "opaqueRatio": 0.2052999614197531,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.val.front",
+    "file": "export/backgrounds/layers/val/front.png",
+    "source": "source/stages/val.png",
+    "sourceSha256": "2385cff7d699a7ff99acfa1da7765e4e1ff1a323d858ee1b2dfb3226faffc82b",
+    "crop": [
+      0,
+      1448,
+      724,
+      407
+    ],
+    "anchor": "North",
+    "sourceSize": [
+      724,
+      407
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "fc6f2fbf1e9aed43e145bb660f86bb3bce6530c74bde16bf8b2a0f73f70f30c9",
+    "transparentRatio": 0.8150062692901234,
+    "opaqueRatio": 0.12832802854938272,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "bg.stage.val",
+    "file": "export/backgrounds/composites/val.png",
+    "method": "composite far+mid+front",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "5b9b04fa773ceb217f7adc339eadb094492ace3e9522f9dc07357ef24c8c0db0",
+    "layerFiles": [
+      "export/backgrounds/layers/val/far.png",
+      "export/backgrounds/layers/val/mid.png",
+      "export/backgrounds/layers/val/front.png"
+    ]
+  },
+  {
+    "id": "stage.neu.far",
+    "file": "export/backgrounds/layers/neu/far.png",
+    "source": "source/stages/neu.png",
+    "sourceSha256": "70be1c6562b94ad89ca35b72664f298f8047063d432601596351cb939abed12b",
+    "crop": [
+      0,
+      0,
+      965,
+      542
+    ],
+    "anchor": "Center",
+    "sourceSize": [
+      965,
+      542
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "2d1f8024138d61fe9a0100e57dd1ade2b3658f281203ffd769f5ffda3dc4c5f6",
+    "transparentRatio": 0.0,
+    "opaqueRatio": 1.0,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.neu.mid",
+    "file": "export/backgrounds/layers/neu/mid.png",
+    "source": "source/stages/neu.png",
+    "sourceSha256": "70be1c6562b94ad89ca35b72664f298f8047063d432601596351cb939abed12b",
+    "crop": [
+      0,
+      544,
+      965,
+      538
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      965,
+      538
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "ed51e71e144a744c44b04b1d8356d10fac8e1b5b9b32cc97b33bfb6124b4318a",
+    "transparentRatio": 0.6331336805555555,
+    "opaqueRatio": 0.33825086805555554,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "stage.neu.front",
+    "file": "export/backgrounds/layers/neu/front.png",
+    "source": "source/stages/neu.png",
+    "sourceSha256": "70be1c6562b94ad89ca35b72664f298f8047063d432601596351cb939abed12b",
+    "crop": [
+      0,
+      1086,
+      965,
+      543
+    ],
+    "anchor": "South",
+    "sourceSize": [
+      965,
+      543
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "09a02e21fc31b44fd99972e2619eb49eb2b7c2cf9b4b3819819c7ac32315d104",
+    "transparentRatio": 0.7051065779320987,
+    "opaqueRatio": 0.22468074845679012,
+    "method": "new-art-layer-export; raster resampling"
+  },
+  {
+    "id": "bg.stage.neu",
+    "file": "export/backgrounds/composites/neu.png",
+    "method": "composite far+mid+front",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "ce1cdb63f02da4d1569ffdeb3f618eca20bb69ade7c174b65b720ed3bcf1e079",
+    "layerFiles": [
+      "export/backgrounds/layers/neu/far.png",
+      "export/backgrounds/layers/neu/mid.png",
+      "export/backgrounds/layers/neu/front.png"
+    ]
+  },
+  {
+    "id": "bg.screen.title",
+    "file": "export/backgrounds/composites/title.png",
+    "source": "source/title-bg.png",
+    "sourceSha256": "787518ccc23a2334808b7202c52dfad5dfb25874630c13476cbf4e2dbb33545a",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "method": "new wide art; export to 1920x1080",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "272bfd490e4129b31b3393ea93343293ad05b4f855cd6d0ee756a4bc88fd84cd"
+  }
+]
