@@ -1,0 +1,33 @@
+name: Isolated high resolution candidate exports
+on:
+  push:
+    branches: ['asset-work/hires-export2-20261223']
+    paths: ['.github/workflows/hires-export2-20261223.yml']
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install raster verifier
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y imagemagick python3-pil
+      - name: Native candidate export and verification
+        run: |
+          /usr/bin/python3 docs/02/asset-collection-20261223/hires-reactions-20261223/export_verify.py
+          /usr/bin/python3 docs/02/asset-collection-20261223/hires-backgrounds-20261223/verify_export.py
+      - name: Save export outputs and measurements
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/02/asset-collection-20261223/hires-reactions-20261223/export docs/02/asset-collection-20261223/hires-reactions-20261223/verification.json docs/02/asset-collection-20261223/hires-backgrounds-20261223/export docs/02/asset-collection-20261223/hires-backgrounds-20261223/verification.json
+          git diff --cached --stat
+          git commit -m 'Export and verify all available high-resolution candidate redraws'
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:"${GITHUB_REF_NAME}"
