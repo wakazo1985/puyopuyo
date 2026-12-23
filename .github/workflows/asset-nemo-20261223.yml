@@ -1,0 +1,68 @@
+name: Isolated Buyobuyo Nemo voice material generation
+on:
+  push:
+    branches: ['asset-work/nemo-20261223']
+    paths: ['.github/workflows/asset-nemo-20261223.yml']
+permissions:
+  contents: write
+jobs:
+  produce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Obtain fixed official CPU engine and verify SHA256
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/nemo"
+          cd "$RUNNER_TEMP/nemo"
+          curl -fL --retry 2 --connect-timeout 20 'https://github.com/VOICEVOX/voicevox_nemo_engine/releases/download/0.26.0/voicevox_engine-linux-cpu-x64-0.26.0.7z.001' -o 'voicevox_engine-linux-cpu-x64-0.26.0.7z.001'
+          echo '768b7270ee1ef5069ebf8ed61568f63d5715b4831dd4b2b591415263f32de222  voicevox_engine-linux-cpu-x64-0.26.0.7z.001' | sha256sum -c -
+          7z x -y 'voicevox_engine-linux-cpu-x64-0.26.0.7z.001' -oengine
+          find engine -type f -name run -print
+      - name: Run the assigned voice engine, synthesize all 72 and verify
+        shell: bash
+        run: |
+          set -euxo pipefail
+          engine=$(find "$RUNNER_TEMP/nemo/engine" -type f -name run -print -quit)
+          test -n "$engine"
+          chmod +x "$engine"
+          (
+            cd "$(dirname "$engine")"
+            ./run --host 127.0.0.1 --port 50021 > "$RUNNER_TEMP/nemo.log" 2>&1
+          ) &
+          pid=$!
+          trap 'kill "$pid" || true; tail -n 50 "$RUNNER_TEMP/nemo.log" || true' EXIT
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:50021/version; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:50021/version
+          python 'docs/02/asset-collection-20261223/audio/generate_nemo.py'
+          python 'docs/02/asset-collection-20261223/audio/check_nemo.py'
+          kill "$pid" || true
+          trap - EXIT
+      - name: Upload the complete sound-source result
+        uses: actions/upload-artifact@v4
+        with:
+          name: buyobuyo-nemo-voice-72
+          path: |
+            docs/02/asset-collection-20261223/audio/voices
+            docs/02/asset-collection-20261223/audio/voice-verification.json
+          if-no-files-found: error
+          retention-days: 1
+      - name: Save verified output to the isolated work branch only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = 'asset-work/nemo-20261223'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'docs/02/asset-collection-20261223/audio/voices' 'docs/02/asset-collection-20261223/audio/voice-verification.json'
+          git commit -m 'Generate and verify 72 assigned VOICEVOX Nemo sound files'
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:"${GITHUB_REF_NAME}"
