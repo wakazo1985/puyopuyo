@@ -10,3 +10,9 @@
 - character-upgrade-manifest.json / stage-upgrade-manifest.json / verification.json: 実行した出力と検査証拠。
 - 原画は承認済ギャグ寄り紙絵本庭園の方向を参照した新規制作候補。キャラ固有能力・合体の製品実装や各画面の最終合格ではない。
 - Windows実機での表示、接続継ぎ目、合体・CPU対戦・発音・聴感・実ゲーム同期は別途検査必要。正式02は0/13、02-A未着手。
+
+## 実行検証（追加）
+- [GitHub Actions 書出し実行](https://github.com/wakazo1985/puyopuyo/actions/runs/51268298421)：PNG101点作成・寸法/ハッシュ/透明/音声の検査完了。
+- [GitHub Actions Chromium検査](https://github.com/wakazo1985/puyopuyo/actions/runs/51268747728)：PNG214点デコード、7背景3層合成、実既存盤面描画の消去13フレーム、軽減モーション、WAV72・OGG18デコード、各形式のオフライン音声レンダリング。詳細は browser-verification.json と candidate-render-preview.png。製品の新機能実装確認ではない。
+- verify_mask_seams.py / mask-seam-verification.json：同色上下左右の接続組合せ全640対、フルサイズ隣接端の不透明画素41px一致。縮尺・完成ゲームの隙間/画質を合格と扱わない。
+- ブラウザー検査用の分離ブランチワークフローを asset-browser-run.yml として保存。現行本体CIは変更なし。

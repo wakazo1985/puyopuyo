@@ -1,0 +1,8 @@
+{
+  "pairs": 640,
+  "overlap_pass": 640,
+  "no_overlap": [],
+  "minimum_overlap_pixels": 41,
+  "maximum_overlap_pixels": 41,
+  "scope": "Opaque edge overlap at full 128x128 tile adjacency; no claim of visually seamless product rendering."
+}
