@@ -1,0 +1,31 @@
+name: Isolated Japanese voice intelligibility screening
+on:
+  push:
+    branches: ['asset-work/voice-asr-20261223']
+    paths: ['.github/workflows/asset-voice-asr-20261223.yml']
+permissions:
+  contents: write
+jobs:
+  screen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install independent language-recognition tools
+        run: pip install 'faster-whisper==1.2.1' 'pykakasi==2.3.0'
+      - name: Screen all 72 actual WAVs
+        run: python docs/02/asset-collection-20261223/audio/verify_voice_asr.py
+      - name: Preserve per-line results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/02/asset-collection-20261223/audio/voice-asr-screening.json
+          git commit -m 'Save independent Japanese ASR screening of 72 character WAVs'
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:"${GITHUB_REF_NAME}"
