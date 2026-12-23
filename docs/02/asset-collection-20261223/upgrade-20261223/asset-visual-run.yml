@@ -1,0 +1,33 @@
+name: Isolated visual asset export and checks
+on:
+  push:
+    branches: ['asset-work/visual-20261223']
+    paths: ['.github/workflows/asset-visual-20261223.yml']
+permissions:
+  contents: write
+jobs:
+  asset-export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install raster and audio verification tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y imagemagick python3-pil ffmpeg
+      - name: Export all candidate PNGs
+        run: /usr/bin/python3 docs/02/asset-collection-20261223/upgrade-20261223/export_upgrade.py all
+      - name: Validate dimensions, hashes, alpha, masks and audio
+        run: /usr/bin/python3 docs/02/asset-collection-20261223/upgrade-20261223/verify_upgrade.py
+      - name: Save actual generated assets on isolated branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/02/asset-collection-20261223/upgrade-20261223/export docs/02/asset-collection-20261223/upgrade-20261223/character-upgrade-manifest.json docs/02/asset-collection-20261223/upgrade-20261223/stage-upgrade-manifest.json docs/02/asset-collection-20261223/upgrade-20261223/verification.json
+          git diff --cached --stat
+          git commit -m 'Export 101 candidate PNG files and verification evidence'
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:"${GITHUB_REF_NAME}"

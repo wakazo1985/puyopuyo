@@ -1,0 +1,15 @@
+{
+  "character_dimensions_hash_decode": 72,
+  "stage_layer_dimensions_hash_decode": 21,
+  "background_composites_dimensions_hash_decode": 8,
+  "pom_repaired_source_boundaries": 6,
+  "native_new_base": 6,
+  "new_portraits": 6,
+  "new_art_resampled_repaired_poses": 6,
+  "old_art_resampled_poses": 54,
+  "voice_pcm_non_silent": 72,
+  "se_ogg_decode": 18,
+  "mask_edge_pass": 80,
+  "mask_decode": 80,
+  "scope": "Candidate files and layers; no product acceptance or physical Windows tests. Raster resampling does not imply additional native detail."
+}
