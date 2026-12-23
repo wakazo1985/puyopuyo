@@ -1,0 +1,17 @@
+{
+  "decoded_images": 214,
+  "composited_stage_layers": 7,
+  "legacy_board_erase_frames": 13,
+  "distinct_erase_frame_images": 13,
+  "reduced_motion_equal_frames": 3,
+  "mask_pair_overlap_total": 40,
+  "mask_pair_overlap_pass": 40,
+  "decoded_wav": 72,
+  "decoded_ogg": 18,
+  "decoded_non_silent": 90,
+  "offline_audio_rendered_examples": 2,
+  "chromium_version": "158.0.8127.88",
+  "board_git_blob": "aac0e59888b1e22ac9f824a528644bed111602de",
+  "effects_git_blob": "679a98279a976261e055697d7b5dba71548987af",
+  "scope": "Isolated Chromium candidate compositing and real legacy renderer/effects; not new gameplay, not real Windows audio device or pronunciation testing."
+}
