@@ -1,9 +1,9 @@
 {
   "required": 60,
-  "native_source_count": 6,
-  "technical_pass": 6,
+  "native_source_count": 12,
+  "technical_pass": 12,
   "rejected": 0,
-  "missing": 54,
+  "missing": 48,
   "scope": "Native source resolution, PNG decode, alpha, boundary and output size. Visual identity/pose approval and actual game rendering remain separate.",
   "rows": [
     {
@@ -44,7 +44,7 @@
       "source_sha256": "37b4da1b46e66d632a1b728075e148f35e112a5b2c7d1d9c9e20cc508c5a9eeb",
       "status": "TECHNICAL_PASS",
       "export": "export/rino/chain.png",
-      "export_sha256": "7e2de06159997093ff23b691a02e77265cad92d8a34386fdf0789653e3fc426c",
+      "export_sha256": "d5dc379a6b647295cf217c5c165a7a2d04b0fb5841a16bd1745a23c7673f3962",
       "output": {
         "size": [
           1024,
@@ -86,7 +86,44 @@
     {
       "id": "char.rino.ability",
       "source": "source/rino/ability.png",
-      "status": "MISSING"
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.5014899689414924,
+        "opaque_ratio": 0.4765172500629564,
+        "visible_bbox": [
+          71,
+          59,
+          1156,
+          1190
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "6664ddd7880877d807ac8205f7976f9d75f45e60f74cb67bcf6a6616725c6b81",
+      "status": "TECHNICAL_PASS",
+      "export": "export/rino/ability.png",
+      "export_sha256": "090d3c8745855625ec803b5ead3280405bf3f5861dae9df2c9b92265ffb3a03f",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.5016441345214844,
+        "opaque_ratio": 0.47608280181884766,
+        "visible_bbox": [
+          58,
+          49,
+          944,
+          972
+        ],
+        "edge_contact": false
+      }
     },
     {
       "id": "char.rino.fusion",
@@ -131,7 +168,7 @@
       "source_sha256": "374e022b4e8fd5d3cc242703cd829b592f01671cce3296eb1bf4e95b7bb2742c",
       "status": "TECHNICAL_PASS",
       "export": "export/sera/chain.png",
-      "export_sha256": "7e62e6d436e86c40363f7ab48cc98e26c5b3b2c6b5084be0e6da68add7e4f5bf",
+      "export_sha256": "cd510684459073dbc997d3035f2307cb9cdbb8eb79480de69899474186dc2538",
       "output": {
         "size": [
           1024,
@@ -173,7 +210,44 @@
     {
       "id": "char.sera.ability",
       "source": "source/sera/ability.png",
-      "status": "MISSING"
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.39158774855073014,
+        "opaque_ratio": 0.5885860620814033,
+        "visible_bbox": [
+          77,
+          15,
+          1177,
+          1227
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "987a1207d9128d607544dbcb53ed5539dca0c11ec6f71f4ad6c24ebcf2a9c3da",
+      "status": "TECHNICAL_PASS",
+      "export": "export/sera/ability.png",
+      "export_sha256": "007926414834785fab4c971f8eee3f7264934464c7133ff43adf0e092b79bded",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.39138031005859375,
+        "opaque_ratio": 0.5883350372314453,
+        "visible_bbox": [
+          63,
+          12,
+          961,
+          1002
+        ],
+        "edge_contact": false
+      }
     },
     {
       "id": "char.sera.fusion",
@@ -218,7 +292,7 @@
       "source_sha256": "f7e2ab9a87b3ccbc266649af99700fe0ce51812e9b5b04c3eab4abd9ae9525f4",
       "status": "TECHNICAL_PASS",
       "export": "export/pom/chain.png",
-      "export_sha256": "178d460790d9dc9fe05e9f7d4222481206cec0441092731f333fc40cc1a48977",
+      "export_sha256": "15fd21ce928d3de03257e7e1fedfe2cda27ee242676ecb22259c4e7aeb6b49e2",
       "output": {
         "size": [
           1024,
@@ -260,7 +334,44 @@
     {
       "id": "char.pom.ability",
       "source": "source/pom/ability.png",
-      "status": "MISSING"
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.4306340921173457,
+        "opaque_ratio": 0.5530188564059125,
+        "visible_bbox": [
+          117,
+          46,
+          1138,
+          1191
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "484d5d022ff28a5b93f28c2af8be7f0157d90064dab97586337c24020aad4868",
+      "status": "TECHNICAL_PASS",
+      "export": "export/pom/ability.png",
+      "export_sha256": "3f289137a825e5543ef4dc3362a7923ec852a056ef68d8485b8b246b696febb3",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.4306755065917969,
+        "opaque_ratio": 0.5527305603027344,
+        "visible_bbox": [
+          96,
+          38,
+          929,
+          973
+        ],
+        "edge_contact": false
+      }
     },
     {
       "id": "char.pom.fusion",
@@ -305,7 +416,7 @@
       "source_sha256": "10645ec8ede24205668d4a08d3ea5b2b36d0cd6cea2925df7f5cc18085af2a35",
       "status": "TECHNICAL_PASS",
       "export": "export/miha/chain.png",
-      "export_sha256": "c0c325d7bf2f896e8386f7b56ddd91acf2fb2d61c8f59eb46f68aaeaa1f6c13c",
+      "export_sha256": "f651f496cd474927794d38c97c17f8f6232249a04a89cc03ac81196768c3482f",
       "output": {
         "size": [
           1024,
@@ -347,7 +458,44 @@
     {
       "id": "char.miha.ability",
       "source": "source/miha/ability.png",
-      "status": "MISSING"
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.4441417448216743,
+        "opaque_ratio": 0.5349955103795446,
+        "visible_bbox": [
+          158,
+          17,
+          1143,
+          1241
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "078a0e73347547bdb20eda91f04841a82f9e1ee308c01a15fcf499df7e390ab4",
+      "status": "TECHNICAL_PASS",
+      "export": "export/miha/ability.png",
+      "export_sha256": "9503da709f1ec0724ff53f5312bcbd93f04dfa03cced38094c49b7f180a11731",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.4445819854736328,
+        "opaque_ratio": 0.5352306365966797,
+        "visible_bbox": [
+          129,
+          14,
+          933,
+          1014
+        ],
+        "edge_contact": false
+      }
     },
     {
       "id": "char.miha.fusion",
@@ -392,7 +540,7 @@
       "source_sha256": "5c5c77efb584d531d7912cf6860fedd758f3671551c3acbe0ac9e5d910448453",
       "status": "TECHNICAL_PASS",
       "export": "export/val/chain.png",
-      "export_sha256": "47ead2ace71bceb36590abbf416ffb00633ea344dd194f34ed2eb0e4d7c30774",
+      "export_sha256": "71a87ff5b6caa18f21ce7091d98835ad84899dd884646278644cff832503cac5",
       "output": {
         "size": [
           1024,
@@ -434,7 +582,44 @@
     {
       "id": "char.val.ability",
       "source": "source/val/ability.png",
-      "status": "MISSING"
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.40251863892004913,
+        "opaque_ratio": 0.5665716596842257,
+        "visible_bbox": [
+          84,
+          17,
+          1171,
+          1215
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "2a5b4313cc43163a5e1e72aacd01e9d24bb14a7a091ed0c8960d761cedbb622b",
+      "status": "TECHNICAL_PASS",
+      "export": "export/val/ability.png",
+      "export_sha256": "1493f2fb9edc8b510e8848257a8f78d5fa2d4741bce71361e09329b08820bb59",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.40281200408935547,
+        "opaque_ratio": 0.5668449401855469,
+        "visible_bbox": [
+          69,
+          14,
+          956,
+          992
+        ],
+        "edge_contact": false
+      }
     },
     {
       "id": "char.val.fusion",
@@ -479,7 +664,7 @@
       "source_sha256": "3caa4a3e07864d0705dd96a17447278dccbfb960826a430022c69559cf1618f9",
       "status": "TECHNICAL_PASS",
       "export": "export/neu/chain.png",
-      "export_sha256": "cd012a81ea2da3add31ac1e6456e62e1a7dde4949c7dfca00d6b2a4d29ca48cf",
+      "export_sha256": "377748a5cc8c746ea6663285cb60a9bc3c3fedb2dc08a92690f843ddcf5a3f61",
       "output": {
         "size": [
           1024,
@@ -521,7 +706,44 @@
     {
       "id": "char.neu.ability",
       "source": "source/neu/ability.png",
-      "status": "MISSING"
+      "native": {
+        "size": [
+          1254,
+          1254
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.29968725278470937,
+        "opaque_ratio": 0.6529828631314403,
+        "visible_bbox": [
+          25,
+          26,
+          1230,
+          1223
+        ],
+        "edge_contact": false
+      },
+      "source_sha256": "7bed31078ec5783e76139abcede72f42f1ccb907b4572ff0dc44b709e974db9e",
+      "status": "TECHNICAL_PASS",
+      "export": "export/neu/ability.png",
+      "export_sha256": "2af709d9eace0e4b3a5dd9c9f3a035a7d15e6de826a8fcb7c5a842cef024a0d5",
+      "output": {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "mode": "RGBA",
+        "transparent_ratio": 0.30112457275390625,
+        "opaque_ratio": 0.6532716751098633,
+        "visible_bbox": [
+          21,
+          21,
+          1004,
+          999
+        ],
+        "edge_contact": false
+      }
     },
     {
       "id": "char.neu.fusion",
